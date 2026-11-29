@@ -18,15 +18,15 @@ def valuation_below(value, prime, precision):
     return exponent
 
 
-def forces_prime(divisor, prime, period):
-    if divisor % period:
-        return False
+def forcing_unit(shift, prime, period):
+    """Return the unit of a(shift-1)/shift when the valuation test forces prime."""
+    assert shift % period == 0 and period % prime != 0
     for precision in (3, 6, 12):
         modulus = prime**precision
         # period*prime**(precision-1) is a common period modulo modulus.
-        shift = divisor % (period * prime**(precision - 1))
-        lucas = mp(A, shift, modulus)
-        pell = mp(B, shift, modulus)
+        exponent = shift % (period * prime**(precision - 1))
+        lucas = mp(A, exponent, modulus)
+        pell = mp(B, exponent, modulus)
         value = (-lucas[0] + 2*lucas[1] + pell[0]) % modulus
         value_depth = valuation_below(value, prime, precision)
         if value_depth == precision:
@@ -36,8 +36,36 @@ def forces_prime(divisor, prime, period):
             for power in (lucas, pell)
             for entry, identity in zip(power, I)
         )
-        return value_depth < 2*matrix_depth and value_depth % 2 == 1
-    return False
+        if value_depth < 2*matrix_depth and value_depth % 2 == 1:
+            return value // prime**value_depth * pow(period, -1, prime) % prime
+        return None
+    return None
+
+
+def verify_squarefree_support(forced, orders):
+    """Reject squarefree kernels supported entirely on primes below 10^6."""
+    unknown = [2, 3, 5] + [p for p, _ in orders if p not in forced]
+    assert len(unknown) == 1189
+    known_kernel = prod(p for p, (parity, _) in forced.items() if parity)
+    basis = {}
+    for count, (p, (parity, unit)) in enumerate(forced.items(), 1):
+        exponent = (p - 1) // 2
+        known_unit = (known_kernel // p if parity else known_kernel) % p
+        rhs = int(pow(unit * known_unit % p, exponent, p) == p - 1)
+        row = sum(1 << j for j, q in enumerate(unknown) if pow(q, exponent, p) == p - 1)
+        while row:
+            pivot = row.bit_length() - 1
+            if pivot not in basis:
+                basis[pivot] = row, rhs
+                break
+            old_row, old_rhs = basis[pivot]
+            row ^= old_row
+            rhs ^= old_rhs
+        if not row and rhs:
+            assert (count, len(basis)) == (1192, 1189)
+            print("Zero anchor: a prime greater than 10^6 divides the offset to odd valuation.")
+            return
+    raise AssertionError("Expected an inconsistent squarefree-support system")
 
 
 def verify_zero_branch(combined_divisor, orders):
@@ -52,7 +80,7 @@ def verify_zero_branch(combined_divisor, orders):
     def starting_exponent(p):
         return valuation_below(divisor, p, divisor.bit_length())
 
-    forced = set()
+    forced = {}
     previous = 0
     for p, period in orders:
         assert p > previous
@@ -65,8 +93,9 @@ def verify_zero_branch(combined_divisor, orders):
         # This smaller period multiple has the same p-adic valuation
         # as the current divisor and already divides a square-index offset.
         shift = period * p**starting_exponent(p)
-        if forces_prime(shift, p, period):
-            forced.add(p)
+        unit = forcing_unit(shift, p, period)
+        if unit is not None:
+            forced[p] = (starting_exponent(p) + 1) % 2, unit
 
     strengthened = divisor * prod(forced)
     assert len(forced) == 77_309
@@ -74,3 +103,4 @@ def verify_zero_branch(combined_divisor, orders):
     assert strengthened - 2 >= 10**432_900
     print(f"Zero anchor: {len(forced):,} additional prime factors forced.")
     print("No zero-anchor square index in [0, 10^432900].")
+    verify_squarefree_support(forced, orders)

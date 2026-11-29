@@ -125,5 +125,31 @@ The increasing pass forces 77,309 additional prime factors.
 The strengthened divisor of \(n+1\) has 1,438,096 bits and exceeds
 \(10^{432900}+1\). Run
 `python3 verify_extended_lifting.py --zero-branch` from this directory
-to verify the result. The improved interval applies to the
-zero anchor.
+to verify the result.
+
+## A large prime in the squarefree part of the zero-anchor offset
+
+Every zero-anchor square index has a prime \(q>10^6\) with
+\(v_q(n+1)\) odd. To obtain this restriction, keep the unit in the
+valuation descent as well as its parity. If \(k=n+1\) and the
+test at \(p\) succeeds with shift \(H\), the same binomial formula
+gives
+\[
+ a_{k-1}\in\mathbb Q_p^{\times2}
+ \quad\Longleftrightarrow\quad (a_{H-1}/H)k\in\mathbb Q_p^{\times2}.
+\]
+The leading term and the exact value have the same valuation and
+the same unit modulo the odd prime \(p\).
+
+Let \(S\) be the 77,309 primes at which the test succeeds,
+and let \(E\) be the product of those primes in \(S\) at which
+\(k\) is required to have odd valuation. Write
+\(k=E d y^2\) with positive squarefree \(d\) coprime to \(S\).
+At each \(p\in S\), the Legendre symbols of the prime factors of
+\(d\) must multiply to the product of the unit symbols of
+\(a_{H-1}/H\) and \(E\). If all prime factors of \(d\) were
+at most \(10^6\), this would give a binary linear system on the
+1,189 eligible outside primes. The verifier reduces the first
+1,192 equations and finds coefficient rank 1,189 and an inconsistent
+row. This proves the claim for every zero-anchor square index,
+independently of its size.
