@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Extend the square-index exclusion using exact recurrence periods."""
 
-from math import lcm
-from verify_anchor_forcing import A, B, I, M, ANCHORS, factors, four_anchors, mp, primes
+from math import gcd, lcm
+from verify_anchor_forcing import A, B, I, M, ANCHORS, factors, four_anchors, mp, primes, val
 from verify_composite_lifting import generalized_round
 from verify_extension import forced_divisor
 from verify_shifted_dyadic import CERTIFIED_DEPTH, verify_offset_depths
@@ -12,6 +12,7 @@ PRIME_BOUND = 1_000_000
 LIFT_CAP = 2_000
 INITIAL_DEPTH = 14
 BOUND_EXPONENT = 1200
+COFACTOR_WITNESSES = {3: (193549, 127), -3: (297911, 31), -1: (196831, 3)}
 EXPECTED = {
     3: ((171, 455), (151, 897), (4, 903), (0, 903)),
     -3: ((170, 451), (154, 901), (2, 904), (0, 904)),
@@ -31,6 +32,32 @@ def period(q):
         assert mp(matrix, h, q) == I
         periods.append(h)
     return lcm(*periods)
+
+
+
+def verify_odd_cofactor_classes(divisors, orders):
+    """Exclude whole residue classes of the odd cofactor at unbounded depths."""
+    for r, (p, expected_modulus) in COFACTOR_WITNESSES.items():
+        h = orders[p]
+        depth, step = (CERTIFIED_DEPTH + 2, 4) if r == -1 else (CERTIFIED_DEPTH + 1, 2)
+        odd_part = divisors[r] >> INITIAL_DEPTH
+        base = odd_part * pow(2, depth, h) % h
+        modulus = h // gcd(base, h)
+        assert modulus == expected_modulus and modulus % 2 == 1
+
+        orbit = {1}
+        t = step % modulus
+        while t != 1:
+            orbit.add(t)
+            t = t * step % modulus
+        forbidden = {
+            j for j in range(modulus)
+            if all(pow(val((r + base*j*t) % h, p), (p - 1) // 2, p) == p - 1
+                   for t in orbit)
+        }
+        assert forbidden == orbit, (r, forbidden, orbit)
+    print("Verified odd-cofactor exclusions at all remaining depths.")
+
 
 
 def certificate():
@@ -56,6 +83,7 @@ def certificate():
         divisors[r] = divisor
 
     verify_offset_depths(divisors)
+    verify_odd_cofactor_classes(divisors, dict(orders))
     combined = {}
     for r, divisor in divisors.items():
         depth = CERTIFIED_DEPTH + 1

@@ -51,7 +51,32 @@ is immediate, and for \(r=3\) a negative offset would give
 In the stated interval only \(n=r=3\) is therefore possible, and
 \(L_3+P_3=4+5=9\). \(\square\)
 
+## An odd-cofactor restriction at all remaining depths
+
+Write a nonzero candidate offset as
+\(n-r=2^a D_r^{\mathrm{odd}}j\) with \(j>0\) odd and
+\(D_r^{\mathrm{odd}}=D_r/2^{14}\). The following residue classes
+of \(j\) are excluded for every allowed valuation \(a\).
+
+| Anchor \(r\) | Witness prime \(p\) | Modulus \(f\) | Excluded \(j\bmod f\) |
+|---:|---:|---:|:---|
+| \(3\) | 193549 | 127 | \(1,2,4,8,16,32,64\) |
+| \(-3\) | 297911 | 31 | \(1,2,4,8,16\) |
+| \(-1\) | 196831 | 3 | \(1\) |
+
+For the common period \(h\) at the witness prime, put
+\(b=2^{e_r}D_r^{\mathrm{odd}}\bmod h\) and
+\(f=h/\gcd(b,h)\). Since \(a\ge e_r\), the index modulo \(h\)
+is \(r+bjt\) with \(t=2^{a-e_r}\bmod f\). On the zero anchor
+the allowed depths are even, so \(t\) instead ranges over the
+powers of 4 starting at 1. Each \(f\) is odd. The subgroup generated
+by 2 or 4 therefore gives the entire orbit of \(t\) by a finite
+calculation. For each prohibited \(j\), the verifier checks
+that \(a_{(r+bjt)\bmod h}\) is a quadratic nonresidue
+modulo \(p\) for every \(t\) in the orbit. In particular \(j=1\)
+is excluded on all three branches.
+
 Run `python3 verify_extended_lifting.py` from this directory to verify
-the recurrence periods, forced divisors, each dyadic witness, and
-the combined interval. The remaining global problem is to exclude
-nonzero offsets with the stated divisibility above this interval.
+the recurrence periods, forced divisors, dyadic witnesses, combined
+interval, and odd-cofactor restrictions. The remaining global problem
+concerns offsets above this interval in the surviving cofactor classes.

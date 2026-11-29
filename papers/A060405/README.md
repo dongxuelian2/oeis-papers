@@ -240,6 +240,11 @@ The [common valuation formulas](coupled-norm-descent.md#11-common-square-root-va
 couple the Gaussian, dual Lucas, and mixed norms through the
 same square root. Their nonsplit prime powers have disjoint
 support and their product divides the square term.
+The [simultaneous unit norm calculation](coupled-norm-descent.md#16-compatible-units-and-simultaneous-norms)
+removes the unit ambiguity from the common principal ideal. Its
+generator can be chosen with exact norms
+\((-a_0,-b_0,J_n)\). The two signs follow from the real embeddings
+and the simultaneous norm map modulo 4.
 
 The [shifted dyadic calculation](shifted-dyadic-descent.md)
 studies the exact valuation \(a=v_2(n-r)\ge14\).
@@ -257,7 +262,10 @@ Artin reciprocity gives a prime of odd valuation with full
 The exact certificate excludes every offset valuation through 1000.
 Remaining offsets have \(v_2(n-r)\ge1001\) on \(r=\pm3\) and even
 \(v_2(n+1)\ge1002\) on \(r=-1\). Combining these restrictions with
-the forced odd divisors gives the interval above.
+the forced odd divisors gives the interval above. Three further
+[cofactor exclusions](extended-lifting.md#an-odd-cofactor-restriction-at-all-remaining-depths)
+apply at every remaining valuation, including the case when the odd
+part of the offset equals the forced odd divisor.
 
 ## Theorem 1 (finiteness for every fixed exponent)
 
