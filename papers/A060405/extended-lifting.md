@@ -80,3 +80,50 @@ Run `python3 verify_extended_lifting.py` from this directory to verify
 the recurrence periods, forced divisors, dyadic witnesses, combined
 interval, and odd-cofactor restrictions. The remaining global problem
 concerns offsets above this interval in the surviving cofactor classes.
+
+## A deeper exclusion on the zero anchor
+
+There is no zero-anchor square index \(0\le n\le10^{432900}\).
+To start the descent, put \(t=(n+1)/M\) with \(M=720720\).
+Using the notation above, \(t=(E_{-1}/M)2^{a-1002}j\).
+The verifier checks that \(E_{-1}/M\) has valuations \(6,4,3\)
+at \(3,5,11\), and that its unit part at 3 is 2 modulo 3.
+If \(3\nmid j\), the exact 3-adic condition in the
+[local geometry](local-geometry.md#1-complete-local-analysis-at-the-six-base-primes)
+requires \(j\equiv1\pmod3\), since \(a\) is even. The odd-cofactor
+restriction excludes that residue. Evenness of \(v_3(t)\) then
+gives \(9\mid j\). The exact 5-adic and 11-adic conditions
+require \(v_5(t)\) odd and \(v_{11}(t)\) even, respectively,
+so \(55\mid j\). Start with the strengthened divisor
+\(D=495E_{-1}\) of \(n+1\).
+
+For an odd test prime \(p\) with \(h_p\mid D\), write \(T\)
+for the block recurrence matrix and put \(C=T^D-I\).
+Let \(d\) be the minimum valuation of its entries at \(p\)
+and \(e=v_p(a_{D-1})\). If \(e<2d\), then for every
+positive integer \(k\),
+\[
+                         v_p(a_{Dk-1})=e+v_p(k).
+\]
+Indeed the initial state at \(-1\) has sum zero. The linear
+term in \((I+C)^k\) contributes \(k a_{D-1}\), and term
+number \(j\ge2\) has valuation at least
+\(v_p(k)+jd-v_p(j)\ge v_p(k)+2d\).
+Thus an odd \(e<2d\) forces \(p\mid k\) at a square index.
+
+Process the 78,495 test primes in increasing order. Every prime
+factor of the period \(h_p\) is less than \(p\), since \(h_p\) divides
+\(\operatorname{lcm}(p-1,2(p+1))\) and \(p>5\). Hence the earlier
+steps determine whether \(h_p\) divides the current divisor \(D\).
+If it does, use the smaller shift \(H=h_p p^{v_p(D)}\) in the
+valuation test. It divides \(D\) and has the same valuation as
+\(D\) at \(p\). When the test succeeds for \(H\) and
+\(n+1=Hk\), it forces \(v_p(n+1)>v_p(D)\), so \(D\) can
+be multiplied by \(p\). The exact certificate lifts \(h_p\)
+to \(h_p p^{b-1}\) modulo \(p^b\) by the binomial formula.
+The increasing pass forces 77,309 additional prime factors.
+The strengthened divisor of \(n+1\) has 1,438,096 bits and exceeds
+\(10^{432900}+1\). Run
+`python3 verify_extended_lifting.py --zero-branch` from this directory
+to verify the result. The improved interval applies to the
+zero anchor.

@@ -265,7 +265,10 @@ Remaining offsets have \(v_2(n-r)\ge1001\) on \(r=\pm3\) and even
 the forced odd divisors gives the interval above. Three further
 [cofactor exclusions](extended-lifting.md#an-odd-cofactor-restriction-at-all-remaining-depths)
 apply at every remaining valuation, including the case when the odd
-part of the offset equals the forced odd divisor.
+part of the offset equals the forced odd divisor. The
+[deeper zero-anchor descent](extended-lifting.md#a-deeper-exclusion-on-the-zero-anchor)
+forces 77,309 more prime factors and excludes that branch through
+\(10^{432900}\).
 
 ## Theorem 1 (finiteness for every fixed exponent)
 

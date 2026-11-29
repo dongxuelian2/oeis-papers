@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Extend the square-index exclusion using exact recurrence periods."""
 
+from argparse import ArgumentParser
 from math import gcd, lcm
 from verify_anchor_forcing import A, B, I, M, ANCHORS, factors, four_anchors, mp, primes, val
 from verify_composite_lifting import generalized_round
 from verify_extension import forced_divisor
 from verify_shifted_dyadic import CERTIFIED_DEPTH, verify_offset_depths
+from verify_zero_branch_descent import verify_zero_branch
 
 
 PRIME_BOUND = 1_000_000
@@ -60,7 +62,7 @@ def verify_odd_cofactor_classes(divisors, orders):
 
 
 
-def certificate():
+def certificate(deepen_zero=False):
     assert four_anchors() == sorted(r % M for r in ANCHORS)
     zero_divisor = forced_divisor()
     test_primes = [q for q in primes(PRIME_BOUND) if q > 5]
@@ -95,8 +97,12 @@ def certificate():
     limit = min(r + divisor - 1 for r, divisor in combined.items())
     assert limit >= 10**BOUND_EXPONENT
     print(f"Together with the even-index theorem, only index 3 survives in [0, 10^{BOUND_EXPONENT}].")
+    if deepen_zero:
+        verify_zero_branch(combined[-1], orders)
     return combined
 
 
 if __name__ == "__main__":
-    certificate()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--zero-branch", action="store_true", help="replay the deeper zero-anchor descent")
+    certificate(deepen_zero=parser.parse_args().zero_branch)
