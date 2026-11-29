@@ -5,11 +5,13 @@ from math import lcm
 from verify_anchor_forcing import A, B, I, M, ANCHORS, factors, four_anchors, mp, primes
 from verify_composite_lifting import generalized_round
 from verify_extension import forced_divisor
-from verify_shifted_dyadic import verify_offset_depths
+from verify_shifted_dyadic import CERTIFIED_DEPTH, verify_offset_depths
 
 
 PRIME_BOUND = 1_000_000
 LIFT_CAP = 2_000
+INITIAL_DEPTH = 14
+BOUND_EXPONENT = 1200
 EXPECTED = {
     3: ((171, 455), (151, 897), (4, 903), (0, 903)),
     -3: ((170, 451), (154, 901), (2, 904), (0, 904)),
@@ -50,15 +52,22 @@ def certificate():
             assert (len(forced), len(str(divisor))) == (count, digits)
             print(f"Anchor {r}: {count} prime powers, {digits} digits", flush=True)
         assert multiplier == 1
-        assert (divisor & -divisor) == 2**14
+        assert (divisor & -divisor) == 2**INITIAL_DEPTH
         divisors[r] = divisor
 
-    # The norm descent excludes the even anchor -2.
-    limit = min(divisor + r - 1 for r, divisor in divisors.items())
-    assert limit >= 10**902
-    print("Together with the even-index theorem, only index 3 survives in [0, 10^902].")
     verify_offset_depths(divisors)
-    return divisors
+    combined = {}
+    for r, divisor in divisors.items():
+        depth = CERTIFIED_DEPTH + 1
+        if r == -1 and depth % 2:
+            depth += 1
+        combined[r] = lcm(divisor, 2**depth)
+
+    # The norm descent excludes the even anchor -2.
+    limit = min(r + divisor - 1 for r, divisor in combined.items())
+    assert limit >= 10**BOUND_EXPONENT
+    print(f"Together with the even-index theorem, only index 3 survives in [0, 10^{BOUND_EXPONENT}].")
+    return combined
 
 
 if __name__ == "__main__":

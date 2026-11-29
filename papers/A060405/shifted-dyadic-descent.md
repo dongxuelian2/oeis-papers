@@ -401,11 +401,11 @@ The uniform application of the one-layer obstruction
 requires a prime with the stated valuation at 2 and
 with odd order divisor \(h\mid m\) for each candidate.
 
-## Exclusion of every offset valuation from 14 through 200
+## Exclusion of every offset valuation from 14 through 1000
 
 For \(n_0=\pm3\), any nonzero offset at a square index satisfies
-\(v_2(n-n_0)\ge201\). On the zero-anchor branch it satisfies
-\(v_2(n+1)\ge202\) and \(v_2(n+1)\) is even.
+\(v_2(n-n_0)\ge1001\). On the zero-anchor branch it satisfies
+\(v_2(n+1)\ge1002\) and \(v_2(n+1)\) is even.
 
 Let \(D\) be the final divisor for the anchor in the
 [extended lifting certificate](extended-lifting.md).
@@ -419,9 +419,8 @@ Since \(m,m_0\) agree modulo \(4\ell\), the recurrence gives
  a_{n_0+2^a m}\equiv a_{n_0+2^a m_0}\pmod p.
 \]
 
-The certificate searches odd \(\ell<12000\) dividing \(D\).
-A witness is an exact calculation \(b^{(p-1)/2}\equiv-1
-\pmod p\) for \(b=a_{n_0+2^a m_0}\bmod p\).
+For \(0<\ell<2^{a+2}\), the witness is the congruence
+\(b^{(p-1)/2}\equiv-1\pmod p\) with \(b=a_{n_0+2^a m_0}\bmod p\).
 This equation certifies primality at the same time.
 At every prime divisor \(q\) of \(p\), the order of \(b\)
 has valuation \(a+2\) at 2. Thus \(q\equiv1\pmod{2^{a+2}}\),
@@ -433,11 +432,13 @@ says that \(-2^{a-4}m/(720720/16)\) is a square in
 \(\mathbb Q_2\). It gives \(a\) even and \(m\equiv3\pmod8\),
 using \(720720/16\equiv5\pmod8\). Hence only \(c=3\) is needed
 on this branch, while both \(c=1,3\) are checked on the other
-two. Running the extended lifting certificate verifies a
-witness for every required residue and every depth from
-14 through 200. The search ranges over finite moduli
-depending on the valuation and applies to unbounded indices
-at each tested valuation.
+two. Through depth 200 the verifier searches odd \(\ell<12000\)
+dividing \(D\). For depths 201 through 1000 it replays the
+[table of coefficients](dyadic-witnesses.tsv). To reconstruct an entry,
+search odd divisors \(\ell<10^6\) of the corresponding \(D\) in
+increasing order and take the first coefficient passing the congruence.
+Each witness applies to every index with the specified depth and
+multiplier residue.
 
 **Limit of fixed coefficients.** For any finite set of positive
 odd coefficients \(\ell\), there is an infinite arithmetic
@@ -548,7 +549,7 @@ on this branch by the exact 2-adic condition.
 
 This tests the boundary family at a small valuation. The
 unbounded classification now concerns valuations above
-200, and a uniform bound or a candidate-dependent witness
+1000, and a uniform bound or a candidate-dependent witness
 is still required there.
 
 ## Jacobi symbols at the companion boundary

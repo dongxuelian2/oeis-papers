@@ -15,7 +15,7 @@ The [norm descent](norm-descent.md) excludes the even class at every
 nonnegative index. On the three odd classes, the
 [extended lifting certificate](extended-lifting.md) gives
 \[
- 0\le n\le10^{902},\quad a_n=x^2,\quad x\ge0
+ 0\le n\le10^{1200},\quad a_n=x^2,\quad x\ge0
  \quad\Longleftrightarrow\quad(n,x)=(3,3).
 \]
 The Gaussian part of the norm descent gives prime-factor conditions
@@ -254,9 +254,10 @@ the odd part of the period at any prime that excludes a fixed
 2-primary residue of the multiplier.
 Artin reciprocity gives a prime of odd valuation with full
 2-primary Lucas order in every mixed factor \(C_j\) for \(j\ge3\).
-The exact certificate excludes every offset valuation through 200.
-Remaining offsets have \(v_2(n-r)\ge201\) on \(r=\pm3\) and even
-\(v_2(n+1)\ge202\) on \(r=-1\).
+The exact certificate excludes every offset valuation through 1000.
+Remaining offsets have \(v_2(n-r)\ge1001\) on \(r=\pm3\) and even
+\(v_2(n+1)\ge1002\) on \(r=-1\). Combining these restrictions with
+the forced odd divisors gives the interval above.
 
 ## Theorem 1 (finiteness for every fixed exponent)
 

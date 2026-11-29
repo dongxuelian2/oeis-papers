@@ -2,9 +2,15 @@
 """Verify the prime range for the shifted dyadic residue criterion."""
 
 from math import lcm
+from pathlib import Path
 
 from verify_anchor_forcing import A, B, I, mp, val
 from verify_norm_order import prime
+
+
+SEARCHED_DEPTH = 200
+CERTIFIED_DEPTH = 1000
+WITNESS_COLUMNS = ((3, 1), (3, 3), (-3, 1), (-3, 3), (-1, 3))
 
 
 def order_depth(matrix, odd_part, depth_bound, modulus):
@@ -64,27 +70,55 @@ def verify_excluded_valuations():
             assert pow(value, (p - 1) // 2, p) == p - 1
 
 
+def is_offset_witness(anchor, depth, residue, ell):
+    """Certify both primality of the modulus and the nonresidue."""
+    step = 1 << (depth + 2)
+    if not (0 < ell < step and ell % 2):
+        return False
+    modulus = 1 + step * ell
+    if modulus % 5 not in (1, 4):
+        return False
+    multiplier = ell * ((residue * ell) % 4)
+    index = (anchor + (multiplier << depth)) % (modulus - 1)
+    value = val(index, modulus)
+    return pow(value, (modulus - 1) // 2, modulus) == modulus - 1
+
+
 def verify_offset_depths(divisors):
-    """Use the forced odd divisors to exclude depths 14 through 200."""
+    """Exclude every depth from 14 through CERTIFIED_DEPTH."""
     for anchor, divisor in divisors.items():
         choices = [ell for ell in range(1, 12000, 2) if divisor % ell == 0]
-        for depth in range(14, 201):
+        for depth in range(14, SEARCHED_DEPTH + 1):
             if anchor == -1 and depth % 2:
                 continue
             remaining = {3} if anchor == -1 else {1, 3}
             for ell in choices:
-                modulus = 1 + (ell << (depth + 2))
-                if modulus % 5 not in (1, 4):
-                    continue
                 for residue in tuple(remaining):
-                    multiplier = ell * ((residue * ell) % 4)
-                    value = val(anchor + (multiplier << depth), modulus)
-                    if pow(value, (modulus - 1) // 2, modulus) == modulus - 1:
+                    if is_offset_witness(anchor, depth, residue, ell):
                         remaining.remove(residue)
                 if not remaining:
                     break
             assert not remaining, (anchor, depth, sorted(remaining))
-        print(f"Anchor {anchor}: all offset depths 14 through 200 excluded.")
+
+    certificate = Path(__file__).with_name("dyadic-witnesses.tsv")
+    rows = certificate.read_text().splitlines()
+    assert rows[0].split() == [
+        "#", "depth", "ell(3,1)", "ell(3,3)", "ell(-3,1)", "ell(-3,3)", "ell(-1,3)"
+    ]
+    depths = range(SEARCHED_DEPTH + 1, CERTIFIED_DEPTH + 1)
+    assert len(rows) == 1 + len(depths)
+    for depth, row in zip(depths, rows[1:]):
+        index, *coefficients = row.split()
+        assert int(index) == depth and len(coefficients) == len(WITNESS_COLUMNS)
+        for (anchor, residue), coefficient in zip(WITNESS_COLUMNS, coefficients):
+            if anchor == -1 and depth % 2:
+                assert coefficient == "-", (depth, anchor, residue)
+                continue
+            ell = int(coefficient)
+            assert ell > 0 and divisors[anchor] % ell == 0, (depth, anchor, residue, ell)
+            assert is_offset_witness(anchor, depth, residue, ell), (depth, anchor, residue, ell)
+
+    print(f"All required offset depths 14 through {CERTIFIED_DEPTH} excluded.")
 
 
 def verify_small_boundary():

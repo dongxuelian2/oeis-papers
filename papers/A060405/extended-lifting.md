@@ -1,6 +1,6 @@
-# Square-index exclusion through \(10^{902}\)
+# Square-index exclusion through \(10^{1200}\)
 
-**Theorem.** For \(0\le n\le10^{902}\), \(L_n+P_n\) is a square
+**Theorem.** For \(0\le n\le10^{1200}\), \(L_n+P_n\) is a square
 exactly when \(n=3\), and \(L_3+P_3=9\).
 
 **Proof.** The [four-anchor theorem](anchor-forcing.md) gives
@@ -33,13 +33,25 @@ of a certified relation. The verifier obtains these divisor lengths.
 | \(-3\) | 6 | 451 | 901 | 904 |
 | \(-1\) | 3230 | 3760 | 3777 | 3777 |
 
-For each odd anchor the verifier checks \(D+r-1\ge10^{902}\).
-It also gives \(v_2(D)=14\) on every odd anchor, so every
-nonzero square-index offset from its anchor is divisible by \(2^{14}\).
-Consequently the only possible nonnegative index in range is
-\(n=r=3\). Direct evaluation gives \(L_3+P_3=4+5=9\). \(\square\)
+Write \(D_r\) for the final divisor. The verifier checks
+\(v_2(D_r)=14\) for each odd anchor. The
+[dyadic certificate](shifted-dyadic-descent.md#exclusion-of-every-offset-valuation-from-14-through-1000)
+excludes every offset valuation from 14 through 1000.
+On the \(-1\) branch the offset valuation is even.
+Thus for any square index \(n\ne r\), the nonzero offset \(n-r\)
+is divisible by
+\[
+ E_r=\operatorname{lcm}(D_r,2^{e_r}),\qquad
+ e_3=e_{-3}=1001,\quad e_{-1}=1002.
+\]
+Every such offset is positive for \(n\ge0\): for negative anchors this
+is immediate, and for \(r=3\) a negative offset would give
+\(n\le3-E_3<0\). The verifier checks
+\(\min_r(r+E_r-1)\ge10^{1200}\) by exact integer arithmetic.
+In the stated interval only \(n=r=3\) is therefore possible, and
+\(L_3+P_3=4+5=9\). \(\square\)
 
-Run `python verify_extended_lifting.py` to reproduce the exact
-integer calculations and the [valuation exclusion](shifted-dyadic-descent.md#exclusion-of-every-offset-valuation-from-14-through-200)
-through depth 200. The remaining global problem is to exclude square
-indices above this range with \(v_2(n-r)\ge201\).
+Run `python3 verify_extended_lifting.py` from this directory to verify
+the recurrence periods, forced divisors, each dyadic witness, and
+the combined interval. The remaining global problem is to exclude
+nonzero offsets with the stated divisibility above this interval.
