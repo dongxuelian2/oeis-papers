@@ -138,7 +138,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - **Result:** We proved the column binomial-sum formula and the precise finite-difference order, and identified the alternating antidiagonal generating function.
 
 - **[A308090](papers/A308090/)**
-  - [A308090](https://oeis.org/A308090): a(n) = gcd(2^n + n!, 3^n + n!, n+1).
+  - [A308090](https://oeis.org/A308090) (published): a(n) = gcd(2^n + n!, 3^n + n!, n+1).
   - **Result:** We proved the complete formula `a(n)=n+1` when `n+1` is a prime at least 5, and `a(n)=1` otherwise.
 
 - **[A308620](papers/A308620/)**
