@@ -9,6 +9,11 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - [A001053](https://oeis.org/A001053) (published): a(n+1) = n*a(n) + a(n-1) with a(0)=1, a(1)=0.
   - **Result:** We proved Kurkov's endpoint-refined rook-tour conjectures for every positive board size: the numbers of directed Hamilton tours with endpoints in opposite and equal columns are respectively `2*n!*A001040(n)` and `2*n!*A001053(n)`.
 
+- **[A001130 / A066447](papers/A001130/)**
+  - [A001130](https://oeis.org/A001130): Number of graphical basis partitions of 2n.
+  - [A066447](https://oeis.org/A066447): Number of basis partitions (or basic partitions) of n.
+  - **Result:** We proved the 1998 conjecture of Nolan, Sivaraman, Savage and Tiwari: `A001130(n)/A066447(2n) -> 0`, using a conditioned signed-partition model and a Laplace prefix-process zero-one argument.
+
 - **[A003630](papers/A003630/)**
   - [A003630](https://oeis.org/A003630) (published): Inert rational primes in Q[sqrt(3)].
   - **Result:** We proved that the conjectured prime-ordered Euler product converges to `sqrt(3)/2`, with an exact finite-product identity and the exceptional factors at 2 and 3.
