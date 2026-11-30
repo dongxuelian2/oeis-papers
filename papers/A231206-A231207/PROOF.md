@@ -137,6 +137,6 @@ Reference: R. C. Baker, G. Harman and J. Pintz, [The difference between consecut
 
 ## 6. Numerical check and next questions
 
-Run `python verify.py` with SymPy 1.14. The script reproduces the 76 terms displayed in A231206 and checks the endpoint count, block lengths, distinctness, and displacement bounds. Eleven blocks are completed; nine endpoint searches use inputs below \(2^{64}\), where SymPy's primality decision is deterministic. Two searches use its larger-integer probable-prime test. The universal proofs above use exact primality.
+Run `python verify.py` with Python 3.8 or later, using the standard library. The verifier certifies all 76 published terms and 11 complete blocks, including 416 rejected unused candidates. The file `prime_runs_certs.txt` gives complete factorizations of $p-1$ and Lucas witnesses for 81 primes, ordered by increasing size with 2 as the base case. The verifier checks the factorization, the Fermat congruence, and the required gcd conditions for each prime factor of $p-1$. Each smaller unused endpoint candidate has a compositeness witness, either a nontrivial divisor or a failed strong probable-prime test. All numerical checks passed locally.
 
-Next mathematical target: the unconditional cumulative endpoint estimate \(V(r)=o(r^2)\), or a counterexample to the quadratic boundary asymptotic. Next manuscript tasks: literature audit, exact certificates for the larger numerical examples, and canonical LaTeX/PDF preparation.
+Next mathematical target: the unconditional cumulative endpoint estimate \(V(r)=o(r^2)\), or a counterexample to the quadratic boundary asymptotic. Next manuscript tasks: literature audit and canonical LaTeX/PDF preparation.
