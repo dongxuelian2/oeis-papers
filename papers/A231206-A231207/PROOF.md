@@ -380,7 +380,110 @@ In particular \(a(i)=i\) exactly when \(Q_i\) is empty. In an even base with pri
 
 The pending values thus give the run invariant in the odd-prime character formula a direct expression in terms of earlier endpoints. Their cardinality is exactly the downward displacement at each ordinary position.
 
-## 12. Exploratory computation
+## 12. A converse to the second-order boundary law
+
+Put \(\Delta(N)=S_N-T_N\), \(T_N=N(N+1)/2\), and
+\[
+ A(N)=\sum_{S_j\le N}(v_j-S_j)_+ .
+\]
+The distinction between \(A(N)\) and the excess in Theorem 10 is that the latter measures the part of each forward jump still outstanding at index \(N\).
+
+**Lemma 21 (amortized outstanding excess).** For every \(N\ge2\) and \(0<\delta\le1\), define \(r_k=N(1+\delta)^{-k}\) and \(K=\lfloor\log N/\log(1+\delta)\rfloor\). Then
+\[
+ \Delta(N)\le A(N)+\frac{d_N(d_N-1)}2,\qquad
+ A(N)\le\sum_{k=0}^{K}\Delta(\lfloor r_k\rfloor)+\delta N E(N).
+\]
+Consequently, for every fixed \(\beta\ge3/2\),
+\[
+ \Delta(N)=o(N^\beta)\quad\Longleftrightarrow\quad A(N)=o(N^\beta).
+\]
+
+**Proof.** The first bound follows from Theorem 10 and \(S_j\le N\) for all contributing endpoints. For the second bound, partition the endpoint indices \(S_j\le N\) into disjoint bins \((r_{k+1},r_k]\), \(0\le k\le K\). These bins cover all positive integer indices up to \(N\). For an endpoint in bin \(k\), write \(s=S_j\), \(r=\lfloor r_k\rfloor\). Since \(s\le r\le r_k\),
+\[
+ (v_j-s)_+\le(v_j-r)_++r-s
+ \le(v_j-r)_++\delta r_k.
+\]
+The sum of the first terms in each bin is at most \(\Delta(r)\) by Theorem 10. Here \(\Delta(1)=1\) also satisfies the required inequality, as there is no endpoint at 1. Summing the second terms over the disjoint bins gives at most \(\delta NE(N)\).
+
+If \(A(N)=o(N^\beta)\), the first bound and \(d_N=O(\sqrt N)\) give the required estimate for \(\Delta(N)\). Conversely fix \(\delta>0\). The geometric sum of \(r_k^\beta\) is \(O_{\delta,\beta}(N^\beta)\). If \(\Delta(n)=o(n^\beta)\), the terms with \(\lfloor r_k\rfloor\) above any fixed threshold contribute an arbitrarily small multiple of this bound; the remaining finitely many scales contribute \(O_{\delta}(1)\) for a fixed threshold. Thus \(\sum_k\Delta(\lfloor r_k\rfloor)=o(N^\beta)\). Dividing the second bound by \(N^\beta\) gives a limit superior at most \(\sqrt2\delta\), since \(E(N)\le\sqrt{2N}\) and \(\beta\ge3/2\). Send \(\delta\) to zero. \(\square\)
+
+**Theorem 22 (critical second-order equivalence).** For every target in Theorem 1,
+\[
+ \Delta(r)=o(r^{3/2})
+ \quad\Longleftrightarrow\quad
+ \frac1M\sum_{j=1}^M\left|\frac{v_j}{S_j}-1\right|\longrightarrow0.
+\]
+These conditions are also equivalent to \(E(N)=\sqrt{2N}+o(N^{1/4})\).
+
+**Proof.** Set \(c_j=v_j/S_j\). Theorem 3 gives \(c_j\ge 1-O(S_j^{-1/2})\), and \(S_j\ge j(j+1)/2\), so the mean negative part of \(c_j-1\) is \(O(\log(M+1)/M)\).
+
+Assume the mean absolute deviation tends to zero. For \(M=E(r)\),
+\[
+ A(r)=\sum_{j\le M}S_j(c_j-1)_+
+ \le r\sum_{j\le M}(c_j-1)_+=o(rM)=o(r^{3/2}).
+\]
+Lemma 21 gives the first condition.
+
+Conversely suppose \(\Delta(r)=o(r^{3/2})\). Then \(S_j\sim j^2/2\), and Lemma 21 gives
+\[
+ \sum_{j\le M}S_j(c_j-1)_+=A(S_M)=o(M^3).
+\]
+For \(M/2<j\le M\), \(S_j\ge M^2/8\), so \(\sum_{M/2<j\le M}(c_j-1)_+=o(M)\). Summing over dyadic index intervals proves \(\sum_{j\le M}(c_j-1)_+=o(M)\): above a fixed threshold each interval contributes at most an arbitrarily small constant times its upper index, whose geometric sum is at most \(2M\), and the finitely many smaller indices contribute a fixed constant. Add the negative-part estimate.
+
+The forward inverse expansion follows from \(S_m\le N<S_{m+1}\) with \(m=E(N)\), as in Theorem 11 with coefficient zero. Conversely \(E(S_r)=r\) exactly. Substitution in the proposed inverse estimate gives \(r=\sqrt{2S_r}+o(S_r^{1/4})\); this first implies \(S_r\sim r^2/2\) and then, by squaring, \(\Delta(r)=o(r^{3/2})\). \(\square\)
+
+Theorem 22 requires neither a limiting endpoint-ratio distribution nor a uniform bound on individual ratios. It characterizes the zero second-order coefficient by convergence in empirical \(L^1\).
+
+**Corollary 23 (quantitative critical estimate).** If \(\Delta(N)=O(N^\beta)\) for some \(1\le\beta<3/2\), then
+\[
+ A(N)=O(N^{(\beta+3/2)/2}),\qquad
+ \frac1M\sum_{j\le M}|c_j-1|=O(M^{\beta-3/2}).
+\]
+Conversely, if the latter mean is \(O(M^{-\gamma})\) for some \(0<\gamma\le1\), then
+\[
+ \Delta(N)=O(N^{3/2-\gamma/2}+N).
+\]
+
+**Proof.** In Lemma 21 the geometric sum is \(O(N^\beta/\delta)\), with a constant independent of \(0<\delta\le1\), since \(1-(1+\delta)^{-\beta}\gg_\beta\delta\). Balance this term with \(O(\delta N^{3/2})\) by choosing \(\delta=N^{(\beta-3/2)/2}\). This gives the first bound. As \(S_M\asymp M^2\), the sum of \((c_j-1)_+\) on \(M/2<j\le M\) is \(O(M^{\beta-1/2})\). The dyadic sum has the same order since \(\beta-1/2>0\). The mean negative part is \(O(\log(M+1)/M)\), which is smaller than the stated bound.
+
+For the converse let \(M=E(N)\). Then \(A(N)\le N\sum_{j\le M}(c_j-1)_+=O(NM^{1-\gamma})=O(N^{3/2-\gamma/2})\), and the first bound of Lemma 21 gives the result. \(\square\)
+
+## 13. Invertible odd-modulus transfer
+
+For a fixed odd positive integer \(m>1\), write \(e_m(x)=\exp(2\pi\mathrm i x/m)\). Define
+\[
+ F_R(h)=\frac1R\sum_{i\le R}e_m(hS_i),\qquad
+ H_R(h)=\frac1R\sum_{i\le R}e_m(hC_i),\qquad
+ G_m(h)=\frac1m\sum_{x=0}^{m-1}e_m(hT_x).
+\]
+
+**Theorem 24.** For every \(h\) modulo \(m\),
+\[
+ |F_R(h)-G_m(h)H_R(h)|\le \frac{2mB(R)}R,\qquad
+ |G_m(h)|=\sqrt{\frac{\gcd(h,m)}m}.
+\]
+In particular, the boundary sequence \((S_i)\) is equidistributed modulo \(m\) if and only if the invariant sequence \((C_i)\) is equidistributed modulo \(m\).
+
+More generally, for every \(m=2^kq\) with \(q\) odd, the boundary sequence is equidistributed modulo \(m\) if and only if \((C_i)\) is equidistributed modulo \(q\) (with modulus 1 automatic).
+
+**Proof.** On each of the \(B(R)\) increasing runs, the invariant is constant and the values \(a(i)\) are consecutive integers. For odd \(m\), \(T_x\bmod m\) has period \(m\). Splitting each run into full periods and a remainder of length less than \(m\) bounds the difference between its character sum and its length times \(e_m(hC)G_m(h)\) by \(2m\). This proves the first bound.
+
+For the magnitude, let \(d=\gcd(h,m)\), \(l=m/d\). At \(h=0\) the assertion is immediate. Otherwise \(G_m(h)=G_l(h/d)\), where \(h/d\) is coprime to the odd integer \(l\). For a coprime frequency \(u\) modulo \(l\), expand the squared magnitude using a difference variable \(t=x-y\):
+\[
+ |lG_l(u)|^2=
+ \sum_{t=0}^{l-1}e_l(uT_t)\sum_{y=0}^{l-1}e_l(uty)=l.
+\]
+The inner character sum vanishes unless \(t=0\), which proves the formula. Thus each odd-modulus multiplier is nonzero. Since \(B(R)=O(\sqrt R)\), the transfer error tends to zero for fixed \(m\). The finite Fourier criterion for equidistribution proves the equivalence.
+
+For general \(m=2^kq\), consider a character \(e_m(hx)\) of order \(l=m/\gcd(h,m)\). If \(l\) is odd, the preceding argument applies modulo \(l\), and equidistribution of \(C_i\bmod q\) makes its nontrivial character mean vanish. If \(l=2^s u\) with \(s\ge1\) and \(u\) odd, the triangular sequence has period \(2^{s+1}u\) modulo \(l\). The Chinese remainder theorem makes \(x\bmod 2^{s+1}\) and \(x\bmod u\) independent across a complete period. Theorem 17 gives uniform triangular residues modulo \(2^s\), so the mean of the primitive character of order \(l\) vanishes. On every run, complete periods then cancel and the remainder contributes \(O_m(1)\). Hence \(F_R(h)\to0\) for all nontrivial frequencies of even order. This proves sufficiency; necessity follows by reducing boundary equidistribution modulo \(m\) to modulo \(q\), and applying the odd-modulus equivalence. \(\square\)
+
+**Corollary 25 (sharpness of the universal modular law).** For the abstract target \(T=\{2,3,4,\ldots\}\) in any base, the greedy permutation is \(2,1,3,4,5,\ldots\), and \(S_i=T_i\) for \(i\ge2\). Therefore its boundaries are equidistributed modulo \(m\) exactly when \(m\) is a power of two (including \(m=1\)).
+
+**Proof.** The first block \(2,1\) has a target concatenation, and all subsequent least-unused choices satisfy the target condition. Hence \(C_i=0\) for all \(i\ge3\). Apply Theorem 24. \(\square\)
+
+This example separates the unconditional dyadic law from the genuinely target-dependent distribution modulo odd integers.
+
+## 14. Exploratory computation
 
 The program `explore.cpp` generates complete decimal prime runs using GMP probable-prime decisions. Compile with
 ```sh
@@ -392,10 +495,10 @@ The resulting 120-block experiment reaches index 7471. The first 11 complete blo
 
 These are exploratory data based on probable-prime testing beyond the certified prefix. The distributional limit, uniform integrability and the unconditional quadratic boundary law remain mathematical targets.
 
-## 13. Numerical check and next questions
+## 15. Numerical check and next questions
 
 Run `python verify.py` with Python 3.8 or later, using the standard library. The verifier certifies all 76 published terms and 11 complete blocks, including 416 rejected unused candidates. The file `prime_runs_certs.txt` gives complete factorizations of $p-1$ and Lucas witnesses for 81 primes, ordered by increasing size with 2 as the base case. The verifier checks the factorization, the Fermat congruence, and the required gcd conditions for each prime factor of $p-1$. Each smaller unused endpoint candidate has a compositeness witness, either a nontrivial divisor or a failed strong probable-prime test. The 76-term prefix and all certificates were independently checked with integer arithmetic; the excess identity was checked at every index from 2 through 76.
 
 Run `python verify_modular.py` to check the modular and pending-value results. The Python check passed on the 76 certified terms (25 increasing runs, 11 endpoints) and a synthetic 25,000-term greedy prefix (96 increasing runs, 32 endpoints), including dyadic moduli through 1024, eight odd primes, joint parity counts and exact pending-value identities. The synthetic endpoint rule selects unused integers with a deterministic offset from the least unused integer.
 
-Next mathematical targets: a prime-specific excess estimate sufficient for \(S_r\sim r^2/2\), and the distribution of the pending-value invariant modulo odd primes. Next manuscript tasks: literature audit and canonical LaTeX/PDF preparation.
+Next mathematical targets: a prime-specific excess estimate sufficient for \(S_r\sim r^2/2\), empirical convergence of endpoint ratios in \(L^1\), and the distribution of the pending-value invariant modulo odd integers. Next manuscript tasks: literature audit and canonical LaTeX/PDF preparation.
