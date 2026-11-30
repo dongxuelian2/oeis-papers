@@ -291,7 +291,78 @@ The inverse expansion follows by the argument in Theorem 11. The integrand is no
 
 Theorem 11 is recovered by taking \(\mu=\delta_c\). This distributional form accommodates fluctuating endpoint ratios and allows rare unbounded ratios under the stated tail condition.
 
-## 11. Exploratory computation
+## 11. Modular distribution of block boundaries
+
+Write \(T_x=x(x+1)/2\). Partition the first \(R\) entries into maximal runs of consecutive increasing values: a run is an interval on which \(a(i+1)=a(i)+1\). Let \(B(R)\) denote the number of runs.
+
+**Lemma 16.** In the setting of Theorem 1,
+\[
+ B(R)\le 3E(R)+3.
+\]
+On each run the integer \(C_i=S_i-T_{a(i)}\) is constant.
+
+**Proof.** An adjacent pair involving an endpoint contributes at most two breaks per endpoint. The pair involving the initial seed contributes at most one further break. Every remaining adjacent pair consists of two successive least-unused selections. These selections form a strictly increasing subsequence. If such a pair skips an integer, the skipped integer has already been used as a seed or endpoint: an earlier least-unused selection is smaller than the first term of the pair. The skipped intervals of different pairs are disjoint. Charging each of these breaks to one skipped integer gives at most \(E(R)+1\) further breaks. Adding one for the initial run proves the bound. For a consecutive increasing pair,
+\[
+ S_{i+1}-S_i=a(i+1)=T_{a(i)+1}-T_{a(i)},
+\]
+so the asserted integer is invariant along the run. \(\square\)
+
+**Theorem 17.** For every positive integer \(m\), every residue \(u\pmod m\), and every \(R\ge1\),
+\[
+ \left|\#\{i\le R:a(i)\equiv u\pmod m\}-R/m\right|\le B(R).
+\]
+For every \(k\ge1\), put \(m=2^k\). Uniformly in \(k\), every residue \(t\pmod m\) and each parity \(\epsilon\in\{0,1\}\) satisfy
+\[
+ \left|\#\{i\le R:S_i\equiv t\pmod m,\ a(i)\equiv\epsilon\pmod2\}
+ -\frac{R}{2m}\right|\le B(R).
+\]
+In particular,
+\[
+ \left|\#\{i\le R:S_i\equiv t\pmod{2^k}\}
+ -\frac{R}{2^k}\right|\le 2B(R)=O(\sqrt R),
+\]
+with an absolute implicit constant independent of \(k\).
+
+**Proof.** Each increasing run visits consecutive integers \(x=a(i)\). Their residue counts modulo \(m\) differ from the run length divided by \(m\) by at most one. Summing over the runs proves the first claim.
+
+On a run, \(S_i=T_x+C\) for a fixed integer \(C\). For a fixed parity \(x=\epsilon+2z\), expand
+\[
+ T_{\epsilon+2z}=T_\epsilon+z(2z+2\epsilon+1).
+\]
+The difference of the polynomial values at \(z\) and \(w\) is
+\[
+ (z-w)\bigl(2(z+w)+2\epsilon+1\bigr).
+\]
+The second factor is odd, so equality modulo \(2^k\) holds exactly when \(z\equiv w\pmod{2^k}\). The polynomial therefore permutes the residues modulo \(2^k\). Over any \(2m\) consecutive values of \(x\), each pair \((T_x+C\bmod m,x\bmod 2)\) occurs exactly once. Splitting a run into complete periods and a final partial period gives discrepancy at most one for each pair. Sum over the runs, then over the two parities for the marginal assertion. Lemma 16 and the bound on \(E(R)\) complete the proof. \(\square\)
+
+**Theorem 18.** For an odd prime \(p\), let \(\chi_p\) be the quadratic character with \(\chi_p(0)=0\). Then
+\[
+ \begin{aligned}
+ \#\{i\le R:S_i\equiv t\pmod p\}
+ &=\frac{R}{p}+\frac1p\sum_{i=1}^R
+       \chi_p(8(t-C_i)+1)+\eta,\\
+ |\eta|&\le 2B(R).
+ \end{aligned}
+\]
+In particular the count is at most \(2R/p+2B(R)\), uniformly in \(p\) and \(t\).
+
+**Proof.** On each run, \(C_i=C\) is constant. The congruence \(T_x+C\equiv t\pmod p\) is equivalent to
+\[
+ (2x+1)^2\equiv8(t-C)+1\pmod p.
+\]
+Each complete period of \(p\) consecutive integers \(x\) supplies exactly \(1+\chi_p(8(t-C)+1)\) solutions. The residual part of the run has at most two solutions, and its expected count from the complete-period proportion is between zero and two. Thus the run discrepancy is at most two. Summation proves both claims. \(\square\)
+
+**Corollary 19.** In every even base, for prime runs,
+\[
+ \#\{j\le R:v_j\ne S_j\}\ge R/2-O(\sqrt R).
+\]
+In fact at least \(R/2-O(\sqrt R)\) of the differences \(v_j-S_j\) are odd and hence nonzero.
+
+**Proof.** Theorem 17 with \(k=1\) gives \(R/2+O(\sqrt R)\) even endpoint positions. All sufficiently late concatenated primes exceed 2, and in an even base the concatenation has the parity of its final integer. Thus \(v_j\) is odd for all sufficiently large \(j\). Each even endpoint position then contributes an odd difference. \(\square\)
+
+The dyadic law and the odd-prime character formula depend on the consecutive-integer runs of the greedy permutation. The prime condition supplies the additional parity obstruction in Corollary 19. These results hold independently of the endpoint growth conjectures.
+
+## 12. Exploratory computation
 
 The program `explore.cpp` generates complete decimal prime runs using GMP probable-prime decisions. Compile with
 ```sh
@@ -303,7 +374,7 @@ The resulting 120-block experiment reaches index 7471. The first 11 complete blo
 
 These are exploratory data based on probable-prime testing beyond the certified prefix. The distributional limit, uniform integrability and the unconditional quadratic boundary law remain mathematical targets.
 
-## 12. Numerical check and next questions
+## 13. Numerical check and next questions
 
 Run `python verify.py` with Python 3.8 or later, using the standard library. The verifier certifies all 76 published terms and 11 complete blocks, including 416 rejected unused candidates. The file `prime_runs_certs.txt` gives complete factorizations of $p-1$ and Lucas witnesses for 81 primes, ordered by increasing size with 2 as the base case. The verifier checks the factorization, the Fermat congruence, and the required gcd conditions for each prime factor of $p-1$. Each smaller unused endpoint candidate has a compositeness witness, either a nontrivial divisor or a failed strong probable-prime test. The 76-term prefix and all certificates were independently checked with integer arithmetic; the excess identity was checked at every index from 2 through 76.
 
