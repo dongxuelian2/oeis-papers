@@ -271,8 +271,10 @@ the forced odd divisors gives the interval above. Three further
 apply at every remaining valuation, including the case when the odd
 part of the offset equals the forced odd divisor. The
 [deeper zero-anchor descent](extended-lifting.md#a-deeper-exclusion-on-the-zero-anchor)
-forces 77,345 prime factors counted with multiplicity and
-excludes that branch through \(10^{433090}\). The corresponding
+forces 77,371 prime factors counted with multiplicity and
+excludes that branch through \(10^{433219}\). The gcd of offsets
+that satisfy all local square conditions at primes below \(10^6\)
+on this forced progression is exactly its final divisor. The corresponding
 unit characters require a prime above \(1{,}050{,}000\) with odd
 valuation in every zero-anchor offset.
 

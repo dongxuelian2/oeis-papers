@@ -83,7 +83,7 @@ concerns offsets above this interval in the surviving cofactor classes.
 
 ## A deeper exclusion on the zero anchor
 
-Every zero-anchor square index satisfies \(n>10^{433090}\).
+Every zero-anchor square index satisfies \(n>10^{433219}\).
 To start the descent, put \(t=(n+1)/M\) with \(M=720720\).
 Using the notation above, \(t=(E_{-1}/M)2^{a-1002}j\).
 The verifier checks that \(E_{-1}/M\) has valuations \(6,4,3\)
@@ -132,14 +132,80 @@ bits and exceeds \(10^{433090}+1\). Run
 `python3 verify_extended_lifting.py --zero-branch` from this directory
 to verify the result.
 
-At this final divisor, the linear valuations are even at
+At this divisor, denoted by \(D_2\), the linear valuations are even at
 all 78,330 primes where the linear term controls the class.
 The [slope census](local-geometry.md#exact-slope-census-at-the-zero-anchor)
 gives the complete homogeneous prime-power forcing rule in
 this prime range. There are 132 remaining eligible periods
 with residual size at most 2,000. A further composite-period
-pass returns multiplier 1. Extending the descent requires
-new witnesses outside these tests.
+pass returns multiplier 1.
+
+## Combining unit characters with residual periods
+
+Write \(n+1=D_2t\). For a prime \(q\) whose common period
+divides \(D_2\), suppose the linear valuation is even.
+For a unit multiplier \(t\) at \(q\), the leading unit of \(a_{D_2t-1}\) is
+\(c_qt\bmod q\), where \(c_q=u_q(a_{D_2-1})\).
+The square condition requires \((c_qt/q)=1\). At a prime
+\(p\) of residual period \(q\), the condition modulo \(p\)
+also restricts \(t\bmod q\). Retain zero values of the
+sequence in this residue test.
+
+The certificate checks all 165 remaining periods and groups
+those with prime residual period \(q\). Three intersections
+force \(q\mid t\), as follows. The unit residue in the third
+column survives every test modulo the primes of that residual
+period. In each row its product with \(c_q\) is a nonresidue
+modulo \(q\).
+
+| \(q\) | \(c_q\) | Surviving unit residue of \(t\) |
+|---:|---:|---:|
+| 13 | 3 | 11 |
+| 97 | 73 | 58 |
+| 107 | 57 | 98 |
+
+The same linear valuation formula requires \(v_q(t)\) even.
+Consequently each of \(13^2,97^2,107^2\) divides \(t\).
+An increasing pass from \(13^2\cdot97^2\cdot107^2D_2\)
+then forces 20 more prime factors. The combined descent
+forces 77,371 additional prime factors counted with
+multiplicity. Its final divisor of \(n+1\) has 1,439,126 bits
+and exceeds \(10^{433219}+1\). At the 145 remaining periods,
+a repeat of the unit-character test returns multiplier 1.
+
+## Exact saturation of the local prime panel
+
+Let \(D_*\) be the final divisor. There are infinitely many
+positive integers \(t\) coprime to every prime below \(10^6\)
+such that \(a_{D_*t-1}\) is a nonzero square in every
+\(\mathbb Q_p\) for \(p<10^6\). The gcd of the offsets \(D_*t\)
+passing these local square tests is exactly \(D_*\).
+
+For each of the 145 primes whose common period \(h_p\) fails
+to divide \(D_*\), put \(f_p=h_p/\gcd(h_p,D_*)\). Let \(R\) be
+the least common multiple of these residual periods. The
+verifier gives a residue \(t_0\bmod R\) coprime to \(R\). At
+every one of the 145 primes, \(a_{D_*t_0-1}\) is a nonzero
+square modulo \(p\). This condition persists for all
+\(t\equiv t_0\pmod R\).
+
+For the other primes greater than 5, the interpolation on
+the final progression has even linear valuation. At 19 and
+307 the valuation of \(D_*\) is 4 and 2 respectively, so the
+linear term controls both classes. If a linear prime divides
+\(R\), the certificate checks the unit character at \(t_0\).
+Otherwise either unit character can be realized by a choice
+modulo that prime. The base prime formulas give unit classes
+at 2 and 3 independently of \(R\). At 5, the checked residue
+modulo \(R\) already satisfies the unit criterion on the
+branch through zero.
+
+The Chinese remainder theorem now gives a positive arithmetic
+progression of unit multipliers passing all the tests. Its
+modulus has prime factors below \(10^6\). For any further prime
+\(q\), one may impose \(t\equiv1\pmod q\) by the same theorem.
+Thus for each prime \(q\) there is an admitted multiplier
+coprime to \(q\), giving the stated gcd.
 
 ## A large prime in the squarefree part of the zero-anchor offset
 

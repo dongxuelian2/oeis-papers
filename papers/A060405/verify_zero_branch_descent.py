@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
 """Force odd prime factors of a square-index offset on the zero anchor."""
 
+from collections import defaultdict
 from functools import cache
-from math import prod
+from math import gcd, lcm, prod
 
-from verify_anchor_forcing import A, B, I, M, factors, mp, primes
+from verify_anchor_forcing import A, B, I, M, factors, mp, primes, val
 from verify_composite_lifting import generalized_round
+
+
+PANEL_MULTIPLIER_RESIDUE = int(
+    "87045807135233071011799809909782676376711989345627789500360349096"
+    "15141688958224188311513128476490933486065431495901844316456942901"
+    "6141453673847619741622582501840131423758432967563955196915833347"
+)
 
 
 def valuation_below(value, prime, precision):
@@ -71,6 +79,72 @@ def verify_squarefree_support(profiles):
     raise AssertionError("Expected an inconsistent squarefree-support system")
 
 
+def force_with_unit_characters(divisor, residual_orders, periods, offset_exponent):
+    """Intersect the unit condition at q with the tests of residual period q."""
+    groups = defaultdict(list)
+    for p, period in residual_orders:
+        residual = period // gcd(divisor, period)
+        if residual == 5 or residual in periods:
+            groups[residual].append((p, period, divisor % period))
+
+    forced = []
+    for q, witnesses in sorted(groups.items()):
+        if q == 5:
+            scaled_divisor = divisor // M
+            depth = valuation_below(scaled_divisor, 5, divisor.bit_length())
+            assert depth % 2 == 1
+            leading_unit = 3 * (scaled_divisor // 5**depth) % 5
+        else:
+            period = periods[q]
+            if divisor % period:
+                continue
+            depth = offset_exponent(q)
+            profile = local_linear_profile(period * q**depth, q, period)
+            if profile is None:
+                continue
+            parity, unit = profile
+            assert parity == 0
+            leading_unit = (divisor // q**depth) * unit % q
+
+        if all(
+            any(pow(val((step * t - 1) % period, p), (p - 1) // 2, p) == p - 1
+                for p, period, step in witnesses)
+            for t in range(1, q) if pow(leading_unit * t % q, (q - 1) // 2, q) == 1
+        ):
+            forced.append(q)
+    return forced
+
+
+def verify_panel_saturation(divisor, residual_orders, orders, offset_exponent):
+    """Certify a unit multiplier at every prime in the panel simultaneously."""
+    modulus = lcm(*(period // gcd(divisor, period) for _, period in residual_orders))
+    t = PANEL_MULTIPLIER_RESIDUE
+    assert modulus.bit_length() == 646 and 0 < t < modulus and gcd(t, modulus) == 1
+    residual_primes = set()
+    for p, period in residual_orders:
+        value = val((divisor * t - 1) % period, p)
+        assert pow(value, (p - 1) // 2, p) == 1, (p, value)
+        residual_primes.add(p)
+
+    scaled_divisor = divisor // M
+    for p in (2, 3):
+        assert modulus % p and valuation_below(scaled_divisor, p, divisor.bit_length()) % 2 == 0
+    depth = valuation_below(scaled_divisor, 5, divisor.bit_length())
+    assert depth % 2 == 1 and modulus % 5 == 0
+    assert pow((scaled_divisor // 5**depth) * t % 5, 2, 5) == 4
+
+    for p, period in orders:
+        if p in residual_primes:
+            continue
+        depth = offset_exponent(p)
+        profile = local_linear_profile(period * p**depth, p, period)
+        assert profile is not None and profile[0] == 0, p
+        if modulus % p == 0:
+            _, unit = profile
+            unit = (divisor // p**depth) * unit * t % p
+            assert pow(unit, (p - 1) // 2, p) == 1, (p, unit)
+
+
 def verify_zero_branch(combined_divisor, orders):
     scaled_offset = combined_divisor // M
     assert scaled_offset * M == combined_divisor
@@ -111,16 +185,16 @@ def verify_zero_branch(combined_divisor, orders):
     intermediate = starting_divisor * prod(p**e for p, e in extra.items())
     assert intermediate.bit_length() == 1_438_096
 
-    def residual_periods():
+    def residual_periods(cap=None):
         selected = []
         for p, period in orders:
             residual = prod(q**max(0, needed - current_exponent(q))
                             for q, needed in factor_exponents(period))
-            if 1 < residual <= 2000:
+            if residual > 1 and (cap is None or residual <= cap):
                 selected.append((p, period))
         return selected
 
-    selected = residual_periods()
+    selected = residual_periods(2000)
     assert len(selected) == 152
     multiplier, forced = generalized_round(-1, intermediate, selected, cap=2000, singleton_cap=2000)
     assert multiplier == 113 * 131 and forced == [(113, 113), (131, 131)]
@@ -144,9 +218,30 @@ def verify_zero_branch(combined_divisor, orders):
                 parity, unit = profile
                 assert parity == 0, (p, offset_depth)
                 profiles[p] = offset_depth % 2, unit
-    selected = residual_periods()
+    selected = residual_periods(2000)
     assert len(selected) == 132
     multiplier, forced = generalized_round(-1, strengthened, selected, cap=2000, singleton_cap=2000)
     assert multiplier == 1 and forced == []
     print("Zero anchor: certified a fixed point for the selected prime and residual-period ranges.")
     verify_squarefree_support(profiles)
+
+    periods = dict(orders)
+    remaining = residual_periods()
+    assert len(remaining) == 165
+    forced = force_with_unit_characters(strengthened, remaining, periods, current_exponent)
+    assert forced == [13, 97, 107]
+    for p in forced:
+        extra[p] = extra.get(p, 0) + 2
+
+    increasing_pass()
+    final_divisor = starting_divisor * prod(p**e for p, e in extra.items())
+    assert (len(extra), sum(extra.values())) == (77_366, 77_371)
+    assert final_divisor.bit_length() == 1_439_126
+    assert final_divisor - 2 >= 10**433_219
+    remaining = residual_periods()
+    assert len(remaining) == 145
+    assert force_with_unit_characters(final_divisor, remaining, periods, current_exponent) == []
+    print("Zero anchor: unit characters force 13², 97² and 107² in the multiplier.")
+    print("Zero anchor: the combined descent excludes the branch through 10^433219.")
+    verify_panel_saturation(final_divisor, remaining, orders, current_exponent)
+    print("Zero anchor: the full local prime panel allows multipliers coprime to the panel.")
