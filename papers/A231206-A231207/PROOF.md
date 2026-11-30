@@ -1,6 +1,6 @@
 # WIP: Self-describing prime-run permutations
 
-Sources: [A231206](https://oeis.org/A231206), [A231207](https://oeis.org/A231207), and [Angelini and Hasler's original discussion (2010)](https://www.cetteadressecomportecinquantesignes.com/PrimeRuns.htm).
+Sources: [A231206](https://oeis.org/A231206), [A231207](https://oeis.org/A231207), and [Angelini and Hasler's original discussion (2010)](https://oeis.org/A231206/a231206.pdf).
 
 ## 1. Construction and main theorem
 
@@ -74,7 +74,7 @@ Consequently \(S_r\sim r^2/2\) if and only if \(V(r)=o(r^2)\). In particular, an
 
 **Proof.** Separate the seed, the endpoint indices and the remaining indices in \(\sum_{i\le r}(a(i)-i)\). The seed contributes 1. The endpoint contribution is \(V(r)-\sum_{S_j\le r}S_j\), whose second summand is at most \(rE(r)=O(r^{3/2})\). The other indices contribute between \(-r(1+E(r))\) and zero by Theorem 3. This proves the identity and equivalence. For \(0\le\alpha<3/2\), \(V(r)=O(r^\alpha E(r))=o(r^2)\); negative exponents also imply the conclusion by boundedness. Inverting the increasing sequence \(S_r\) gives the endpoint count. \(\square\)
 
-The comment on [A231207](https://oeis.org/A231207) describes endpoint values typically about twice their neighbors. A uniform linear endpoint bound would suffice for the quadratic boundary asymptotic. Theorem 5 identifies the exact cumulative condition required.
+A uniform linear endpoint bound would suffice for the quadratic boundary asymptotic. Theorem 5 identifies the exact cumulative condition required.
 
 ## 5. Transferring prime-gap estimates to endpoint growth
 
@@ -175,7 +175,7 @@ Uniformly for \(j\le M\), \(S_j=j^2/2+o(r)\): for sufficiently large \(j\), the 
 \]
 For the inverse expansion, set \(q=\sqrt{2N}\) and \(m=E(N)\). The asymptotic expansion at \(m\) and \(m+1\), together with \(S_m\le N<S_{m+1}\), yields \(N=m^2/2+K(c)m^{3/2}+o(m^{3/2})\). Since \(m\sim q\), division of the resulting difference of squares by \((m+q)/2\) gives \(m=q-K(c)q^{1/2}+o(q^{1/2})\). \(\square\)
 
-The case \(c=2\) gives \(K(2)=(2-\sqrt2)/3\). This is a conditional quantitative consequence of a strengthened version of the empirical endpoint-ratio observation: the hypotheses are a uniform linear bound and convergence of the ratios in density.
+The case \(c=2\) gives \(K(2)=(2-\sqrt2)/3\). This is the second-order coefficient for a limiting endpoint ratio of two.
 
 ## 7. A limitation of the abstract prefix hypothesis
 
@@ -222,7 +222,88 @@ At all other indices \(n\ge2\), \(e(n)\le1\). Since \(j<n\) and \(\kappa/2<1\), 
 
 The condition is stronger than the usual Cramér upper bound with exponent 2. The result identifies a sufficient uniform gap exponent; estimates specialized to the generated prefixes could provide a separate route to the quadratic law.
 
-## 9. Numerical check and next questions
+## 9. Amortized gap transfer
+
+**Theorem 14.** Suppose every sufficiently large interval \([x,x+C(\log x)^\kappa]\) contains a prime, for a fixed \(\kappa\ge1\). Then
+\[
+ S_r=\frac{r(r+1)}2+O_{b,C,\kappa}\bigl(r^{\kappa+1/2}(\log r)^\kappa\bigr).
+\]
+In particular, for \(1\le\kappa<3/2\) the quadratic boundary law follows, and
+\[
+ E(N)=\sqrt{2N}+O_{b,C,\kappa}\bigl(N^{\kappa/2-1/4}(\log N)^\kappa\bigr).
+\]
+The usual conjectural Cramér bound \(\kappa=2\) gives \(S_r=O_b(r^{5/2}(\log r)^2)\), with the constant also depending on the conjectural gap constant.
+
+**Proof.** The suffix interval construction in Corollary 9, with the fixed exponent \(\kappa\), gives
+\[
+ v_j\ll n+j(L\log n)^\kappa,\qquad n=S_j,\quad L=a(j),
+\]
+for sufficiently large \(j\). Indeed the logarithm of the upper search endpoint is \(O_b(L\log n)\); the interval supplies \(j+1\) distinct prime candidates beyond \(n\), enough to avoid the \(j-1\) earlier endpoint values. The finitely many small blocks can be included by increasing the implicit constant.
+
+Write \(M=E(r)\), so \(S_M\le r\), \(M\le\sqrt{2r}\), and \(\sum_{j\le M}a(j)=S_M\). For \(\kappa\ge1\), the power-sum inequality gives \(\sum_{j\le M}a(j)^\kappa\le S_M^\kappa\le r^\kappa\). Therefore
+\[
+ V(r)\ll Mr+M(\log r)^\kappa\sum_{j\le M}a(j)^\kappa
+ \ll r^{3/2}+r^{\kappa+1/2}(\log r)^\kappa .
+\]
+Theorem 5 gives the boundary estimate. For the inverse estimate, use \(m=E(N)\sim\sqrt{2N}\) and \(S_m\le N<S_{m+1}\). The displayed boundary bound at \(m\) and \(m+1\) gives \(N=m^2/2+O(m^{\kappa+1/2}(\log m)^\kappa)\). Dividing the difference of squares by \(m+\sqrt{2N}\) proves the asserted error term. \(\square\)
+
+The power-sum argument extends the sufficient range in Theorem 13 from \(4/3\) to \(3/2\); Theorem 13 retains a pointwise endpoint bound.
+
+## 10. Distributional second-order boundary law
+
+Set \(c_j=v_j/S_j\). Let \(\mu_M=M^{-1}\sum_{j=1}^M\delta_{c_j}\) be the empirical probability measure of endpoint ratios.
+
+**Theorem 15.** Assume \(\mu_M\) converges weakly to a probability measure \(\mu\), and the ratios are uniformly integrable in Cesaro mean:
+\[
+ \lim_{A\to\infty}\limsup_{M\to\infty}
+ \frac1M\sum_{j\le M}c_j\,\mathbf 1_{\{c_j>A\}}=0 .
+\]
+Then \(\mu\) is supported on \([1,\infty)\), has finite first moment, and
+\[
+ \begin{aligned}
+ S_r&=\frac{r(r+1)}2+K(\mu)r^{3/2}+o(r^{3/2}),\\
+ E(N)&=\sqrt{2N}-K(\mu)(2N)^{1/4}+o(N^{1/4}),\\
+ K(\mu)&=\frac{\sqrt2}{3}\int_{1}^{\infty}(c-3+2c^{-1/2})\,d\mu(c).
+ \end{aligned}
+\]
+Moreover \(K(\mu)\ge0\), with equality exactly for \(\mu=\delta_1\).
+
+**Proof.** The pointwise lower bound on \(v_j/S_j\) from Theorem 3 tends to 1. Weak convergence gives the support assertion, and uniform integrability gives a finite first moment and bounded Cesaro means of the ratios. Since \(S_j\le r\) for \(j\le M=E(r)\), we have \(V(r)\le r\sum_{j\le M}c_j=O(rM)=O(r^{3/2})\). Theorem 5 implies \(S_r\sim r^2/2\), and \(M\sim\sqrt{2r}\).
+
+Define \(c_j^{(A)}=\min(c_j,A)\). The contribution of truncation to the excess sum in Theorem 10, divided by \(rM\), is bounded by \(M^{-1}\sum_{j\le M}c_j\mathbf 1_{\{c_j>A\}}\). For fixed \(A\), the uniform approximation \(S_j/r=(j/M)^2+o(1)\) for \(j\le M\) follows from \(S_j\sim j^2/2\) and \(M\sim\sqrt{2r}\), as in Theorem 11. Thus the truncated normalized sum equals
+\[
+ \frac1M\sum_{j\le M}\left(c_j^{(A)}(j/M)^2-1\right)_++o(1).
+\]
+
+For any continuous bounded function \(g\) of the ratio and \(0\le u<v\le1\), weak convergence of the empirical measures at \(\lfloor vM\rfloor\) and \(\lfloor uM\rfloor\) gives
+\[
+ \frac1M\sum_{uM<j\le vM}g(c_j)\longrightarrow (v-u)\int g\,d\mu.
+\]
+Approximating the continuous function \((\min(c,A)x^2-1)_+\) uniformly in \(x\in[0,1]\) by a step function in \(x\), with bounded continuous coefficient functions in \(c\), proves convergence of the truncated sum to
+\[
+ \int_0^1\int(\min(c,A)x^2-1)_+\,d\mu(c)\,dx.
+\]
+Uniform integrability and monotone convergence now permit \(A\to\infty\). Multiplication by \(M/\sqrt r\to\sqrt2\) and Theorem 10 give the second-order coefficient. For \(c\ge1\),
+\[
+ \int_0^1(cx^2-1)_+\,dx=\frac{c-3+2/\sqrt c}{3}.
+\]
+The inverse expansion follows by the argument in Theorem 11. The integrand is nonnegative and strictly positive for \(c>1\), giving the equality characterization. \(\square\)
+
+Theorem 11 is recovered by taking \(\mu=\delta_c\). This distributional form accommodates fluctuating endpoint ratios and allows rare unbounded ratios under the stated tail condition.
+
+## 11. Exploratory computation
+
+The program `explore.cpp` generates complete decimal prime runs using GMP probable-prime decisions. Compile with
+```sh
+c++ -O2 -std=c++17 explore.cpp -lgmpxx -lgmp -o explore
+./explore 120
+```
+
+The resulting 120-block experiment reaches index 7471. The first 11 complete blocks agree with the exact certificate verifier; the early blocks also agree with Hasler's 2010 computation. The final block has length 115, endpoint value 7571, and a 460-digit probable prime. Across all 120 blocks, the mean endpoint ratio is approximately 1.48327, the median is 1.27073, the mean over the last 20 blocks is 1.19357, and 14 ratios exceed 2. The largest concatenation has 756 digits. The empirical boundary ratio \(S_{120}/(120\cdot121/2)\) is approximately 1.02906.
+
+These are exploratory data based on probable-prime testing beyond the certified prefix. The distributional limit, uniform integrability and the unconditional quadratic boundary law remain mathematical targets.
+
+## 12. Numerical check and next questions
 
 Run `python verify.py` with Python 3.8 or later, using the standard library. The verifier certifies all 76 published terms and 11 complete blocks, including 416 rejected unused candidates. The file `prime_runs_certs.txt` gives complete factorizations of $p-1$ and Lucas witnesses for 81 primes, ordered by increasing size with 2 as the base case. The verifier checks the factorization, the Fermat congruence, and the required gcd conditions for each prime factor of $p-1$. Each smaller unused endpoint candidate has a compositeness witness, either a nontrivial divisor or a failed strong probable-prime test. The 76-term prefix and all certificates were independently checked with integer arithmetic; the excess identity was checked at every index from 2 through 76.
 
