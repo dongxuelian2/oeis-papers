@@ -1,0 +1,40 @@
+name: Full manuscript hyperlink audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/full-manuscript-link-audit.yml'
+      - 'scripts/audit_manuscript_links.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'PyMuPDF==1.26.6'
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended texlive-science lmodern
+      - name: Audit all manuscripts and rebuild linked sources
+        run: python scripts/audit_manuscript_links.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: manuscript-link-audit
+          path: scripts/manuscript-link-audit.json
+      - name: Publish verified repairs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -u -- papers
+          git add scripts/manuscript-link-audit.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Audit every manuscript and publish verified artifact hyperlinks'
+          git push
