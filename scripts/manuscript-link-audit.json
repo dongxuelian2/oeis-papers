@@ -1,0 +1,469 @@
+[
+  {
+    "paper": "papers/A001040-A001053/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A001040-A001053",
+      "papers/A001040-A001053/verify.py"
+    ],
+    "external_uri_count": 3,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A003630/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A003630",
+      "papers/A003630/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A005046/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A005046",
+      "papers/A005046/verify.py"
+    ],
+    "external_uri_count": 1,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A006063/main.pdf",
+    "pages": 9,
+    "artifact_mentions": 8,
+    "repository_targets": [
+      "papers/A006063",
+      "papers/A006063/certificates/base_permutations.json",
+      "papers/A006063/certificates/exact_classification_below_173.json",
+      "papers/A006063/certificates/finite_56_cubic_order_shapes.txt",
+      "papers/A006063/certificates/second_solutions.json",
+      "papers/A006063/certificates/third_solutions.json",
+      "papers/A006063/reproduce.py",
+      "papers/A006063/verify_56_plus_forcing.py",
+      "papers/A006063/verify_eventual_involutions.py",
+      "papers/A006063/verify_extended.py",
+      "papers/A006063/verify_forced_peeling.py"
+    ],
+    "external_uri_count": 4,
+    "unmatched_file_like_text": [
+      "verification.json"
+    ],
+    "issues": []
+  },
+  {
+    "paper": "papers/A006154/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A006154",
+      "papers/A006154/verify.py"
+    ],
+    "external_uri_count": 1,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A048702/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 1,
+    "repository_targets": [
+      "papers/A048702/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A069862/main.pdf",
+    "pages": 7,
+    "artifact_mentions": 4,
+    "repository_targets": [
+      "papers/A069862/least.py",
+      "papers/A069862/minimum_formula.py",
+      "papers/A069862/verify.py",
+      "papers/A069862/verify_existence.py",
+      "papers/A075000-A075002"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A075000-A075002/A075000-A075002.pdf",
+    "pages": 11,
+    "artifact_mentions": 1,
+    "repository_targets": [
+      "papers/A075000-A075002",
+      "papers/A075000-A075002/verify_concatenation_divisibility.py"
+    ],
+    "external_uri_count": 8,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A075018/main.pdf",
+    "pages": 4,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A075000-A075002",
+      "papers/A075018",
+      "papers/A075018/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A077183-A077185/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A077183-A077185",
+      "papers/A077183-A077185/verify.py"
+    ],
+    "external_uri_count": 3,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A079495/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 1,
+    "repository_targets": [
+      "papers/A079495/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A083468-A083469/main.pdf",
+    "pages": 4,
+    "artifact_mentions": 1,
+    "repository_targets": [
+      "papers/A075000-A075002",
+      "papers/A083468-A083469/verify_reverse_concatenation.py"
+    ],
+    "external_uri_count": 3,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A084043/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A084043",
+      "papers/A084043/verify.py"
+    ],
+    "external_uri_count": 1,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A085124/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A085124",
+      "papers/A085124/verify.py"
+    ],
+    "external_uri_count": 1,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A086558/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A086558",
+      "papers/A086558/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A087304/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A087304",
+      "papers/A087304/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A087354/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A087354",
+      "papers/A087354/verify.py"
+    ],
+    "external_uri_count": 3,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A088862-A090335/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A088862-A090335",
+      "papers/A088862-A090335/verify.py"
+    ],
+    "external_uri_count": 3,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A092635/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A092635",
+      "papers/A092635/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A115038-A115041/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A115038-A115041",
+      "papers/A115038-A115041/verify.py"
+    ],
+    "external_uri_count": 3,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A136050/main.pdf",
+    "pages": 1,
+    "artifact_mentions": 1,
+    "repository_targets": [
+      "papers/A136050/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A181373/main.pdf",
+    "pages": 3,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A181373",
+      "papers/A181373/verify.py"
+    ],
+    "external_uri_count": 5,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A195608/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 1,
+    "repository_targets": [
+      "papers/A195608/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A214972-A152009/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A214972-A152009",
+      "papers/A214972-A152009/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A236383/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A236383",
+      "papers/A236383/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A237930/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A237930",
+      "papers/A237930/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A248520-A248521/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A248520-A248521",
+      "papers/A248520-A248521/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A260056/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A260056",
+      "papers/A260056/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A308090/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A308090",
+      "papers/A308090/verify.py"
+    ],
+    "external_uri_count": 1,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A308620/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A308620",
+      "papers/A308620/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A334595/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A334595",
+      "papers/A334595/verify.py"
+    ],
+    "external_uri_count": 3,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A334958/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A334958",
+      "papers/A334958/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A340138/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 1,
+    "repository_targets": [
+      "papers/A340138/verify.py"
+    ],
+    "external_uri_count": 1,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A346644/main.pdf",
+    "pages": 5,
+    "artifact_mentions": 3,
+    "repository_targets": [
+      "papers/A346644/minimum.py",
+      "papers/A346644/verify.py",
+      "papers/A346644/verify_minimum.py"
+    ],
+    "external_uri_count": 1,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A357127/main.pdf",
+    "pages": 2,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A357127",
+      "papers/A357127/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A382357-A382360/main.pdf",
+    "pages": 3,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A382357-A382360",
+      "papers/A382357-A382360/verify.py"
+    ],
+    "external_uri_count": 2,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/A393833/main.pdf",
+    "pages": 3,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/A393833",
+      "papers/A393833/verify.py"
+    ],
+    "external_uri_count": 1,
+    "unmatched_file_like_text": [],
+    "issues": []
+  },
+  {
+    "paper": "papers/Lucas-coefficient-families/main.pdf",
+    "pages": 20,
+    "artifact_mentions": 0,
+    "repository_targets": [
+      "papers/Lucas-coefficient-families",
+      "papers/Lucas-coefficient-families/verify.py"
+    ],
+    "external_uri_count": 5,
+    "unmatched_file_like_text": [],
+    "issues": []
+  }
+]

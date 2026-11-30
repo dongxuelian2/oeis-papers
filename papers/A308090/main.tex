@@ -47,6 +47,11 @@ Thus the conjectured converse holds without exceptions. A090585 has value $n+1$ 
 The official comment concerning either single sum requires care: divisibility of one sum alone is not a primality criterion. For example, at $n=7$, $8\mid2^7+7!$ although 8 is composite. The theorem concerns the joint gcd and establishes the precise valid statement.
 \section{Validation and scope}
 The standard-library verifier compares all 99 displayed official terms and independently computes the defining modular gcd for every $1\le n\le5000$. It also checks the supplied 100-row table. Modular arithmetic avoids materializing $n!$ or the exponential powers, but trial-division primality testing is not asserted to have polynomial cost in the bit length of $n$. The proof determines every index, independently of the finite controls. This is a proof of statements recorded in the cited entry, without a claim of literature priority or OEIS acceptance.
+
+% BEGIN repository artifact links
+\par\smallskip\noindent\textbf{Research artifacts.} \href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A308090/verify.py}{Verification script}; \href{https://github.com/dongxuelian2/oeis-papers/tree/main/papers/A308090}{supporting files}.
+% END repository artifact links
+
 \begin{thebibliography}{1}
 \bibitem{oeis} OEIS Foundation Inc., A308090, \url{https://oeis.org/A308090}, accessed October 26, 2026.
 \end{thebibliography}
