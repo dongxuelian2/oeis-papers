@@ -135,8 +135,95 @@ As \(h=O(\sqrt n+1)\), \(\log B=O(\log K+\log(P+1)+\log(n+1))\). For a sufficien
 
 Reference: R. C. Baker, G. Harman and J. Pintz, [The difference between consecutive primes, II](https://doi.org/10.1112/plms/83.3.532), Proc. London Math. Soc. (3) 83 (2001), 532--562.
 
-## 6. Numerical check and next questions
+## 6. Exact excess identity and a second-order boundary law
 
-Run `python verify.py` with Python 3.8 or later, using the standard library. The verifier certifies all 76 published terms and 11 complete blocks, including 416 rejected unused candidates. The file `prime_runs_certs.txt` gives complete factorizations of $p-1$ and Lucas witnesses for 81 primes, ordered by increasing size with 2 as the base case. The verifier checks the factorization, the Fermat congruence, and the required gcd conditions for each prime factor of $p-1$. Each smaller unused endpoint candidate has a compositeness witness, either a nontrivial divisor or a failed strong probable-prime test. All numerical checks passed locally.
+For \(N\ge2\), let \(U_N=\{a(1),\ldots,a(N)\}\), \(m_N=\min(\mathbb N_{>0}\setminus U_N)\), \(d_N=N-m_N+1\), and \(H_N=\{1,\ldots,N\}\setminus U_N\). Put \(x_+=\max(x,0)\).
+
+**Theorem 10.** For every target in Theorem 1 and \(N\ge2\),
+\[
+ S_N-\frac{N(N+1)}2
+ =\sum_{S_j\le N}(v_j-N)_+ + \sum_{t\in H_N}(N-t).
+\]
+The second sum is between zero and \(d_N(d_N-1)/2\), where \(0\le d_N\le1+E(N)\). In particular,
+\[
+ S_N=\frac{N(N+1)}2+\sum_{S_j\le N}(v_j-N)_++O(N).
+\]
+
+**Proof.** The sets \(U_N\setminus[1,N]\) and \(H_N\) have equal cardinality since \(|U_N|=N\). Subtract the sum of the missing integers from the sum of the excess integers, and insert \(N\) once for each member of the two sets. All nonterminal entries after the seed are at most their position, and the seed 2 is at most \(N\). Hence the excess integers are precisely the endpoint values above \(N\). Every missing integer is at least \(m_N\); the sum of their deficits is at most the sum of \(0,1,\ldots,d_N-1\). The least-unused argument of Theorem 3 applied after \(N\) entries gives \(m_N\ge N-E(N)\), and counting gives \(m_N\le N+1\). This proves all assertions. \(\square\)
+
+The identity in particular gives a nonnegative boundary discrepancy and isolates its contribution from the values already inserted ahead of the index.
+
+**Theorem 11.** Suppose \(v_j\le C S_j\) for all \(j\), and \(v_j/S_j\) converges to a constant \(c\) in natural density on the block indices \(j\). Then \(c\ge1\) and
+\[
+ S_r=\frac{r(r+1)}2+K(c)r^{3/2}+o(r^{3/2}),
+ \qquad K(c)=\frac{\sqrt2}{3}\left(c-3+\frac{2}{\sqrt c}\right).
+\]
+Consequently
+\[
+ E(N)=\sqrt{2N}-K(c)(2N)^{1/4}+o(N^{1/4}).
+\]
+
+**Proof.** Theorem 3 gives \(v_j/S_j\ge1-O(S_j^{-1/2})\). The linear bound and Theorem 5 imply \(S_j\sim j^2/2\), so \(M=E(r)\sim\sqrt{2r}\). For \(j\le M\), \(S_j\le r\). The function \(x\mapsto(x-r)_+\) is 1-Lipschitz. Given \(\varepsilon>0\), all but \(o(M)\) of these indices satisfy \(|v_j-cS_j|\le\varepsilon S_j\). The sum of the differences between the two positive-part expressions is bounded in absolute value by \(\varepsilon Mr+(C+c)r\,o(M)\). Letting \(\varepsilon\) tend to zero proves that replacement of \(v_j\) by \(cS_j\) changes the sum by \(o(r^{3/2})\).
+
+Uniformly for \(j\le M\), \(S_j=j^2/2+o(r)\): for sufficiently large \(j\), the error is bounded by an arbitrarily small constant times \(j^2\), and the finitely many smaller indices have bounded errors. Thus Theorem 10 and a Riemann sum give
+\[
+ \begin{aligned}
+ \lim_{r\to\infty}\frac{S_r-r(r+1)/2}{r^{3/2}}
+ &=\sqrt2\int_0^1(cx^2-1)_+\,dx\\
+ &=\sqrt2\int_{1/\sqrt c}^1(cx^2-1)\,dx=K(c).
+ \end{aligned}
+\]
+For the inverse expansion, set \(q=\sqrt{2N}\) and \(m=E(N)\). The asymptotic expansion at \(m\) and \(m+1\), together with \(S_m\le N<S_{m+1}\), yields \(N=m^2/2+K(c)m^{3/2}+o(m^{3/2})\). Since \(m\sim q\), division of the resulting difference of squares by \((m+q)/2\) gives \(m=q-K(c)q^{1/2}+o(q^{1/2})\). \(\square\)
+
+The case \(c=2\) gives \(K(2)=(2-\sqrt2)/3\). This is a conditional quantitative consequence of a strengthened version of the empirical endpoint-ratio observation: the hypotheses are a uniform linear bound and convergence of the ratios in density.
+
+## 7. A limitation of the abstract prefix hypothesis
+
+**Theorem 12.** Fix \(b\ge2\) and any nondecreasing computable function \(F:\mathbb N_{>0}\to\mathbb N_{>0}\). There exists a decidable target \(T\) satisfying Theorem 1 for which
+\[
+ v_j\ge F(S_j)
+\]
+for every sufficiently large \(j\). In particular a target can have \(\limsup_{r\to\infty} S_r/r^2=\infty\), while its greedy permutation and inverse both converge to the identity in relative natural density.
+
+**Proof.** Choose a computable integer function \(M(d)\ge1\) with \(b^{M(d)}\ge F(2b^d)\). Use canonical base-\(b\) words and let \(T\) consist of all integers represented by
+\[
+ w\,0^h\,1,\qquad |w|=d\ge1,\quad h\ge M(d),
+\]
+where \(w\) starts with a nonzero digit. The membership test examines the finitely many word splits preceding the final 1. Every positive prefix \(P\) supplies infinitely many members by taking \(w\) equal to its representation and increasing \(h\); the appended word is a valid suffix if its first digit is nonzero. For that purpose extend \(w\) by a digit 1 before the zeros: the resulting suffix \(1\,0^h\,1\) is canonical, and \(h\) can grow arbitrarily. Every member exceeds 1.
+
+By Theorem 1 the corresponding permutation exists. Eventually 1 has been used, block lengths exceed 1, and \(n=S_j\) tends to infinity. At position \(n-1\) the entry is a nonterminal term, so Theorem 3 gives \(a(n-1)\ge n/2\) for all sufficiently large \(n\). The prefix \(P\) of block \(j\) therefore satisfies \(b^{\ell_b(P)}> n/2\).
+
+Take a representation \(w0^h1\) of the target integer \(C_b(P,v_j)\). The suffix \(v_j\) exceeds 1 and begins with a nonzero digit. Its first digit must lie inside \(w\), because the padding consists of zeros and the final 1 alone would represent 1. Thus \(\ell_b(P)<d=|w|\), and \(v_j\) contains the entire padding, the final 1 and at least one digit of \(w\). In particular,
+\[
+ v_j\ge b^{h+1}\ge F(2b^d)\ge F(n).
+\]
+Choosing \(F(n)=n^3\) gives \(S_n\ge a(n)=v_j\ge n^3\) at all sufficiently large endpoints \(n\), which yields the divergent upper limit. The density results follow directly from Theorem 3 and Corollary 4. \(\square\)
+
+This construction separates the universal permutation and density results from the quadratic boundary law, which requires extra information about the prime target.
+
+## 8. A sufficient logarithmic prime-gap condition
+
+**Conditional theorem 13.** Suppose all sufficiently large intervals \([x,x+C(\log x)^\kappa]\) contain a prime, where \(1\le\kappa<4/3\). Then
+\[
+ v_j=O_{b,\varepsilon}(S_j^{1/(2-\kappa)+\varepsilon})
+\]
+for every \(\varepsilon>0\). Consequently \(S_j\sim j^2/2\) and \(E(N)\sim\sqrt{2N}\).
+
+**Proof.** Apply the interval construction of Corollary 9 with exponent \(\kappa\), \(n=S_j\), \(L=a(j)\), and \(h=j+1\). The choice of the least base power \(B\) above a sufficiently large constant times
+\[
+ \max\{b(n+1),h(\log(P+1)+\log(n+1))^\kappa\}
+\]
+gives \(v_j\le C_1(n+j(L\log n)^\kappa)\) for sufficiently large \(n\), with a fixed \(C_1\). Set \(e(n)=\log a(n)/\log n\) for \(n\ge2\). At endpoint indices \(n=S_j\) with \(j\ge2\), \(j\le\sqrt{2n}\) yields
+\[
+ e(n)\le \max\left\{1,\frac{\log j}{\log n}\bigl(1+\kappa e(j)\bigr)\right\}
+       +O\left(\frac{\log\log n}{\log n}\right).
+\]
+At all other indices \(n\ge2\), \(e(n)\le1\). Since \(j<n\) and \(\kappa/2<1\), this recurrence first gives a uniform bound: choose \(t\) with \(\kappa/2<t<1\); for all sufficiently large \(n\), the coefficient of \(e(j)\) is at most \(t\) and the additive terms are bounded by a fixed constant. Induction with a sufficiently large constant bounds every \(e(n)\). As \(j\to\infty\) along endpoints, taking the upper limit \(A=\limsup e(n)\) in the recurrence gives \(A\le\max\{1,(1+\kappa A)/2\}\). Hence \(A\le1/(2-\kappa)\). The claimed power bound follows, and the strict inequality \(1/(2-\kappa)<3/2\) allows Theorem 5 to be applied. \(\square\)
+
+The condition is stronger than the usual Cramér upper bound with exponent 2. The result identifies a sufficient uniform gap exponent; estimates specialized to the generated prefixes could provide a separate route to the quadratic law.
+
+## 9. Numerical check and next questions
+
+Run `python verify.py` with Python 3.8 or later, using the standard library. The verifier certifies all 76 published terms and 11 complete blocks, including 416 rejected unused candidates. The file `prime_runs_certs.txt` gives complete factorizations of $p-1$ and Lucas witnesses for 81 primes, ordered by increasing size with 2 as the base case. The verifier checks the factorization, the Fermat congruence, and the required gcd conditions for each prime factor of $p-1$. Each smaller unused endpoint candidate has a compositeness witness, either a nontrivial divisor or a failed strong probable-prime test. The 76-term prefix and all certificates were independently checked with integer arithmetic; the excess identity was checked at every index from 2 through 76.
 
 Next mathematical target: the unconditional cumulative endpoint estimate \(V(r)=o(r^2)\), or a counterexample to the quadratic boundary asymptotic. Next manuscript tasks: literature audit and canonical LaTeX/PDF preparation.
