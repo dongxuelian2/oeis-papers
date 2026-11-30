@@ -189,7 +189,7 @@ for every sufficiently large \(j\). In particular a target can have \(\limsup_{r
 \[
  w\,0^h\,1,\qquad |w|=d\ge1,\quad h\ge M(d),
 \]
-where \(w\) starts with a nonzero digit. The membership test examines the finitely many word splits preceding the final 1. Every positive prefix \(P\) supplies infinitely many members by taking \(w\) equal to its representation and increasing \(h\); the appended word is a valid suffix if its first digit is nonzero. For that purpose extend \(w\) by a digit 1 before the zeros: the resulting suffix \(1\,0^h\,1\) is canonical, and \(h\) can grow arbitrarily. Every member exceeds 1.
+where \(w\) starts with a nonzero digit. The membership test examines the finitely many word splits preceding the final 1. For every positive prefix \(P\), take \(w\) to be its representation followed by a digit 1. The suffix \(1\,0^h\,1\) is canonical, and arbitrarily large \(h\) supply infinitely many valid extensions. Every member exceeds 1.
 
 By Theorem 1 the corresponding permutation exists. Eventually 1 has been used, block lengths exceed 1, and \(n=S_j\) tends to infinity. At position \(n-1\) the entry is a nonterminal term, so Theorem 3 gives \(a(n-1)\ge n/2\) for all sufficiently large \(n\). The prefix \(P\) of block \(j\) therefore satisfies \(b^{\ell_b(P)}> n/2\).
 
@@ -226,4 +226,4 @@ The condition is stronger than the usual Cramér upper bound with exponent 2. Th
 
 Run `python verify.py` with Python 3.8 or later, using the standard library. The verifier certifies all 76 published terms and 11 complete blocks, including 416 rejected unused candidates. The file `prime_runs_certs.txt` gives complete factorizations of $p-1$ and Lucas witnesses for 81 primes, ordered by increasing size with 2 as the base case. The verifier checks the factorization, the Fermat congruence, and the required gcd conditions for each prime factor of $p-1$. Each smaller unused endpoint candidate has a compositeness witness, either a nontrivial divisor or a failed strong probable-prime test. The 76-term prefix and all certificates were independently checked with integer arithmetic; the excess identity was checked at every index from 2 through 76.
 
-Next mathematical target: the unconditional cumulative endpoint estimate \(V(r)=o(r^2)\), or a counterexample to the quadratic boundary asymptotic. Next manuscript tasks: literature audit and canonical LaTeX/PDF preparation.
+Next mathematical target: a prime-specific estimate for the excess sum in Theorem 10, sufficient for \(S_r\sim r^2/2\). Next manuscript tasks: literature audit and canonical LaTeX/PDF preparation.
