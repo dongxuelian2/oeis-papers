@@ -121,15 +121,15 @@ $2^8 3^2 5^2=57600$, smaller than the value $108900$ from $(1,1,1,1)$;
 comparison with the other three partitions proves $a(81)=57600$.
 
 \section{Verification and scope}
-The standard-library program \texttt{minimum.py} evaluates the exact
+The standard-library program \href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A346644/minimum.py}{\texttt{minimum.py}} evaluates the exact
 minimum using the normal form and integer branch bounds. Its separate
 \texttt{triangular\_candidates} generator implements the allocation
 formula directly for fixed prime tuples. The independent audit in
-\texttt{verify\_minimum.py} checks divisor-preserving normalization for
+\href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A346644/verify_minimum.py}{\texttt{verify\_minimum.py}} checks divisor-preserving normalization for
 all $K\le50000$, and compares every minimum occurring at $K\le10^6$
 against a sieve built by summing actual divisors. All 39 published terms
 agree, and complete bounded candidate sets are compared in both
-directions with direct enumeration. The older \texttt{verify.py} remains
+directions with direct enumeration. The older \href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A346644/verify.py}{\texttt{verify.py}} remains
 an independent control for the original witnesses and prime-power cases.
 
 The universal claims follow from the proofs, not from these finite

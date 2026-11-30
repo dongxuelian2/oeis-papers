@@ -83,16 +83,16 @@ The hypotheses ensure $L=10^D-n-1\ge n-1$. The constant-width recurrence gives $
 \section{Prior art, verification, and limitations}
 The classification of \emph{all} indices with $a(n)=2$ follows from the two-block congruence $C_n(2)\equiv10^{\ell(n+2)}+2\pmod n$. The equivalent complete formula was published as a formula for OEIS \href{https://oeis.org/A069860}{A069860} by David Wasserman in 2005. We do not present it as a new theorem or claim credit for that classification.
 
-The dependency-free script \texttt{minimum\_formula.py} evaluates
+The dependency-free script \href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A069862/minimum_formula.py}{\texttt{minimum\_formula.py}} evaluates
 Theorem~\ref{thm:minimum-formula} and exposes the residue classes with
 \texttt{--explain}. Its output agrees with all 10,000 terms in the OEIS
 b-file. Its quadratic solver is checked exhaustively modulo every odd
 integer at most 31, with additional singular and higher-prime-power
 controls. Arbitrary-state checks test both directions of the full
-residue-class classification. The separate \texttt{least.py} state-orbit
+residue-class classification. The separate \href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A069862/least.py}{\texttt{least.py}} state-orbit
 method and direct enumeration provide independent minimum checks.
-The script \texttt{verify\_existence.py} independently recomputes
-constructive witnesses, and \texttt{verify.py} checks the older families.
+The script \href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A069862/verify_existence.py}{\texttt{verify\_existence.py}} independently recomputes
+constructive witnesses, and \href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A069862/verify.py}{\texttt{verify.py}} checks the older families.
 Finite checks supplement the proofs. The all-index result is the finite
 arithmetic formula \eqref{eq:minimum-formula}; a simpler elementary
 expression without finite minimization is not established. Broader
