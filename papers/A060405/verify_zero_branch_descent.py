@@ -111,12 +111,16 @@ def verify_zero_branch(combined_divisor, orders):
     intermediate = starting_divisor * prod(p**e for p, e in extra.items())
     assert intermediate.bit_length() == 1_438_096
 
-    selected = []
-    for p, period in orders:
-        residual = prod(q**max(0, needed - current_exponent(q))
-                        for q, needed in factor_exponents(period))
-        if 1 < residual <= 2000:
-            selected.append((p, period))
+    def residual_periods():
+        selected = []
+        for p, period in orders:
+            residual = prod(q**max(0, needed - current_exponent(q))
+                            for q, needed in factor_exponents(period))
+            if 1 < residual <= 2000:
+                selected.append((p, period))
+        return selected
+
+    selected = residual_periods()
     assert len(selected) == 152
     multiplier, forced = generalized_round(-1, intermediate, selected, cap=2000, singleton_cap=2000)
     assert multiplier == 113 * 131 and forced == [(113, 113), (131, 131)]
@@ -138,5 +142,11 @@ def verify_zero_branch(combined_divisor, orders):
             profile = local_linear_profile(period * p**offset_depth, p, period)
             if profile is not None:
                 parity, unit = profile
-                profiles[p] = (offset_depth + parity) % 2, unit
+                assert parity == 0, (p, offset_depth)
+                profiles[p] = offset_depth % 2, unit
+    selected = residual_periods()
+    assert len(selected) == 132
+    multiplier, forced = generalized_round(-1, strengthened, selected, cap=2000, singleton_cap=2000)
+    assert multiplier == 1 and forced == []
+    print("Zero anchor: certified a fixed point for the selected prime and residual-period ranges.")
     verify_squarefree_support(profiles)

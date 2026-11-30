@@ -378,6 +378,22 @@ primes greater than 5 and a common period at all of them,
 the Chinese remainder theorem gives the product of these
 densities.
 
+The least possible \(v_p(t)\) among square multipliers is
+\(e\bmod2\) in the linear case. In the quadratic case it is
+\(s\) when \(\chi=-1\), and zero when \(\chi=1\). In fact
+the unit classes off the two roots contribute positive measure
+after extracting \(p^s\). This gives the optimal power of \(p\)
+forced by all its prime-power conditions on a common-period
+progression.
+
+For a period multiplied by an integer of valuation \(v\),
+the depths become \(d+v\) and \(e+v\). The slope census has
+\(e\le2d\) at every prime in its range, so every quadratic case
+on a multiple of an exact period has \(s=0\). Throughout this
+prime range, the homogeneous zero-anchor progression advances
+by a power of \(p\) exactly in the linear case with odd slope
+valuation.
+
 ## Verification
 
 Run:

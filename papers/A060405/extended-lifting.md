@@ -132,6 +132,15 @@ bits and exceeds \(10^{433090}+1\). Run
 `python3 verify_extended_lifting.py --zero-branch` from this directory
 to verify the result.
 
+At this final divisor, the linear valuations are even at
+all 78,330 primes where the linear term controls the class.
+The [slope census](local-geometry.md#exact-slope-census-at-the-zero-anchor)
+gives the complete homogeneous prime-power forcing rule in
+this prime range. There are 132 remaining eligible periods
+with residual size at most 2,000. A further composite-period
+pass returns multiplier 1. Extending the descent requires
+new witnesses outside these tests.
+
 ## A large prime in the squarefree part of the zero-anchor offset
 
 Every zero-anchor square index has a prime \(q>1{,}050{,}000\) with
