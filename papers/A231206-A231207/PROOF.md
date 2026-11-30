@@ -483,7 +483,95 @@ For general \(m=2^kq\), consider a character \(e_m(hx)\) of order \(l=m/\gcd(h,m
 
 This example separates the unconditional dyadic law from the genuinely target-dependent distribution modulo odd integers.
 
-## 14. Exploratory computation
+## 14. Unbounded forward jumps for prime targets
+
+For prime runs in base \(b\ge2\), define the record forward displacement
+\[
+ J(N)=\max\bigl(\{0\}\cup\{v_j-S_j:S_j\le N\}\bigr).
+\]
+
+**Lemma 26 (bounded-displacement recovery).** Suppose \(J(N)\le C\), where \(C\ge1\) is an integer. Then for every \(2\le i\le N\),
+\[
+ i\notin\bigcup_{S_\ell\le N}[S_\ell,S_\ell+C]
+ \quad\Longrightarrow\quad S_i=T_i .
+\]
+If \(s=S_j\le N\) and \(a(j)\ge C+1\), then
+\[
+ \{a(1),\ldots,a(s-1)\}=\{1,\ldots,s-1\},\qquad
+ d_j:=v_j-s\in[0,C],\qquad S_s=T_s+d_j,
+\]
+provided \(s-1\ge2\).
+
+**Proof.** Every ordinary term after the seed is at most its index, and the seed has value 2. For \(i\) outside the displayed intervals, every earlier endpoint \(t\le i\) satisfies \(t+C<i\), so its value is at most \(i\). All \(i\) distinct used values are therefore in \([1,i]\), establishing the first identity. For the second claim, all endpoint indices preceding \(s\) are at most \(S_{j-1}=s-a(j)\le s-C-1\); their values are at most \(s-1\). The same counting argument gives the used set immediately before \(s\). Greedy selection at \(s\) then requires \(v_j\ge s\); the assumed record bound gives the other inequality. The prefix-sum identity follows. \(\square\)
+
+**Theorem 27 (unconditional record growth).** In every integer base \(b\ge2\), the self-describing prime-run permutation satisfies
+\[
+ \limsup_{j\to\infty}(v_j-S_j)=+\infty.
+\]
+In fact, as \(N\to\infty\),
+\[
+ J(N)\gg_b \log\log\log N .
+\]
+
+**Proof.** Fix an integer \(C\ge1\). We construct an upper bound \(N_C\) for an index witnessing \(J(N_C)>C\).
+
+For every integer \(z\in[-C,C]\), choose a distinct odd prime \(p_z\nmid b\) and a residue \(r_z\) with
+\[
+ r_z^3+r_z+2z\equiv0\pmod{p_z}.
+\]
+Here is an elementary effective construction. Start with \(M=2b\). For \(z=0\) take a prime factor of \(M+1\), and set \(r_0=0\). For \(z\ne0\), put \(c=2z\), \(u=cM\), and take a prime factor of
+\[
+ \frac{u^3+u+c}{c}=c^2M^3+M+1 .
+\]
+The integer on the right exceeds 1 and is congruent to 1 modulo \(M\), so its prime factors are coprime to \(M\). Take \(r_z=u\bmod p_z\). After each choice replace \(M\) by \(Mp_z\). This ensures distinct primes, all coprime to \(2b\). At each step,
+\[
+ M_{\rm new}\le (4C^2+2)M_{\rm old}^4.
+\]
+At the end, \(\log M=O_b(4^{2C+1}\log(C+2))\). The Chinese remainder theorem gives one residue class \(r_*\bmod Q\), \(Q=\prod_zp_z\le M\), satisfying every congruence. Let \(H\) be the least common multiple of the multiplicative orders of \(b\) modulo the \(p_z\); then \(H\le\prod_z(p_z-1)\le M\).
+
+Choose fixed real numbers \(1<\lambda<\mu<b\). Choose a positive multiple \(k\) of \(H\) sufficiently large that, with \(X=b^{(k-1)/2}\),
+\[
+ X\ge K_b(C+3)^2M^2,
+\]
+where \(K_b\) is a sufficiently large constant depending only on \(b,\lambda,\mu\). The least such positive multiple satisfies \(k=O_b(M+\log(C+3))\). Put \(N_C=b^k\). Assume \(J(N_C)\le C\).
+
+Consider the integers \(j\) in
+\[
+ \sqrt{2\lambda}\,X\le j\le\sqrt{2\mu}\,X,\qquad
+ j\equiv r_*\pmod Q.
+\]
+There are \(\gg_b X/Q\) such integers for large \(X/Q\). Exclude any \(j\) for which one of \(j,j-1,j-2\) lies in a recovery interval \([S_\ell,S_\ell+C]\). The number excluded is at most \((C+3)E(\lceil\sqrt{2\mu}X\rceil)\), which is \(O_b((C+3)\sqrt X)\). By the choice of \(K_b\) and \(Q\le M\), at least one candidate remains. All three indices lie between 2 and \(N_C\), so Lemma 26 gives
+\[
+ S_j=T_j,\quad S_{j-1}=T_{j-1},\quad S_{j-2}=T_{j-2}.
+\]
+In particular, blocks \(j\) and \(j-1\) have lengths \(j\) and \(j-1\), both exceeding \(C+1\). Their endpoints lie below \(N_C\): indeed \(T_j\le\mu b^{k-1}+O_b(X)\), and \(\mu<b\). By the same margin, \(T_{j-1}>b^{k-1}\) and \(T_j+C<b^k\). Lemma 26 gives \(S_{S_j}=T_{S_j}+d_j\) and \(S_{S_{j-1}}=T_{S_{j-1}}+d_{j-1}\) with both displacements in \([0,C]\).
+
+Every entry of block \(j\) is between \(S_{j-1}\) and \(S_j+C\). The lower bound follows because all positive integers below \(S_{j-1}\) have already been used immediately before that endpoint. The upper bound holds for ordinary entries by their index bound, and for the final entry by \(J(N_C)\le C\). Hence every block entry has exactly \(k\) base-\(b\) digits.
+
+The concatenation of the block entries is a prime \(P_j\). Since \(k\) is a multiple of \(H\), concatenation of these equal-length strings is congruent to their sum modulo every \(p_z\). But the block sum is
+\[
+ \begin{aligned}
+ S_{S_j}-S_{S_{j-1}}
+ &=T_{T_j}-T_{T_{j-1}}+d_j-d_{j-1}\\
+ &=\frac{j(j^2+1)}2+d_j-d_{j-1}.
+ \end{aligned}
+\]
+Taking \(z=d_j-d_{j-1}\in[-C,C]\), the prescribed congruence of \(j\) implies \(p_z\mid P_j\), since \(p_z\) is odd. Each block entry is at least \(b^{k-1}=X^2>M\ge p_z\), so \(P_j>p_z\). This contradicts primality. We conclude that \(J(N_C)>C\).
+
+Finally,
+\[
+ \log N_C=k\log b=O_b(M+\log(C+3)),\qquad
+ \log M=O_b(4^{2C+1}\log(C+2)).
+\]
+Thus for some constant \(K'_b>0\), uniformly for \(C\ge1\),
+\[
+ N_C\le \exp\!\bigl(\exp(\exp(K'_b(C+1)))\bigr).
+\]
+For sufficiently large \(N\), choose \(C=\lfloor(\log\log\log N)/(2K'_b)\rfloor\); then \(N_C\le N\) and monotonicity gives \(J(N)>C\). This proves the quantitative lower bound and hence the divergent upper limit. \(\square\)
+
+The argument uses the common digit length to reduce the block prime modulo finitely many chosen primes to a cubic polynomial in its block index. A bounded forward displacement would force exact recovery of the permutation away from sparse endpoint neighborhoods, so the Chinese remainder theorem can simultaneously obstruct every possible bounded endpoint-displacement difference. The result permits \(v_j/S_j\to1\): the necessary absolute displacement can remain small compared with \(S_j\).
+
+## 15. Exploratory computation
 
 The program `explore.cpp` generates complete decimal prime runs using GMP probable-prime decisions. Compile with
 ```sh
@@ -495,7 +583,7 @@ The resulting 120-block experiment reaches index 7471. The first 11 complete blo
 
 These are exploratory data based on probable-prime testing beyond the certified prefix. The distributional limit, uniform integrability and the unconditional quadratic boundary law remain mathematical targets.
 
-## 15. Numerical check and next questions
+## 16. Numerical check and next questions
 
 Run `python verify.py` with Python 3.8 or later, using the standard library. The verifier certifies all 76 published terms and 11 complete blocks, including 416 rejected unused candidates. The file `prime_runs_certs.txt` gives complete factorizations of $p-1$ and Lucas witnesses for 81 primes, ordered by increasing size with 2 as the base case. The verifier checks the factorization, the Fermat congruence, and the required gcd conditions for each prime factor of $p-1$. Each smaller unused endpoint candidate has a compositeness witness, either a nontrivial divisor or a failed strong probable-prime test. The 76-term prefix and all certificates were independently checked with integer arithmetic; the excess identity was checked at every index from 2 through 76.
 
