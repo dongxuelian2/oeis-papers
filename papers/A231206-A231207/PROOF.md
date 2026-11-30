@@ -362,6 +362,24 @@ In fact at least \(R/2-O(\sqrt R)\) of the differences \(v_j-S_j\) are odd and h
 
 The dyadic law and the odd-prime character formula depend on the consecutive-integer runs of the greedy permutation. The prime condition supplies the additional parity obstruction in Corollary 19. These results hold independently of the endpoint growth conjectures.
 
+**Proposition 20 (pending values).** At every nonterminal position \(i\ge2\), set \(x=a(i)\) and
+\[
+ Q_i=(\{2\}\cup\{v_j:S_j<i\})\cap(x,\infty).
+\]
+Then
+\[
+ i=x+|Q_i|,\qquad C_i=\sum_{q\in Q_i}q,\qquad
+ S_i-T_i=\sum_{q\in Q_i}(q-x)-T_{|Q_i|}.
+\]
+In particular \(a(i)=i\) exactly when \(Q_i\) is empty. In an even base with prime targets, all sufficiently late nonterminal positions satisfy
+\[
+ S_i-i\equiv T_{a(i)-1}\pmod2.
+\]
+
+**Proof.** At the least-unused selection \(x\), all integers from 1 through \(x\) have entered the permutation. All earlier least-unused selections are smaller than \(x\), so the remaining used values are exactly \(Q_i\). Counting and summing this disjoint union give \(i=x+|Q_i|\) and \(S_i=T_x+\sum_{q\in Q_i}q\). Subtract \(T_i=T_x+x|Q_i|+T_{|Q_i|}\) for the third identity. The fixed-point criterion follows from the first identity. For even bases, every endpoint suffix is odd once its concatenation exceeds 2. There are finitely many even exceptional values, and \(x\to\infty\) along the nonterminal positions. Eventually every element of \(Q_i\) is odd, giving \(C_i\equiv|Q_i|=i-x\pmod2\). The final congruence follows from \(T_x-x=T_{x-1}\). \(\square\)
+
+The pending values thus give the run invariant in the odd-prime character formula a direct expression in terms of earlier endpoints. Their cardinality is exactly the downward displacement at each ordinary position.
+
 ## 12. Exploratory computation
 
 The program `explore.cpp` generates complete decimal prime runs using GMP probable-prime decisions. Compile with
@@ -378,4 +396,4 @@ These are exploratory data based on probable-prime testing beyond the certified 
 
 Run `python verify.py` with Python 3.8 or later, using the standard library. The verifier certifies all 76 published terms and 11 complete blocks, including 416 rejected unused candidates. The file `prime_runs_certs.txt` gives complete factorizations of $p-1$ and Lucas witnesses for 81 primes, ordered by increasing size with 2 as the base case. The verifier checks the factorization, the Fermat congruence, and the required gcd conditions for each prime factor of $p-1$. Each smaller unused endpoint candidate has a compositeness witness, either a nontrivial divisor or a failed strong probable-prime test. The 76-term prefix and all certificates were independently checked with integer arithmetic; the excess identity was checked at every index from 2 through 76.
 
-Next mathematical target: a prime-specific estimate for the excess sum in Theorem 10, sufficient for \(S_r\sim r^2/2\). Next manuscript tasks: literature audit and canonical LaTeX/PDF preparation.
+Next mathematical targets: a prime-specific excess estimate sufficient for \(S_r\sim r^2/2\), and the distribution of the pending-value invariant modulo odd primes. Next manuscript tasks: literature audit and canonical LaTeX/PDF preparation.
