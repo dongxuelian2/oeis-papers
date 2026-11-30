@@ -81,6 +81,13 @@ def verify(certified):
         v = sum(a[i-1] for i in ends)
         error = sum(a)-n*(n+1)//2-v+sum(ends)
         assert 1-n*(1+e) <= error <= 1
+        missing = set(range(1, n+1)) - used
+        d = n-mex+1
+        deficit = sum(n-t for t in missing)
+        excess = sum(max(0, a[i-1]-n) for i in ends)
+        assert 0 <= d <= 1+e
+        assert 0 <= deficit <= d*(d-1)//2
+        assert sum(a)-n*(n+1)//2 == excess+deficit
     assert a == EXPECTED and primes == EXPECTED_PRIMES
     assert ends == [sum(a[:i]) for i in range(1,len(ends)+1)]
     print(f'Certified {len(a)} terms, {len(primes)} prime blocks, {rejected} rejected unused candidates, {len(certified)} primality certificates (including 2).')
