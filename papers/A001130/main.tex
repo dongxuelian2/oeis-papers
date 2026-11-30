@@ -47,7 +47,7 @@ This gives the known basis generating function
 B_d(q)=q^{d^2}\prod_{j=1}^d\frac{1+q^j}{1-q^j}.
 \]
 
-\section{A macroscopic Durfee window}
+\section{A macroscopic Durfee window}\label{sec:window}
 
 Write \(b(N,d)=[q^N]B_d(q)\) and \(b(N)=\sum_d b(N,d)\). For \(d=\lfloor\sqrt{N/2}\rfloor\ge1\), choose each \(x_j\) to have magnitude one, then add the remaining mass to \(|x_1|\). Since $d(d+1)/2\le d^2$ for $d\ge1$, the chosen magnitudes have total weight at most $N$. The independent signs give \(b(N)\ge 2^d=\exp((\log 2/\sqrt2+o(1))\sqrt N)\).
 
@@ -67,11 +67,11 @@ The integral bound follows from monotonicity and integrability at both endpoints
 \[
 \epsilon\sqrt N\le d\le\sqrt{(1-\delta)N}
 \]
-for sufficiently small fixed \(\epsilon,\delta>0\), by summing at most \(1+\sqrt N\) coefficient bounds. In this window \(M/d^2\) lies in a fixed compact subset of \((0,\infty)\).
+for sufficiently small fixed \(\epsilon,\delta>0\), by summing at most \(1+\sqrt N\) coefficient bounds. In this window \(\delta/(1-\delta)\le M/d^2\le\epsilon^{-2}-1\).
 
-\section{Local limit estimate for the signed model}
+\section{Local limit estimate for the signed model}\label{sec:local}
 
-Take any sequence of pairs \((N,d)\) in the window of Section 2 with \(N\to\infty\). Let \(X_j\) be independent with
+Take any sequence of pairs \((N,d)\) in the window of Section~\ref{sec:window} with \(N\to\infty\). Let \(X_j\) be independent with
 \[
 \Pr(X_j=m)=\frac{1-e^{-tj}}{1+e^{-tj}}e^{-tj|m|},\quad m\in\mathbb Z.
 \]
@@ -84,7 +84,7 @@ The expectation is continuous and strictly decreasing from infinity to zero. The
 Conditional on \(T=M\), the law is uniform on the desired signed vectors.
 
 \begin{lemma}\label{lem:local}
-For the sum \(T_A=\sum_{j\notin A}Y_j\), where \(A\) deletes a fixed number of indices (possibly depending on \(d\)), let \(\mu_A,\sigma_A^2\) be its mean and variance. Uniformly for bounded deletion cardinality,
+For the sum \(T_A=\sum_{j\notin A}Y_j\), where \(A\) deletes a bounded number of indices (possibly depending on \(d\)), let \(\mu_A,\sigma_A^2\) be its mean and variance. Uniformly for bounded deletion cardinality,
 \[
 \sigma_A^2\asymp d^3,\qquad
 \sup_{\ell\in\mathbb Z}\left|\sigma_A\Pr(T_A=\ell)-
@@ -104,7 +104,7 @@ with a fixed \(c>0\), by expanding \(|\phi_j|^2\) as the characteristic function
 The product characteristic function is therefore bounded by \(e^{-c' d^3\theta^2}\) for \(|\theta|\le1/d\) and \(e^{-c'd}\) for \(1/d\le|\theta|\le\pi\). Fourier inversion on the integer lattice, with \(u=\sigma_A\theta\), now gives the displayed uniform estimate: the integrand converges on bounded \(u\)-intervals, is dominated by a Gaussian up to \(\sigma_A/d\), and has exponentially small integrated tail thereafter. The oscillatory factor has modulus one, so the error bound is independent of \(\ell\). All constants depend only on the compact window and deletion cardinality. In particular \(\Pr(T=M)\asymp d^{-3/2}\).
 \end{proof}
 
-\section{The conditioned prefix process}
+\section{The conditioned prefix process}\label{sec:prefix}
 
 Let \(L_1,L_2,\ldots\) be independent standard symmetric Laplace variables (density \(e^{-|z|}/2\)). For any fixed \(J\), the unconditioned vector \((tX_1,\ldots,tX_J)\) converges to \((L_1,L_2/2,\ldots,L_J/J)\), by the discrete geometric tail formula.
 
@@ -112,7 +112,7 @@ The same convergence holds conditional on \(T=M\). Indeed, the conditional densi
 \[
 \frac{\Pr(T_{\{1,\ldots,J\}}=M-\sum_{j\le J}Y_j)}{\Pr(T=M)}.
 \]
-The removed sum and its expectation are \(O_{\Pr}(d)\) and \(O(d)\), respectively; its variance is \(O(d^2)\). Here $O_{\Pr}$ denotes boundedness in probability after division by the indicated scale. Section 3 implies that the ratio converges to one in probability, since the remaining standard deviation has order \(d^{3/2}\) and its ratio to the full standard deviation tends to one. The same estimate bounds the ratio uniformly, hence convergence also holds in mean.
+The removed sum and its expectation are \(O_{\Pr}(d)\) and \(O(d)\), respectively; its variance is \(O(d^2)\). Here $O_{\Pr}$ denotes boundedness in probability after division by the indicated scale. Lemma~\ref{lem:local} implies that the ratio converges to one in probability, since the remaining standard deviation has order \(d^{3/2}\) and its ratio to the full standard deviation tends to one. The same estimate bounds the ratio uniformly, hence convergence also holds in mean.
 
 For any single coordinate, the local upper bound with that coordinate removed gives \(\mathbb E[X_j^2\mid T=M]\le C\mathbb E X_j^2\), uniformly in \(j\). The identity \(\mathbb E X_j^2=2e^{-tj}/(1-e^{-tj})^2\le 2/(tj)^2\) bounds the conditional second moment of \(tX_j\) by \(C'/j^2\). Conditional on all magnitudes, the signs of the nonzero coordinates remain independent and symmetric. Thus cross moments between distinct coordinates vanish.
 
@@ -142,7 +142,7 @@ Consequently \(\lim_{k\to\infty}\Pr(S_k>\sqrt k)>0\). The event \(\{\limsup_{k\t
 \section{Transfer to the conjecture}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-For even \(N\), graphicality implies the first \(K\) scaled prefix sums are nonpositive whenever \(d\ge K\). The closed-set inequality for weak convergence in Section 4 gives, along every sequence of pairs in the macroscopic window,
+For even \(N\), graphicality implies the first \(K\) scaled prefix sums are nonpositive whenever \(d\ge K\). The closed-set inequality for weak convergence in Section~\ref{sec:prefix} gives, along every sequence of pairs in the macroscopic window,
 \[
 \limsup_{N\to\infty}\Pr(\text{graphical}\mid N,d)
 \le\Pr(S_1\le0,\ldots,S_K\le0).
