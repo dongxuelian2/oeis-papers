@@ -3,8 +3,7 @@
 Let \(a_n=L_n+P_n\) be A060405 and let
 \(\alpha=(1+\sqrt5)/2,\ \beta=1+\sqrt2,\ c=1/(2\sqrt2)\).
 The square-gap theorem gives finiteness. The following argument
-sharpens the quantitative bound using a minimal-dimension six-coordinate
-embedding in the quantitative Subspace Theorem.
+sharpens the quantitative bound using a six-coordinate embedding in the quantitative Subspace Theorem.
 
 **Theorem.** The number of nonnegative integers \(n\) for which
 \(a_n\) is an integer square is less than \(2.9\times10^{28}\).
@@ -220,15 +219,15 @@ and \(n=4m+r\le 1150(B+1)+3\). This proves the proposition.
 
 ## 5. Single-line closing targets
 
-Combining the proposition with the [finite certificate](extended-lifting.md)
-through \(10^{902}\) reduces the complete infinite square classification
-to either of two single-line statements across the surviving odd classes:
+The [finite certificate](extended-lifting.md) covers all indices
+through \(10^{1200}\). Either of the following estimates would complete
+the classification on the surviving odd classes:
 
-1. An explicit bound \(B\le 8.6\times 10^{898}\) on the normalized
+1. An explicit bound \(B\le 8.6\times 10^{1196}\) on the normalized
    coefficient heights of the \(K^6\) covering hyperplanes in Section 2.
 2. Directly in terms of the binary approximation, the inequality
    \(\|A_r V^m+B_r (U/V)^m\|_{\mathbb Z}\ge 5(U^2/V^3)^m\) for
-   \(r\in\{1,3\}\) and all \(m\ge2.5\times 10^{901}\).
+   \(r\in\{1,3\}\) and all \(m\ge2.5\times 10^{1199}\).
 
 ## 6. Norms of fixed Laurent expressions
 

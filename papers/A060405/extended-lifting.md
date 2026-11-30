@@ -68,8 +68,8 @@ For the common period \(h\) at the witness prime, put
 \(b=2^{e_r}D_r^{\mathrm{odd}}\bmod h\) and
 \(f=h/\gcd(b,h)\). Since \(a\ge e_r\), the index modulo \(h\)
 is \(r+bjt\) with \(t=2^{a-e_r}\bmod f\). On the zero anchor
-the allowed depths are even, so \(t\) instead ranges over the
-powers of 4 starting at 1. Each \(f\) is odd. The subgroup generated
+the depths are even and \(t\) ranges over the powers of 4
+starting at 1. Each \(f\) is odd. The subgroup generated
 by 2 or 4 therefore gives the entire orbit of \(t\) by a finite
 calculation. For each prohibited \(j\), the verifier checks
 that \(a_{(r+bjt)\bmod h}\) is a quadratic nonresidue
@@ -83,7 +83,7 @@ concerns offsets above this interval in the surviving cofactor classes.
 
 ## A deeper exclusion on the zero anchor
 
-There is no zero-anchor square index \(0\le n\le10^{432900}\).
+Every zero-anchor square index satisfies \(n>10^{433090}\).
 To start the descent, put \(t=(n+1)/M\) with \(M=720720\).
 Using the notation above, \(t=(E_{-1}/M)2^{a-1002}j\).
 The verifier checks that \(E_{-1}/M\) has valuations \(6,4,3\)
@@ -121,15 +121,20 @@ valuation test. It divides \(D\) and has the same valuation as
 \(n+1=Hk\), it forces \(v_p(n+1)>v_p(D)\), so \(D\) can
 be multiplied by \(p\). The exact certificate lifts \(h_p\)
 to \(h_p p^{b-1}\) modulo \(p^b\) by the binomial formula.
-The increasing pass forces 77,309 additional prime factors.
-The strengthened divisor of \(n+1\) has 1,438,096 bits and exceeds
-\(10^{432900}+1\). Run
+The first increasing pass forces 77,309 prime factors. Applying
+the [composite-period propagation](period-and-gap.md#2-composite-period-constraint-propagation)
+to the resulting divisor with residual periods at most 2,000
+then multiplies it by \(113\cdot131\). These two factors supply
+periods that activate a second increasing pass. Together the
+steps force 77,345 additional prime factors counted with
+multiplicity. The resulting divisor of \(n+1\) has 1,438,722
+bits and exceeds \(10^{433090}+1\). Run
 `python3 verify_extended_lifting.py --zero-branch` from this directory
 to verify the result.
 
 ## A large prime in the squarefree part of the zero-anchor offset
 
-Every zero-anchor square index has a prime \(q>10^6\) with
+Every zero-anchor square index has a prime \(q>1{,}050{,}000\) with
 \(v_q(n+1)\) odd. To obtain this restriction, keep the unit in the
 valuation descent as well as its parity. If \(k=n+1\) and the
 test at \(p\) succeeds with shift \(H\), the same binomial formula
@@ -141,15 +146,30 @@ gives
 The leading term and the exact value have the same valuation and
 the same unit modulo the odd prime \(p\).
 
-Let \(S\) be the 77,309 primes at which the test succeeds,
-and let \(E\) be the product of those primes in \(S\) at which
-\(k\) is required to have odd valuation. Write
+At the final divisor, the linear term determines the local
+square class at 78,330 primes, including primes where its
+valuation is even. Let \(S\) be this set and let \(E\) be the
+product of primes in \(S\) where \(k\) must have odd valuation. Write
 \(k=E d y^2\) with positive squarefree \(d\) coprime to \(S\).
 At each \(p\in S\), the Legendre symbols of the prime factors of
 \(d\) must multiply to the product of the unit symbols of
 \(a_{H-1}/H\) and \(E\). If all prime factors of \(d\) were
-at most \(10^6\), this would give a binary linear system on the
-1,189 eligible outside primes. The verifier reduces the first
-1,192 equations and finds coefficient rank 1,189 and an inconsistent
+at most \(1{,}050{,}000\), this would give a binary linear system on the
+3,804 eligible outside primes. The verifier reduces the first
+3,806 equations and finds coefficient rank 3,804 and an inconsistent
 row. This proves the claim for every zero-anchor square index,
 independently of its size.
+
+
+The same computation gives \(E\equiv29\pmod{120}\).
+The base-prime conditions put even valuations at \(2,3,5\)
+in \(k\). At 5 this uses \(5\mid t\), where
+\(t=k/720720\), from the starting divisor. The unit of \(k\)
+at 2 is 3 modulo 8 because \(-t\) is a 2-adic square
+and the odd part of \(720720\) is 5 modulo 8.
+The unit of \(720720\) at 3 is 1 modulo 3, and its
+unit at 5 is 4 modulo 5. Hence the unit of \(k\) is
+2 modulo 3 and a nonresidue modulo 5, by the exact local
+conditions on \(t\). Substituting \(k=Edy^2\) into these
+four unit characters gives \(d\equiv7\) or
+\(103\pmod{120}\).

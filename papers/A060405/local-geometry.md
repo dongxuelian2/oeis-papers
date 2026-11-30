@@ -206,10 +206,177 @@ gives the required indices \(n=-1+ht\). For integral \(t\),
 the analytic interpolation agrees with the matrix recurrence.
 QED.
 
-This rules out completing any of the four branches using a
-fixed finite prime set, even if every prime power is allowed.
-The theorem does not rule out a variable-prime argument, in which
-the obstructing prime is allowed to depend on the candidate index.
+The theorem gives arbitrarily large indices satisfying every
+local square condition in each fixed finite prime set. For
+a congruence-based global classification, the obstructing prime
+must depend on the candidate index.
+
+## 5. Uniform interpolation bounds
+
+Let \(h\) be a common period of \(A,B\) modulo \(p\) for
+\(p\ge5\), or modulo \(p^4\) for any prime \(p\).
+For an integer \(r\), let \(f_r(t)\) interpolate \(a_{r+ht}\).
+A scalar multiple of \(f_r\) has integral coefficients with
+nonzero reduction of degree at most three. In particular,
+\(f_r\) has at most three distinct zeros in \(\mathbb Z_p\).
+
+In a completion of \(K=\mathbb Q(\sqrt2,\sqrt5)\), Binet's
+formula gives \(f_r(t)=\sum_{i=1}^4 c_i\exp(\lambda_i t)\),
+where \(\lambda_i=\log(\gamma_i^h)\) and \(\gamma_i\) runs
+through \(\alpha,-\alpha^{-1},\beta,-\beta^{-1}\).
+A matrix congruence to the identity modulo \(p^s\) puts
+its eigenvalues in \(1+p^s\mathcal O_K\) at the chosen place:
+the eigenvalues of the difference divided by \(p^s\)
+are integral by its characteristic polynomial. The four
+logarithms are distinct by injectivity on the indicated disks
+and by the distinct real absolute values of the \(\gamma_i\).
+Local Galois invariance gives coefficients in \(\mathbb Q_p\).
+
+Write \(\mu_j=\sum_i c_i\lambda_i^j\), let
+\(d=\min_i v_p(\lambda_i)\), and set
+\(w=\min_{0\le j\le3}v_p(\mu_j/j!)\). The Vandermonde
+determinant gives finite \(w\). The moments satisfy the
+recurrence with characteristic roots \(\lambda_i\), whose
+coefficient at lag \(i\) has valuation at least \(id\).
+Induction gives \(v_p(\mu_j)\ge w+(j-3)d\) for \(j\ge4\).
+For \(p\ge5\), one has \(d\ge1\),
+\(v_p(4!)=0\), and \(v_p(j!)\le(j-1)/4<j-3\) for \(j\ge5\).
+Under the deeper period condition, \(d\ge4\) and
+\(v_p(j!)\le j-1<4(j-3)\) for \(j\ge4\).
+Thus \(p^{-w}f_r\) has the stated reduction, and Strassmann's
+theorem gives the root bound.
+
+### Cubic reductions on odd residue classes
+
+Assume \(p>5\) and \(r\) is odd. Set \(a=\log(\alpha^h)\),
+\(b=\log(\beta^h)\), and \(d=\min(v_p(a),v_p(b))\).
+A cubic reduction in the normalization above requires
+\(p\mid L_r\) and \(p\mid P_r\). In that case it occurs
+exactly when the first three Taylor coefficients have
+valuation at least \(3d\).
+
+For this assertion, the coefficients in degrees zero through
+three are
+\[
+ L_r+P_r,qquad
+ \mu_1=\sqrt5 F_r a+\frac{Q_r}{\sqrt2}b,qquad
+ \frac{L_ra^2+P_rb^2}{2},\qquad
+ \frac{\sqrt5 F_ra^3+(Q_r/\sqrt2)b^3}{6}.
+\]
+Higher coefficients have valuation greater than \(3d\),
+using \(jd-v_p(j!)>3d\) for \(j\ge4\).
+When \(p\nmid L_r+P_r\), the reduction is constant.
+Otherwise \(P_r\equiv-L_r\pmod p\). If \(L_r\) is a unit
+and the logarithm valuations differ, the quadratic coefficient
+has valuation \(2d\). If the logarithm valuations agree,
+either \(v_p(\mu_1)=d\) or the leading terms cancel.
+In the latter case \(F_r,Q_r\) are units: simultaneous
+vanishing would give \(L_r^2\equiv-4\equiv1/2\pmod p\),
+using \(5F_r^2=L_r^2+4\) and \(Q_r^2=2P_r^2-1\).
+Cancellation gives \((b/a)^2\equiv10F_r^2/Q_r^2\).
+Therefore the quadratic coefficient divided by \(a^2\)
+reduces to \(-9L_r/(2Q_r^2)\), a unit.
+
+When \(L_r,P_r\) both vanish modulo \(p\), the same norm
+identities make \(F_r,Q_r\) units. A cubic reduction then
+requires equal logarithm valuations and cancellation in
+\(\mu_1\), since all other cases give \(v_p(\mu_1)=d\).
+After cancellation \((b/a)^2\equiv-8\pmod p\), and the
+cubic coefficient divided by \(a^3\) reduces to
+\(9\sqrt5 F_r/6\), a unit. Its valuation is \(3d\), so
+the degree is cubic exactly under the stated test on the
+lower coefficients.
+
+For a finite census, \(p\mid L_r,P_r\) implies \((5/p)=1\)
+and \(p\equiv1\pmod4\) by the two norm identities. The
+cubic cancellation condition \((b/a)^2\equiv -8\pmod p\)
+can then be tested using
+\[
+ a\equiv\sqrt5 F_h/2,\qquad b\equiv\sqrt2 P_h
+       \pmod{p^{d+1}}.
+\]
+These congruences follow by expanding the Binet differences
+in \(e^a,e^{-a}\) and \(e^b,e^{-b}\) at the even period \(h\).
+Consequently a cubic reduction requires both \(F_h/p^d\)
+and \(P_h/p^d\) to be units and
+\[
+ (P_h/p^d)^2+5(F_h/p^d)^2\equiv0\pmod p.
+\]
+The [reduction certificate](verify_quadratic_geometry.py)
+excludes this congruence at every eligible prime
+\(5<p<10^6\) using their exact common periods. For any
+multiple of the common period, the Taylor coefficients
+in degree \(j\) scale by the multiplier to the power \(j\),
+so a reduction of degree at most two retains that bound.
+Thus for every odd \(r\) and every such prime, each common-period
+interpolation has at most two zeros in \(\mathbb Z_p\).
+
+### Exact slope census at the zero anchor
+
+In the notation above, put \(e=v_p(\sqrt5 a-b/\sqrt2)\).
+The [(0,0) phase formula](coupled-norm-descent.md#13-exact-local-square-classes-at-the-zero-anchor-phases)
+gives the two cases of the common-period interpolation. The
+case \(e<2d\) has a linear reduction after division by
+\(p^e\). For \(e\ge2d\),
+\[
+ f_{-1}(t)=p^{2d}t(t-\tau)U(t),
+ \qquad v_p(\tau)=e-2d,
+\]
+where \(U\) has constant unit character \((10/p)\).
+Here \(\tau\) is expressed in the variable \(t\) with
+index \(ht-1\).
+
+The case \(e>2d\) and \((10/p)=-1\) gives the divisibility
+condition \(p^{e-2d}\mid t\) at a square index: below that
+valuation, \(t(t-\tau)\) has the square class of \(t^2\).
+The [quadratic certificate](verify_quadratic_geometry.py)
+finds precisely two primes with \(e\ge2d\) for the exact
+common periods at \(5<p<10^6\). They are \(19,307\), both
+with \(e=2d=2\). The certificate obtains the linear coefficient
+from \((f_{-1}(1)-f_{-1}(-1))/2\) modulo \(p^{2d+1}\).
+The sum of the terms in odd degrees at least three vanishes
+at that precision. It also checks the two second roots
+through 12 \(p\)-adic digits and pairs their reductions
+with the unit characters.
+
+### Density of square multipliers
+
+For \(p>5\) and the common-period interpolation at the zero
+anchor, let \(\delta_p\) be the natural density of positive
+integers \(t\) with \(f_{-1}(t)\) square in \(\mathbb Q_p\).
+In the linear case \(e<2d\),
+\[
+ \delta_p=
+ \begin{cases}
+ p/(2(p+1)),& e\equiv0\pmod2,\\
+ 1/(2(p+1)),& e\equiv1\pmod2.
+ \end{cases}
+\]
+In the quadratic case put \(s=v_p(\tau)\) and
+\(\chi=(10/p)\). Then
+\[
+ \delta_p=\mathbf1_{\chi=1}(1-p^{-s})
+       +p^{-s}\left(\frac{p-2-\chi}{2p}+\frac{1}{p(p+1)}\right).
+\]
+
+For the linear formula, each admitted valuation \(j\) has
+measure \((p-1)/(2p^{j+1})\), and the admissible parities satisfy
+\(j\equiv e\pmod2\). For the quadratic formula, the multipliers
+with \(v_p(t)<s\) have square class determined by \(\chi\).
+On \(p^s\mathbb Z_p\), write \(t=p^s z\) and
+\(u=\tau/p^s\). The unit classes away from \(z=0,u\bmod p\)
+contribute \((p-2-\chi)/(2p)\) in the variable \(z\).
+Indeed, the quadratic character sum of \(z(z-u)\) is \(-1\):
+the equation \(y^2=z(z-u)\) is equivalent to
+\((2z-u-2y)(2z-u+2y)=u^2\), with \(p-1\) solutions over
+\(\mathbb F_p\). Near each root the other factor is a unit,
+so the positive even valuations contribute
+\(1/(2p(p+1))\). The residue neighborhoods of the finitely
+many roots have measures tending to zero, so the same
+formulas give natural densities. For a finite set of
+primes greater than 5 and a common period at all of them,
+the Chinese remainder theorem gives the product of these
+densities.
 
 ## Verification
 
@@ -217,10 +384,10 @@ Run:
 
     python3 verify_local_geometry.py
 
-The certificate checks all matrix constants, the 24-digit 5-adic
-root and the valuation/unit formulas on 569 sample indices.
-The analytic arguments establish the formulas at all indices,
-independently of the sample tests.
+The certificate checks the matrix constants, the 24-digit 5-adic
+root, and the valuation and unit formulas on 569 sample indices.
+Run `python3 verify_quadratic_geometry.py` to replay the reduction
+census and the two quadratic root lifts.
 
 ## Reference
 

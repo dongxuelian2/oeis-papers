@@ -190,9 +190,9 @@ nonresidue near \(t=\tau_p\) (`3 mod 19`, `217 mod 307`).
 The infinite classification reduces to either:
 1. the global analytic closing bound in
    [quantitative square count](quantitative-square-count.md) §5
-   (\(B\le 8.6\times 10^{898}\) for the \(K^6\) covering hyperplanes,
-   or equivalently \(\|A_r V^m+B_r(U/V)^m\|_{\mathbb Z}\ge 5(U^2/V^3)^m\)
-   for \(r\in\{1,3\}\) and \(m\ge2.5\times 10^{901}\)), covering all
+   (\(B\le 8.6\times 10^{1196}\) for the \(K^6\) covering hyperplanes,
+   or the separation estimate \(\|A_r V^m+B_r(U/V)^m\|_{\mathbb Z}\ge 5(U^2/V^3)^m\)
+   for \(r\in\{1,3\}\) and \(m\ge2.5\times 10^{1199}\)), covering all
    three odd branches simultaneously; or
 2. for the zero-anchor branch \(r=-1\) independently, non-termination
    of the forced-prime closure (for every finite divisor \(D\) in the

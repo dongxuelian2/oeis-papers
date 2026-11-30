@@ -59,6 +59,10 @@ The [local certificate](verify_local_geometry.py) verifies the
 matrix constants and lifts \(\tau\) modulo \(5^{24}\).
 The other three anchors automatically satisfy the local square
 condition at all six base primes.
+The same note bounds the degree of the normalized reduction by three
+at every prime using a sufficiently deep period. For odd residue
+classes the bound is two at every prime \(5<p<10^6\). The exact formula
+at the zero anchor classifies the linear and quadratic cases.
 
 The same note uses Baker–Brumer logarithmic independence to show
 that each of the four anchor branches contains infinitely many
@@ -198,10 +202,10 @@ The same note and its certificate
   (\(\delta=0\)) and \(9967\) (\(\delta=1\)).
 
 Each of two estimates would settle all three odd branches. The first
-is the coefficient-height bound \(B\le 8.6\times10^{898}\) for the
+is the coefficient-height bound \(B\le 8.6\times10^{1196}\) for the
 \(K^6\) covering hyperplanes. The second is
 \(\|A_r V^m+B_r(U/V)^m\|_{\mathbb Z}\ge 5(U^2/V^3)^m\)
-for \(r\in\{1,3\}\) and \(m\ge2.5\times10^{901}\).
+for \(r\in\{1,3\}\) and \(m\ge2.5\times10^{1199}\).
 
 ## Coupled norm descent and finite prime support
 
@@ -267,10 +271,10 @@ the forced odd divisors gives the interval above. Three further
 apply at every remaining valuation, including the case when the odd
 part of the offset equals the forced odd divisor. The
 [deeper zero-anchor descent](extended-lifting.md#a-deeper-exclusion-on-the-zero-anchor)
-forces 77,309 more prime factors and excludes that branch through
-\(10^{432900}\). The corresponding unit characters require a prime
-above \(10^6\) to occur to odd valuation in every remaining
-zero-anchor offset.
+forces 77,345 prime factors counted with multiplicity and
+excludes that branch through \(10^{433090}\). The corresponding
+unit characters require a prime above \(1{,}050{,}000\) with odd
+valuation in every zero-anchor offset.
 
 ## Theorem 1 (finiteness for every fixed exponent)
 

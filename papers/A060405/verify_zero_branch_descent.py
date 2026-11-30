@@ -4,7 +4,8 @@
 from functools import cache
 from math import prod
 
-from verify_anchor_forcing import A, B, I, M, factors, mp
+from verify_anchor_forcing import A, B, I, M, factors, mp, primes
+from verify_composite_lifting import generalized_round
 
 
 def valuation_below(value, prime, precision):
@@ -18,8 +19,8 @@ def valuation_below(value, prime, precision):
     return exponent
 
 
-def forcing_unit(shift, prime, period):
-    """Return the unit of a(shift-1)/shift when the valuation test forces prime."""
+def local_linear_profile(shift, prime, period):
+    """Give the value parity and quotient unit when the linear term controls the class."""
     assert shift % period == 0 and period % prime != 0
     for precision in (3, 6, 12):
         modulus = prime**precision
@@ -36,19 +37,21 @@ def forcing_unit(shift, prime, period):
             for power in (lucas, pell)
             for entry, identity in zip(power, I)
         )
-        if value_depth < 2*matrix_depth and value_depth % 2 == 1:
-            return value // prime**value_depth * pow(period, -1, prime) % prime
+        if value_depth < 2*matrix_depth:
+            unit = value // prime**value_depth * pow(period, -1, prime) % prime
+            return value_depth % 2, unit
         return None
     return None
 
 
-def verify_squarefree_support(forced, orders):
-    """Reject squarefree kernels supported entirely on primes below 10^6."""
-    unknown = [2, 3, 5] + [p for p, _ in orders if p not in forced]
-    assert len(unknown) == 1189
-    known_kernel = prod(p for p, (parity, _) in forced.items() if parity)
+def verify_squarefree_support(profiles):
+    """Reject squarefree kernels supported on primes at most 1,050,000."""
+    unknown = [p for p in primes(1_050_000) if p not in profiles]
+    assert len(profiles) == 78_330 and len(unknown) == 3_804
+    known_kernel = prod(p for p, (parity, _) in profiles.items() if parity)
+    assert known_kernel % 120 == 29
     basis = {}
-    for count, (p, (parity, unit)) in enumerate(forced.items(), 1):
+    for count, (p, (parity, unit)) in enumerate(profiles.items(), 1):
         exponent = (p - 1) // 2
         known_unit = (known_kernel // p if parity else known_kernel) % p
         rhs = int(pow(unit * known_unit % p, exponent, p) == p - 1)
@@ -62,8 +65,8 @@ def verify_squarefree_support(forced, orders):
             row ^= old_row
             rhs ^= old_rhs
         if not row and rhs:
-            assert (count, len(basis)) == (1192, 1189)
-            print("Zero anchor: a prime greater than 10^6 divides the offset to odd valuation.")
+            assert (count, len(basis)) == (3_806, 3_804)
+            print("Zero anchor: a prime greater than 1,050,000 divides the offset to odd valuation.")
             return
     raise AssertionError("Expected an inconsistent squarefree-support system")
 
@@ -74,33 +77,66 @@ def verify_zero_branch(combined_divisor, orders):
     assert scaled_offset % 3**6 == 0 and scaled_offset // 3**6 % 3 == 2
     assert valuation_below(scaled_offset, 5, 6) == 4
     assert valuation_below(scaled_offset, 11, 6) == 3
-    divisor = combined_divisor * 9 * 5 * 11
+    starting_divisor = combined_divisor * 9 * 5 * 11
 
     @cache
     def starting_exponent(p):
-        return valuation_below(divisor, p, divisor.bit_length())
+        return valuation_below(starting_divisor, p, starting_divisor.bit_length())
 
-    forced = {}
-    previous = 0
+    @cache
+    def factor_exponents(period):
+        return tuple((q, valuation_below(period, q, period.bit_length())) for q in factors(period))
+
+    extra = {}
+
+    def current_exponent(p):
+        return starting_exponent(p) + extra.get(p, 0)
+
+    def in_current_divisor(period):
+        return all(current_exponent(q) >= needed for q, needed in factor_exponents(period))
+
+    def increasing_pass():
+        previous = 0
+        for p, period in orders:
+            assert p > previous and all(q < p for q, _ in factor_exponents(period))
+            previous = p
+            if in_current_divisor(period):
+                shift = period * p**current_exponent(p)
+                profile = local_linear_profile(shift, p, period)
+                if profile is not None and profile[0]:
+                    extra[p] = extra.get(p, 0) + 1
+
+    increasing_pass()
+    assert len(extra) == 77_309
+    intermediate = starting_divisor * prod(p**e for p, e in extra.items())
+    assert intermediate.bit_length() == 1_438_096
+
+    selected = []
     for p, period in orders:
-        assert p > previous
-        previous = p
-        support = factors(period)
-        assert all(q < p for q in support)
-        if any(valuation_below(period, q, period.bit_length()) >
-               starting_exponent(q) + (q in forced) for q in support):
-            continue
-        # This smaller period multiple has the same p-adic valuation
-        # as the current divisor and already divides a square-index offset.
-        shift = period * p**starting_exponent(p)
-        unit = forcing_unit(shift, p, period)
-        if unit is not None:
-            forced[p] = (starting_exponent(p) + 1) % 2, unit
+        residual = prod(q**max(0, needed - current_exponent(q))
+                        for q, needed in factor_exponents(period))
+        if 1 < residual <= 2000:
+            selected.append((p, period))
+    assert len(selected) == 152
+    multiplier, forced = generalized_round(-1, intermediate, selected, cap=2000, singleton_cap=2000)
+    assert multiplier == 113 * 131 and forced == [(113, 113), (131, 131)]
+    for p, _ in forced:
+        extra[p] = extra.get(p, 0) + 1
 
-    strengthened = divisor * prod(forced)
-    assert len(forced) == 77_309
-    assert strengthened.bit_length() == 1_438_096
-    assert strengthened - 2 >= 10**432_900
-    print(f"Zero anchor: {len(forced):,} additional prime factors forced.")
-    print("No zero-anchor square index in [0, 10^432900].")
-    verify_squarefree_support(forced, orders)
+    increasing_pass()
+    strengthened = starting_divisor * prod(p**e for p, e in extra.items())
+    assert (len(extra), sum(extra.values())) == (77_343, 77_345)
+    assert strengthened.bit_length() == 1_438_722
+    assert strengthened - 2 >= 10**433_090
+    print("Zero anchor: 77,345 additional prime factors counted with multiplicity.")
+    print("Zero anchor: the interval [0, 10^433090] contains zero square indices on this branch.")
+
+    profiles = {}
+    for p, period in orders:
+        if in_current_divisor(period):
+            offset_depth = current_exponent(p)
+            profile = local_linear_profile(period * p**offset_depth, p, period)
+            if profile is not None:
+                parity, unit = profile
+                profiles[p] = (offset_depth + parity) % 2, unit
+    verify_squarefree_support(profiles)
