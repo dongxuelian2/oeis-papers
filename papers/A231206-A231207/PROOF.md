@@ -589,4 +589,6 @@ Run `python verify.py` with Python 3.8 or later, using the standard library. The
 
 Run `python verify_modular.py` to check the modular and pending-value results. The Python check passed on the 76 certified terms (25 increasing runs, 11 endpoints) and a synthetic 25,000-term greedy prefix (96 increasing runs, 32 endpoints), including dyadic moduli through 1024, eight odd primes, joint parity counts and exact pending-value identities. The synthetic endpoint rule selects unused integers with a deterministic offset from the least unused integer.
 
+Run `python verify_transfer.py` for the amortized inequalities, finite residue convolution and Gauss-sum magnitudes, checked locally on the 76 certified terms and two synthetic 25,000-term prefixes. The bounded-displacement recovery and cubic block-sum identities were also checked on four synthetic 25,000-term prefixes with displacement caps 1, 2, 5 and 10, yielding 146, 129, 84 and 29 eligible blocks respectively. The proof of Theorem 27 supplies the universal CRT obstruction.
+
 Next mathematical targets: a prime-specific excess estimate sufficient for \(S_r\sim r^2/2\), empirical convergence of endpoint ratios in \(L^1\), and the distribution of the pending-value invariant modulo odd integers. Next manuscript tasks: literature audit and canonical LaTeX/PDF preparation.
