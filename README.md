@@ -116,8 +116,8 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
 
 - **[A191980 / A191981 / A191982 / A191983](papers/Lucas-coefficient-families/)**
   - [A191980](https://oeis.org/A191980): Ordered sums f+5g, where f and g are Lucas numbers (A000032 beginning at 1).
-  - [A191981](https://oeis.org/A191981): Ordered sequence of nonnegative differences f-5g, where f and g are Lucas numbers (A000032 beginning at 1).
-  - [A191982](https://oeis.org/A191982): Ordered sequence of nonnegative differences 5*f-g, where f and g are Lucas numbers (A000032 beginning at 1).
+  - [A191981](https://oeis.org/A191981) (published): Ordered sequence of nonnegative differences f-5g, where f and g are Lucas numbers (A000032 beginning at 1).
+  - [A191982](https://oeis.org/A191982) (published): Ordered sequence of nonnegative differences 5*f-g, where f and g are Lucas numbers (A000032 beginning at 1).
   - [A191983](https://oeis.org/A191983): Ordered sequence of nonnegative differences c*f-d*g, where f and g are Lucas numbers (A000032 beginning at 1) and {c,d}={1,5}.
   - **Result:** We proved direct piecewise formulas for every term of A191980–A191983, with exact counting and asymptotic growth laws. A191981 has unique positive representations; A191980 and A191982 each have exactly five repeated values; both pairwise intersections are completely classified. For general integer coefficients, we classified infinite-collision families of weighted Lucas sums and reverse differences and bounded all collisions of `L_i-qL_j` for `q>=2`.
 
