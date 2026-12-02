@@ -10,7 +10,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - **Result:** We proved Kurkov's endpoint-refined rook-tour conjectures for every positive board size: the numbers of directed Hamilton tours with endpoints in opposite and equal columns are respectively `2*n!*A001040(n)` and `2*n!*A001053(n)`.
 
 - **[A001130 / A066447](papers/A001130/)**
-  - [A001130](https://oeis.org/A001130): Number of graphical basis partitions of 2n.
+  - [A001130](https://oeis.org/A001130) (published): Number of graphical basis partitions of 2n.
   - [A066447](https://oeis.org/A066447): Number of basis partitions (or basic partitions) of n.
   - **Result:** We proved the 1998 conjecture of Nolan, Sivaraman, Savage and Tiwari: `A001130(n)/A066447(2n) -> 0`, using a conditioned signed-partition model and a Laplace prefix-process zero-one argument.
 
