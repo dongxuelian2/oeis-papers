@@ -102,18 +102,29 @@ With \(c=1/(2\sqrt2)\), the norms on the right expand to
 
 ## 2. Strengthened Gaussian and mixed-unit divisor constraints
 
-The certificate [verify_unified_structure.py](verify_unified_structure.py)
-supplies explicit odd-valuation Gaussian prime witnesses with
+The certificates [verify_unified_structure.py](verify_unified_structure.py)
+and [verify_k3_and_norm_closure.py](verify_k3_and_norm_closure.py)
+supply explicit odd-valuation Gaussian prime witnesses with
 \(\chi_\pm=-1\) in \(R_s\) ([norm descent](norm-descent.md) §2),
 yielding the following unconditional exclusions for every odd square
 index \(n\ge3\):
-* \(p\nmid n-2\) for \(p\in\{17,31,37,43,47,61,71,73\}\);
-* \(p\nmid n+2\) for \(p\in\{19,31,37,47,71\}\);
+* \(p\nmid n-2\) for \(p\in\{17,31,37,43,47,61,71,73,79,83\}\)
+  (new witnesses \(7741\mid R_{79}\) and \(1993\mid R_{83}\));
+* \(p\nmid n+2\) for \(p\in\{19,31,37,47,71,79\}\)
+  (new witness \(157\mid R_{79}\));
 * \(49,121\nmid n+2\), \(55,65,77\nmid n\pm2\), \(91\nmid n-2\), and
   \(125\nmid n\pm2\) (bounding \(v_5(n+2)\le2\) on \(r=3\) and
   \(v_5(n-2)\le2\) on \(r=-3\));
 * on \(r\equiv-1\pmod{720720}\), \(p\nmid (n-2)/3\) for
-  \(p\in\{19,29,31,59,61\}\).
+  \(p\in\{19,23,29,31,53,59,61,67,71,89,97\}\)
+  (new witnesses \(81042255829535617\mid R_{69}\), \(317\mid R_{159}\),
+  \(140764321\mid R_{201}\), \(9105749\mid R_{213}\),
+  \(6858697\mid R_{267}\), and \(16047642557\mid R_{291}\)). Since
+  \(n\equiv-1\pmod{720720}\) forces \(\gcd((n-2)/3,2\cdot3\cdot5\cdot7\cdot11\cdot13)=1\)
+  and combines with the unconditional \(n-2\) exclusions above, \(q=41\)
+  is the unique admissible prime below \(100\) dividing \((n-2)/3\) on
+  \(r=-1\); moreover \(R_{41}\) and \(R_{123}/R_{41}\) factor completely
+  into \(5\) and primes with \(\chi_+=\chi_-=+1\), confirming \(R_{123}\)-terminality at \(q=41\).
 
 For [norm descent](norm-descent.md) §3, any odd prime ideal
 \(\mathfrak p\) of \(K\) dividing both \(\eta^n-1\) and \(\xi^n-1\)
@@ -251,9 +262,9 @@ The geometric Picard group of \(S\) has no torsion. For every
 positive integer \(m\), the Kummer sequence puts its
 \(m\)-torsion in the quotient of
 \(H^1_{\mathrm{\acute et}}(S_{\overline K},\mu_m)\) by the classes
-of units. The two torus units already generate this cohomology
-by the isomorphism above. Thus a Kummer cover produced by a
-torsion divisor does not add any further étale descent.
+of units. The two torus units already generate this cohomology by the isomorphism
+above. Thus every Kummer cover produced by a torsion divisor is already
+realized by these torus-unit covers.
 
 The same calculation gives zero irregularity for a smooth
 projective compactification of any of these surfaces.
@@ -282,10 +293,9 @@ valuations of \(A\) and \(B\) after removing their common
 uniformizer power. The tame residue of \((D,g)\) is nontrivial
 exactly if \(D\) has nonsquare residue and the order of \(g\)
 is odd. In particular when \(g,h\) are regular and have no
-common divisor the symbol extends across every point by
-purity, including an anchor where \(g\) vanishes. For such
-coprime factors, vanishing at the anchor does not provide
-a ramified quadratic obstruction.
+common divisor the symbol extends across every point by purity,
+including an anchor where \(g\) vanishes, leaving the quaternion
+algebra unramified across the surface for such coprime factors.
 
 There is a further restriction if the common divisor is
 sought with \(A=x-x_0\) and \(B\) a Laurent polynomial in
@@ -687,13 +697,114 @@ explains why the two explicit factors of the shared norm in
 [coupled norm descent](coupled-norm-descent.md#14-prime-support-of-the-shared-mixed-unit-norm)
 require cofactors from the other diagonal.
 
+## 9. Singular CM K3 geometry and the non-abelian \(D_4\) norm obstruction
+
+Setting \(v=\beta^n\) on the odd square cover turns the curve into
+the elliptic fibration
+\[
+ E_v:\qquad Y^2 = X^3 + c\,v(v^2+1)X^2 - v^4 X,
+ \qquad c=\frac{1}{2\sqrt2}.
+\]
+Its Weierstrass invariants are
+\[
+ c_4 = 2v^2(v^4+26v^2+1), \qquad
+ \Delta_{\mathrm{poly}} = 2v^{10}(v^4+34v^2+1),
+\]
+giving singular fibers \(2I_4^* + 4I_1\), trivial lattice rank \(18\),
+and Picard rank \(\rho=20\), so the smooth compactification
+\(\overline S\) is a singular K3 surface with complex multiplication
+by \(\mathbb Q(i)\). The change of coordinates \((X,Y)=(v^2 u/\sqrt2,
+v^3 y/2^{3/4})\) puts the fibration over \(\mathbb Q(v)\):
+\[
+ \widetilde E_v:\qquad y^2 = u^3 + \frac{v^2+1}{2v}\,u^2 - 2u.
+\]
+Two non-monomial sections generating a rank-2 subgroup of the
+Mordell–Weil group modulo \((0,0)\) and finite index are
+\[
+ \widetilde S_1 = \left(-\frac{(v-1)^2}{2v},\, \frac{v^2-1}{2v}\right)
+ \in \widetilde E_v(\mathbb Q(v)), \qquad
+ \widetilde S_2 = \left(-\frac{(v+1)^2}{2v},\, i\frac{v^2-1}{2v}\right)
+ \in \widetilde E_v(\mathbb Q(i)(v)),
+\]
+matching \(S_1=(-P_n+1/\sqrt2,\,Q_n/2^{3/4})\) and
+\(S_2=(-P_n-1/\sqrt2,\,i Q_n/2^{3/4})\) on \(Y_0^2=u_0^3+P_n u_0^2-u_0\).
+Complex conjugation fixes \(\widetilde S_1\) and negates
+\(\widetilde S_2\), forcing height orthogonality
+\(\langle \widetilde S_1,\widetilde S_2\rangle=0\), while
+specialization at \(v=2\) gives \(Y^2=X^3+5X^2-32X\) with
+\(\widetilde S_1(2)\mapsto (-1,6)\) and
+\(X([2](-1,6))=\frac{121}{16}\notin\mathbb Z\), proving infinite
+order by Nagell–Lutz. Over \(\mathbb F_p^\times\) for
+\(7\le p\le 127\), \(p\equiv\pm1\pmod8\), exact point counts in
+[verify_k3_and_norm_closure.py](verify_k3_and_norm_closure.py) confirm
+the CM trace identities
+\[
+ \sum_{v\in\mathbb F_p^\times}\bigl(\#E_v(\mathbb F_p)-(p+1)\bigr)
+ = \begin{cases}
+   0, & p\equiv7,15\pmod{16},\\
+   (2/p)_4\cdot 4a^2, & p=a^2+b^2\equiv1\pmod8,\ a\ \text{odd},
+ \end{cases}
+\]
+and \(\sum_{v\in\mathbb F_p^\times}(v/p)(\#E_v(\mathbb F_p)-(p+1))
+= (r_2/p)(2p+2)\), where \(r_2\in\mathbb F_p\) is the chosen square
+root of \(2\) in \(c=1/(2r_2)\) (which equals \((2/p)_4(2p+2)\)
+independently of the sign of \(r_2\) when \(p\equiv1\pmod8\)).
+
+This geometry produces a genuinely non-abelian \(D_4\) norm
+obstruction in \(\mathbb Z[\sqrt2]\). Starting from Family 2
+(\(\beta^{-1}w_-^2=\sqrt2 P_n-1\), \(\beta w_+^2=\sqrt2 P_n+1\),
+\(w_+ w_-=(-1)^{(n-1)/2}Q_n\), with \(\gcd(w_+,w_-)=1\) in
+\(\mathbb Z[\sqrt2]\) because \(\beta w_+^2-\beta^{-1}w_-^2=2\) and
+\(Q_n\) is odd), every odd square solution \(a_n=x^2\) satisfies
+\[
+ (\beta w_+)^2 - \sqrt2\,(w_- x)^2 = -\beta\,\gamma_n,
+\]
+where
+\[
+ \gamma_n = (2P_n^2+2L_n P_n-1)-(2P_n+L_n)\sqrt2
+ = 2\,N_{K/\mathbb Q(\sqrt2)}\!\left(\alpha^n+P_n-\frac{1}{\sqrt2}\right)
+ \in \mathbb Z[\sqrt2].
+\]
+At any odd prime ideal \(\mathfrak p\) of \(\mathbb Z[\sqrt2]\) with
+\((\sqrt2/\mathfrak p)_2=-1\), the quadratic form
+\((\beta w_+)^2-\sqrt2(w_-x)^2\) forces
+\[
+ v_{\mathfrak p}(\gamma_n)=2\min\bigl(v_{\mathfrak p}(w_+),\,v_p(x)\bigr),
+\]
+which is always even; furthermore \(\mathfrak p\mid\gamma_n\) forces
+\(\mathfrak p\mid w_+\mid Q_n\) (so \(p\mid Q_n\)) and \(p\mid x\).
+On the other hand, \(Q_n=(\beta^n-\beta^{-n})/2\) for odd \(n\) is
+coprime to every prime \(p\equiv5\pmod8\) (as \(\beta^{p+1}=-1\) and
+\((p+1)/2\) is odd, making \(\operatorname{ord}(\beta^2)\) even) and to
+every prime \(p\equiv1\pmod{16}\) with \((2/p)_4=-1\) (since
+\((2+\sqrt2/\mathfrak p)=+1\) and \((\sqrt2/\mathfrak p)=-1\) give
+\((\beta/\mathfrak p)=-1\), forcing \(8\mid\operatorname{ord}_{\mathfrak p}(\beta^2)\));
+likewise \(5\nmid N(\gamma_n)\) for all odd \(n\). Consequently, at
+every split prime \(p\equiv1\pmod{16}\) with \((5/p)=1\) and
+\((2/p)_4=-1\)—primes invisible to both \(M_s\) and \(T_n\) because
+\(p\equiv1\pmod{16}\)—both \(\mathfrak p\mid p\) satisfy
+\((\sqrt2/\mathfrak p)_2=-1\), so \(p\mid N(\gamma_n)\) is excluded on
+every odd square index. Using certified primes \(p=16q+1\) with
+\(q>10^6\) and \(v_p(N(\gamma_{n_0}))=1\), we exclude three explicit
+infinite progressions \(n\equiv n_0\pmod{16q}\) intersecting
+\(n\equiv r\pmod{720720}\):
+
+| Branch \(r\bmod 720720\) | Prime \(p=16q+1\) | Quotient \(q\) | Seed \(n_0\) | \((N(\gamma_{n_0})/p)\bmod p\) |
+|---:|---:|---:|---:|---:|
+| \(3\) | \(16245809\) | \(1015363\) | \(6835011\) | \(10787451\) |
+| \(-3\) | \(16016369\) | \(1001023\) | \(1255421\) | \(4880179\) |
+| \(-1\) | \(16067729\) | \(1004233\) | \(2629727\) | \(10912313\) |
+
 ## Reproduction
 
 Run:
 
     python3 verify_unified_structure.py
+    python3 verify_k3_and_norm_closure.py
 
-The certificate verifies all constants for the \(N=6\) Subspace Theorem
+The certificates verify all constants for the \(N=6\) Subspace Theorem
 reduction, the dual \(\mathbb Z[\sqrt2]\) and mixed-unit norm identities,
 every §2 and §3 prime witness, the all-parity Frobenius identity, the
-\(p=19,307\) double-root liftings, and the 5-adic split linear system.
+\(p=19,307\) double-root liftings, the 5-adic split linear system, and
+the singular CM K3 invariants, Frobenius trace formulas, extended
+Gaussian census, and infinite \(D_4\) progression witnesses.

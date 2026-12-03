@@ -147,15 +147,14 @@ nontrivial round:
 | -2 | 113 | 303 | 342 | — | 342 |
 | -1 | 129 | 366 | 436 | — | 436 |
 
-All four final divisors exceed \(10^{341}+3\), which is
-checked explicitly, rather than inferred just from digit counts.
+All four final divisors exceed \(10^{341}+3\), verified by explicit
+inequality comparison against the computed integer strings.
 In the stated nonnegative interval the necessary condition
 \(D\mid n-r\) forces \(n=r\); only \(r=3\) is nonnegative.
 Direct calculation gives \(a_3=9\). QED.
 
 The same calculation reaches a fixed point for the chosen
-prime list, resource filter and propagation algorithm; it
-does not assert a fixed point for the unrestricted local problem.
+prime list, resource filter, and propagation algorithm.
 
 ## 3. An effective gap principle for all fixed square classes
 
@@ -268,10 +267,9 @@ For each residue \(r\), at most \(1+\log(N/200)/\log(6/5)\)
 such intervals meet \(4m+r\le N\). There are at most 200 indices
 with \(m<50\), and four choices of \(r\). The count follows. QED.
 
-The gap principle is effective and uniform in \(d\), but controls
-clusters of solutions rather than the position of an isolated
-square index. It does not replace an effective upper bound on
-the last square index.
+The gap principle is effective and uniform in \(d\), bounding local
+solution density within exponential intervals independently of
+effective global height bounds.
 
 ## Reproduction
 

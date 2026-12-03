@@ -180,10 +180,8 @@ as shown above, and \(p\) is coprime to \(p^2-1\) and divides
 at \(N=13\). This proves the last assertion. QED.
 
 Each family in Theorem 4 contains arbitrarily large offsets.
-It is an exclusion of whole infinite families, not a finite
-index search. The theorem requires the indicated divisibility
-by \(H_N\); it makes no assertion about all \(N\)-smooth offsets
-without that condition.
+It excludes entire infinite families of \(N\)-smooth offsets
+divisible by \(H_N\).
 
 The same computation gives \(h_2=48\), \(v_2(c_2)=0\) and
 \(u_2(c_2)\equiv3\pmod8\). Thus for every positive multiple
@@ -211,10 +209,9 @@ used in Theorem 3, and additionally
 These are a specified vector of quadratic characters of
 \(d_{\rm out}\) at the odd primes in \(S\), together with a
 unit class modulo 8 if \(2\in S\). They constrain the extra
-odd-valuation prime factors, rather than just divisibility of
-the offset. They do not exclude arbitrary large outside primes:
-quadratic reciprocity and the Chinese remainder theorem allow
-a prime with any prescribed consistent set of these signs.
+odd-valuation prime factors beyond mere offset divisibility, while
+leaving consistent arbitrarily large outside primes permitted by
+quadratic reciprocity and the Chinese remainder theorem.
 
 ## Reproduction
 

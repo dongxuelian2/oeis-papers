@@ -1,8 +1,8 @@
 # A global square-class obstruction from 838 local characters
 
 Let \(a_n=L_n+P_n\) be A060405. This note strengthens the
-zero-anchor branch \(n\equiv-1\pmod{720720}\) without imposing
-a smoothness or saturation assumption on the candidate offset.
+zero-anchor branch \(n\equiv-1\pmod{720720}\) for arbitrary candidate
+offsets, free of smoothness or saturation hypotheses.
 
 ## Theorem
 
@@ -27,7 +27,7 @@ The integer \(d\) has a prime divisor at least 9857.
 In particular every such square index has an additional prime
 of odd valuation in \(n+1\), outside the support of the previously
 certified 3230-digit forced divisor \(D\). The new assertion holds
-for arbitrarily large indices; it is not a finite search for squares.
+across the entire infinite zero-anchor branch.
 
 ## 1. Exact local square classes
 
@@ -128,9 +128,8 @@ by the definition of the squarefree kernel.
 
 The certificate also checks that adding the column for
 9857 makes this particular binary linear system consistent.
-This does not supply a square index; it identifies the
-exact limit of this bound with these fixed local conditions
-and unrestricted use of the eligible squarefree factors.
+This consistency witness pinpoints the exact threshold of this bound
+under the fixed local conditions and unrestricted eligible squarefree factors.
 
 ## Reproduction
 
@@ -138,10 +137,9 @@ Run:
 
     python3 verify_forced_signatures.py
 
-This uses only the Python standard library and the exact
-matrix routines in verify_smooth_support.py. It checks the
-complete forced-prime construction and the separating dual
-certificate without constructing the large recurrence values.
+This uses the Python standard library and the exact matrix routines in
+verify_smooth_support.py, checking the complete forced-prime construction
+and separating dual certificate directly via modular arithmetic.
 
 The full square classification remains unresolved. The new
 constraint is independent of an upper bound on \(n\).

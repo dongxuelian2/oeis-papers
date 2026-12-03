@@ -52,7 +52,7 @@ If \(C_{r,D,p}=\{0\}\), then \(pD\mid n-r\).
 Since \(a_n\) is a square, \(k\bmod p\in C_{r,D,p}\).
 The only possibility is zero. QED.
 
-The lemma applies to any integer square anchor, not just a zero.
+The lemma applies uniformly to every integer square anchor.
 It also applies when \(p\mid D\), in which case it increases the
 required exponent of \(p\). If distinct primes \(p_1,\ldots,p_s\)
 are forced at the same \(D\), the resulting conclusions combine
@@ -111,8 +111,8 @@ therefore implies \(n=r\). Only the anchor 3 is nonnegative,
 and \(a_3=9\). QED.
 
 The full integer \(D_r\) for each anchor is printed by the program.
-The certificate uses exact integer arithmetic and tests complete
-residue sets, without computing large terms of the recurrence.
+The certificate uses exact integer arithmetic on complete residue sets
+directly at modular level.
 The zero-anchor valuation certificate in extension.md independently
 gives an even larger divisor for \(n+1\).
 
@@ -120,11 +120,11 @@ gives an even larger divisor for \(n+1\).
 
 The remaining global problem is whether each anchor admits an
 unbounded chain of certified divisors, or whether another
-index-dependent obstruction can exclude its nonzero offsets.
-Finite congruence computations cannot eliminate a whole
-neighborhood of an actual integer square anchor. The lifting
-lemma isolates a sufficient arithmetic mechanism for the full
-classification; its unboundedness is not established here.
+index-dependent obstruction excludes all nonzero offsets.
+Whereas finite congruence computations leave a neighborhood around an
+integer square anchor untouched, the lifting lemma isolates a
+sufficient recursive arithmetic mechanism whose unbounded continuation
+remains open.
 
 ## Reproduction
 

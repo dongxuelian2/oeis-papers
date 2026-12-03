@@ -91,11 +91,10 @@ integer \(D\), whose factorization includes 832 distinct primes
 in \([17,30000)\), all occurring to odd valuation in \(n+1\).
 In particular \(n+1>10^{3229}\).
 
-This forcing procedure is a closure under a sufficient local
-divisibility rule, not an assumption about the distribution of primes.
-The five rounds are finite certificates. Proving that a closure
-without the prime search cutoff must be infinite would exclude this
-entire branch; that statement remains open in this work.
+This forcing procedure closes candidate residue sets under a deterministic
+local divisibility rule. The five rounds constitute finite certificates;
+establishing whether removing the prime search cutoff yields an infinite
+closure on this branch remains open.
 
 ## 4. Exact 2-adic condition on the same branch
 
@@ -121,6 +120,5 @@ Run `python3 verify_extension.py` in this directory. The program uses
 only the Python standard library. It checks the original modular
 certificate, the sparse CRT lifting, the complete interval exclusion,
 the two 2-adic matrix identities and the five rounds of prime forcing.
-The full nonnegative square classification still requires a global
-argument for the remaining indices; the fixed-exponent finiteness
-theorem alone supplies no effective upper bound.
+The remaining large odd-branch indices require an effective global
+argument complementing the ineffective fixed-exponent finiteness theorem.

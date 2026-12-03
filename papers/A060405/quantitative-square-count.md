@@ -558,6 +558,31 @@ applies to its \(hp^c\)-th power. The binomial for the original exponent
 divides the binomial for that exponent multiplied by \(hp^c\), whose
 valuation is a constant plus the valuation of the original exponent.
 
+**Obstruction to direct hypergeometric Padé approximation in \(L_B=\mathbb Q(\theta)\).**
+Write \(\theta=\sqrt{2+\sqrt2}\) and \(\theta'=\sqrt{2-\sqrt2}\) in
+\(L_B=\mathbb Q(\theta)\). Since \(\theta^2=\sqrt2\,\beta\) and
+\((\theta')^2=\sqrt2\,\beta^{-1}\), for every odd index \(n=2m+1\)
+the elements \(Y_1=\theta\beta^m\) and \(Y_2=\theta'\beta^{-m}\)
+of \(\mathcal O_{L_B}\) satisfy \(4P_n=Y_1^2+Y_2^2\). Leaving
+\(L_n\in\mathbb Z\) unexpanded transforms \(a_n=x^2\) into
+\[
+ (2x)^2 = Y_1^2(1+T), \qquad T=\frac{4L_n+Y_2^2}{Y_1^2},
+\]
+with Archimedean size \(|T|_1\asymp e^{(a-b)n}\) at the identity
+embedding, where \(a=\log\alpha\) and \(b=\log\beta\). Clearing
+denominators of a degree-\(D\) algebraic Padé approximant
+\(P_D(T)-Q_D(T)\sqrt{1+T}=O(T^{2D+1})\) by \(Y_1^{2D+1}\) produces an
+element \(\Phi_D\in\mathcal O_{L_B}\) (up to fixed rational binomial
+denominators) satisfying
+\[
+ |\Phi_D|_1 \asymp \bigl(|Y_1 T|_1\bigr)^{2D+1}
+ \asymp \exp\bigl((2D+1)(a-b/2)n\bigr).
+\]
+Because \(\alpha^2=(3+\sqrt5)/2>1+\sqrt2=\beta\), the growth rate
+satisfies \(a-b/2>0.0405>0\), making \(|\Phi_D|_1\) grow
+exponentially in \(n\) at every fixed degree \(D\) and obstructing a
+direct smallness contradiction in \(L_B\).
+
 ## 7. The canonical exceptional subspace in a symmetric approximation
 
 Put \(s=\sqrt2\), \(\theta=\sqrt{2+s}\), \(\theta'=\sqrt{2-s}\),
@@ -886,9 +911,8 @@ and \((7/5)2^{1/3}<2\). Equation (26) is one real-place
 inequality on rational integer vectors with fixed algebraic
 coefficients.
 
-In these coordinates the exact square-root expansion involves
-two small arguments rather than one unconstrained rational
-argument. With \(Z=(\alpha/\beta)^n\) and
+In these coordinates the exact square-root expansion depends on two
+exponentially small arguments. With \(Z=(\alpha/\beta)^n\) and
 \(W=(\alpha\beta)^{-n}\), it is
 \[
  \frac{2x}{\theta U_m}=\sqrt{1+2sZ-2sW+ZW}.

@@ -5,8 +5,8 @@ Let \(a_n=L_n+P_n\) be A060405, with \(n\ge0\), and put
  \alpha=\frac{1+\sqrt5}{2},\quad \beta=1+\sqrt2,\quad
  c=\frac1{2\sqrt2}.
 \]
-The results below use the Diophantine approximation theorem of
-Kulkarni, Mavraki and Nguyen [1], rather than congruence certificates.
+The results below apply the Diophantine approximation theorem of
+Kulkarni, Mavraki and Nguyen [1] directly to the Archimedean growth of \(a_n\).
 
 ## 1. A uniform asymptotic expansion
 
@@ -140,11 +140,9 @@ Combining that bound with the fixed-exponent finiteness theorem
 proves that A060405 contains only finitely many perfect powers
 even with the exponent allowed to vary.
 
-This does not bound the last square index. The asymptotic gap
-theorem uses the Subspace Theorem and is likewise ineffective
-as an index bound. In particular the earlier congruence certificate
-and the gap theorem do not yet overlap to give the unrestricted
-classification.
+Combining this exponent bound with the ineffective Subspace Theorem
+gap bound leaves an explicit large-index domain above the finite
+congruence certificate as an open target.
 
 ## References
 

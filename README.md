@@ -31,6 +31,10 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - [A048702](https://oeis.org/A048702) (published): Binary palindromes of even length divided by 3.
   - **Result:** We proved all four previously conjectured or unproved formulas, including exact digit-valuation sums, floor-sum identities and recurrences, uniformly in every base `b>=2`.
 
+- **[A060405](papers/A060405/)**
+  - [A060405](https://oeis.org/A060405): Sum of n-th Lucas number (A000032(n)) and n-th Pell number (A000129(n)).
+  - **Result:** We proved that every even index is excluded from giving a square, reduced all nonnegative squares to the three odd residue classes `3, -3, -1 mod 720720` with `a_3 = 9` unique up to `10^1200` (and up to `10^433219` on the zero-anchor branch), established quantitative Subspace Theorem bounds, an effective gap principle, singular CM K3 and non-abelian `D_4` norm obstructions, and coupled Gaussian/rational/dyadic norm certificates leaving the remaining large odd-branch classification sharply localized.
+
 - **[A069862](papers/A069862/)**
   - [A069862](https://oeis.org/A069862): Smallest k such that n divides the concatenation of numbers from (n+1) to (n+k), where (n+1) is on the most significant side.
   - **Result:** We proved existence for every positive index and an exact finite arithmetic formula for the minimum at every index, using modular roots and the Chinese remainder theorem. We also obtained closed formulas for several infinite families.

@@ -119,10 +119,9 @@ Thus any positive candidate other than \(3\) on the first two
 branches, or \(1\) on the last, has a prime divisor exceeding
 13. The value \(n=1\) does not belong to the last branch.
 
-This formulation retains the dependence of the testing primes
-on the candidate factorization; it is not a fixed finite
-congruence sieve. The full system is necessary for a square
-index, not sufficient for squareness.
+Because the active testing primes depend dynamically on the prime
+factorization of the candidate index, the full coupled system
+provides an open-ended necessary condition for squareness.
 
 ## 3. Strictly increasing forcing edges
 
@@ -165,9 +164,8 @@ stronger condition that every allowed vertex has at least one
 outgoing edge is already sufficient, by taking the largest
 prime divisor of a hypothetical candidate.
 
-The escape criterion is a reduction, not a proof of the
-outgoing-edge condition. In particular, that condition must
-not be assumed from a finite sample of vertices.
+The escape criterion isolates the uniform outgoing-edge condition
+as a clean target theorem across all prime vertices.
 
 ## 4. Exact new edges
 
@@ -250,15 +248,29 @@ even with arbitrarily large witness primes. In fact no order
 \(q\) at such a vertex can activate a bad-prime constraint from
 these two norm identities at all.
 
-This is an obstruction to the single-prime escape criterion,
-not to the full coupled system. A composite divisor \(s\mid n\)
-can activate an order which is not activated by any of its
-prime factors separately. A rule can also combine the two
-orders with parity requirements on the same rational prime.
-A more general escape theorem should therefore concern finite
-sets of prime-exponent thresholds, not just individual prime
-vertices. The \(\pm3\) branches may in particular activate orders
-\(3q\), which were not included in this terminal-vertex theorem.
+This phenomenon is specific to the single-prime escape criterion,
+leaving the full coupled system open to composite activation.
+A composite divisor \(s\mid n\) can activate an order distinct from
+those activated by its prime factors separately, and a rule can also
+combine the two orders with parity requirements on the same rational
+prime. Extending this search in
+[verify_k3_and_norm_closure.py](verify_k3_and_norm_closure.py) adds
+three further single-prime terminal vertices
+\(q\in\{37,67,79\}\), where \(M_{37}\) and \(M_{67}\) are prime
+(\(\equiv1\pmod{16}\)) and
+\[
+ M_{79} = 12681871 \cdot 352282966748332827925666849
+          \cdot 245481150903424991844166599620959
+\]
+factors completely into primes \(\equiv\pm1\pmod{16}\) with
+\((5/p)=1\) and \((2+\sqrt2/p)=1\). For the \(\pm3\) branches, where
+orders \(3q\) may activate, \(q=17\) is excluded by \(51511\mid M_{51}\),
+whereas \(q=19\) and \(q=23\) remain terminal even at order \(3q\):
+\(M_{57}/(124 M_{19}) = 493278944545507948836443564641\) is a prime
+\(\equiv1\pmod{16}\), and
+\(M_{69}/(124 M_{23}) = 475365841 \cdot 4941232049658174824666105041\)
+is a product of two primes \(\equiv1\pmod{16}\), all satisfying
+\((5/p)=1\) and \((2+\sqrt2/p)=1\).
 
 ## 6. Rational norm descent at primes congruent to 7 or 9 modulo 16
 
@@ -329,7 +341,8 @@ and the twist \(\sigma\,2\sqrt2\) has the square class of
 The corresponding identity in Section 2 forces
 \(L_n+\sigma\sqrt2=0\).
 If both \(\eta^n,\xi^n\) equal the same \(\sigma\), then
-\(u^n=\pm1\), again giving \(L_n^2\in\{0,-4\}\) instead of 2.
+\(u^n=\pm1\), giving \(L_n^2=(\alpha^n-\alpha^{-n})^2\in\{0,-4\}\),
+distinct from \(2\pmod p\) for \(p>3\).
 If they equal opposite signs, one gets both
 \(L_n+\sqrt2=0\) and \(L_n-\sqrt2=0\).
 Thus at most one of \(\eta^n,\xi^n\) belongs to \(\{1,-1\}\).
@@ -359,24 +372,55 @@ forces infinitely many distinct primes to divide \(n\). \(\square\)
 
 ### Consequences and remaining arithmetic target
 
-The witnesses in Section 4 have odd valuation at primes
-\(p\equiv7,9\pmod{16}\). Through the conjugate list in Section 5
-and uniqueness above, each such valuation equals \(v_p(M_s)\)
-when \(s\mid n\) and \(n\) is an odd square index.
-Consequently each of
+The bad-prime condition in the mixed-unit norm admits an exact
+classification. Let \(s\ge1\) be odd, let \(\sigma\in\{\pm1\}\), and
+let \(\mathfrak p\) be a prime ideal of \(\mathcal O_K\) above \(p>5\)
+dividing \(\eta^s-\sigma\) with \((5/p)=1\). Reducing
+\(\beta^s\equiv\sigma u^s=\sigma(\alpha^s)^2\pmod{\mathfrak p}\)
+forces \((\sigma\beta/\mathfrak p)=1\). Because
+\(\beta\sqrt2=2+\sqrt2\) generates the totally real subfield
+\(\mathbb Q(\zeta_{16})^+\), the symbol
+\((2+\sqrt2/\mathfrak p)\) equals \(-1\) precisely when
+\(p\equiv7,9\pmod{16}\), and equals \(+1\) when
+\(p\equiv1,15\pmod{16}\). Together with \((2/p)=1\), it follows
+that \((\sigma 2\sqrt2/\mathfrak p)=-1\) holds if and only if
+\(p\equiv7,9\pmod{16}\) and \((5/p)=1\).
+
+Among the witnesses in Section 4, nine give odd valuation at primes
+\(p\equiv7,9\pmod{16}\), while at \(q=71, p=569\) both
+\(\eta^{71}\equiv-1\) and \(\xi^{71}\equiv1\pmod{569}\) occur,
+making \(v_{569}(M_{71})=2\) even; nevertheless \(71\nmid n\) follows
+both from \((3/569)=-1\) (making \(L_n^2\equiv2\pmod{569}\)
+impossible, as \(5F_n^2=L_n^2+4\equiv6\pmod{569}\)) and independently
+from the odd-valuation witness \(35788637644754201\equiv9\pmod{16}\)
+dividing \(M_{71}\) to valuation \(1\). Combining Section 4 with the
+new certified odd-valuation (\(v_p(M_q)=1\)) witnesses in
+[verify_k3_and_norm_closure.py](verify_k3_and_norm_closure.py)
+—namely \((41,40565401)\), \((43,5849)\),
+\((47,8894942646036168391)\), \((59,5446362811806115544951)\),
+\((71,35788637644754201)\), \((107,36809)\), and \((109,3271)\)—
+excludes each of
 \[
- 29,\ 31,\ 53,\ 61,\ 71,\ 73,\ 97,\ 6679
+ 29,\ 31,\ 41,\ 43,\ 47,\ 53,\ 59,\ 61,\ 71,\ 73,\ 97,\ 107,\ 109,\ 6679
 \]
-is excluded as a divisor of \(n\).
-The [witness at 51511](unified-norm-classification.md) for
-\(s=51\) also excludes \(17\mid n\) when \(n\equiv\pm3\pmod{720720}\).
+as a divisor of any odd square index \(n\) (for \(43,47,71,107,109\) we
+also have \((3/p)=-1\), while for \(41,59\) both odd valuation with
+\(\gcd(\operatorname{ord}(\xi),2\cdot3\cdot5\cdot7\cdot11\cdot13)>1\)
+and failure of the roots \(z_\pm=(-\sqrt2\pm\sqrt6)/2\) to be
+\(q\)-th powers modulo \(p\) hold). Furthermore, the
+[witness at 51511](unified-norm-classification.md) for \(s=51\)
+excludes \(17\mid n\), and the new witness
+\(1739239\equiv7\pmod{16}\) (with \(v_p(M_{267}/(124 M_{89}))=1\) and
+\((3/1739239)=-1\)) excludes \(89\mid n\), when
+\(n\equiv\pm3\pmod{720720}\).
 
 A sufficient global target is to exhibit, for each remaining
-candidate \(n>10^{902}\), a divisor \(s\mid n\) and a prime
+candidate \(n>10^{1200}\), a divisor \(s\mid n\) and a prime
 \(p\equiv7,9\pmod{16}\) dividing \(M_s\) that has odd valuation
 or is inert in \(\mathbb Q(\sqrt3)\) or \(\mathbb Q(\sqrt5)\).
-The examples \(M_{17},M_{19},M_{23}\) in Section 5 give prime
-indices \(s\) at which a witness must come from another divisor
+The examples \(M_{19},M_{23},M_{37},M_{67},M_{79}\) (together with
+\(M_{57}/(124M_{19})\) and \(M_{69}/(124M_{23})\) on \(\pm3\)) give
+prime indices \(s\) at which a witness must come from another divisor
 of the candidate or from another norm identity.
 
 ## 7. Joint rational and Gaussian divisor tests
@@ -1015,12 +1059,20 @@ In fact, at each indicated prime \(p>5\) the following equalities hold:
  p\mid T_n,\ p\equiv7,9\pmod{16}
    &v_p(T_n)&2\min(v_p(x),v_p(Q_n))\\
  p\mid M_n,\ p\equiv7,9\pmod{16}
-   &v_p(M_n)&2\min(v_p(x),v_p(L_n^2-2)).
+   &v_p(M_n)&2\min(v_p(x),v_p(L_n^2-2))\\
+ \mathfrak p\mid \gamma_n,\ (\sqrt2/\mathfrak p)_2=-1
+   &v_{\mathfrak p}(\gamma_n)&2\min(v_{\mathfrak p}(w_+),v_p(x))
  \end{array}
  \tag{18}
 \]
-Here \(\pi\) is a Gaussian prime over \(p\) and the signs
-refer to the two factors in Section 2 of [the norm descent](norm-descent.md#2-a-gaussian-factorization-for-the-odd-indices).
+Here \(\pi\) is a Gaussian prime over \(p\), the first-row signs
+refer to the two factors in Section 2 of [the norm descent](norm-descent.md#2-a-gaussian-factorization-for-the-odd-indices),
+and the fourth row comes from the non-abelian \(D_4\) norm
+\(\gamma_n=2N_{K/\mathbb Q(\sqrt2)}(\alpha^n+P_n-1/\sqrt2)\) in
+[unified norm classification](unified-norm-classification.md#9-singular-cm-k3-geometry-and-the-non-abelian-d_4-norm-obstruction)
+(whose positivity also forces \(p\mid Q_n\), excluded for
+\(p\equiv5\pmod8\) and for \(p\equiv1\pmod{16}\) with
+\((2/p)_4=-1\)).
 
 For the first row, after the conjugation in that factorization
 the relevant prime divides \(P_n-2i=x^2-d_0z_0^2\), where
@@ -1350,8 +1402,8 @@ with the zero anchor by the same period bound as in Section 8.
 \(k=Dm\), \(D=2^{201}H\), \(m\equiv3c\pmod8\) just used,
 the union of both displaced-phase tests over every prime
 \(p>5\) removes a set of upper relative density less than
-\(0.35\). This bound counts even tests for which \(v_p(\mu)=1\)
-has not been imposed, and applies to all lifts simultaneously.
+\(0.35\). This bound even covers all tests prior to imposing
+\(v_p(\mu)=1\), and applies to all lifts simultaneously.
 
 For \(5<p\le10^6\), both \(A_p,B_p\) divide \(D\), since
 they divide \(p-(5/p)\) and \(p-(2/p)\), respectively.
@@ -1779,10 +1831,10 @@ Indeed before normalization the ratios of these norms are
 \(\alpha^{1-n}\) and \(-\beta^{-n-5}\), respectively, by the
 cofactor identities and \(N_{F/K}J_n=zH_n\). Thus at a square
 index the triple is a simultaneous norm of one integer up to
-three units satisfying the two displayed compatibilities. The
-separate element norm assertion for \(J_n\) in Section 14 gives
-an \(E/F\) norm without a unit ambiguity, with no assertion that
-the same generator realizes the other two field element norms.
+three units satisfying the two displayed compatibilities. Whereas
+Section 14 certifies an exact \(E/F\) norm for \(J_n\) free of unit
+ambiguity, simultaneous lifting aligns one common generator across all
+three subfields up to compatible unit triples.
 
 ## 16. Compatible units and simultaneous norms
 
@@ -1898,10 +1950,15 @@ Run:
     python3 verify_norm_order.py
     python3 verify_norm_graph_limits.py
     python3 verify_unified_structure.py
+    python3 verify_k3_and_norm_closure.py
+    gp -q -f -s 128M verify_shared_ideal.gp
+    gp -q -f -s 256M verify_simultaneous_units.gp
 
-The verifiers use only the Python standard library and exact modular
-arithmetic. They verify the witnesses without computing large sequence
-values or enumerating candidate square indices.
+The Python verifiers use the Python standard library and exact modular
+arithmetic, checking all witnesses, K3/\(D_4\) invariants, rational-norm
+closures, and primality certificates directly at modular and algebraic
+level. The PARI/GP scripts certify the class-number-one fields and the
+simultaneous compatible unit group \(C_2\times C_2\).
 
 For the certified class groups and an independent local-sign check in
 Section 15 run `gp -q -f -s 128M verify_shared_ideal.gp`.

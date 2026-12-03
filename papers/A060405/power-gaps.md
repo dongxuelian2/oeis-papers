@@ -117,9 +117,9 @@ Finally \(P_m/L_{3m}\to0\) because \(\beta<\alpha^3\);
 the displacement is asymptotic to \(L_{3m}\).
 This proves (3). QED.
 
-The cubic resonance explains why the square-gap exponent
-cannot simply be generalized by replacing 2 with an arbitrary
-power without examining the dominant coefficient.
+The cubic resonance demonstrates how generalizing the square-gap
+exponent to arbitrary powers depends on algebraic membership of the
+dominant scaled root coefficient.
 
 ## Reference
 

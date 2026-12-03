@@ -7,6 +7,8 @@ Write \(a_n=L_n+P_n\), as in [A060405](https://oeis.org/A060405).
 **Classification target.** Determine all \((n,x)\in\mathbb Z_{\ge0}^2\)
 with \(a_n=x^2\). The candidate answer is \((3,3)\).
 
+**Canonical manuscript.** [main.tex](main.tex) and compiled [main.pdf](main.pdf).
+
 ## Current square classification
 
 The [four-anchor theorem](anchor-forcing.md) reduces every square index
@@ -41,11 +43,11 @@ Here \(Q_k\) is the half companion Pell sequence. A modulus admits
 period \(h\) precisely when it divides \(G(h)\).
 This characterizes all congruence tests with a specified period.
 
-The same note proves, without the Subspace Theorem, that for every
+The same note proves, independently of the Subspace Theorem, that for every
 positive integer \(d\), every \(0\le r<4\) and every integer \(m_0\ge50\),
 at most 14 indices \(m\in[m_0,m_0+\lfloor m_0/5\rfloor]\) satisfy
-\(a_{4m+r}=dx^2\). This is a uniform effective gap principle, not an
-upper bound on the last square index.
+\(a_{4m+r}=dx^2\). This uniform effective gap principle complements the
+ineffective asymptotic upper bound on the last square index.
 
 ## Exact local square geometry
 
@@ -104,8 +106,8 @@ The [offset-prime counterexample](smooth-support.md) shows that for
 \(r\in\{3,-3,-2,-1\}\) and \(K=(N!)^2\), \(N\ge13\),
 every prime divisor \(p\mid K\) satisfies \(a_{r+K}\equiv a_r\pmod{p^3}\).
 For the nonzero anchors these are actual local squares at all such
-primes. Thus the offset-prime nonresidue test alone cannot cover
-all candidates, even after imposing any fixed forced divisor.
+primes. Thus offset-prime nonresidue tests leave untouched those
+candidates whose offsets inherit all local square residues modulo \(p^3\).
 
 The same note gives an exact square-class criterion on the zero
 anchor for fixed prime supports and sufficiently divisible offsets.
@@ -140,8 +142,9 @@ positive integer \(d\),
 \]
 The squarefree kernel tends to infinity. In addition, combining the
 fixed-exponent theorem below with the general Shorey–Stewart–Pethő
-exponent bound yields finiteness of all perfect powers, without fixing
-the exponent. The gap proof gives no effective index threshold.
+exponent bound yields finiteness of all perfect powers with varying
+exponents. The gap proof provides an asymptotic rate while leaving the
+effective index threshold open.
 
 ## Higher-power separation
 
@@ -278,6 +281,22 @@ on this forced progression is exactly its final divisor. The corresponding
 unit characters require a prime above \(1{,}050{,}000\) with odd
 valuation in every zero-anchor offset.
 
+## Singular CM K3 geometry, \(D_4\) norm obstruction, and extended closures
+
+Further structural obstructions and extended finite-divisor closures appear in
+[unified-norm-classification.md](unified-norm-classification.md),
+[coupled-norm-descent.md](coupled-norm-descent.md), and
+[quantitative-square-count.md](quantitative-square-count.md), verified by
+[verify_k3_and_norm_closure.py](verify_k3_and_norm_closure.py) and the PARI/GP scripts
+[verify_shared_ideal.gp](verify_shared_ideal.gp) and
+[verify_simultaneous_units.gp](verify_simultaneous_units.gp):
+
+* **Singular CM K3 surface:** Setting \(v=\beta^n\) turns the odd square cover into the elliptic fibration \(E_v:\,Y^2=X^3+cv(v^2+1)X^2-v^4X\) (\(c=1/(2\sqrt2)\)) of type \(2I_4^*+4I_1\) and Picard rank \(\rho=20\) (CM by \(\mathbb Q(i)\)), carrying orthogonal rank-2 sections \(\widetilde S_1,\widetilde S_2\) on \(\widetilde E_v/\mathbb Q(v)\) (proved non-torsion at \(v=2\) by Nagell–Lutz) and exact CM Frobenius trace identities for \(7\le p\le127\), \(p\equiv\pm1\pmod8\).
+* **Non-abelian \(D_4\) norm obstruction:** Every odd square satisfies \((\beta w_+)^2-\sqrt2(w_-x)^2=-\beta\gamma_n\) in \(\mathbb Z[\sqrt2]\), forcing even valuation at every odd prime ideal \(\mathfrak p\) with \((\sqrt2/\mathfrak p)_2=-1\) and excluding \(p\mid N(\gamma_n)\) at all primes \(p\equiv5\pmod8\) and \(p\equiv1\pmod{16}\) with \((2/p)_4=-1\). Three certified split-prime witnesses \(p=16q+1>10^6\) exclude infinite progressions along \(r\in\{3,-3,-1\}\pmod{720720}\).
+* **Mixed-unit bad-prime law, extended rational-norm closures, and \(3q\)-terminality:** At \(\mathfrak p\mid\eta^s-\sigma\) above \(p>5\) with \((5/p)=1\), \((\sigma2\sqrt2/\mathfrak p)_2=-1\) holds precisely when \(p\equiv7,9\pmod{16}\). Repairing \(q=71,p=569\) (\(v_{569}(M_{71})=2\) with \((3/569)=-1\)) and adding odd-valuation witnesses excludes \(41,43,47,59,71,107,109\nmid n\) unconditionally and \(89\nmid n\) on \(\pm3\), while certifying terminal vertices \(M_{37},M_{67},M_{79}\) and \(3q\)-terminality of \(19,23\).
+* **Gaussian census below 100 and Padé obstruction:** New witnesses exclude \(79,83\nmid n-2\), \(79\nmid n+2\), and \(23,53,67,71,89,97\nmid(n-2)/3\) on \(r=-1\), leaving \(q=41\) as the sole admissible prime below 100 on \((n-2)/3\) (\(R_{123}\)-terminal). In \(L_B=\mathbb Q(\sqrt{2+\sqrt2})\), direct Padé approximants satisfy \(|\Phi_D|_1\asymp\exp((2D+1)(a-b/2)n)\) with \(a-b/2>0.0405\).
+* **Cubic reciprocity and simultaneous units:** PARI/GP \texttt{bnfcertify} establishes class number 1 for \(L_A,L_B,F,E\), excluding \(n\equiv9,15,21\pmod{36}\) and certifying compatible unit triples modulo simultaneous norms as \(C_2\times C_2\).
+
 ## Theorem 1 (finiteness for every fixed exponent)
 
 For each fixed integer \(d\ge2\), only finitely many nonnegative indices
@@ -333,8 +352,8 @@ Over \(\overline{\mathbb Q}\), the polynomial \(A+Cz^k\) has
 Laurent factor occurs to multiplicity 1. This contradicts
 \(d\ge2\). Thus only finitely many indices can occur. QED.
 
-This proves finiteness for each fixed exponent; it does not give an
-effective upper bound for the last square index.
+This establishes finiteness for every fixed exponent, while leaving the
+effective upper bound for the last square index as an open global target.
 
 ## Theorem 2 (global congruence restriction)
 
@@ -369,19 +388,37 @@ Extend the two recurrences backwards. The sums at indices
 For any finite collection of moduli, the combined state has a common
 positive period \(T\). Every nonnegative index congruent to one
 of those four indices modulo \(T\) passes all square-residue tests.
-Therefore a finite periodic congruence sieve alone cannot establish
-the complete nonnegative square classification. The remaining task
-is to turn Theorem 1 into an effective exclusion, or to give a
-direct argument excluding every other nonnegative index.
+Therefore a finite periodic congruence sieve leaves open the complete
+nonnegative square classification over arbitrarily large periods. The
+remaining global target is to turn Theorem 1 into an effective exclusion
+or supply an unbounded arithmetic obstruction excluding every remaining index.
 
 ## Reproduction
 
-Run from this directory:
+Run from this directory (`papers/A060405/`):
 
     python3 verify_sieve.py
+    python3 verify_anchor_forcing.py
+    python3 verify_composite_lifting.py
+    python3 verify_extension.py
+    python3 verify_extended_lifting.py --zero-branch
+    python3 verify_local_geometry.py
+    python3 verify_quadratic_geometry.py
+    python3 verify_variable_primes.py
+    python3 verify_smooth_support.py
+    python3 verify_forced_signatures.py
+    python3 verify_zero_branch_descent.py
+    python3 verify_norm_order.py
+    python3 verify_norm_graph_limits.py
+    python3 verify_shifted_dyadic.py
+    python3 verify_unified_structure.py
+    python3 verify_k3_and_norm_closure.py
+    gp -q -f -s 128M verify_shared_ideal.gp
+    gp -q -f -s 256M verify_simultaneous_units.gp
 
-The certificate checks all 720720 residues and independently computes
-the exact square indices up to 10000 using integer square roots.
+All Python verifiers use the Python standard library and exact modular
+arithmetic, and the PARI/GP certificates check class numbers and
+simultaneous unit signatures across \(L_A,L_B,F,E\).
 
 ## Reference
 

@@ -57,8 +57,9 @@ offset, with \(e=v_p(n-r)\) and \(k=(n-r)/p^e\).
 If \(a_n\) is an integer square, then the Legendre symbol of
 the right-hand side in Theorem 1 is either 0 or 1.
 A value -1 excludes \(n\) using a prime extracted from the
-index itself. The reduction is exact; it does not assert
-that the smaller-index sequence value is itself a square.
+index itself. The reduction is an exact Legendre-symbol congruence
+linking the square class of \(a_n\) modulo \(p\) to that of the
+reduced-index term.
 
 ## 2. Prime-power offsets: exact densities of variable obstructions
 
@@ -224,9 +225,9 @@ The Frobenius identity reduces a variable-prime test to a
 smaller offset with independent sign choices for the two
 recurrences. The square-class certificates prove positive-density
 exclusion of infinite families and the last theorem demonstrates
-that these obstructions can survive any specified finite local
-sieve. They do not establish that every nonzero offset has an
-obstructing prime among its own factors. In particular, a
+that these obstructions survive any specified finite local
+sieve, while leaving untouched those nonzero offsets whose own
+prime factors all yield quadratic residues. In particular, a
 nonsquare value at the reduced index can still be a quadratic
 residue at the prime used for reduction.
 

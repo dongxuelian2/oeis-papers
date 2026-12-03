@@ -102,7 +102,7 @@ It follows that \(F\in\mathbb Z_5\langle t\rangle\) and
 \[
  F(t)\equiv4\binom t2=2t(t-1)\pmod5
 \]
-as a power series, not merely as a function on residue classes.
+as an identity in the convergent Tate algebra.
 The two roots modulo 5 are simple. Hensel's lemma gives exactly
 two roots in \(\mathbb Z_5\): zero (since \(F(0)=0\)) and \(\tau\).
 For \(t\equiv0\bmod5\), the divided difference \(F(t)/t\)
