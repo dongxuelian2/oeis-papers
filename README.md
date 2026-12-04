@@ -56,7 +56,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - **Result:** We proved the exact zero classification: `A077183(n)>0` precisely when `n` is neither 1 nor 3, and the associated quotient terms are then positive. More generally, a prime `p` divides an appropriate descending concatenation in base `b` if and only if `p` does not divide `b`.
 
 - **[A079495](papers/A079495/)**
-  - [A079495](https://oeis.org/A079495): Numbers k such that the sum of the squares of the digits of k in base 3 is 0 (mod 3).
+  - [A079495](https://oeis.org/A079495) (published): Numbers k such that the sum of the squares of the digits of k in base 3 is 0 (mod 3).
   - **Result:** We proved that squared-digit sums are equidistributed modulo `b` in every base `b>=2`. Each residue class has natural density `1/b`, and its sequence of positions has asymptotic slope `b`.
 
 - **[A083468 / A083469](papers/A083468-A083469/)**
@@ -106,7 +106,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - **Result:** We proved that every term arising from a twin-prime pair other than `(3,5)` is congruent to 8 modulo 9, settling the digit-sum congruence conjecture.
 
 - **[A152009 / A214972](papers/A214972-A152009/)**
-  - [A152009](https://oeis.org/A152009): (L)-sieve transform of {1,4,7,10,...,3n-2,...} (A016777).
+  - [A152009](https://oeis.org/A152009) (published): (L)-sieve transform of {1,4,7,10,...,3n-2,...} (A016777).
   - [A214972](https://oeis.org/A214972): a(n) = a(floor(2\*(n-1)/3)) + 1, where a(0) = 0.
   - **Result:** We proved an exact recurrence for the L-sieve thresholds, identified all jump positions of A214972, and proved deterministic coordinatewise convergence of iterated L-sieves to the triangular numbers.
 
@@ -163,7 +163,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - **Result:** We proved that the published greedy digital-root sequence is a permutation of the nonnegative integers, and generalized the argument to every base `b>=2`.
 
 - **[A346644](papers/A346644/)**
-  - [A346644](https://oeis.org/A346644): Least k >= 1 such that sigma(k)/tau(k) has denominator n or zero if no k exists.
+  - [A346644](https://oeis.org/A346644) (published): Least k >= 1 such that sigma(k)/tau(k) has denominator n or zero if no k exists.
   - **Result:** We proved existence and an exact finite arithmetic minimum formula for every index, including composite denominators. In particular, `a(2^s)=2^(2^s-1)` and `a(q)=2^(q-1)` for every prime `q`.
 
 - **[A357127](papers/A357127/)**
