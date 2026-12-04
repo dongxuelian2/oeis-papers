@@ -1942,6 +1942,223 @@ It follows that at every square index the generator can be chosen
 with exact simultaneous norms \((-a_0,-b_0,J_n)\). The test fixes the
 signs on all three branches.
 
+## 17. Direct anchor-class closure of terminal cases, reciprocity, and odd-valuation escape
+
+### Direct recurrence-period exclusion of all seven terminal cases
+
+Using the joint state recurrence \((L_n,L_{n+1},P_n,P_{n+1})\bmod p\)
+directly against the three anchor congruences \(n\equiv 3,-3,-1\pmod{720720}\)
+excludes every prime \(q\in\{17,19,23,37,67,79\}\) unconditionally across
+all three odd branches (\(\gcd(n,17\cdot19\cdot23\cdot37\cdot67\cdot79)=1\)),
+and excludes \(n\equiv 2\pmod{41}\) on \(n\equiv-1\pmod{720720}\) at
+\(p=8117\) (\(h=16236\), \(n\bmod h=12671\), \(a_n\equiv7062\)):
+
+| Condition | Witness \((r=3)\) | Witness \((r=-3)\) | Witness \((r=-1)\) |
+|---:|---:|---:|---:|
+| \(17\mid n\) | \(4283,\,2574\) | \(4283,\,4235\) | \(4283,\,1969\) |
+| \(19\mid n\) | \(761,\,73\) | \(761,\,585\) | \(761,\,60\) |
+| \(23\mid n\) | \(827,\,744\) | \(599,\,590\) | \(599,\,598\) |
+| \(37\mid n\) | \(1627,\,179\) | \(73,\,59\) | \(73,\,20\) |
+| \(67\mid n\) | \(4289,\,1133\) | \(4289,\,3156\) | \(4289,\,1691\) |
+| \(79\mid n\) | \(2053,\,549\) | \(2053,\,1561\) | \(947,\,673\) |
+| \(41\mid(n-2)/3\) | — | — | \(8117,\,7062\) |
+
+Each entry pairs a prime \(p\) whose joint period \(h\) divides
+\(\operatorname{lcm}(720720,q)\) with the unique nonresidue
+\(a_n\bmod p\) on the imposed class. Combined with
+\(\gcd((n-2)/3,2\cdot3\cdot5\cdot7\cdot11\cdot13)=1\) and the
+Gaussian exclusions in [unified norm classification](unified-norm-classification.md#2-strengthened-gaussian-and-mixed-unit-divisor-constraints),
+all \(25\) primes below \(100\) are excluded from dividing \((n-2)/3\)
+on the zero-anchor branch \(r\equiv-1\pmod{720720}\).
+
+### Six new mixed-norm witnesses and extended \(3q\) quotients
+
+In Section 6, six additional primes \(p\equiv7,9\pmod{16}\) split
+completely in \(K=\mathbb Q(\sqrt2,\sqrt5)\) and divide \(M_s\) to
+valuation one at a unique active ideal \(\eta^s\equiv1\pmod{\mathfrak p}\)
+of exact order \(s\):
+
+| \(s\) | Prime \(p\) | \(p\bmod16\) | \(M_s/p\bmod p\) | Additional property |
+|---:|---:|---:|---:|---|
+| \(3\cdot67\) | \(297687031\) | \(7\) | \(43735729\) | \((3/p)=-1\) |
+| \(17^2\) | \(6359\) | \(7\) | \(3890\) | \(\operatorname{ord}(\eta)=17^2\) |
+| \(23^2\) | \(2804759\) | \(7\) | \(308135\) | \(\operatorname{ord}(\eta)=23^2\) |
+| \(37^2\) | \(796759\) | \(7\) | \(221652\) | \(\operatorname{ord}(\eta)=37^2\) |
+| \(67^2\) | \(133188631\) | \(7\) | \(133041440\) | \(\operatorname{ord}(\eta)=67^2\) |
+| \(79^2\) | \(436871\) | \(7\) | \(136402\) | \(\operatorname{ord}(\eta)=79^2\) |
+
+In particular \(3\cdot67\nmid n\) independently confirms
+\(67\nmid n\) on \(n\equiv\pm3\pmod{720720}\) (matching Section 6, where
+\(L_n^2\equiv2\) and \(5F_n^2=L_n^2+4\equiv6\) conflict with
+\((3/p)=-1\)). By contrast, the full \(3q\)-quotients
+\(M_{111}/(124M_{37})\) (factoring into two certified primes
+\(\equiv1\pmod{16}\)) and \(M_{237}/(124M_{79})\) (prime \(\equiv1\pmod{16}\))
+consist exclusively of primes \(1\pmod{16}\).
+
+### Cyclotomic reciprocity laws, Möbius inversion, and primitive divisors
+
+Write \(b=\sqrt2\), \(B=\mathbb Q(b)\), \(A_s=M_s/2^{v_2(M_s)}\), and
+\(A_d^*=\prod_{e\mid d}A_e^{\mu(d/e)}\) for odd \(d\ge1\). The odd
+recurrences modulo \(16\) and \(32\) yield
+\[
+ A_s\equiv
+ \begin{cases}
+  17^{(1-(3/s))/2},&3\nmid s,\\
+  -17^{(1-(2/(s/3)))/2},&3\mid s
+ \end{cases}\pmod{32},
+\]
+with \(A_s\equiv1\pmod3\), \((5/A_s)=1\), and exact dyadic valuation
+\(v_2(M_d^*)=2\) at \(d=3\) (\(M_3^*=124\)) and \(0\) elsewhere.
+Möbius inversion gives \(A_3^*\equiv31\), \(A_{3^a}^*\equiv17\) (\(a\ge2\)),
+\(A_{p^k}^*\equiv17^{(1-(3/p))/2}\) (\(p\ne3\)),
+\(A_{3p^k}^*\equiv17^{(1-(6/p))/2}\) (\(p\ne3\)), and \(A_d^*\equiv1\pmod{32}\)
+for all other odd \(d\). Every odd prime of \(M_s\) splits in \(B\), and
+\(\beta^e=u^{\pm e}\) makes \(\beta\) a square at minus factors (and
+gives \(-1\) at plus factors), so the total Artin characters into
+\(\mathbb Q(\zeta_{16})^+\), \(\mathbb Q(i)\), \(\mathbb Q(\sqrt3)\),
+and \(B(\sqrt b)\) vanish identically on every odd primitive quotient
+\(M_d^*\) except for the isolated signs \(-1\) in \(\mathbb Q(i)\) and
+\(\mathbb Q(\sqrt3)\) at \(d=3\) (plus the plus-factor \(B(\sqrt b)\)
+sign at \(d=3\)).
+
+In \(\mathbb Z[i]\), put \(d_\pm=1\pm2i\) and
+\(R_d^*=\prod_{e\mid d}R_e^{\mu(d/e)}\). Because the primary associate
+of \(R_{2h+1}\) is \(z_0=i^h R_{2h+1}\), quartic reciprocity with primary
+numerator \(-d_\pm\) cancels the reciprocity sign (as \(N(d_\pm)=5\)),
+giving \((d_+/R_d^*)_4=-i\) at \(d=3\) and \(+1\) elsewhere; after
+deleting the prime \((d_-)\) (which divides \(R_s\) to exponent \(1\) at
+\(d=3\) and \(d=3\cdot5^k\)), \((d_-/R_d^*)_4\) equals \((3/p)\) at
+\(p^k\) (\(p\ne3\)), \(-i\) at \(3^a\) (\(a\ge2\)), \((-1/p)(3/p)\rho(p)\)
+at \(3p^k\) (\(p\ne3\), including the associate ratio \((-1)^{h-1}\beta^{1-h}\)
+in the \(s=3a\) geometric reduction, where \(\rho(a)\equiv a\pmod{d_-}\)
+for \(5\nmid a\) and \(\rho(5)=i\)), and \(+1\) elsewhere (so the quadratic
+\(3p^k\) character is \(+1\) on the surviving \(-1\) branch). By the
+Gaussian supplement \((2/z_0)_4=i^{-\operatorname{Im}(z_0)/2}\), at
+\(R_3=2+i\) one has \(i\equiv3\pmod{R_3}\) and \((2/R_3)_4=-i\), so on
+\(R_s\) the supplementary character factors through
+\((\mathbb Z/16\mathbb Z)^\times/\{\pm1\}\) via \(5\mapsto-i\). Combining
+this with \(P_s\equiv(-1/s)s^3\pmod{32}\) and \((3/P_s)=(2/s)\) renders
+all three quartic/conductor layers trivial on \(R_d^*\) whenever \(d\) has
+at least two distinct prime factors.
+
+For the dual Lucas ideal \((1-bL_n)\) over \(B\) and the \(D_4\) ideal
+\((\gamma_n)\) (with the \(\sqrt3\) column taken away from primes above
+\(3\), where \(v_3(N\gamma_n)=2\) iff \(n\equiv1,5\pmod8\)), the ideal
+Artin symbols across signed odd \(n\) are:
+
+| Ideal | \(\sqrt b\) | \(\sqrt{2+b}\) | \(i\) | \(\sqrt3\) (coprime to \(3\)) |
+|---|---|---|---|---|
+| \((1-bL_n)\) | \((-1)^{\mathbf 1_{n<0}}\cdot(-1)^{\mathbf 1_{n\equiv5\bmod6}}\) | \(+1\) | \(-1\) iff \(3\mid n\) | \(-1\) iff \(3\mid n\) |
+| \((\gamma_n)\) | \(+1\) | \(+1\) iff \(n\equiv5\pmod6\) | \(+1\) iff \(n=\pm1\) or \(3\mid n\) | \(-1\) iff \(n\equiv3\pmod{12}\) |
+
+Because ideal norms are positive while \(N(\gamma_1)=-9\) and
+\(N(\gamma_{-1})=-1\), the \(i\)-symbol on \((\gamma_{\pm1})\) is
+\(+1\), yielding the formal Möbius product \((-1)^{[d=3]+\mu(d)}\) in
+that column for positive odd \(d>1\); in the \((1-bL_n)\) \(\sqrt b\)
+column, the real place \(b<0\) flips the positive-\(n\) sign
+\((-1)^{\mathbf 1_{n\equiv5\bmod6}}\) for negative odd \(n\). Both
+ideal Artin laws and formal Möbius inversions are verified through \(301\)
+in [verify_k3_and_norm_closure.py](verify_k3_and_norm_closure.py).
+
+For primitive prime divisors, Bilu–Hanrot–Voutier supplies a primitive
+odd Gaussian factor in \(R_d\) for \(d>30\), while writing
+\(M_e=\alpha^{4e}(1-\eta^{2e})(1-\xi^{-2e})\) with \(x=\eta^2<6/7\) and
+\(y=\xi^{-2}<1/36\) gives an error tail bounded by \(x/(1-x)^2+y/(1-y)^2<43\),
+so
+\[
+ \log M_d^* > 4\varphi(d)\log\alpha - 45.
+\]
+As odd unramified imprimitive valuations equal \(1\) by lifting,
+\(v_2(M_d^*)=2\mathbf 1_{d=3}\), and \(5\nmid M_s\) for odd \(s\), the
+imprimitive norm is at most \(d^4\); since \(\varphi(d)\ge\sqrt d\) for
+odd \(d\), \(M_d^*\) acquires a primitive prime ideal for every odd
+\(d\ge10^4\). The reciprocity totals explain why odd valuation combined
+with a bad Frobenius class remains an independent arithmetic requirement
+beyond primitive existence.
+
+### Exact active-prime overlap across all norm families
+
+For any odd square index \(a_n=x^2\) and rational prime \(p>5\):
+1. In the \(D_4\) norm \(\gamma_n\), active primes (those dividing
+   \(\gamma_n\) at an inert place \((\sqrt2/\mathfrak p)_2=-1\)) are
+   precisely \(\{p\equiv9\pmod{16}:p\mid T_n\}\cup\{p\equiv15\pmod{16}:p\mid\gcd(T_n,a_n)\}\).
+   At \(p\equiv9\pmod{16}\), the dual norm \(T_n\) already forces
+   \(p\mid a_n\), \(w_-\) is a unit at the active \(D_4\) place, and both
+   \(v_{\mathfrak p}(\gamma_n)\) and \(v_p(T_n)\) equal \(2\min(v_p(Q_n),v_p(x))\).
+2. On the zero-anchor branch, every active prime in either the real
+   tangent norm (\(F_k\equiv0\)) or the Gaussian tangent norm
+   (\(P_k\equiv0\)) satisfies \((L_n,P_n)\equiv(-1,1)\pmod p\) and
+   forces \(p\mid x\) with source valuation \(2\min(v_p(x),v_p(F_k))\) or
+   \(2\min(v_p(x),v_p(P_k))\). Since \(L_n^2\equiv1\pmod p\) is distinct
+   from \(-4,2,1/2\pmod p\) for \(p>5\), active zero-anchor tangent
+   primes are disjoint from active primes of \(R_{n\pm2}\), \(M_n\), and
+   \(T_n/D_4\).
+
+### Simultaneous-norm elimination and effective odd-valuation escape for \(J_n\) and \(g\)
+
+Retaining \(K=\mathbb Q(\sqrt2,\sqrt5)\), \(C=2\sqrt2\),
+\(z=\alpha\beta\), \(\delta=\sqrt{2\alpha}\,\theta\)
+(\(\delta^2=Cz\)), \(k=(n+1)/2\), and \(J_n=z^k-\delta\in F=K(\delta)\)
+from Section 14, transitivity gives
+\[
+ N_{F/K}(J_n)=z(z^n-C),\qquad
+ |N_{E/\mathbb Q}(g)|=|N_{F/\mathbb Q}(J_n)|
+ =|N_{K/\mathbb Q}(z^n-C)|=W_n.
+\]
+Since the four conjugate magnitudes of \(z\) are
+\(\alpha\beta,\beta/\alpha,\alpha/\beta,(\alpha\beta)^{-1}\),
+for \(n\ge5\) two conjugate powers exceed \(2C\) and two lie below
+\(C/2\), giving \(W_n\ge\beta^{2n}/2\) (\(W_1=31,W_3=2511\)) and
+\(h(g)\ge(\log W_n)/16\).
+
+Using the exact Section 16 simultaneous-norm generator \(g\in\mathcal O_E\)
+with \(p_A=N_{E/L_A}(g)=-a_0=-R_A(x-A)\) and
+\(p_B=N_{E/L_B}(g)=-b_0=-R_B(x-B)\) (here \(R_A=\alpha^m\eta^3\) and
+\(R_B=\epsilon\beta^{m+3}(\theta')^3\)), eliminating \(x\) via
+\(A-B=BJ_n/\delta\) yields
+\[
+ \frac{\delta}{B}\left(\frac{p_A}{R_A}-\frac{p_B}{R_B}\right)
+ = J_n = z^k-\delta,
+ \qquad
+ \frac{\delta}{B}\left(\frac{a_0}{R_A}-\frac{b_0}{R_B}\right)
+ = -J_n,
+\]
+while descending \(p_A\) to \(\mathbb Q(\sqrt5)\) recovers
+\(N_{L_A/\mathbb Q(\sqrt5)}(p_A)=-8\alpha^{n+2}(x^2-\tfrac98\alpha^n)=N_{F/\mathbb Q(\sqrt5)}(J_n)\)
+with trace \(6\alpha^{2m+2}\), and \(E/F\) gives the conic
+\(r^2-2\alpha s^2=J_n\) for \(g=r+s\eta\). Thus every elimination
+either recovers the square equation or retains the moving index-dependent
+norm \(W_n\).
+
+**Theorem (Effective Odd-Valuation Escape of \(J_n\) and \(g\)).**
+*For every fixed finite set \(\Sigma\) of prime ideals of \(F\)
+(including the dyadic primes when deducing ramification), there is an
+effectively computable threshold \(n_0(\Sigma)\) such that for every odd
+\(n\ge n_0(\Sigma)\), \(J_n\) has at least one prime ideal outside
+\(\Sigma\) of odd valuation, and (whenever \(J_n=N_{E/F}(g)\) holds)
+\(g\) likewise has an odd-valuation prime ideal of \(E\) of odd residue
+degree over \(F\) outside those above \(\Sigma\).*
+
+*Proof.* Since \(F\) has class number one (certified in
+`verify_shared_ideal.gp`), if \(J_n\) had even valuation at every prime
+ideal outside \(\Sigma\), then \(J_n=\rho y^2\) with \(y\in\mathcal O_F\)
+and \(\rho\) chosen from a computable finite set of representatives
+generated by \(\Sigma\) and \(\mathcal O_F^\times/(\mathcal O_F^\times)^2\).
+Write \(k=2j+e\) (\(e\in\{0,1\}\)) and pass to the fixed finite
+extension \(M=F(\sqrt z,\sqrt\rho)\). Setting
+\[
+ P = z^{e/2}z^j+\sqrt\rho\,y,\qquad Q = z^{e/2}z^j-\sqrt\rho\,y,
+\]
+one has \(PQ=\delta\) (supported above \(2\)) and \(P+Q=2z^{k/2}\)
+(supported above \(2\)), so \(p=P/(P+Q)\) and \(q=Q/(P+Q)\) solve
+\(p+q=1\) in the \(S\)-units of \(M\) above \(2\) and \(\infty\). By the
+effective two-variable \(S\)-unit theorem of Bugeaud–Győry, the
+multiplicative and logarithmic heights of \(p,q\) are bounded by a
+computable constant depending only on \(M\) and its dyadic places;
+taking logarithms in \(z^k=\delta/(4pq)\) bounds \(k\le(h(\delta)+\log4+2H)/h(z)\).
+For \(g\), \(v_{\mathfrak p}(J_n)=\sum_{\mathfrak P\mid\mathfrak p}f_{\mathfrak P/\mathfrak p}v_{\mathfrak P}(g)\)
+then forces an odd-valuation prime \(\mathfrak P\mid\mathfrak p\) of
+odd residue degree above \(\mathfrak p\). \(\square\)
 
 ## Reproduction
 

@@ -122,9 +122,15 @@ index \(n\ge3\):
   \(6858697\mid R_{267}\), and \(16047642557\mid R_{291}\)). Since
   \(n\equiv-1\pmod{720720}\) forces \(\gcd((n-2)/3,2\cdot3\cdot5\cdot7\cdot11\cdot13)=1\)
   and combines with the unconditional \(n-2\) exclusions above, \(q=41\)
-  is the unique admissible prime below \(100\) dividing \((n-2)/3\) on
-  \(r=-1\); moreover \(R_{41}\) and \(R_{123}/R_{41}\) factor completely
-  into \(5\) and primes with \(\chi_+=\chi_-=+1\), confirming \(R_{123}\)-terminality at \(q=41\).
+  is the unique candidate below \(100\) permitted by Gaussian norm descent on
+  \(r=-1\) (with \(R_{41}\) and \(R_{123}/R_{41}\) factoring into \(5\)
+  and primes with \(\chi_+=\chi_-=+1\)). The direct recurrence-period
+  certificate at \(p=8117\) (\(h=16236\), \(a_{12671}\equiv7062\pmod{8117}\),
+  nonresidue) in [coupled norm descent](coupled-norm-descent.md#17-direct-anchor-class-closure-of-terminal-cases-reciprocity-and-odd-valuation-escape)
+  excludes \(41\mid(n-2)/3\) on \(r=-1\) as well, leaving all \(25\)
+  primes below \(100\) excluded from \((n-2)/3\) on the zero-anchor branch,
+  alongside \(\gcd(n,17\cdot19\cdot23\cdot37\cdot67\cdot79)=1\) across
+  all three odd anchor classes.
 
 For [norm descent](norm-descent.md) §3, any odd prime ideal
 \(\mathfrak p\) of \(K\) dividing both \(\eta^n-1\) and \(\xi^n-1\)
@@ -705,57 +711,242 @@ the elliptic fibration
  E_v:\qquad Y^2 = X^3 + c\,v(v^2+1)X^2 - v^4 X,
  \qquad c=\frac{1}{2\sqrt2}.
 \]
-Its Weierstrass invariants are
+The change of coordinates \((X,Y)=(v^2 u/\sqrt2, v^3 y/2^{3/4})\) puts
+the fibration over \(\mathbb Q(v)\):
 \[
- c_4 = 2v^2(v^4+26v^2+1), \qquad
- \Delta_{\mathrm{poly}} = 2v^{10}(v^4+34v^2+1),
+ \widetilde E_v:\qquad y^2 = u^3 + A u^2 - 2u,
+ \qquad A = \frac{v+v^{-1}}{2}, \qquad B = \frac{v-v^{-1}}{2}.
 \]
-giving singular fibers \(2I_4^* + 4I_1\), trivial lattice rank \(18\),
-and Picard rank \(\rho=20\), so the smooth compactification
-\(\overline S\) is a singular K3 surface with complex multiplication
-by \(\mathbb Q(i)\). The change of coordinates \((X,Y)=(v^2 u/\sqrt2,
-v^3 y/2^{3/4})\) puts the fibration over \(\mathbb Q(v)\):
+On the integral model \(x_0=v^2 u\), \(y_0=v^3 y\), the Weierstrass
+invariants are
 \[
- \widetilde E_v:\qquad y^2 = u^3 + \frac{v^2+1}{2v}\,u^2 - 2u.
+ c_4 = 4v^2(v^4+26v^2+1), \qquad
+ \Delta = 16v^{10}(v^4+34v^2+1),
 \]
-Two non-monomial sections generating a rank-2 subgroup of the
-Mordell–Weil group modulo \((0,0)\) and finite index are
-\[
- \widetilde S_1 = \left(-\frac{(v-1)^2}{2v},\, \frac{v^2-1}{2v}\right)
- \in \widetilde E_v(\mathbb Q(v)), \qquad
- \widetilde S_2 = \left(-\frac{(v+1)^2}{2v},\, i\frac{v^2-1}{2v}\right)
- \in \widetilde E_v(\mathbb Q(i)(v)),
-\]
-matching \(S_1=(-P_n+1/\sqrt2,\,Q_n/2^{3/4})\) and
-\(S_2=(-P_n-1/\sqrt2,\,i Q_n/2^{3/4})\) on \(Y_0^2=u_0^3+P_n u_0^2-u_0\).
-Complex conjugation fixes \(\widetilde S_1\) and negates
-\(\widetilde S_2\), forcing height orthogonality
-\(\langle \widetilde S_1,\widetilde S_2\rangle=0\), while
-specialization at \(v=2\) gives \(Y^2=X^3+5X^2-32X\) with
-\(\widetilde S_1(2)\mapsto (-1,6)\) and
-\(X([2](-1,6))=\frac{121}{16}\notin\mathbb Z\), proving infinite
-order by Nagell–Lutz. Over \(\mathbb F_p^\times\) for
-\(7\le p\le 127\), \(p\equiv\pm1\pmod8\), exact point counts in
-[verify_k3_and_norm_closure.py](verify_k3_and_norm_closure.py) confirm
-the CM trace identities
-\[
- \sum_{v\in\mathbb F_p^\times}\bigl(\#E_v(\mathbb F_p)-(p+1)\bigr)
- = \begin{cases}
-   0, & p\equiv7,15\pmod{16},\\
-   (2/p)_4\cdot 4a^2, & p=a^2+b^2\equiv1\pmod8,\ a\ \text{odd},
- \end{cases}
-\]
-and \(\sum_{v\in\mathbb F_p^\times}(v/p)(\#E_v(\mathbb F_p)-(p+1))
-= (r_2/p)(2p+2)\), where \(r_2\in\mathbb F_p\) is the chosen square
-root of \(2\) in \(c=1/(2r_2)\) (which equals \((2/p)_4(2p+2)\)
-independently of the sign of \(r_2\) when \(p\equiv1\pmod8\)).
+with the same model in \(1/v\) at \(v=\infty\) (in the unscaled \(E_v\)
+coordinates these correspond to \(c_4 = 2v^2(v^4+26v^2+1)\) and
+\(\Delta_{\mathrm{poly}} = 2v^{10}(v^4+34v^2+1)\)). Because \(v=0,\infty\)
+have valuation pair \((2,10)\), both fibers are of Kodaira type \(I_4^*\),
+and the four simple roots of \(v^4+34v^2+1=0\) give four \(I_1\) fibers.
+The relatively minimal elliptic surface has fundamental line bundle
+\(\mathcal O_{\mathbb P^1}(2)\) and a zero section \(O\), so the
+canonical bundle formula and Leray spectral sequence give trivial
+canonical bundle and zero irregularity: the smooth minimal model
+\(\overline S\) is a K3 surface of trivial lattice rank \(2+8+8=18\).
 
-This geometry produces a genuinely non-abelian \(D_4\) norm
-obstruction in \(\mathbb Z[\sqrt2]\). Starting from Family 2
-(\(\beta^{-1}w_-^2=\sqrt2 P_n-1\), \(\beta w_+^2=\sqrt2 P_n+1\),
-\(w_+ w_-=(-1)^{(n-1)/2}Q_n\), with \(\gcd(w_+,w_-)=1\) in
-\(\mathbb Z[\sqrt2]\) because \(\beta w_+^2-\beta^{-1}w_-^2=2\) and
-\(Q_n\) is odd), every odd square solution \(a_n=x^2\) satisfies
+### Mordell–Weil lattice, CM endomorphism ring, and Néron–Severi saturation
+
+The identities \(B^2=A^2-1\) and
+\[
+ (1-A)\bigl((1-A)^2+A(1-A)-2\bigr)=B^2,\qquad
+ (-1-A)\bigl((-1-A)^2+A(-1-A)-2\bigr)=-B^2
+\]
+show identically that
+\[
+ P = \widetilde S_1 = (1-A,\, B) \in \widetilde E_v(\mathbb Q(v)), \qquad
+ Q = \widetilde S_2 = (-1-A,\, iB) \in \widetilde E_v(\mathbb Q(i)(v)),
+\]
+along with the \(2\)-torsion section \(T_0 = (0,0)\), are sections of
+\(\widetilde E_v\) (matching \(S_1=(-P_n+1/\sqrt2,\,Q_n/2^{3/4})\) and
+\(S_2=(-P_n-1/\sqrt2,\,iQ_n/2^{3/4})\) on \(Y_0^2=u_0^3+P_n u_0^2-u_0\)).
+
+The order-four automorphism \(\tau(v,u,y)=(-v,-u,iy)\) extends to
+\(\overline S\) and acts on sections by \(\tau(P)=-Q\) and
+\(\tau(Q)=P\). Specializing at \(v=2\) gives the integral model
+\(Y^2=X^3+5X^2-32X\) sending \(P(2)\mapsto(-1,6)\) with
+\(X([2](-1,6))=\frac{121}{16}\notin\mathbb Z\), proving infinite order
+by Nagell–Lutz. By invariance of the canonical height under \(\tau\),
+\(Q\) also has infinite order and \(\langle P,Q\rangle=\langle -Q,P\rangle=0\),
+so Shioda–Tate gives Picard rank \(\rho=18+2=20\). Moreover, the global
+holomorphic \(2\)-form
+\[
+ \omega = \frac{dv}{v}\wedge\frac{du}{2y}
+ = \frac{dv\wedge dx_0}{2y_0}
+\]
+extends regularly across \(v=0,\infty\) and satisfies
+\(\tau^*\omega = i\omega\). Hence \(J=\tau^*\) acts on the rank-\(2\)
+transcendental lattice \(T(\overline S)\) with \(J^2=-1\), turning
+\(T(\overline S)\) into a rank-\(1\) torsion-free \(\mathbb Z[i]\)-module.
+Because \(\mathbb Z[i]\) is a principal ideal domain, a generator \(e\)
+gives a \(\mathbb Z\)-basis \(e,Je\) with Gram matrix \(dI_2\) for a
+positive even integer \(d\), and any rational Hodge endomorphism preserves
+the \(\pm i\)-eigenlines of \(J\) and commutes with \(J\): thus the
+transcendental Hodge endomorphism ring is \(\mathbb Z[i]\) and the
+CM field is \(\mathbb Q(i)\).
+
+Blowing up at \(v=0\) via \(x_0=vx_1\), \(y_0=vy_1\) yields
+\(y_1^2=vx_1\bigl(x_1^2+\frac{1+v^2}{2}x_1-2v^2\bigr)\). The initial
+multiplicity-\(2\) component meets the identity component and has a
+simple-root node at \(x_1=-1/2\), whose resolution produces the other
+multiplicity-\(1\) vector node \(\Theta_1\) of \(D_8\). Both \(P\) and
+\(Q\) pass through \(x_1=-1/2+O(v)\) with \(v\) of order \(1\), so they
+meet \(\Theta_1\) at both \(v=0\) and \(v=\infty\) and remain disjoint
+from \(O\). By Shioda's height formula with inverse \(D_8\) Cartan entry
+\(1\) at \(\Theta_1\),
+\[
+ \langle P,P\rangle = \langle Q,Q\rangle = 4 - 1 - 1 = 2,
+ \qquad \langle P,Q\rangle = 0, \qquad P\cdot Q = 0,
+\]
+so the free height matrix is \(2I_2\). Torsion injects into the product
+of the two \(I_4^*\) component groups (exponent \(2\)), and the
+other generic \(2\)-torsion roots require \(A^2+8\) to be a square, which
+its four simple zeros preclude; hence \(\mathrm{MW}(\overline S)_{\mathrm{tors}}=\langle T_0\rangle\cong\mathbb Z/2\mathbb Z\),
+with \(T_0\) meeting a spinor node \(\Theta_8\) at both ends so its
+local height correction balances \(4-2-2=0\).
+
+If the finite-index free sublattice \(\mathbb Z P\oplus\mathbb Z Q\)
+had index \(m\) in \(\mathrm{MW}(\overline S)/\langle T_0\rangle\), the
+determinant formula would give \(|\det\mathrm{NS}(\overline S)|=4^2\cdot 2^2/(2^2 m^2)=16/m^2=d^2\)
+by unimodularity of the K3 lattice, leaving \(m\in\{1,2\}\). From the
+component groups, index \(2\) occurs only if \(P+Q\in 2\mathrm{MW}(\overline S)\)
+up to doubles and torsion. Dual \(2\)-isogeny preimages of \(P+Q\) have
+quotient coordinate \(\xi\) solving
+\[
+ \xi^2-\bigl(4x(P+Q)+2A\bigr)\xi+(A^2+8)
+ = \left(\xi-\frac{i(v^2-6iv-1)}{2v^2}\right)\left(\xi+\frac{i(v^2+6iv-1)}{2}\right)
+ = 0.
+\]
+If \(P+Q=2R\), the preimage arising from the first \(2\)-isogeny would
+satisfy \(\xi=(y(R)/u(R))^2\); the simple zeros of both quadratic roots
+rule this out over \(\overline{\mathbb Q}(v)\). Thus \(m=1\) and
+\[
+ \mathrm{MW}(\overline S) = \mathbb Z P \oplus \mathbb Z Q \oplus \mathbb Z/2\mathbb Z\cdot T_0
+ \cong \mathbb Z^2 \oplus \mathbb Z/2\mathbb Z.
+\]
+Using the ordered basis \((F,O,\Theta^{(0)},\Theta^{(\infty)},P,Q)\)
+with the positive \(D_8\) Cartan matrix \(C\) and \(\mathbf 1=(1,1)^t\),
+the index-\(2\) sublattice has \(20\times 20\) Gram matrix
+\[
+ G=
+ \begin{pmatrix}
+  0&1&0&0&\mathbf 1^t\\
+  1&-2&0&0&0\\
+  0&0&-C&0&e_1\mathbf 1^t\\
+  0&0&0&-C&e_1\mathbf 1^t\\
+  \mathbf 1&0&\mathbf 1 e_1^t&\mathbf 1 e_1^t&-2I_2
+ \end{pmatrix},
+ \qquad \det G = -64.
+\]
+Adjoining \(T_0 = O + 2F - \sum_{\nu=0,\infty}(C^{-1}e_8)\cdot\Theta^{(\nu)}\)
+with \(C^{-1}e_8=(1/2,1,3/2,2,5/2,3,3/2,2)^t\) (replacing
+\(\Theta_1^{(0)}\)) produces a \(\mathbb Z\)-basis of the entire
+Néron–Severi lattice \(\mathrm{NS}(\overline S)\) with
+\(\det\mathrm{NS}(\overline S)=-16\) and Smith invariant factors
+\(1^{18},4,4\). Consequently the transcendental lattice is \(T(\overline S)\cong 4I_2=[4,0,4]\),
+and by the Shioda–Inose classification \(\overline S_{\mathbb C}\cong\operatorname{Km}(E_0^2)\)
+for \(E_0:\,y^2=x^3-x\).
+
+### Explicit Kummer correspondence and all-primes Frobenius proof
+
+The quotient of \(\widetilde E_v\) by translation by \(T_0=(0,0)\) is
+\[
+ \xi = u + A - \frac{2}{u},\qquad \eta = y\left(1+\frac{2}{u^2}\right),\qquad
+ \eta^2 = \xi\bigl((\xi-A)^2+8\bigr).
+\]
+Set \(r=\sqrt2\), \(k=3+2r=(1+r)^2\), \(\lambda=k^2\),
+\(h=v/(ik)\), \(d_0=-ik/2\), and \(\rho_0=(1-i)(1+r)/2\)
+(\(\rho_0^2=d_0\)). Then \(X=v^2\xi/d_0\), \(Y=v^3\eta/\rho_0^3\)
+satisfy \(Y^2=X(X-e_1)(X-e_2)\) with \(e_1=h(h-1)(\lambda h+1)\),
+\(e_2=h(h+1)(\lambda h-1)\), matching the Kuwata–Shioda Kummer pencil
+\(J_6\). Defining
+\[
+ D = \frac{2(1-h)(1-\lambda h)}{h},\quad
+ q = \frac{X}{h^2 D}-\frac12,\quad
+ a = 1+\frac1q,\quad b = \frac{a}{h},\quad
+ W = \frac{bY}{q^2h^3 D}
+\]
+gives the birational Kummer model \(W^2 = a(a^2-1)b(b-1)(b-\lambda)\),
+with inverse \(h=a/b\), \(q=1/(a-1)\), \(X=h^2 D(q+1/2)\). Substituting
+\(z=b/k\), \(a_2 = 1 + (z-6+z^{-1})/4\), and \(W_2 = W(1-z^{-2})/(8(1+r)^3)\)
+exhibits the explicit \(2\)-isogeny from \(b(b-1)(b-\lambda)\) to
+\(E_0\), giving \(W_2^2 = a(a^2-1)a_2(a_2^2-1)\) on \(\operatorname{Km}(E_0^2)\).
+
+**Theorem (All-Primes Frobenius Trace Formulas).** Let \(p\ge 7\) be a
+prime with \(p\equiv\pm1\pmod8\), and let \(r_2\in\mathbb F_p\) be
+the chosen square root of \(2\) with \(c=1/(2r_2)\). Writing \(\#E_v(\mathbb F_p)-(p+1)=-a_p(E_v)\)
+in terms of the quadratic character \(\chi\) on \(\mathbb F_p\) (with \(\chi(0)=0\)):
+1. *Weighted trace:* \(\sum_{v\in\mathbb F_p^\times}(v/p)\bigl(\#E_v(\mathbb F_p)-(p+1)\bigr)=(r_2/p)(2p+2)\).
+2. *Unweighted trace:*
+   \[
+    \sum_{v\in\mathbb F_p^\times}\bigl(\#E_v(\mathbb F_p)-(p+1)\bigr)
+    = \begin{cases}
+      0, & p\equiv7,15\pmod{16},\\
+      (2/p)_4\cdot 4a^2, & p=a^2+b^2\equiv1\pmod8,\ a\ \text{odd}.
+    \end{cases}
+   \]
+
+*Proof.* Set \(s=(w-w^{-1})/r_2\) and \(t=v+v^{-1}\) in
+\(\sum_{w\ne0}\chi(w-w^{-1}+r_2^{-1}t)\) (coming from \(X=v^2 w\) after
+rescaling). The multiplicity of \(s\) is \(1+\chi(s^2+32)\) and the
+signed \(t\)-multiplicity (weight \((v/p)\)) is \(\chi(t+2)+\chi(t-2)\).
+The constant part of the \(s\)-multiplicity sums to zero, and for either sign,
+\(\sum_t\chi((s+t)(t\pm2))=-1+p\,\mathbf 1_{s=\pm2}\). Since
+\(\sum_s\chi(s^2+32)=-1\) and \(\chi(36)=1\), the weighted sum equals
+\(\chi(r_2)(2p+2)\). For the unweighted trace, the unsigned
+\(t\)-multiplicity is \(1+\chi(t^2-4)\), giving \(\chi(r_2)H\) with
+\(H=\sum_{s,t}\chi((s^2+32)(t^2-4)(s+t))\). When \(p\equiv7\pmod8\),
+\(\chi(-1)=-1\), so negating \((s,t)\) gives \(H=-H=0\). When
+\(p\equiv1\pmod8\), the Kummer coordinates and \(2\)-isogeny are defined
+over \(\mathbb F_p\); preserving fiberwise cubic character sums (using
+\(\sum_{u\ne0}\chi(u+A-2/u)\) and projective cubic counts at the singular
+parameters \(h=1,\lambda^{-1}\), where \(\lambda\ne0,1,-1\) via
+\(\lambda-1=4r_2 k\) and \(\lambda+1=6k\)) gives
+\(H=\sum_{h\ne0}S_h\) and
+\[
+ \sum_{b\in\mathbb F_p}\chi\bigl(h(hb-1)(hb+1)(b-1)(b-\lambda)\bigr)
+ = S_h - \chi(h).
+\]
+Summing over \(h\in\mathbb F_p^\times\) cancels \(\sum_{h\ne0}\chi(h)=0\)
+and substitution \(a=hb\) factors \(H\) as the product of the elliptic
+character sums of \(E_0\) and its \(2\)-isogenous curve
+\(y^2=b(b-1)(b-\lambda)\), giving \(H=a_p(E_0)^2=4a^2\) (with \(a\) odd
+since rational \(2\)-torsion forces \(a_p(E_0)\equiv2\pmod4\)), while
+\(\chi(r_2)=(2/p)_4\). \(\square\)
+
+### Effective Kummer twist variation on \((u,v)=(\alpha^n,\beta^n)\)
+
+**Proposition (Twist Separation and Effective Escape of Odd Valuations).**
+Work over \(F=\mathbb Q(2^{1/4},i,\sqrt5)\). At an odd square index
+\(a_n=x_n^2\), the normalized quotient coordinate \(\xi=r\,a_n\) and
+\(B=Q_n\) satisfy \((\xi-A)^2+8=2L_n^2+8=10F_n^2\), so
+\(\xi((\xi-A)^2+8)=10r(x_nF_n)^2\) is a square in \(F\) (since \(2,5,r\in F^{\times2}\)).
+The induced Kummer twist \(\delta_n=a(a^2-1)\) in
+\(W_2^2=\delta_n a_2(a_2^2-1)\) is given by
+\[
+ a = \frac{\xi+C_n}{\xi-C_n},\qquad C_n = Q_n-3i,\qquad
+ \delta_n = \frac{4\xi C_n(\xi^2-C_n^2)}{(\xi-C_n)^4},
+\]
+whose square class in \(F^\times/(F^\times)^2\) for \(x_n\ne0\) is
+represented by \(C_n(\xi^2-C_n^2)\).
+1. At the signed square indices \(n=-3,3\), \(Q_{-3}=-7\) (\(a_{-3}=1\))
+   and \(Q_3=7\) (\(a_3=9\)) yield
+   \(\tfrac12(\xi^2-C_{-3}^2)=-19-21i\) (Gaussian norm \(2\cdot401\))
+   and \(\tfrac12(\xi^2-C_3^2)=61+21i=(1+i)(41-20i)\) (Gaussian norm
+   \(2\cdot2081\)), separated by odd valuation above \(2081\) (which is
+   unramified in \(F\)). The anchor \(n=-1\) gives the branch point \(a=-1\), \(W_2=0\).
+2. For any fixed finite set of rational primes \(S_0\) containing \(2,3,5\)
+   (and the ramified primes of any fixed finite extension of \(F\)), for
+   every sufficiently large positive odd square index \(a_n=x_n^2\),
+   \(\delta_n\) acquires an odd-valuation prime ideal outside \(S_0\).
+
+Indeed, \(N_{\mathbb Q(i)/\mathbb Q}(Q_n-3i)=Q_n^2+9=2(P_n^2+4)\), and
+\(\gcd(Q_n+3i,Q_n-3i)\) divides \(6\); hence any odd prime \(p\notin S_0\)
+with odd valuation in \(P_n^2+4\) transfers odd valuation to a prime
+of \(F\) above \(C_n\), while \(v(\xi)\) is even at \(a_n=x_n^2\), so
+\(v(\xi^2-C_n^2)\) is even and \(v(\delta_n)\) is odd. If all primes of
+odd valuation in \(P_n^2+4\) lay in \(S_0\), then \(P_n^2+4=dz^2\) for
+one of finitely many squarefree \(d\) supported on \(S_0\), making
+\((P_n,dzQ_n)\) an integral point on the squarefree quartic
+\(W^2=d(T^2+4)(2T^2-1)\), bounded effectively by Theorem~2.2 of
+Bérczes–Evertse–Győry.
+
+### Non-abelian \(D_4\) norm obstruction and exact active-prime overlap
+
+Starting from Family 2 (\(\beta^{-1}w_-^2=\sqrt2 P_n-1\),
+\(\beta w_+^2=\sqrt2 P_n+1\), \(w_+ w_-=(-1)^{(n-1)/2}Q_n\), with
+\(\gcd(w_+,w_-)=1\) in \(\mathbb Z[\sqrt2]\) because
+\(\beta w_+^2-\beta^{-1}w_-^2=2\) and \(Q_n\) is odd), every odd square
+solution \(a_n=x^2\) satisfies
 \[
  (\beta w_+)^2 - \sqrt2\,(w_- x)^2 = -\beta\,\gamma_n,
 \]
@@ -779,8 +970,16 @@ coprime to every prime \(p\equiv5\pmod8\) (as \(\beta^{p+1}=-1\) and
 every prime \(p\equiv1\pmod{16}\) with \((2/p)_4=-1\) (since
 \((2+\sqrt2/\mathfrak p)=+1\) and \((\sqrt2/\mathfrak p)=-1\) give
 \((\beta/\mathfrak p)=-1\), forcing \(8\mid\operatorname{ord}_{\mathfrak p}(\beta^2)\));
-likewise \(5\nmid N(\gamma_n)\) for all odd \(n\). Consequently, at
-every split prime \(p\equiv1\pmod{16}\) with \((5/p)=1\) and
+likewise \(5\nmid N(\gamma_n)\) for all odd \(n\). Calling a prime active
+when it divides a norm source at a place with nonsquare twist, the
+rational primes \(p>5\) active in the \(D_4\) test on an odd square
+index are precisely
+\[
+ \{p\equiv9\pmod{16}:p\mid T_n\}\ \cup\ \{p\equiv15\pmod{16}:p\mid\gcd(T_n,a_n)\},
+\]
+with both the active \(D_4\) valuation and the dual Lucas valuation equal
+to \(2\min(v_p(Q_n),v_p(x))\) at \(p\equiv9\pmod{16}\) (where \(w_-\) is a unit).
+At every split prime \(p\equiv1\pmod{16}\) with \((5/p)=1\) and
 \((2/p)_4=-1\)—primes invisible to both \(M_s\) and \(T_n\) because
 \(p\equiv1\pmod{16}\)—both \(\mathfrak p\mid p\) satisfy
 \((\sqrt2/\mathfrak p)_2=-1\), so \(p\mid N(\gamma_n)\) is excluded on
@@ -806,5 +1005,7 @@ The certificates verify all constants for the \(N=6\) Subspace Theorem
 reduction, the dual \(\mathbb Z[\sqrt2]\) and mixed-unit norm identities,
 every §2 and §3 prime witness, the all-parity Frobenius identity, the
 \(p=19,307\) double-root liftings, the 5-adic split linear system, and
-the singular CM K3 invariants, Frobenius trace formulas, extended
-Gaussian census, and infinite \(D_4\) progression witnesses.
+the singular CM K3 invariants, Néron–Severi/transcendental lattices,
+Kuwata–Shioda Kummer identities, twist separation, Frobenius trace
+formulas, 19 terminal-period exclusions, reciprocity laws, extended
+Gaussian/rational census, and infinite \(D_4\) progression witnesses.

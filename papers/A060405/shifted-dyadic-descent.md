@@ -658,4 +658,138 @@ two nonzero anchors, subject to the specified Pell period.
 The [unified verifier](verify_unified_structure.py) checks
 the base Jacobi symbols for both companion factors.
 
-Run \(\texttt{python verify_shifted_dyadic.py}\) from this directory.
+## Exact zero-anchor exclusion through depth 2000
+
+Replaying the 500 even depths \(1002\le j\le 2000\) against the
+3230-digit forced divisor \(D\) from [extension](extension.md) via
+\(p=1+2^{j+2}\ell\), \(m_0=\ell(3\ell\bmod4)\), and
+\(b=a_{2^j m_0-1}\bmod p\) (recorded in
+[dyadic-even-depths-2000.tsv](dyadic-even-depths-2000.tsv) and
+[verify_zero_even_depths.py](verify_zero_even_depths.py)) checks
+\(p\equiv\pm1\pmod5\) and \(b^{(p-1)/2}\equiv-1\pmod p\) at every row.
+For every prime \(q\mid p\), the congruence gives
+\(v_2(\operatorname{ord}_q(b))=j+2\), so \(q\ge 2^{j+2}+1>\sqrt p\),
+proving primality of \(p\) and nonresiduosity of \(b\). Thus every odd
+square index on \(n\equiv-1\pmod{720720}\) satisfies
+\(v_2(n+1)\ge 2002\); combining with the final divisor \(D_*\) of
+[verify_zero_branch_descent.py](verify_zero_branch_descent.py)
+(\(v_2(D_*)=1002\), bit length \(1{,}439{,}126\)) forces
+\(2^{1000}D_*\mid n+1\), hence \(n\ge 2^{1{,}440{,}125}-1>10^{433520}\).
+
+## A sharp finite-panel obstruction
+
+Let \(h_p\) be the common period of the Lucas and Pell transition
+matrices modulo an odd prime \(p\).
+
+**Theorem (Sharp Finite-Panel Obstruction).** *Fix an even integer
+\(j\ge14\), any finite set \(S\) of odd primes satisfying
+\(v_2(h_p)\le j+1\) for every \(p\in S\), any odd integer \(D_0\), and
+any bound \(B\). There exist infinitely many positive integers \(n\) such
+that:*
+1. \(n+1=2^j m\) *with \(m\equiv3\pmod8\), \(720720\mid n+1\), and \(D_0\mid n+1\);*
+2. \(n-2=3q\) *for a prime \(q\equiv-1\pmod5\) with \(v_3(n-2)=1\);*
+3. *some prime \(R>B\) divides \(n+1\) to exact exponent \(1\); and*
+4. \(a_n\in\mathbb Q_p^{\times2}\) *for every \(p\in S\cup\{2\}\), with a common local root realizing every locally tested tangent, Gaussian, rational, dual Lucas, and \(D_4\) norm condition at all primes of \(S\).*
+
+*Proof.* Choose an odd integer \(H\) divisible by the product
+\((720720/16)D_0\) and by the odd part of every \(h_p\) (\(p\in S\)),
+and set \(A=2^j H\). For \(n=At-1\) with odd \(t\), the two
+transition matrices raised to \(At\) reduce modulo \(p\in S\) to scalar
+signs \(\delta_L,\delta_P\in\{\pm1\}\) (at \(p=3\) both signs are
+\(+1\); at \(p=5\) the periods divide \(20\) and \(12\), so both signs
+are \(+1\); for \(p>5\) away from \(5\), eigenvalues in each block are
+negative inverses, leaving order at most \(2\)). When
+\(\delta_P\ne\delta_L\), \(a_n\equiv\delta_P-\delta_L=\pm2\pmod p\):
+a negative sign forces \(2\) to split (as inert \(2\) gives
+\(v_2(p^2-1)=3\), killing both \(2\)-primary orders), and
+\(\delta_P=-1\) forces \(2^{j+1}\mid\operatorname{ord}_{\mathbb F_p^\times}(\beta)\)
+and hence \((-1/p)=1\), so \(\pm2\) is a nonzero square modulo \(p\).
+When \(\delta_P=\delta_L=\delta\), set \(u=\delta\alpha^A\) and
+\(v=\delta\beta^A\) inside the \(p\)-adic logarithm disk (where
+\(e_5\le2\)). On odd \(t\), Binet interpolates \(a_{At-1}\) by a
+\(\mathbb Q_p\)-analytic function vanishing at \(0\) with derivative
+\[
+ c_p = \delta\left(\sqrt5\log_p u - \frac{\log_p v}{\sqrt2}\right).
+\]
+Conjugating independently in the two quadratic fields proves
+multiplicative independence of \(u,v\), so injectivity of \(\log_p\)
+and Brumer's \(p\)-adic Baker theorem give \(c_p\ne0\). Selecting an open
+\(p\)-adic residue class \(t\equiv c_p^{-1}p^{2N}\pmod{p^{2N+1}}\) for
+large \(N\) (after multiplying \(H\) by a power of \(p\) if needed so
+\(2N>v_p(c_p)\)) forces \(a_{At-1}\in\mathbb Q_p^{\times2}\) throughout
+the class, and the Chinese remainder theorem provides a simultaneous root
+to arbitrary finite precision on \(S\).
+
+Choose a prime \(R>B\) outside \(S\) and prime divisors of \(2H\), and
+combine the odd-prime congruences on \(t\) with \(t\equiv R\pmod{R^2}\)
+and \(Ht\equiv3\pmod8\) (matching the exact \(2\)-adic square criterion).
+Writing the intersection progression as \(t=t_0+Wb\), one verifies
+\(\gcd((A/3)t_0-1,(A/3)W)=1\) (every prime dividing \(A/3\) makes
+\(q\equiv-1\), and every other prime dividing \(W\)—including \(R\) and
+the panel primes with \(t_0\equiv0\)—gives \(t_0\equiv0\)). Since
+\(15\mid A/3\), Dirichlet's theorem supplies infinitely many primes
+\(q=(A/3)t-1\equiv-1\pmod5\). The depth threshold \(j+1\) is sharp
+because the witnesses above use \(v_2(h_p)=j+2\); furthermore, since
+\(C_3=3361<2^{12}\) and \(C_{i+1}<C_i^2\) give \(C_i<2^{3\cdot2^{i-1}}\),
+every layer \(i\) with \(3\cdot2^{i-1}\le j\) (layers \(3\) through
+\(9\) at \(j=1002\)) satisfies \(v_2(h_p)\le j+1\) and is included
+simultaneously. \(\square\)
+
+## Fixed aggregate Artin obstructions on \(C_i\), \(L_{2^j}\), and \(Q_{2^j}\)
+
+Over \(J=\mathbb Q(\sqrt{-5})\), put
+\(w_i=2Q_{2^{i-1}}+F_{2^i}\sqrt{-5}\) (\(N_{J/\mathbb Q}(w_i)=C_i\)).
+Doubling gives \(C_i-1=(L_{2^{i+1}}+1)+2(Q_{2^i}-1)\) whose terms
+have dyadic valuations \(i+2\) and \(2i+1\), so \(v_2(C_i-1)=i+2\) for
+all \(i\ge3\). Let \(B_4=\mathbb Q(\zeta_8,\beta^{1/4})\): it is
+Galois of degree \(16\) unramified outside \(2\), and intersects the
+dyadic cyclotomic tower precisely in \(\mathbb Q(\zeta_8)\) (as both
+\(\sqrt2\) and \(\beta\) are nonsquare in \(\mathbb Q(\zeta_8)\) and
+the next cyclotomic step adjoins \(\sqrt{\sqrt2\,\beta}\) rather than
+\(\sqrt\beta\)). For any fixed finite abelian extension \(E/J\)
+containing \(J(i,\sqrt\alpha)\), \(J(\sqrt2)\), and \(J(\zeta_5)\),
+and any fixed \(N\ge i+3\) with \(i\) sufficiently large, the identity on
+\(B_4\) and \(\zeta_{2^N}\mapsto\zeta_{2^N}^{C_i}\) glue via
+\(J\cap B_4\mathbb Q(\zeta_{2^N})=\mathbb Q\) and Kronecker–Weber
+with \(\operatorname{Art}_{E/J}((w_i))\) (since every prime of
+\(C_i\) is \(1\pmod{2^u}\) on \(E\cap J\mathbb Q(\zeta_{2^\infty})\));
+Chebotarev then produces infinitely many degree-\(1\) primes \(p\) of
+\(J\) satisfying
+\[
+ \operatorname{Frob}_{\mathfrak p}(E/J)=\operatorname{Art}_{E/J}((w_i)),
+ \qquad p\equiv C_i\pmod{2^N},
+ \qquad \beta\in\mathbb F_p^{\times4},
+\]
+so \(\chi_\alpha(p)=-1\), \(v_2(p-1)=i+2\), and
+\(v_2(\operatorname{ord}_p(\eta))=i+1\). Thus every fixed collection of
+aggregate Artin symbols on \(C_i\) is compatible with the entire
+contribution at depth \(i+2\).
+
+The exact same gluing argument applies to both companion factors:
+* **Lucas companion \(L_{2^j}\):** Using the odd part of
+  \((L_{2^{j-1}}+F_{2^{j-1}}\sqrt{-5})\) over \(J\), for any fixed
+  abelian \(E/J\) containing \(\zeta_5\) and \(\sqrt{1\pm\sqrt{-5}}\)
+  and \(N\ge j+2\) with large \(j\), Chebotarev realizes its Artin
+  symbol at degree-\(1\) primes \(p\equiv L_{2^j}\pmod{5\cdot2^N}\),
+  giving \(p\equiv2\pmod5\), \(v_2(p+1)=j+1\), Lucas order depth
+  \(j+2\), Pell order depth \(\le1\), and square shifted values
+  \(1\pm\sqrt{-5}\).
+* **Pell companion \(Q_{2^j}\):** Over \(J'=\mathbb Q(\sqrt{-2})\),
+  using the moving Kummer extension \(\mathbb Q(\zeta_{2^N},\beta^{1/2^{j-1}})\)
+  (\(N\ge 2j+1\), combining \(\zeta_{2^N}\mapsto\zeta_{2^N}^{Q_{2^j}}\)
+  with negation of \(\beta^{1/2^{j-1}}\)) forces
+  \(\beta^{(p-1)/2^{j-1}}\equiv-1\pmod p\) (Pell order depth \(j+2\),
+  resolving the \(v_2(Q_{2^j}-1)=2j\) gap), while agreeing with
+  \(\operatorname{Art}_{E'/J'}((w'))\) for \(w'=Q_{2^{j-1}}+P_{2^{j-1}}\sqrt{-2}\)
+  on every fixed abelian \(E'/J'\) containing \(\zeta_5\) and
+  \(\sqrt{-2\pm\sqrt{-2}}\), giving \(p\equiv2\pmod5\) and square
+  Jacobi phases.
+
+In all three families, actual divisors of \(C_i\), \(L_{2^j}\), or
+\(Q_{2^j}\) retain additional arithmetic structure (such as full odd-part
+orders) beyond any fixed aggregate Artin collection.
+
+## Reproduction
+
+Run `python3 verify_shifted_dyadic.py` and `python3 verify_zero_even_depths.py`
+from this directory.

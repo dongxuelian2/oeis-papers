@@ -1005,9 +1005,133 @@ it would be a unit and so would \(H\). The Laurent unit
 classification in Section 6 then forces \(H\) itself to
 be a scalar Laurent monomial.
 
-## Reference
+## 9. Effective Diophantine obstructions: Runge's method, Bajpai–Bennett, and Matveev
+
+### Exact Runge boundary obstruction on the square surface and all finite étale covers
+
+Let \(S^\circ\) be the affine odd-index square surface \(x^2=(u-u^{-1})+\tfrac{1}{2\sqrt2}(v+v^{-1})\)
+over \(u,v\in\mathbb G_m\).
+
+**Theorem (Boundary Divisor Bound on Every Finite Étale Cover).**
+*For every geometrically connected finite étale cover \(\widetilde S\to S^\circ\)
+defined over a number field \(L\), and every smooth projective
+compactification \(X\) of \(\widetilde S\) with effective boundary
+\(D=X\setminus\widetilde S=\sum_{i=1}^r D_i\) whose components \(D_i\)
+all have positive Iitaka dimension, let \(m\) be the maximum number of
+supports among \(D_1,\dots,D_r\) intersecting at any point of \(X\) (at
+the same level of geometric/ground-field decomposition as \(r\)), and
+let \(S\) be a set of places of \(L\) containing \(S_\infty(L)\) outside
+which lifted square points \((u,v,x)\) are \(S\)-integral. Then*
+\[
+ r \le 4m \le m|S|,
+\]
+*precluding the strict inequality \(m|S|<r\) of Levin's Theorem 4 on
+every smooth projective compactification of \(\widetilde S\).*
+
+*Proof.* Compactify \(\mathbb G_m^2\) by the normal projective toric
+variety attached to the diamond Newton polygon of \((u-u^{-1})+\tfrac{1}{2\sqrt2}(v+v^{-1})\),
+whose vertices are \((\pm1,0)\) and \((0,\pm1)\), and normalize inside
+\(K(S^\circ)\). Each of the four edges of this diamond has lattice length
+\(1\) or \(2\), giving four boundary valuations on the normal toric
+model: at an odd pole order the quadratic cover ramifies into one
+valuation, while at an even pole order the leading boundary coefficient
+is a Laurent monomial times a binomial \(a+bt^d\) with simple nonzero
+roots, hence nonsquare in the geometric function field and again
+yielding a single geometrically irreducible prime divisor.
+
+To verify all geometrically connected finite étale covers, consider the
+projection \(\pi:S^\circ\to\mathbb G_m^2\) and the three-variable
+defining polynomial over \(u,v,x\). The Newton polyhedron is the pyramid
+with base vertices \((\pm1,0,0),(0,\pm1,0)\) and apex \((0,0,2)\),
+together with its \(x=0\) base restriction. Both are full-dimensional and
+Newton-nondegenerate: faces meeting the apex have nonzero logarithmic
+\(x\)-derivative on the torus, base edges are simple-root binomials, and
+the base polynomial vanishes at none of its critical points
+\((u^2=-1,v^2=1)\). By Oka's theorem (Theorem 1.1 with \(I=\{x\}\)),
+\(\pi_*:\pi_1^{\mathrm{top}}(S^\circ)\to\pi_1^{\mathrm{top}}(\mathbb G_m^2)\)
+is an isomorphism, so every geometrically connected finite étale cover
+of \(S^\circ\) is a base change along a finite monomial isogeny of
+\(\mathbb G_m^2\). Any monomial isogeny preserves the four-edge
+parallelogram structure of the exponent polygon and hence preserves the
+exact count of four geometrically irreducible boundary valuations on the
+normal model.
+
+On any smooth projective compactification \(X\) of \(\widetilde S\),
+each boundary prime \(D_i\) of positive Iitaka dimension supports a
+nonconstant rational function regular on \(\widetilde S\). That function
+must have a pole along at least one of the four boundary valuations of
+the normal model (otherwise normality makes it regular on the entire
+projective normal model, hence constant). The center of that valuation on
+\(X\) lies on \(\operatorname{supp}(D_i)\), and if boundary divisors are
+counted over a sub-extension, any splitting multiplies components and
+simultaneous intersections compatibly at the same level of
+decomposition; hence each of the four centers meets at most \(m\)
+positive boundary supports, giving \(r\le 4m\). Every candidate point with
+\(n>0\) has \(u=\alpha^n\) and \(v=\beta^n\) generating
+\(K=\mathbb Q(\sqrt2,\sqrt5)\), so any lift generates a field \(L\supset K\)
+with \(|S|\ge|S_\infty(L)|\ge[L:\mathbb Q]/2\ge4\), yielding
+\(r\le 4m\le m|S|\). \(\square\)
+
+Levin's Theorem 6 applies to a fixed smooth projective curve of positive
+genus with all poles rational over the base field; specializing an
+elliptic fibration \(E_v\) on \(S^\circ\) yields parameters varying
+with \(n\), while ramified covers inside \(S^\circ\) are outside the
+étale framework.
+
+### Structural audits of Bajpai–Bennett, Matveev, and Evertse–Ferretti
+
+* **Bajpai–Bennett (Theorems 1 and 7):** Theorem 1 treats a five-term
+  projective \(S\)-unit equation over a fixed number field with
+  \(S\supset S_\infty\) and \(|S|\le3\). The fields
+  \(L_A,L_B,F,E\) of [coupled norm descent](coupled-norm-descent.md)
+  have \(3,4,6,12\) archimedean places respectively; thus \(L_A\)
+  saturates \(|S|\le3\) at infinity alone while \(a_0\) requires moving
+  finite prime ideals, and Theorem 17 of [coupled norm descent](coupled-norm-descent.md#17-direct-anchor-class-closure-of-terminal-cases-reciprocity-and-odd-valuation-escape)
+  proves unconditionally that \(J_n\) and \(g\) acquire odd-valuation
+  prime ideals outside every fixed finite set above a computable
+  threshold. Theorem 7 likewise assumes a fixed \(S\)-unit linear system
+  with full minor rank and \(|S|<2n/3\), whereas eliminating \(x\) between
+  \(p_A,p_B\) retains the moving norm \(W_n\).
+* **Matveev (Corollary 2.3):** In the direct real linear form
+  \(\Lambda=2\log x-\log c-n\log\beta\) (\(0<\Lambda\ll(\alpha/\beta)^n\))
+  over \(\mathbb Q(\sqrt2)\), the logarithmic height parameter
+  \(A_1\ge\max(Dh(x),|\log x|,0.16)\) grows linearly with
+  \(\log x=\tfrac12 n\log\beta+O(1)\). Even with Matveev's weighted
+  height parameter placing \(x\) last, the comparison with \((\alpha/\beta)^n\)
+  yields \(n\le Cn+O(1)\) with \(C>1\); similarly every ideal generator
+  \(g\) of \((g)=\mathfrak G\) has \(h(g)\ge(\log W_n)/16\).
+* **Evertse–Ferretti (Theorems 3.1 and 2.3):** Sections 4 and 7 apply
+  both quantitative Subspace Theorems strictly within their exact
+  hypotheses: Theorem 3.1 bounds the *number* of covering subspaces in
+  the \(N=6\) embedding (\(<2.9\times10^{28}\)), while Theorem 2.3
+  bounds the *number* of intervals \([Q_i,Q_i^{\omega_0}]\) (\(<2.1\times10^{21}\))
+  with \(T=0\) in the symmetric \(N=7\) embedding, leaving the subspace
+  heights \(B\le8.6\times10^{1196}\) and the interval starting locations
+  unbounded.
+
+## References
 
 [1] J.-H. Evertse and R. G. Ferretti,
 *A further improvement of the Quantitative Subspace Theorem*,
 Annals of Mathematics 177 (2013), 513–590.
 https://doi.org/10.4007/annals.2013.177.2.4
+
+[2] Y. Bugeaud and K. Győry,
+*Bounds for the solutions of unit equations*,
+Acta Arithmetica 74 (1996), 67–80.
+
+[3] A. Levin,
+*Variations on a theme of Runge: effective determination of integral points on certain varieties*,
+Journal de Théorie des Nombres de Bordeaux 20 (2008), 385–417.
+
+[4] P. Bajpai and M. A. Bennett,
+*Effective \(S\)-unit equations beyond \(3\) terms: Newman's conjecture*,
+Acta Arithmetica 214 (2024), 421–458 (arXiv:2308.05162).
+
+[5] E. M. Matveev,
+*An explicit lower bound for a homogeneous rational linear form in logarithms of algebraic numbers. II*,
+Izvestiya Mathematics 64 (2000), 1217–1269.
+
+[6] M. Oka,
+*Symmetric plane curves with nodes and cusps*,
+Nagoya Mathematical Journal 121 (1991), 77–94.

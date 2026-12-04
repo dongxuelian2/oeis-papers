@@ -266,20 +266,31 @@ the odd part of the period at any prime that excludes a fixed
 2-primary residue of the multiplier.
 Artin reciprocity gives a prime of odd valuation with full
 2-primary Lucas order in every mixed factor \(C_j\) for \(j\ge3\).
-The exact certificate excludes every offset valuation through 1000.
+Replaying [dyadic-witnesses.tsv](dyadic-witnesses.tsv) and the 500-row
+certificate [dyadic-even-depths-2000.tsv](dyadic-even-depths-2000.tsv)
+via [verify_shifted_dyadic.py](verify_shifted_dyadic.py) and
+[verify_zero_even_depths.py](verify_zero_even_depths.py) excludes
+every offset valuation through 1000 on \(r=\pm3\) and every even depth
+\(14\le v_2(n+1)\le2000\) on \(r=-1\).
 Remaining offsets have \(v_2(n-r)\ge1001\) on \(r=\pm3\) and even
-\(v_2(n+1)\ge1002\) on \(r=-1\). Combining these restrictions with
-the forced odd divisors gives the interval above. Three further
+\(v_2(n+1)\ge2002\) on \(r=-1\). Combining these restrictions with
+the forced odd divisors gives \(n>10^{1200}\) unconditionally and
+\(n\ge2^{1{,}440{,}125}-1>10^{433520}\) on \(r=-1\). Three further
 [cofactor exclusions](extended-lifting.md#an-odd-cofactor-restriction-at-all-remaining-depths)
 apply at every remaining valuation, including the case when the odd
 part of the offset equals the forced odd divisor. The
 [deeper zero-anchor descent](extended-lifting.md#a-deeper-exclusion-on-the-zero-anchor)
 forces 77,371 prime factors counted with multiplicity and
-excludes that branch through \(10^{433219}\). The gcd of offsets
+excludes that branch through \(10^{433219}\) prior to depth 2000. The gcd of offsets
 that satisfy all local square conditions at primes below \(10^6\)
 on this forced progression is exactly its final divisor. The corresponding
 unit characters require a prime above \(1{,}050{,}000\) with odd
-valuation in every zero-anchor offset.
+valuation in every zero-anchor offset. Further structural limits appear in
+[shifted dyadic descent](shifted-dyadic-descent.md): a sharp finite-panel
+obstruction via Brumer's \(p\)-adic Baker theorem and Dirichlet's
+theorem (realizing local squareness and any locally tested norm conditions
+on every finite odd prime panel of \(2\)-depth \(\le j+1\)), together
+with fixed aggregate Artin obstructions on \(C_i\), \(L_{2^j}\), and \(Q_{2^j}\).
 
 ## Singular CM K3 geometry, \(D_4\) norm obstruction, and extended closures
 
@@ -287,15 +298,16 @@ Further structural obstructions and extended finite-divisor closures appear in
 [unified-norm-classification.md](unified-norm-classification.md),
 [coupled-norm-descent.md](coupled-norm-descent.md), and
 [quantitative-square-count.md](quantitative-square-count.md), verified by
-[verify_k3_and_norm_closure.py](verify_k3_and_norm_closure.py) and the PARI/GP scripts
+[verify_k3_and_norm_closure.py](verify_k3_and_norm_closure.py),
+[verify_zero_even_depths.py](verify_zero_even_depths.py), and the PARI/GP scripts
 [verify_shared_ideal.gp](verify_shared_ideal.gp) and
 [verify_simultaneous_units.gp](verify_simultaneous_units.gp):
 
-* **Singular CM K3 surface:** Setting \(v=\beta^n\) turns the odd square cover into the elliptic fibration \(E_v:\,Y^2=X^3+cv(v^2+1)X^2-v^4X\) (\(c=1/(2\sqrt2)\)) of type \(2I_4^*+4I_1\) and Picard rank \(\rho=20\) (CM by \(\mathbb Q(i)\)), carrying orthogonal rank-2 sections \(\widetilde S_1,\widetilde S_2\) on \(\widetilde E_v/\mathbb Q(v)\) (proved non-torsion at \(v=2\) by Nagell–Lutz) and exact CM Frobenius trace identities for \(7\le p\le127\), \(p\equiv\pm1\pmod8\).
-* **Non-abelian \(D_4\) norm obstruction:** Every odd square satisfies \((\beta w_+)^2-\sqrt2(w_-x)^2=-\beta\gamma_n\) in \(\mathbb Z[\sqrt2]\), forcing even valuation at every odd prime ideal \(\mathfrak p\) with \((\sqrt2/\mathfrak p)_2=-1\) and excluding \(p\mid N(\gamma_n)\) at all primes \(p\equiv5\pmod8\) and \(p\equiv1\pmod{16}\) with \((2/p)_4=-1\). Three certified split-prime witnesses \(p=16q+1>10^6\) exclude infinite progressions along \(r\in\{3,-3,-1\}\pmod{720720}\).
-* **Mixed-unit bad-prime law, extended rational-norm closures, and \(3q\)-terminality:** At \(\mathfrak p\mid\eta^s-\sigma\) above \(p>5\) with \((5/p)=1\), \((\sigma2\sqrt2/\mathfrak p)_2=-1\) holds precisely when \(p\equiv7,9\pmod{16}\). Repairing \(q=71,p=569\) (\(v_{569}(M_{71})=2\) with \((3/569)=-1\)) and adding odd-valuation witnesses excludes \(41,43,47,59,71,107,109\nmid n\) unconditionally and \(89\nmid n\) on \(\pm3\), while certifying terminal vertices \(M_{37},M_{67},M_{79}\) and \(3q\)-terminality of \(19,23\).
-* **Gaussian census below 100 and Padé obstruction:** New witnesses exclude \(79,83\nmid n-2\), \(79\nmid n+2\), and \(23,53,67,71,89,97\nmid(n-2)/3\) on \(r=-1\), leaving \(q=41\) as the sole admissible prime below 100 on \((n-2)/3\) (\(R_{123}\)-terminal). In \(L_B=\mathbb Q(\sqrt{2+\sqrt2})\), direct Padé approximants satisfy \(|\Phi_D|_1\asymp\exp((2D+1)(a-b/2)n)\) with \(a-b/2>0.0405\).
-* **Cubic reciprocity and simultaneous units:** PARI/GP \texttt{bnfcertify} establishes class number 1 for \(L_A,L_B,F,E\), excluding \(n\equiv9,15,21\pmod{36}\) and certifying compatible unit triples modulo simultaneous norms as \(C_2\times C_2\).
+* **Singular CM K3 lattices, Kummer map, and all-primes Frobenius proof:** Setting \(v=\beta^n\) turns the odd square cover into the elliptic fibration \(E_v:\,Y^2=X^3+cv(v^2+1)X^2-v^4X\) (\(c=1/(2\sqrt2)\)) of type \(2I_4^*+4I_1\). Over \(\mathbb Q(v)\), \(\widetilde E_v:\,y^2=u^3+Au^2-2u\) has exact Mordell–Weil group \(\mathrm{MW}(\overline S)=\mathbb Z P\oplus\mathbb Z Q\oplus\mathbb Z/2\mathbb Z\cdot T_0\) (height matrix \(2I_2\)), \(\det\mathrm{NS}(\overline S)=-16\) (Smith invariants \(1^{18},4,4\)), \(T(\overline S)\cong 4I_2=[4,0,4]\), \(\operatorname{End}_{\mathrm{Hodge}}=\mathbb Z[i]\), and explicit Kuwata–Shioda Kummer identification \(\overline S_{\mathbb C}\cong\operatorname{Km}(E_0^2)\) (\(W_2^2=a(a^2-1)a_2(a_2^2-1)\)), together with a theoretical all-primes proof of both weighted and unweighted Frobenius trace identities for every prime \(p\ge7\), \(p\equiv\pm1\pmod8\), and effective Kummer twist separation on \((u,v)=(\alpha^n,\beta^n)\) (separating \(n=-3,3\) at \(2081\) and escaping every fixed finite prime set).
+* **Non-abelian \(D_4\) norm obstruction and exact active-prime overlap:** Every odd square satisfies \((\beta w_+)^2-\sqrt2(w_-x)^2=-\beta\gamma_n\) in \(\mathbb Z[\sqrt2]\), forcing even valuation at every odd prime ideal \(\mathfrak p\) with \((\sqrt2/\mathfrak p)_2=-1\) and excluding \(p\mid N(\gamma_n)\) at all primes \(p\equiv5\pmod8\) and \(p\equiv1\pmod{16}\) with \((2/p)_4=-1\). Three certified split-prime witnesses \(p=16q+1>10^6\) exclude infinite progressions along \(r\in\{3,-3,-1\}\pmod{720720}\), while active \(D_4\) primes for \(p>5\) coincide precisely with \(\{p\equiv9\pmod{16}:p\mid T_n\}\cup\{p\equiv15\pmod{16}:p\mid\gcd(T_n,a_n)\}\) and active zero-anchor tangents remain disjoint from \(R_{n\pm2}\), \(M_n\), and \(T_n/D_4\).
+* **All seven terminal closures, mixed-unit laws, and cyclotomic reciprocity:** At \(\mathfrak p\mid\eta^s-\sigma\) above \(p>5\) with \((5/p)=1\), \((\sigma2\sqrt2/\mathfrak p)_2=-1\) holds precisely when \(p\equiv7,9\pmod{16}\). Together with \(14\) extended \(M_s\) witnesses (adding \(3\cdot67,17^2,23^2,37^2,67^2,79^2\)) and \(6\) rational-norm terminal closures (through \(M_{111}/(124M_{37})\) and \(M_{237}/(124M_{79})\)), \(19\) direct recurrence-period witnesses prove \(\gcd(n,17\cdot19\cdot23\cdot37\cdot67\cdot79)=1\) on \(r\in\{3,-3,-1\}\pmod{720720}\) and \(41\nmid(n-2)/3\) on \(r=-1\), removing all \(25\) primes below \(100\) from \((n-2)/3\) on \(r=-1\). Möbius-inverted Artin totals for \(A_d^*\), Gaussian \((d_\pm/R_d^*)_4\) and \((2/R_s)_4\) (\(5\mapsto-i\)), dual Lucas \((1-\sqrt2 L_n)\), and \((\gamma_n)\), plus the Zsigmondy-style bound \(\log M_d^*>4\varphi(d)\log\alpha-45\) (\(d\ge10^4\) odd), characterize primitive-divisor behavior.
+* **Effective Diophantine obstructions (Runge, odd-valuation escape, Bajpai–Bennett, Matveev):** On the odd square surface and every geometrically connected finite étale cover (via Oka's theorem), any smooth projective compactification satisfies \(r\le4m\le m|S|\) for positive-Iitaka-dimension boundary components, ruling out Levin's Theorem 4 inequality \(m|S|<r\); meanwhile \(J_n\) and \(g\) escape every fixed finite prime set to odd valuation beyond a computable Bugeaud–Győry bound, and exact archimedean/moving-height audits cover Bajpai–Bennett and Matveev.
+* **Cubic reciprocity and simultaneous units:** PARI/GP `bnfcertify` establishes class number 1 for \(L_A,L_B,F,E\), excluding \(n\equiv9,15,21\pmod{36}\) and certifying compatible unit triples modulo simultaneous norms as \(C_2\times C_2\).
 
 ## Theorem 1 (finiteness for every fixed exponent)
 
@@ -411,6 +423,7 @@ Run from this directory (`papers/A060405/`):
     python3 verify_norm_order.py
     python3 verify_norm_graph_limits.py
     python3 verify_shifted_dyadic.py
+    python3 verify_zero_even_depths.py
     python3 verify_unified_structure.py
     python3 verify_k3_and_norm_closure.py
     gp -q -f -s 128M verify_shared_ideal.gp
