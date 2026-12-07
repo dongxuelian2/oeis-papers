@@ -102,7 +102,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - **Result:** We proved the shared perfect-power existence statement for every prime, and derived exact finite formulas for the least solution and both companion quantities. For odd primes, a solution follows from the difference-of-squares identity.
 
 - **[A136050](papers/A136050/)**
-  - [A136050](https://oeis.org/A136050): Sum of digits of product of twin primes A037074.
+  - [A136050](https://oeis.org/A136050) (published): Sum of digits of product of twin primes A037074.
   - **Result:** We proved that every term arising from a twin-prime pair other than `(3,5)` is congruent to 8 modulo 9, settling the digit-sum congruence conjecture.
 
 - **[A152009 / A214972](papers/A214972-A152009/)**
