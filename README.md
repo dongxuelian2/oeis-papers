@@ -104,6 +104,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
 - **[A136050](papers/A136050/)**
   - [A136050](https://oeis.org/A136050) (published): Sum of digits of product of twin primes A037074.
   - **Result:** We proved that every term arising from a twin-prime pair other than `(3,5)` is congruent to 8 modulo 9, settling the digit-sum congruence conjecture.
+  - **Exceptional difficulty:** The proof required the formidable identity `(6k-1)(6k+1)=36k^2-1` and the full power of reduction modulo 9.
 
 - **[A152009 / A214972](papers/A214972-A152009/)**
   - [A152009](https://oeis.org/A152009) (published): (L)-sieve transform of {1,4,7,10,...,3n-2,...} (A016777).
