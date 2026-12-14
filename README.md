@@ -88,7 +88,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
 
 - **[A088862 / A090335](papers/A088862-A090335/)**
   - [A088862](https://oeis.org/A088862): Smallest number with exactly n prime factors (possibly with repetitions) such that in binary representation the divisors >1 form a prefix code.
-  - [A090335](https://oeis.org/A090335): Smallest number with exactly n distinct prime factors such that in binary representation the divisors >1 form a prefix code.
+  - [A090335](https://oeis.org/A090335) (published): Smallest number with exactly n distinct prime factors such that in binary representation the divisors >1 form a prefix code.
   - **Result:** We proved both existence conjectures: every prescribed prime-factor signature has infinitely many representatives whose nontrivial divisors form a prefix-free code in any base, with an explicit witness bound.
 
 - **[A092635](papers/A092635/)**
