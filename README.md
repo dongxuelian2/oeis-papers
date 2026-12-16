@@ -11,7 +11,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
 
 - **[A001130 / A066447](papers/A001130/)**
   - [A001130](https://oeis.org/A001130) (published): Number of graphical basis partitions of 2n.
-  - [A066447](https://oeis.org/A066447): Number of basis partitions (or basic partitions) of n.
+  - [A066447](https://oeis.org/A066447) (published): Number of basis partitions (or basic partitions) of n.
   - **Result:** We proved the 1998 conjecture of Nolan, Sivaraman, Savage and Tiwari: `A001130(n)/A066447(2n) -> 0`, using a conditioned signed-partition model and a Laplace prefix-process zero-one argument.
 
 - **[A003630](papers/A003630/)**
@@ -135,7 +135,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - **Result:** We proved that none of the six residue classes `11,13,23,61,71,73 (mod 84)` can contain a prime divisor of a sequence term, and gave an exact multiplicative-order test for other primes.
 
 - **[A248520 / A248521](papers/A248520-A248521/)**
-  - [A248520](https://oeis.org/A248520): Numbers k such that floor(cot(Pi/(2k+2))) = floor(cot(Pi/(2k))).
+  - [A248520](https://oeis.org/A248520) (published): Numbers k such that floor(cot(Pi/(2k+2))) = floor(cot(Pi/(2k))).
   - [A248521](https://oeis.org/A248521): Numbers k such that floor(cot(Pi/(2k+2))) = floor(cot(Pi/(2k))) + 1.
   - **Result:** We proved both conjectured asymptotic formulas with bounded additive errors, and derived exact counting and nth-term formulas for both cotangent-floor sequences.
 
