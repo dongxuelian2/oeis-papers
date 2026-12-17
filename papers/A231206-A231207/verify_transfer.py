@@ -1,0 +1,97 @@
+from bisect import bisect_right
+from collections import Counter
+from fractions import Fraction
+from itertools import accumulate
+from math import gcd, sqrt, tau
+from cmath import exp
+
+
+def audit(a):
+    R = len(a)
+    S = [0, *accumulate(a)]
+    D = [s-i*(i+1)//2 for i,s in enumerate(S)]
+    C = [S[i]-x*(x+1)//2 for i,x in enumerate(a,1)]
+    ends = [s for s in S[1:] if s <= R]
+    A = [0, *accumulate(max(0,a[s-1]-s) for s in ends)]
+    B = 1 + sum(y != x+1 for x,y in zip(a,a[1:]))
+    used, mex = set(), 1
+    for n,x in enumerate(a,1):
+        used.add(x)
+        while mex in used:
+            mex += 1
+        if n >= 2:
+            d = n-mex+1
+            assert D[n] <= A[bisect_right(ends,n)] + d*(d-1)//2
+    for n in [*range(2,min(R,500)+1),R]:
+        for delta in map(Fraction,('1','1/2','1/4','1/16')):
+            r, bound = Fraction(n), 0
+            while r >= 1:
+                bound += D[int(r)]
+                r /= 1+delta
+            e = bisect_right(ends,n)
+            assert A[e] <= bound + delta*n*e
+    for m in (3,4,5,6,8,9,10,12,15,21,25,27,32,45,63,81,101):
+        period = m if m%2 else 2*m
+        tri = Counter((x*(x+1)//2)%m for x in range(period))
+        sc, cc = Counter(s%m for s in S[1:]), Counter(c%m for c in C)
+        for t in range(m):
+            predicted = sum(cc[u]*tri[(t-u)%m] for u in range(m))
+            assert abs(period*sc[t]-predicted) <= period*B
+        if m%2:
+            for h in range(m):
+                G = sum(exp(1j*tau*h*x/m)*n for x,n in tri.items())/m
+                assert abs(abs(G)-sqrt(gcd(h,m)/m)) < 1e-10
+    print(f'{R} terms, {B} runs: amortized inequalities and residue-transfer checks passed')
+
+
+def bounded_prefix(n, C):
+    a, used = [2], {2}
+    mex, remaining, j = 1, 1, 0
+    while len(a) < n:
+        x = mex
+        if remaining == 1:
+            x = len(a)+1+(j % (C+1))
+            while x in used:
+                x -= 1
+            assert x >= mex and x not in used
+        a.append(x)
+        used.add(x)
+        while mex in used:
+            mex += 1
+        remaining -= 1
+        if remaining == 0:
+            j += 1
+            remaining = a[j]
+    return a
+
+
+def audit_recovery(a,C):
+    S = [0,*accumulate(a)]
+    T = lambda n:n*(n+1)//2
+    ends = [s for s in S[1:] if s <= len(a)]
+    excluded = {i for s in ends for i in range(s,s+C+1)}
+    assert all(a[s-1]-s <= C for s in ends)
+    for i in range(2,len(a)+1):
+        if i not in excluded:
+            assert S[i] == T(i)
+    checks = 0
+    for j in range(3,len(ends)+1):
+        if j <= C+2 or any(t in excluded for t in (j,j-1,j-2)):
+            continue
+        n,m = S[j],S[j-1]
+        d,e = a[n-1]-n,a[m-1]-m
+        assert 0 <= d <= C and 0 <= e <= C
+        assert S[n]-S[m] == j*(j*j+1)//2+d-e
+        assert min(a[m:n]) >= m and max(a[m:n]) <= n+C
+        checks += 1
+    print(f'C={C}: {checks} exact block-sum identities checked')
+
+
+if __name__ == '__main__':
+    from verify import EXPECTED
+    from verify_modular import synthetic
+    audit(EXPECTED)
+    audit(synthetic(25000))
+    audit([2,1,*range(3,25001)])
+    for C in (1,2,5,10):
+        audit_recovery(bounded_prefix(25000,C),C)
