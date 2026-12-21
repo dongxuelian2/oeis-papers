@@ -172,7 +172,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - **Result:** We proved that every nonunit value is a prime congruent to 1 modulo 3 and occurs exactly twice. We also disproved the second gcd conjecture by counterexample and established a corrected identity.
 
 - **[A382357 / A382360](papers/A382357-A382360/)**
-  - [A382357](https://oeis.org/A382357): Lexicographically earliest sequence of distinct positive integers such that the 2-adic valuations of adjacent terms differ exactly by one.
+  - [A382357](https://oeis.org/A382357) (published): Lexicographically earliest sequence of distinct positive integers such that the 2-adic valuations of adjacent terms differ exactly by one.
   - [A382360](https://oeis.org/A382360): a(n) is the unique k such that A382357(k) = 2^n.
   - **Result:** We proved that A382357 is a permutation of the positive integers and established the adjacent-pair formula `A382360(2m+1)=A382360(2m)+1`, along with a general theorem for valuation-jump greedy sequences.
 
