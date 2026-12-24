@@ -1,0 +1,1543 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{19384B}
+\definecolor{link}{HTML}{006859}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={Perfect powers in cyclic decimal concatenations},
+  pdfauthor={Qichao Wang and Daoyu Dong}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=7000\widowpenalty=7000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\lcm}{lcm}
+\title{Perfect Powers in Cyclic Decimal Concatenations}
+\author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}\\[0.4em]Daoyu Dong\\{\small University of Electronic Science and Technology of China, Chengdu, China}}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kenichiro Kashihara conjectured that $1$ is the only perfect power
+obtained by concatenating a cyclic permutation of $1,\ldots,m$ in
+decimal notation. We deduce the conjecture from the independent-orders
+spectral height inequality of OpenAI (Theorem~10.2 of the
+December 14, 2026 preprint). We encode the changes in digit length
+by a sparse polynomial. A convex hull bounds the ramification of
+its roots, while cyclotomic covers and Pad\'e approximation give
+a conflicting height bound. Minkowski's theorem and a finite
+cover of the remaining parameter ranges complete the argument.
+Independently, a modular sieve proves the conjecture for every
+$m\le10^6$.
+\end{abstract}
+
+\section{Problem and results}
+Write $\Vert$ for concatenation of ordinary decimal expansions.
+For integers $m\ge2$ and $0\le k<m$, cut the word $1\Vert\cdots\Vert m$
+after $k$ and move the initial segment to the end. The resulting integer is
+\[
+ R_{m,k}=(k+1)\Vert\cdots\Vert m\Vert1\Vert\cdots\Vert k.
+\]
+The last segment is empty when $k=0$. For example,
+$R_{11,8}=9101112345678$. The integers $R_{m,k}$, together with $1$,
+form OEIS A001292 in increasing order \cite{OEIS}.
+The second part of Kashihara's Problem~30 \cite{Kashihara} asks
+which of these numbers are perfect powers.
+
+\begin{theorem}\label{thm:main}
+Assume Theorem~10.2 of \cite{Height}. Then
+\[
+ R_{m,k}\ne y^e
+ \qquad (m\ge2,\quad 0\le k<m,\quad y,e\ge2)
+\]
+for all integers $m,k,y,e$.
+\end{theorem}
+
+Section~\ref{sec:spectral} states the precise form of the spectral
+inequality used here. Appendix~\ref{sec:joint} derives its local
+estimate over the field of definition of the marked points.
+Proposition~\ref{prop:million} gives an unconditional result for
+the $500\,000\,499\,999$ pairs with $2\le m\le10^6$.
+
+Rip\`a \cite{Ripa} excluded $m\equiv2,3,5,6\pmod 9$ by the digit sum
+and reported a search through $m=447$. The earlier work \cite{PR}
+gives an effective finiteness theorem and a verification through
+$m=65\,535$. We use its decomposition of a word into runs of
+integers of equal width.
+
+\paragraph{Proof strategy.}
+Let $H$ be the length of the word and let $t$ run over the distances
+of the run boundaries from its end. Choose a degree $N$ and round
+$Nt/H$ to the nearest integer $n_t$. Using these exponents, we
+construct a polynomial $P$ with $P(1)=LR_{m,k}$ for an explicit
+common denominator $L$. If $R_{m,k}$ is an $e$th power for a prime
+$e$, a denominator argument shows that some irreducible factor of
+$P$ has multiplicity prime to $e$. We retain each such factor once.
+
+The key comparison is Proposition~\ref{prop:area}. Write
+$Y=H\log(10)/N$ and let $A$ be twice the area of the convex hull of
+the points $(n_t,t)$ divided by $H$. The archimedean, $2$-adic and
+$5$-adic estimates of Section~\ref{sec:area} bound the ramification
+of the retained roots in terms of $AY$. In Section~\ref{sec:family}
+we apply the spectral inequality to covers of these roots. The
+power condition at $P(1)$ controls the contribution of roots close
+to $1$ at a common prime, and Euler's cosine product compensates
+for the heights of the roots of unity used as flags. Together these
+estimates bound $(b-A)Y$ by an explicit expression growing at most
+logarithmically in $N$ for fixed width and spectral parameters.
+For sufficiently large $Y$ we can take $b=0.2488$ uniformly in $e$. For related uses of covers
+and auxiliary marks see \cite{Beal,Pham,Ju,Pineda}.
+
+It remains to find a degree that violates this bound for each cut.
+For $m$ with at least 29 digits, Minkowski's theorem treats long
+initial segments and a rational subdivision treats short ones.
+For bounded widths we certify rectangles in two variables and
+test the remaining integer pairs by congruences.
+
+\section{A polynomial attached to a cut}\label{sec:compression}
+
+Use natural logarithms.  Write $d$ for the number of digits of $m$,
+$W_m$ for the decimal word $1\Vert\cdots\Vert m$, and $D(m)$ for
+its length. Thus
+\[
+ H=D(m)=d(m+1)-(10^d-1)/9,\quad s=D(k),\quad
+ Z_i=D(10^i-1)=(i-1/9)10^i+1/9.
+\]
+We set $D(0)=W_0=0$. Put $c_i=10^i-1$ and
+$F_i(u)=(uc_i+1)/c_i^2$. A run from $u$ through $v$ of width $i$
+has value $10^{i(v-u+1)} F_i(u)-F_i(v+1)$, by telescoping
+$10^i F_i(u)-F_i(u+1)=u$. See also \cite{Runs} for arithmetic
+progressions of a fixed width.
+Splitting the rotated word at all changes of width and at the
+return to $1$ gives
+\[
+ R=R_{m,k}=\sum_{t\in\mathcal S} A_t10^t,\qquad
+ \mathcal S=\{0,H,s\}\cup\{(s-Z_i)\bmod H:1\le i<d\}.
+\]
+At a coincident boundary the run formula supplies a single
+endpoint term. We have $|A_t|\le4$ and a common denominator
+$L=\operatorname{lcm}_{1\le i\le d}c_i^2$ prime to ten.
+In particular $\log_{10} L\le d(d+1)$.
+For any nonempty initial segment of the positions in increasing order
+that stops before $H$, the sum of $A_t10^t$ over those positions is
+\begin{equation}\label{eq:partial}
+ S-10^q F_i(v+1).
+\end{equation}
+Here $S$ is the integer in the final $q$ digits and $v$ ends
+the preceding run of width $i$. This includes $q=0$, with $S=0$.
+
+Choose a positive integer $N$. Write $n_t$ for the nearest integer
+to $Nt/H$, rounding ties upwards. Put
+\[
+ \rho=\max_t |Nt/H-n_t|,\quad
+ A=\frac{2}{H}\operatorname{area}\operatorname{conv}\{(n_t,t):t\in\mathcal S\},
+ \qquad P(X)=L\sum_t A_t10^t X^{n_t}.
+\]
+The triangle with vertices $(0,0),(N,H),(n_t,t)$ gives $\rho\le A$.
+Throughout the compression argument assume
+\begin{equation}\label{eq:size}
+ d\ge5,\qquad A\le 2/5,\qquad H/N\ge 100d.
+\end{equation}
+Write $a_j=[X^j]P$.  All positions contributing to $a_j$,
+$j<N$, have $t\le H-(N-j-2/5)H/N$. Since $P(1)=LR\ge L10^{H-1}$,
+we get $a_N>L10^H/11$. On $|X|\ge10^{-H/(2N)}$ the sum of
+the absolute values of the other terms divided by $|a_N X^N|$
+is at most $44(d+2)10^{-H/(10N)}<1$.
+In particular every root $\alpha$ satisfies
+\begin{equation}\label{eq:archroot}
+ |\alpha|<10^{-H/(2N)}
+\end{equation}
+in every complex embedding.
+
+\begin{lemma}\label{lem:nonempty}
+If $R$ is the $e$th power of an integer for a prime $e$, then $P$
+has an irreducible factor over $\Q$ with multiplicity prime to $e$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:partial}, $a_0/L$ has reduced denominator $c_i^2$.
+Indeed the numerator
+$S c_i^2-10^q((v+1)c_i+1)$ is coprime to $c_i$, and is
+$-1\bmod 3$. It is nonzero and fails the rational square test.
+For odd $e$, the denominator of a rational $e$th power would
+require $c_i$ itself to be an $e$th power, since $\gcd(e,2)=1$.
+
+If $10^i=a^e+1$, then $a\equiv-1\bmod5$ since $\gcd(e,4)=1$.
+Put $j=v_5(a+1)\ge1$. The lifting-the-exponent formula
+(or the binomial expansion at $-1$) gives $i=j+v_5(e)$.
+In particular $ej\ge2i$, both for $e=5$ and for all other
+odd primes. Thus $a\ge 5^j-1\ge4^j$ implies
+$a^e\ge 4^{2i}>10^i$, a contradiction.
+If all multiplicities in $P$ were divisible
+by $e$, then $P(X)/P(1)$ would be the $e$th power of a rational
+function over $\Q$. Evaluation at zero, using $P(1)=LR$, gives
+the contradiction.
+\end{proof}
+
+\paragraph{Why the run endpoints matter.}
+The four-term example in the auxiliary polynomial note in
+\cite{PR} illustrates the role of the denominator.
+With $z=10^a$, the value at $X=z^2$ of
+$X^{128}-2(z-1)X^{64}+X+1-2z$ equals
+$(z^{128}-z+1)^2$. Expand all terms in powers of ten before
+assigning labels. Whenever $A<1/3$, labels respect any relation
+$t+u=v$ among the positions, since the integer
+$n_t+n_u-n_v$ has absolute value at most $3A$. Apply this
+to $a+a=2a$, $128a+a=129a$ and $128a+128a=256a$.
+The compressed polynomial is again a square, namely
+$(z^{128}X^{n_{128a}}-zX^{n_a}+1)^2$. Every irreducible factor has even multiplicity.
+
+\begin{lemma}\label{lem:tenpart}
+For $\ell=2,5$ let $v_\ell(\ell)=1$. Then
+$\sum_{\ell=2,5}v_\ell(R)\log\ell\le(15d+8)\log 10$.
+\end{lemma}
+\begin{proof}
+Consider a run of width $w$ and length $g$ in digits, followed
+by $q$ digits of value $S$. If the last integer of the run is
+$v$, the run formula gives
+\[
+ c_w^2R\equiv B=S c_w^2-10^q((v+1)c_w+1)
+                  \pmod {10^{q+g}}.
+\]
+Here $B\equiv-1\bmod3$ and $|B|<10^{q+2w+1}$.
+If $\ell^{q+g}\ge10^{q+2w+1}$ then $v_\ell(R)<q+g$
+and $v_\ell(R)\log\ell\le(q+2w+1)\log10$.
+
+Take $z=k$ if $k>0$ and $z=m$ otherwise. Suppose $z\ge19$
+has width $w$. Use its terminal run, initially $q=0$.
+Put $U_2=4(2w+1)$ and $U_5=3w+2$. Since $2^4>10$ and
+$5^3>10^2$, the preceding estimate applies if $g\ge U_\ell$.
+Otherwise $w\ge3$, since for $w=2$ there are at least 20
+digits in the run. Apply the estimate to the previous width
+with suffix length $g$. That full run has length at least
+$90(w-1)\ge40w+12\ge4(g+2w-1)$. In either case
+$v_\ell(R)\log\ell\le(U_\ell+2w-1)\log10$.
+The two coefficients sum to $15w+4$.
+
+For $1\le z\le18$, except $2,6$, neither $2^z$ nor $5^z$
+divides $W_z$, by direct division. The same holds for $R$
+since $D(z)\ge z$. These 18 tests are included in
+\texttt{Word.early\_table}. For $z=2,6$ we have $v_5(R)=0$.
+Use the last run of width $d$, now followed by $q=z$ digits.
+If $q+g<4(q+2d+1)$, use the full preceding run of width $d-1$,
+of length at least $90(d-1)\ge4(q+g+2d-1)$.
+This gives $v_2(R)\log2\le(10d+27)\log10$ in both cases.
+\end{proof}
+
+\section{Bounding the ramification cost by area}\label{sec:area}
+Suppose $R=y^e$ for a prime $e$. Factor $P$ as its positive
+content $c$ times a product of primitive irreducible polynomials
+with positive leading coefficients, retaining their multiplicities.
+Let $G$ be the product, once each, of the factors whose
+multiplicities are prime to $e$. Write $g=\deg G\ge1$.
+Use $F$ for the multiset of all $N$ roots of $P$, $T$ for the
+$g$ roots of $G$. Both multisets are
+Galois invariant. For such a multiset $J$, let $h_J$ be the
+average absolute logarithmic Weil height of its members, using the
+maximum norm at infinity.
+
+For each rational prime $\ell$, use one fixed embedding into
+$\overline{\Q}_\ell$. Write $\nu_\ell=v_\ell\log\ell$. For two
+distinct roots define
+\[
+ \gamma_\ell(\alpha,\beta)=
+ \nu_\ell(\alpha-\beta)-\min(0,\nu_\ell(\alpha))
+                         -\min(0,\nu_\ell(\beta)).
+\]
+This is the nonnegative contact of the projective points.
+Define the following sums, with unordered pairs in each pair sum,
+and put $S_0=\{\infty,2,5\}$.
+\begin{align*}
+ C(J)&=\sum_{\ell\ne2,5}\sum_{\alpha\in J}|\nu_\ell(\alpha)|,\qquad
+ \Delta(T)=2\sum_{\ell\ne2,5}\sum_{\{\alpha,\beta\}\subset T}
+                       \gamma_\ell(\alpha,\beta),\\
+ A_v(J)&=\sum_{\{\alpha,\beta\}\subset J}
+            \big|\log|\alpha|_v-\log|\beta|_v\big|,\qquad
+ E(J)=C(J)+\frac1{|J|}\sum_{v\in S_0}A_v(J).
+\end{align*}
+Here repeated roots contribute with their indices, and $E(\varnothing)=0$.
+Write $c_*=\prod_{\ell\ne2,5}\ell^{v_\ell(c)}$ and put $Y=H\log10/N$.
+
+\begin{lemma}\label{lem:costarea}
+For $0\le b\le 2/5$ we have
+\begin{align}
+ \frac{C(T)+\Delta(T)}g&\le E(T)+\log g,\label{eq:transfer1}\\
+ E(F)&\le AY+2\log(4(d+2)L)-2\log c_*,\label{eq:transfer2}\\
+ E(T)-b h_T&\le E(F)-b h_F,\label{eq:transfer3}\\
+ h_F&\ge Y-\frac{(15d+8)\log10+\log11+\log c_*}{N}.\label{eq:transfer4}
+\end{align}
+\end{lemma}
+\begin{proof}
+Apply the product formula to the squared Vandermonde
+divided by $(\prod_{\alpha\in T}\alpha)^{g-1}$. This quotient is a
+nonzero rational number, since Galois acts by permuting the roots
+and the square removes the sign of the permutation.
+At a finite place its log norm is at most $A_v(T)$,
+and outside $S_0$ it equals the contribution to
+$(g-1)C(T)-\Delta(T)$. At infinity its log norm is at most
+$A_\infty(T)+g\log g$. To see the last estimate, order the log
+moduli increasingly as $x_1,\dots,x_g$. In the Vandermonde
+matrix with exponents $0,\dots,g-1$, scale column $j$,
+starting at zero, by $\exp(-\sum_{i=1}^j x_i)$.
+In row $i$ the largest scaled entry has log modulus
+$(i-1)x_i-\sum_{l=1}^{i-1}x_l$. Hadamard's inequality gives
+the stated bound after undoing the scaling. We obtain
+$\Delta(T)\le(g-1)C(T)+\sum_{v\in S_0} A_v(T)+g\log g$,
+giving \eqref{eq:transfer1}.
+
+For $v\in S_0$ form the concave broken line $B_v$ on $[0,N]$
+whose value at the integer $k$ is
+$\log|a_N|_v$ plus the sum of the largest $N-k$ values
+$\log|\alpha|_v$, counted with multiplicity. Direct summation gives
+\[
+ \frac{A_v(F)}N=\frac2N\int_0^N B_v(x)\,dx-\log|a_0a_N|_v.
+\]
+At the finite places the Gauss norm on circles shows that $B_v$
+is the upper concave envelope of the points
+$(j,\log|a_j|_v)$. At infinity Jensen's formula gives
+\[
+ B_\infty(x)=\inf_{u\in\R}\left\{
+ \int_0^1\log|P(e^{u+2\pi i t})|\,dt-xu\right\}.
+\]
+It follows that $B_\infty$ lies below the upper boundary of
+$\operatorname{conv}\{(n_t,t\log10)\}$ shifted up by
+$\log(4(d+2)L)$. Similarly $B_\ell$ for $\ell=2,5$
+lies below the upper boundary for $(n_t,-t\log\ell)$,
+by integrality of $L A_t$. The integrated sum is bounded
+by the area between the two boundaries in \eqref{eq:transfer2}.
+At any other finite place the Gauss norm gives
+$\sum_{\alpha\in F}|\nu_\ell(\alpha)|=\nu_\ell(a_0a_N)-2\nu_\ell(c)$.
+The product formula for $a_0a_N$ proves \eqref{eq:transfer2}.
+By \eqref{eq:archroot} the height sum is $\log(a_N/c)$.
+Use $c\mid LR$ and Lemma~\ref{lem:tenpart} to obtain \eqref{eq:transfer4}.
+
+For \eqref{eq:transfer3} add the missing roots one at a time.
+At a place $v$, write $x_i=\log|\alpha_i|_v$ for the $s$ entries
+already present and $z$ for the new one. If $D_s$ is the sum of
+the absolute pairwise differences and $M_s$ is the mean of
+the $|x_i|$, then
+\[
+ D_s\le (s-1)\sum_i |x_i-z|,\qquad
+ \frac{D_{s+1}}{s+1}-\frac{D_s}s
+ \ge \frac{\sum_i |x_i-z|}{s(s+1)}
+ \ge |M_{s+1}-M_s|.
+\]
+The first estimate is the triangle inequality. Outside $S_0$,
+the contribution to $C$ increases by $|z|\ge M_{s+1}-M_s$.
+Sum over the places and telescope. We use Galois invariance at
+the two endpoints $T$ and $F$. For each the sum of the $M_s$ is
+twice the average height by the product formula.
+Thus $E(F)-E(T)\ge\max(0,2(h_F-h_T))$, proving
+\eqref{eq:transfer3}.
+\end{proof}
+
+\section{The spectral input and the local estimates}\label{sec:spectral}
+
+We specialize the independent-orders spectral height inequality
+\cite[Theorem 10.2]{Height}. The orders will
+depend on the embedding of a cyclotomic field, while the evaluated
+marks may lie in a much larger field.
+
+Let $n$ be even with $\Phi_n(1)=1$, $K=\Q(\zeta_n)$, $m_K=\varphi(n)$.
+Use the standard Euclidean metric at all complex embeddings.
+Let $E/\Q$ be a finite Galois field containing $K$ and all the
+algebraic numbers under consideration. It is totally imaginary
+because it contains $\zeta_n$. For $v\mid\ell$ put
+$n_v=[E_v:\Q_\ell]/[E:\Q]$, $\nu_v=-\log|\cdot|_v$, with
+$\nu_v(0)=+\infty$. Sums indexed by $v$ in this section and the
+next run over finite places.
+For a line $P=[x:y]$ write $h_2(P)$ for its projective height with
+Euclidean norm at infinity and maximum norm elsewhere. At each $v$
+choose a flag in $\mathbb P^1(K)$ and a weight $w_v\ge0$ of
+finite support. Our flags will be $[1:\tau]$ for $\tau\in\mu_n$,
+of height $(\log2)/2$.
+
+For each embedding $\sigma:K\to E$ give a step function
+$a_\sigma(u)\in\{0,1,2\}$ of compact support in the positive
+real axis. On the intervals $I$ of positive order specify an
+evaluated mark $P_{\sigma,I}$ in $\mathbb P^1(E)$. For each
+$g\in\operatorname{Gal}(E/\Q)$ the actual mark is
+$g^{-1}P_{g|_K,I}$. Use $dR=du/u^2$, $R(f)=\int f\,dR$.
+The flag masses are $n_vw_v$. The actual marks for $g$ receive
+$a_{g|_K}\,dR/[E:\Q]$. Stability means that every line
+has at most half the total mass.
+
+We take identical orders at conjugate embeddings. Define
+$F_0(x)=x\log x$, with $F_0(0)=0$, and use reciprocal intervals
+$[l_I,h_I]=\{1/u:u\in\overline I\}$. Put
+\[
+ J([l,h],[L,H])=F_0(H-l)+F_0(L-h)-F_0(H-h)-F_0(L-l)
+ \quad (h\le L).
+\]
+Use symmetry to interchange the two arguments if needed.
+For each $\sigma$ the archimedean bound we use is
+\begin{align*}
+ C_\sigma={}&\tfrac12\sum_I a_I^2\big(F_0(h_I)-F_0(l_I)
+ -F_0(h_I-l_I)-\Gamma_0(h_I-l_I)\big)
+ +\tfrac12\sum_{I<J}\epsilon_{IJ}a_Ia_J J(I,J),\\
+ D_\sigma={}&\tfrac14\sum_{I,J}a_Ia_J J(-I,J).
+\end{align*}
+Here $I,J$ inside $J(\cdot,\cdot)$ mean reciprocal intervals,
+$-I=[-h_I,-l_I]$, $\Gamma_0=\gamma+\log(2\pi)$, and
+$\epsilon_{IJ}=-1$ if the marks agree, $+1$ otherwise.
+Any sign in the upper bound can be increased to $+1$.
+For the second formula the sum uses ordered pairs, including
+the diagonal.
+
+At $v$ use the flag transported by $\sigma$, and write $c_v$
+for the contact with the evaluated mark, namely minus the log norm
+of the determinant in primitive local coordinates. At frequency $u$
+put $x=uw_v$. The isolated first-order contribution is
+\[
+ I_1=\min(x/2,c_v-x/2).
+\]
+At order two the contribution is bounded below by
+\[
+ I_2=\min(x,d_v,2c_v-x),
+\]
+where $d_v\le c_v$ bounds from below the valuation of the
+first-order coefficient of the local coordinate of the mark
+in an integral flag basis. At order two we arrange that the first
+entry is a unit. At a place of weight zero one may choose any
+integral basis for the isolated test, since the input lattice
+is unchanged. In that case take $c_v=0$ and truncate $d_v$ at zero.
+We use the coefficient $\partial$ of \cite[Lemma 2.4]{Height}.
+For an integral algebraic $t$ in $\C_\ell$, write
+$\theta:A_{\rm inf}\to\mathcal O_{\C_\ell}$ for Fontaine's map,
+$\xi$ for a generator of its kernel, and $\langle t\rangle$
+for the Teichm\"uller bracket of a compatible system of roots
+of $t$. Let $\widetilde t$ be the unique algebraic lift of $t$
+to $A_{\rm inf}[1/\ell]/(\xi^2)$. Then
+$\partial t=\theta((\widetilde t-\langle t\rangle)/\xi)$, defined
+modulo $t\mathcal O_{\C_\ell}$ for the chosen $\xi$.
+
+For use below let $U_{\min},U_{\max}$ contain the supports as
+endpoints of a common frequency interval and $U_2$ be an upper
+bound for frequencies of order two. Define
+\begin{align*}
+ \Psi(X)&=\sum_{\ell^a\le X,\ a\ge1}\frac{\log\ell}{\ell^a},
+ \qquad D_K=\frac{\log|\operatorname{disc}K|}{m_K},\\
+ Q_\sigma&=\frac{D_K}2 R(a_\sigma^2)
+ +\frac{R(a_\sigma)}2\left(\Psi(U_{\max}/U_{\min})+
+                                  \Psi(U_2/U_{\min})\right).
+\end{align*}
+The sum in $\Psi$ runs over prime powers. With the conventions
+above and $I_0=0$, stability gives
+\begin{equation}\label{eq:SH}
+ \sum_{\sigma}\left(\sum_v n_v\int I_{a_\sigma}\,dR
+ -\int a_\sigma h_2(P_\sigma)\,dR
+ -\frac{\log2}{2}\sum_v n_vw_v\right)
+ \le\sum_\sigma\big(\tfrac12(C_\sigma+D_\sigma)+Q_\sigma\big).
+\end{equation}
+
+To see this, let $e_E=[E:\Q]$. Use the stability convention (10.1)
+and the inequality (10.5) of \cite{Height}.
+Take $a_g=a_{g|_K}$ and the same envelope $b_g=a_g$. Since $K$ is abelian, products of complex
+conjugations fix $K$. Each automorphism uses its own classes
+of equal marks. The same-automorphism kernel is $C_\sigma$.
+For each complex conjugation the $e_E/2$ unordered pairs
+$\{g,cg\}$ have identical orders on both sides. Each pair uses
+the full square in reciprocal coordinates, with the positive
+kernel $1/(2(s+s'))$ because its classes are separate.
+Assigning half to each member gives $D_\sigma$ per automorphism.
+This is the calculation at the end of Section 9 of \cite{Height}
+before merging conjugate marks. The form divided by $e_E$
+is therefore $\sum_\sigma(C_\sigma+D_\sigma)/m_K$.
+The metric gives $h_2(g^{-1}P)=h_2(P)$.
+
+For the finite terms use the direct bound
+\eqref{eq:directlocal} proved in Appendix~\ref{sec:joint}. Its
+factor $[E:K]/e_E$ is $1/m_K$. In the notation there,
+$R_i=[E:K]\sum_\sigma R(a_\sigma^i)$,
+$\sum_v n_v\delta_K=D_K$ by the norm formula for the different,
+and $\sum_{v\mid\ell} n_v=1$. Thus the two subtracted terms after
+summing and multiplying by $m_K$ give exactly $\sum_\sigma Q_\sigma$.
+This proves \eqref{eq:SH}. Our bound only uses the large-field
+volume in the theorem. The full change-of-coefficients identity of
+\cite[Lemma 10.3]{Height} gives another route to the same estimate.
+
+\subsection{Local differentiation}
+We detail the bounds including wild ramification. Use $v_\ell$
+in units of $\log\ell$. For a finite extension of $\Q_\ell$ of
+ramification index $a$ and normalized different exponent
+$\delta=1-1/a+\omega$, one has
+\begin{equation}\label{eq:diff}
+ 0\le\omega\le v_\ell(a),\qquad
+ v_\ell(\partial t)\ge-\delta,\qquad
+ v_\ell(\partial t)\ge v_\ell(t)-1-\omega
+\end{equation}
+for integral $t$ in the extension, using the convention
+$\partial 0=0$. To see this, the product rule holds for
+compatible brackets, and an integral polynomial relation induces
+its differential modulo integral elements. Both facts follow by
+expanding the algebraic lifts to first order, as in the
+first-order coefficient lemma of \cite{Beal}. In particular
+unramified integers have integral coefficients. Over the maximal
+unramified subfield choose a uniformizer with Eisenstein polynomial.
+The valuation of its derivative is $\delta$ and lies between
+$1-1/a$ and $1-1/a+v_\ell(a)$ since the nonzero terms have
+distinct fractional parts. The polynomial relation gives the
+first bound for the uniformizer, hence for every integral
+element. Factoring off the uniformizer power gives the second.
+The estimates are unchanged after any unramified extension.
+
+For $\alpha\in T$, let $\delta_{\ell,\alpha}$ be this different
+exponent for $\Q_\ell(\alpha)$. Then
+\begin{equation}\label{eq:diffcontact}
+ \delta_{\ell,\alpha}\log\ell\le
+ \sum_{\beta\ne\alpha,\ \beta\in T}\gamma_\ell(\alpha,\beta).
+\end{equation}
+In fact use either $\alpha$ or its inverse as an integral
+generator. The derivative of its local monic minimal polynomial
+is in the different, and its valuation is the sum of the
+contacts with the other local conjugates. Over the maximal unramified extension the same argument applies
+to each inertia orbit.
+
+\section{A family of simultaneous tests}\label{sec:family}
+
+Take $n\ge12$ even with $\Phi_n(1)=1$. Assume also
+\begin{equation}\label{eq:bigY}
+ Y\ge 16 n+100 .
+\end{equation}
+Choose $b_0\in\{1,2\}$ and write $M=n/b_0$.
+For each root $\alpha\in T$ take a solution of
+\begin{equation}\label{eq:cover}
+ r^2=(1-\alpha)^{-1},\qquad U^M=(1+r)/(1-r).
+\end{equation}
+All branches may be used. Write $h=h(\alpha)$ and
+$h_U=h(U)$ for the usual absolute heights. The triangle inequality
+applied first to $1-\alpha$ and then to the fractional linear
+transformation gives
+\begin{equation}\label{eq:Uh}
+ h_U\le (h+3\log 2)/(2M).
+\end{equation}
+By \eqref{eq:archroot}, $h=h(1/\alpha)\ge Y/2$, since every
+archimedean conjugate of $1/\alpha$ has modulus greater than $\exp(Y/2)$.
+
+At places with $|\alpha|_v>1$ put $t=\log|\alpha|_v$.
+When $b_0=2$, also use places with $|1-\alpha|_v<1$, taking
+$t=-\log|1-\alpha|_v$ there. In each case put
+$w_v=\max(0,t/2-\nu_v(M)+\nu_v(2))$. At all other places
+put $w_v=0$. Choose a nearest $\tau_v$ among the $M$th roots of
+$1$ in the first case and of $-1$ in the second, and take the
+flag $[1:\tau_v]$. Both sets of flags used lie in $\mu_n$.
+Indeed $\nu_v(U^M\mp1)=t/2+\nu_v(2)$ with the applicable sign.
+The sum of the contacts with all the other roots is at most
+$\nu_v(M)$, by the ultrametric inequality and the derivative of
+$X^M\mp1$ at the nearest root. Thus
+$\nu_v(U-\tau_v)\ge w_v$. The weight sum satisfies
+\begin{equation}\label{eq:W}
+ W=\sum_v n_v w_v\ge b_0 h/2-\log n .
+\end{equation}
+For the first set the sum of the $t$'s with local weights is $h$
+by \eqref{eq:archroot}. For the second set it is at least
+$h-\log2$ by the product formula for $1-\alpha$, since the
+negative finite valuations have sum $-h$ and $|1-\alpha|\le2$
+at infinity. The two sets are disjoint. In taking the lower
+bound one may discard $+\nu_v(2)$. When $b_0=2$ the
+loss $\log M+\tfrac12\log2$ is less than $\log n$.
+
+\subsection{The second layer}
+Use order two only for the marks $[1:U]$ and $[1:1/U]$
+at the embeddings $\zeta_n\mapsto\zeta_n^{\pm1}$.
+For these tests write $f_j(u)=\min(u/2,j-u/2)$.
+At $w_v>0$ the local coordinate may be taken as
+$U-\tau_v$ or $1/U-1/\tau_v$, respectively.
+At $w_v=0$ choose an integral chart. There exist nonnegative
+losses $\lambda_v$ such that
+\[
+ I_2\ge2 f_1(u)w_v-\lambda_v .
+\]
+Here and below a mean over roots at a finite place uses
+the chosen embeddings of the Galois field. Conjugation permutes
+the roots, and all our loss bounds hold for every branch. Inverting
+$U$ corresponds to replacing $r$ by $-r$ and inverting the
+selected root of unity. Thus the same $\lambda_v$ works for both
+marks. We can take one Galois field containing all the branches.
+Define
+\[
+ \mathcal L=\frac1g\sum_{\alpha\in T}\sum_v n_v\lambda_v,\qquad
+ \mathcal D(n,N)=\sum_{\ell\mid 5n}\log(2\ell n^2N)
+\]
+with the last sum over prime divisors.
+We shall use the following bound.
+\begin{equation}\label{eq:loss}
+ \mathcal L\le\frac{C(T)+\Delta(T)}g
+ +\frac{\frac12\log L+\log c_*}{g}
+ +\mathcal D(n,N)+\frac{b_0-1}{e}h_T+\frac{b_0-1}{e}\log 2.
+\end{equation}
+
+For $\ell\mid 5n$ the local field generated by $\alpha,r,U,\mu_n$
+has degree at most $2n^2N$. Equation~\eqref{eq:diff} gives
+$\lambda_v=\log(2\ell n^2N)$ as an admissible bound, using
+$d_v\ge w_v-\lambda_v$ in a positive-weight chart.
+This includes $2$ and $5$.
+
+For $\ell\nmid 5n$ use valuation units $v_\ell$ in this paragraph.
+For the field of $\alpha$ write $a,\delta,\omega$ as in
+\eqref{eq:diff}. Adjoining the radicals in \eqref{eq:cover}
+and $\mu_n$ gives at most tame ramification over this field,
+so $\omega$ is unchanged by transitivity of the different.
+If $v_\ell(\alpha)<0$, we have contact at least
+$-v_\ell(\alpha)/2$ with the selected flag. A loss $1+\omega$
+suffices and is at most $\delta+|v_\ell(\alpha)|$.
+If $v_\ell(\alpha)>0$, use \eqref{eq:diff} with an integral
+coordinate at weight zero. The new different exponent is
+at most $\delta+1/a$, and $v_\ell(\alpha)\ge1/a$. A loss at most
+$\delta+|v_\ell(\alpha)|$ again suffices.
+If $\alpha$ and $1-\alpha$ are both units, all extensions in
+\eqref{eq:cover} are unramified over the field of $\alpha$,
+as $1+r$ and $1-r$ are units. A loss $\delta$ suffices.
+Equation~\eqref{eq:diffcontact} bounds the different, and $C(T)$
+accounts for the absolute valuations.
+
+It remains to treat roots with $z=v_\ell(1-\alpha)>0$.
+Here $U$ has contact $z/2$ with a root of $X^M+1$.
+For $b_0=1$ write $U=\tau+(U-\tau)$ using this root of unity.
+It is unramified, so $\partial U\equiv\partial(U-\tau)$
+modulo integral elements by the polynomial rule. This suffices
+at weight zero and applies also to the inverse coordinates.
+For $b_0=2$ the root of unity is the flag.
+The losses in the two cases are bounded by
+$\max(0,1+\omega-z/2)$ and $1+\omega$, respectively.
+In fact for the first case it suffices to bound the coefficient
+of an integral unit modulo integral elements. In the second
+case the coordinate is the difference from the flag itself,
+so the product rule in \eqref{eq:diff} retains the full $z/2$.
+Put $p_0=2$ in the first case and $p_0=e$ in the second.
+After charging $\delta$, and also $z/e$ in the second case,
+the excess is at most
+\begin{equation}\label{eq:excess}
+ (1/a-z/p_0)^+.
+\end{equation}
+The sum of $z\log\ell$ over all these places for a root,
+with local weights, is at most $h+\log2$.
+
+To bound the sum of \eqref{eq:excess}, partition the roots close to $1$
+into orbits under local inertia. Each such orbit $i$ has size
+$a_i$, with common valuation $z_i$ and $a_i z_i$ a positive integer.
+For each root we bound the different by contacts inside its orbit,
+applying \eqref{eq:diffcontact} over the maximal unramified
+subfield. Each orbit needs at most one further unit in total.
+Between two orbits the sum of the contacts is at least
+$a_i a_j\min(z_i,z_j)\ge1$, counted in each direction.
+With at least two orbits the cross terms therefore bound the sum
+of all excesses. A single orbit contributes at most one unit when
+$\ell\mid Lc$. At other primes $P(1)=LR$ has valuation divisible by $e$.
+Factors omitted from $G$ have multiplicity divisible by $e$.
+For clarity, a primitive factor $f$ satisfies
+\[
+ v_\ell(f(1))=\sum_{f(\alpha)=0} \max(0,v_\ell(1-\alpha)).
+\]
+Its leading coefficient cancels the negative valuations on the
+right before truncation, by the Gauss norm. Thus the one orbit
+contributes $a_i z_i$ to the valuation of its primitive factor at
+$1$, and the other retained factors contribute zero.
+Its multiplicity is prime to $e$, so $e\mid a_i z_i$.
+This makes \eqref{eq:excess} zero. Since $L$ is a square, the
+sum of $\log\ell$ over its prime divisors is at most
+$\tfrac12\log L$. Summing the contact and
+valuation bounds over $T$ and dividing by $g$ proves
+\eqref{eq:loss}.
+
+\subsection{Pad\'e interpolation at the flags}
+Index the embeddings in conjugate pairs by
+\[
+ \mathcal K_n=\{1\le k<n/2:\gcd(k,n)=1\},\qquad
+ \sigma_{\pm k}(\zeta_n)=\zeta_n^{\pm k}.
+\]
+For $l\ge0$, put $j=2l+1$, $x=k/n$ and
+\[
+ P_l(Z)=\sum_{i=0}^l\binom{l-x}{i}\binom{l+x}{l-i} Z^i,\qquad
+ Q_l(Z)=Z^l P_l(1/Z),\qquad
+ B_l(X)=X^kP_l(X^n)/Q_l(X^n).
+\]
+The dependence on $k,n$ is understood. The evaluated marks at
+$\sigma_k,\sigma_{-k}$ will be $[1:B_l(U)]$ and the reciprocal
+point, respectively. Thus a flag $\tau$ at the identity is
+tested against $\tau^k$ and $\tau^{-k}$ at these embeddings.
+
+\begin{lemma}\label{lem:poly}
+The polynomials $P_l,Q_l$ are coprime, have positive coefficients
+of sum $\binom{2l}{l}$, and $X^kP_l(X^n)-Q_l(X^n)$ is divisible
+by $(X-1)^{2l+1}$. Their coefficients have common denominator
+dividing
+\[
+ E_l=n^l\prod_{\ell\mid n}\ell^{v_\ell(l!)} .
+\]
+\end{lemma}
+\begin{proof}
+Vandermonde convolution gives the sum. For primes $\ell\nmid n$
+the generalized binomial coefficients are integral by continuity
+from nonnegative integers in $\Z_\ell$. At the other primes
+the displayed denominator follows from $i!(l-i)!\mid l!$.
+
+Write $p_i=[Z^i]P_l(Z)$. For $0\le h\le 2l$, the coefficient
+of $t^h$ in $(1+t)^x P_l(1+t)$ is
+\[
+ \sum_{i=0}^l p_i\binom{x+i}{h}
+ =\binom{l+x}{h}\binom{2l-h}l .
+\]
+Indeed
+$\binom{l+x}{l-i}\binom{x+i}{h}=
+\binom{l+x}{h}\binom{l+x-h}{l-i}$, and we sum by
+Vandermonde convolution. For $h\le l$ the coefficient in
+$Q_l(1+t)$ is
+\[
+ \sum_{i=0}^l p_i\binom{l-i}h
+ =\binom{l+x}h\binom{2l-h}{l-h},
+\]
+by the same convolution. The coefficients agree through order
+$2l$, including the zeros for $h>l$. Substituting $1+t=X^n$
+near $X=1$ proves divisibility.
+
+For $l\ge1$ the determinant $P_l Q_{l-1}-Q_l P_{l-1}$ has
+degree at most $2l-1$ and vanishes to order at least $2l-1$
+at $1$ by the two contact identities. At zero
+its value is $2xP_{l-1}(0)Q_{l-1}(0)/l>0$, since the two
+constant terms grow by factors $1+x/l$ and $1-x/l$.
+Thus this determinant is a nonzero multiple of $(Z-1)^{2l-1}$.
+Coprimality follows since $P_l(1)>0$.
+\end{proof}
+
+Use the homogeneous row $(Q_l(U^n),U^kP_l(U^n))$ or its reverse.
+Write $d_{kl}=nl+k$. At a weighted place $U$ is a unit. By
+Lemma~\ref{lem:poly} with $X=U/\tau_v$ the determinant with the
+evaluated flag has valuation at least $j w_v-\nu_v(E_l)$.
+The finite log norm of the row is bounded above by
+$d_{kl}\log^+|U|_v+\nu_v(E_l)$ at every place.
+Consequently for one layer we have
+\begin{align}
+ \sum_v n_v I_1-h_2(P_{\sigma,I})\ \ge\
+ f_j(u)W-d_{kl} h_U-K_l,\quad
+ K_l=\log\left(\sqrt2\binom{2l}{l} E_l\right).
+ \label{eq:padebound}
+\end{align}
+Indeed subtract the finite log norm of the row inside the
+minimum defining $I_1$. In the determinant term primitive
+normalization cancels this log norm. At infinity use the
+positive coefficient sums in each entry. At order two we use
+$l=0,k=1$. Doubling the right hand side of \eqref{eq:padebound}
+and subtracting the local losses summed with weights $n_v$
+gives a lower bound for $\sum_v n_v I_2-2h_2(P_{\sigma,I})$.
+
+\subsection{Profiles and the bound}
+Fix an odd cutoff $J\ge1$ and a rational $0<\eta<1-2/n$.
+For each $k$ put $\beta_k=1-2k/n$.
+On the intervals
+\[
+  j-\beta_k<u<j+\beta_k,\qquad j=1,3,\ldots,J,
+\]
+use the preceding marks and order one, raising the order to
+two for $k=j=1$ on $1-\eta<u<1+\eta$. The intervals for
+each embedding are disjoint. Elsewhere the order is zero.
+In applying \eqref{eq:SH} one may use
+$U_{\min}=2/n$, $U_{\max}=J+1$, $U_2=1+\eta$.
+
+Stability follows from the product formula. The mass on any
+one flag is at most $h_U+\log2$, by summing the contacts with
+$U$ and using $U\ne\tau$ (also $U^M\ne-1$).
+The entire mark mass is at most $n$ since
+$a_\sigma\le2$ and $2\int_{2/n}^\infty dR=n$.
+By \eqref{eq:bigY}, \eqref{eq:Uh}, and \eqref{eq:W},
+$h_U+\log2+n<W/2$.
+Indeed $h\ge8n+50$ and even the bounds
+$h_U\le(h+3\log2)/n$, $W/2\ge h/4-(\log n)/2$
+suffice when $n\ge12$.
+
+Set $X=2\eta/(1-\eta^2)$ and, writing $a_k$ for the order,
+define
+\begin{align*}
+ S={}&-\tfrac14\sum_{k\in\mathcal K_n}\sum_{j\le J,\ j\ {\rm odd}}
+                  \log(1-\beta_k^2/j^2)
+             -\tfrac14|\mathcal K_n|\log2
+             +\tfrac14(\beta_1-\eta)X-\tfrac14\log(1-\eta^2),\\
+ B={}&\sum_k\int a_k\,(l+k/n)\,dR,\\
+ V={}&\log n\,(2S+B)
+ +\sum_k\left(\int a_k(K_l+3(l+k/n)\log 2)\,dR
+                   +\tfrac12(C_k+D_k)+Q_k\right).
+\end{align*}
+In these integrals $l=(j-1)/2$ on the interval with index $j$.
+The first integral identity used here is
+\[
+ \int_{j-\beta}^{j+\beta}\frac{\beta-|u-j|}{4}\,dR
+   =-\tfrac14\log(1-\beta^2/j^2).
+\]
+It follows by integrating the two linear pieces.
+Indeed $f_j(u)-(l+k/n)=(\beta_k-|u-j|)/2$ on each interval.
+On the extra layer use $\beta_1-|u-1|=(\beta_1-\eta)+(\eta-|u-1|)$.
+Thus $\sum_k\int a_k f_j\,dR-|\mathcal K_n|(\log2)/2=2S+B$.
+In all profiles used below $S>0$.
+
+Write $C'$ for the sum of $\int a_k K_l\,dR+
+\tfrac12(C_k+D_k)+Q_k$ over $k$. Divide \eqref{eq:SH} by two to
+count one member of each conjugate pair. For an individual root
+$\alpha$ we get
+\[
+ (2S+B)W - nB h_U-X\sum_v n_v\lambda_v\ \le\ C'.
+\]
+Here $X$ is exactly the measure of the second layer and the
+flag contribution $|\mathcal K_n|(\log 2)W/2$ has been subtracted
+in $(2S+B)W$. By \eqref{eq:Uh},
+$n h_U\le b_0 h/2+3\log2$. Use \eqref{eq:W} on the positive
+coefficient $2S+B$. The terms $b_0 B h/2$ cancel.
+Averaging over $T$ now gives
+\[
+ b_0 S h_T\le X\mathcal L+V .
+\]
+The term $3(l+k/n)\log2$ bounds the loss from \eqref{eq:Uh}
+in either choice of $b_0$. One may replace $S$ by a lower
+bound on the left and $V$ by an upper bound on the right.
+
+For efficient verification the sum $S$ has a useful tail bound.
+Euler's cosine product and
+$\prod_{a\in(\Z/n)^\times}|1-\zeta_n^a|=\Phi_n(1)=1$ give
+\[
+ \prod_{k\in\mathcal K_n}\prod_{j\ge1,\ j\ {\rm odd}}
+ (1-\beta_k^2/j^2)
+ =\prod_{k\in\mathcal K_n}\sin(\pi k/n)=2^{-|\mathcal K_n|}.
+\]
+Using $-\log(1-x)\le x/(1-x)$ and telescoping
+$\sum_{j>J,\ j\ {\rm odd}}1/(j^2-1)=1/(2(J+1))$ yields
+\begin{equation}\label{eq:slope}
+ \frac{\beta_1-\eta}4-\frac{\log(1-\eta^2)}{4X}
+ -\frac{\sum_k\beta_k^2}{8(J+1)X}
+ \ \le\ \frac SX\ \le\ \frac{\beta_1}{4}.
+\end{equation}
+
+\begin{proposition}[Area criterion]\label{prop:area}
+Under the hypotheses of this section, choose
+$0<b\le\min(2/5,b_0 S/X-(b_0-1)/e)$. Then a necessary condition
+for $R=y^e$ is
+\begin{align}
+ bY\le{}&AY+2\log(4(d+2)L)
+ +\log N+\tfrac12\log L +\log 2 \notag\\
+ &+\mathcal D(n,N)+V/X
+ +\frac bN\big((15d+8)\log10+\log11\big).
+ \label{eq:criterion}
+\end{align}
+\end{proposition}
+\begin{proof}
+Combine \eqref{eq:loss} with the spectral bound and
+Lemma~\ref{lem:costarea}. The coefficient of $\log c_*$
+is at most $1/g+b/N-2\le0$. Use $\log g\le\log N$.
+\end{proof}
+
+\subsection{A worked example}\label{sec:example}
+Take $m=345\,678\,901$ and $k=123\,456\,789$. The word has
+$H=2\,999\,999\,007$ digits, of which the last $s=999\,999\,999$
+come from the part $1,\ldots,k$. For $N=42$, replace
+$(n_t,t)$ by $(n_t,Nt/H-n_t)$. The area scales by $N/H$,
+so $A$ is twice this new area divided by $N$.
+In order of increasing $t$, the labels are
+\[
+ 0,\ 3,\ 13,\ 14,\ 14,\ 14,\ 14,\ 14,\ 14,\ 14,\ 42.
+\]
+There are only five vertices. Their ordinates multiplied by $H$,
+in order of increasing label, are
+\[
+ 0,\quad -133330401,\quad 106679529,\quad -247319478,\quad 0.
+\]
+The shoelace formula gives
+\[
+ A=\frac{15992625474}{42H}<0.127 .
+\]
+\begin{center}
+\begin{tikzpicture}[x=.31cm,y=26cm,font=\small]
+  \path[fill=link!10] (0,0)--(3,-.0444435)--(14,-.0824399)--(42,0)--(13,.0355599)--cycle;
+  \foreach \y in {-.08,-.04,.04}{
+    \draw[ink!22] (0,\y)--(42,\y);
+    \node[anchor=east,ink] at (-.32,\y) {\(\y\)};
+  }
+  \draw[ink!55] (0,-.086)--(0,.043);
+  \draw[ink!60,densely dashed] (0,0)--(42,0);
+  \node[anchor=east,ink] at (-.32,0) {$0$};
+  \draw[link,line width=.85pt] (0,0)--(3,-.0444435)--(14,-.0824399)--(42,0)--(13,.0355599)--cycle;
+  \foreach \x/\y in {0/0,3/-.0444435,13/.0355599,14/-.0824399,42/0}{
+    \filldraw[fill=link,draw=white,line width=.45pt] (\x,\y) circle[radius=2.1pt];
+  }
+  \foreach \y in {-.00683983,-.00053983,-.00003583,.00000197,.00000449,.00000462}{
+    \fill[ink] (14,\y) circle[radius=1.45pt];
+  }
+  \node[above,ink] at (0,.043) {$Nt/H-n_t$};
+  \node[anchor=north east,ink] at (3,-.0444435) {$3$};
+  \node[anchor=south east,ink] at (13,.0355599) {$13$};
+  \node[below,ink] at (14,-.0824399) {$14$};
+  \node[anchor=south west,ink] at (42,0) {$42$};
+  \node[anchor=south east,ink] at (41,.003) {$n_t$};
+  \node[ink] at (24,-.020) {$A=0.1269256\ldots$};
+\end{tikzpicture}
+\end{center}
+Use the second row of \texttt{profiles.txt}, with $n=12$,
+$J=15$, $\eta=0.42$, $b_0=1$, $b=0.145$ and $V/X\le43$.
+Then $(b-A)Y>2\,900\,000$, while all terms on the right of
+\eqref{eq:criterion} other than $AY$ sum to less than $700$
+even using $\log_{10} L\le90$. This one degree rules out all
+exponents for the cut using eleven labelled positions.
+
+\section{Numerical constants}\label{sec:numerics}
+
+The file \texttt{profiles.py} evaluates bounds for the constants
+using SageMath real intervals of 128 bits. Each row of
+\texttt{profiles.txt} gives $n,J,10^6\eta$, a lower bound for
+$10^9 S/X$, and an upper bound for $V/X$. The following estimates sum the
+contributions of the Pad\'e approximants in groups.
+
+Use \eqref{eq:slope} and $D_K=\log n-\sum_{\ell\mid n}
+(\log\ell)/(\ell-1)$, by the cyclotomic discriminant formula.
+For integer $x\le150000$ sum $\Psi(x)$ directly. For larger
+integers use $\Psi(x)\le\log x+2$. Indeed the sum $\psi(x)$
+of $\log\ell$ over the same prime powers is at most $2x$,
+by induction from
+$\psi(x)-\psi(\lceil x/2\rceil)\le\log\binom{x}{\lfloor x/2\rfloor}
+\le x\log2$ with the first three cases checked separately.
+The factorization of $x!$ gives $x\Psi(x)\le\log(x!)+\psi(x)$.
+
+For each $k$, put $\beta=\beta_k$, $m=(J-1)/2\ge1$ for the tabulated rows, and
+$h_0=1/(1-\beta)$. Evaluate the first interval $j=1$
+with its possible order-two part directly, in reciprocal
+coordinates. For the remaining intervals, called the tail,
+the lengths are $\lambda_l=2\beta/((2l+1)^2-\beta^2)$,
+$1\le l\le m$. Hence
+\[
+ \sum\lambda_l\le\beta/2,\qquad
+ \sum l\lambda_l\le(\beta/2)\log(m+1),\qquad
+ K_l\le\tfrac12\log2+l\left(\log(4n)+
+ \sum_{\ell\mid n}\frac{\log\ell}{\ell-1}\right).
+\]
+These follow by replacing the denominators by $4l(l+1)$
+and applying the factorial formula for $E_l$.
+
+Here are upper bounds for the remaining terms of $C_k+D_k$.
+The reciprocal tail lies in $[0,1/2]$ and has order one.
+Within this tail the diagonal contribution to $C_k$ for
+an interval of length $\lambda$ is at most
+$\tfrac12\lambda(1+\log(1/(2\lambda)))$.
+The integral of the difference kernel between this interval
+and either side of its complement in $[0,1/2]$ is at most
+$\lambda(1+\log(1/(2\lambda)))$, by extending that side up
+to total length $1/2$. Splitting the pair contribution evenly
+between its intervals gives the same bound as for the diagonal.
+By concavity and the length bound their sum over all tail
+intervals is at most $(\beta/2)(1+\log(m/\beta))$.
+The head--tail part of $C_k$ is bounded by the integral across
+$[0,1/2]$ and $[1/2,h_0]$, at most
+$\tfrac12(1+\log(2h_0))$. The sum kernel in $D_k$ costs
+at most this much again across these sets, and its tail--tail
+part is at most $(\log2)/4$ by direct integration.
+All these bounds use the factors in the definitions of $C_k,D_k$.
+
+\paragraph{A second calculation of every bound.}
+The file \texttt{rational.py} checks all rows using only integers
+and rational numbers. It writes a positive argument as $2^k t$
+with $1\le t\le 2$ and sums the first 42 terms of
+$2\operatorname{arctanh}((t-1)/(t+1))$. At scale $2^{128}$
+the remaining tail is less than one unit. Rounding powers down
+successively gives error at most $9/8$ units at each step since
+the squared ratio is at most $1/9$. Thus 200 units bound all
+errors in the shortened series, including division by the odd
+denominators. To bound $\Gamma_0$ from below, Machin's formula
+with alternating series gives a lower bound for $\pi$. The
+trapezoid rule for the convex function $1/x$ gives
+$\gamma>H_m-\log m-1/(2m)$ for the harmonic number $H_m$.
+Use $m=100000$. These one-sided bounds suffice even for the
+largest rows.
+
+\paragraph{A moment calculation for the finite sums.}
+The independent script \texttt{moments.py} encloses the actual
+$S/X$ for every row in an interval of length below $10^{-12}$
+using only the logarithm bounds above. For $j\le31$ evaluate the
+odd terms directly. If $J>31$, expand $-\log(1-\beta^2/j^2)$
+through the seventh power of $\beta^2/j^2$. To enclose the sums
+of $j^{-2r}$ for $r=7,6,\ldots,1$, use
+\[
+ \frac{(j-1)^{1-2r}-(j+1)^{1-2r}}{2(2r-1)}
+ =\sum_{s\ge r}\frac{\binom{2s-1}{2(s-r)+1}}{2r-1}\, j^{-2s}.
+\]
+The left side telescopes on odd indices from 33 to $J$, and the
+first coefficient on the right is one. For either series the
+positive remainder after $s=7$ is at most its value at 33 times
+$(33/j)^{16}$. For the logarithm use a geometric series bound
+at 33. The sum of these multipliers is at most $1+33/30$ by
+integration. The resulting intervals all lie strictly between the
+tabulated lower bounds and $\beta_1/4$.
+
+\section{Every width from 29 onward}\label{sec:large}
+Use normalized positions
+\[
+ x=s/H,\qquad q_i=Z_{d-1-i}/H\quad(0\le i\le d-1),\qquad q=q_0.
+\]
+Here $Z_0=0$. The positions other than $0,1$ after division by
+$H$ are the fractional parts of $x-q_i$, including $x$ itself.
+Repeated endpoints are harmless. We have $q_{i+1}<q_i/10$
+for $0\le i<d-1$. For a normalized position $u=t/H$ with integer
+label $n_t$, call $Nu-n_t$ its residual. The map
+$(n_t,t)\mapsto(t/H,Nt/H-n_t)$ has determinant $1/H$.
+Thus $A$ is twice the area in the plane of normalized positions
+and residuals. Both endpoints have residual zero.
+
+\begin{lemma}\label{lem:unbounded}
+For $d\ge29$ there is a positive integer $N$ such that
+\[
+ A\le0.2483,\qquad H/N\ge 4 Z_{\max(8,d-29)} .
+\]
+\end{lemma}
+\begin{proof}
+First suppose $x\ge q_3$. Put $r=\min(28,d-9)$. Use integer
+variables $N,j,n_0,\ldots,n_{r-1}$ and take the following $r+2$
+linear forms as lattice coordinates, with braces denoting
+fractional parts.
+\[
+ N\{x-q_i\}-n_i\quad(0\le i<r),\qquad
+ Nx-j,\qquad N(x-q_r)-j .
+\]
+The determinant has absolute value $q_r$, by subtracting the
+last two forms. It is less than $q10^{-r}$. For $20\le r<28$ it is
+even less than $0.283q10^{-r}$ since $q_r/q=Z_8/Z_{r+8}$.
+
+Set $a=0.248$ and $k'=r-1$, $D'=r+2=k'+3$.
+On $[0,1]$ define $\lambda$ to be one on $[x-q_3,x]$ and
+to fall linearly to zero on either side at $0,1$.
+Omit the left slope if $x=q_3$. Put
+$\lambda_i=\lambda(\{x-q_i\})$ for $i=0,1,2$.
+
+Write the lattice coordinates as $(Y_0,Y_1,Y_2,V)$ with
+$V\in\R^{k'}$. Consider the body of vectors for which there exist
+$h,l\ge0$ with
+\[
+ V\in[-l,h]^{k'},\qquad
+ h+l+\sum_{i=0}^2 \operatorname{dist}
+       (Y_i,[-\lambda_i l,\lambda_i h])\le a .
+\]
+It is compact, centrally symmetric and convex. Indeed each
+distance is the maximum of three affine functions and the
+projection forgets only two bounded parameters.
+
+At least two distinct indices among $0,1,2$ have $\lambda_i$
+at least $0.9q$ and $0.087q$, respectively.
+Indeed $q_0-q_1>0.9q$ and $q_1-q_2>0.087q$ by the formula for $Z_i$.
+For $x\ge q_1$ we have $\lambda_2\ge0.9$ and
+$\max(\lambda_0,\lambda_1)\ge q_0-q_1$.
+For $q_3\le x\le q_1$ we have $\lambda_0\ge q_0-q_1$ and
+$\max(\lambda_1,\lambda_2)\ge q_1-q_2$.
+For the maximum estimates, when $q_{i+1}\le x\le q_i$ add
+$(1-x)\lambda_i$ and $(x-q_3)\lambda_{i+1}$ to get $q_i-q_{i+1}$.
+For $x$ outside this interval one of the two numerators alone
+is at least that large.
+
+Write $e_1=\sum_i\lambda_i$ and $e_2=\sum_{i<j}\lambda_i\lambda_j$.
+Thus $e_1+2\sqrt{e_2}\ge(0.987+2\sqrt{0.9\cdot0.087})q>1.54q$.
+
+To estimate the volume, fix $V$ and take the smallest $h,l$
+that work for its entries. Write $w=h+l$ and $t=a-w$.
+The volume of the set of $V$ with span at most $w$ including
+zero is $(k'+1)w^{k'}$. Indeed all entries can be nonnegative,
+or one of $k'$ entries is the minimum in $[-w,0)$ and the others
+lie within $w$ above it. Ties have measure zero.
+For $w\le a$ the volume available in the first three coordinates
+is at least
+\[
+ 2t w^2 e_2+2t^2 w e_1+\tfrac43 t^3 .
+\]
+These terms count respectively one, two and three ordinates
+outside their prescribed intervals. For $j$ such ordinates
+there are $2^j$ choices of side and their excesses lie in a
+simplex of volume $t^j/j!$. We have omitted the box where
+all three lie inside.
+
+Integrating against $k'(k'+1)w^{k'-1}\,dw$ from $0$ to $a$
+gives a lower bound on the body's volume of
+\[
+ \frac{a^{D'}}{D'(D'-1)}
+ \big(2k'(k'+1)e_2+4k'e_1+8\big)
+ > \frac{6.16 k' a^{D'}}{D'(D'-1)}q .
+\]
+Here the first and last terms in parentheses sum to at least
+$8 k'\sqrt{e_2}$. The right hand side exceeds $2^{D'}q_r$.
+Indeed, as verified by nine rational comparisons in \texttt{tail.py},
+\[
+ \frac{6.16 k'}{D'(D'-1)}(a/2)^{D'}10^r
+ >
+ \begin{cases}0.283&20\le r<28,\\1&r=28.\end{cases}
+\]
+Minkowski's convex body theorem now gives a nonzero lattice
+point. If $N=0$ all coordinates would be integers of absolute
+value less than one. By symmetry take $N>0$. We have $Nq_r\le a$,
+so $H/N\ge Z_{d-1-r}/a>4 Z_{d-1-r}$. Every coordinate has
+absolute value less than $1/2$, so the labels are nearest
+integers. Positions $x-q_i$ for $i\ge r$ use the label $j$
+by interpolation between the last two coordinates.
+
+For this lattice point take any witnessing $h,l$, and again set
+$w=h+l$, $t=a-w$. The strip between $-l\lambda$ and $h\lambda$
+contains all residuals except for the possible excesses in the
+first three coordinates. For each excess enlarge the strip on
+the appropriate side by a triangular function of that height
+peaking at $\{x-q_i\}$, linear on each side to zero at the
+endpoints. For a peak at an endpoint use the single adjacent slope.
+This leaves the upper boundary concave and the lower one convex,
+so the enlarged strip contains the hull. Each such enlargement
+adds exactly its height to twice the area. Therefore
+\[
+ A\le(1+q_3)w+t\le1.001a<0.2483 .
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\path[fill=ink!8] (0,0)--(6.4,1.07)--(8.2,1.07)--(12,0)--(8.2,-.80)--(6.4,-.80)--cycle;
+\path[fill=link!18] (0,0)--(3.2,1.525)--(6.4,1.70)--(8.2,1.4975)--(12,0)
+   --(8.2,1.07)--(6.4,1.07)--cycle;
+\draw[ink!48,densely dashed] (0,0)--(12,0);
+\draw[ink!52,densely dashed] (6.4,-.80)--(6.4,1.70) (8.2,-.80)--(8.2,1.4975);
+\draw[ink!80] (0,0)--(6.4,1.07)--(8.2,1.07)--(12,0)--(8.2,-.80)--(6.4,-.80)--cycle;
+\draw[link, line width=.9pt] (0,0)--(3.2,1.525)--(6.4,1.70)--(8.2,1.4975)--(12,0);
+\draw[link, line width=.8pt] (3.2,.535)--(3.2,1.525);
+\draw[ink!58,densely dashed] (3.2,0)--(3.2,.535);
+\fill[link] (3.2,1.525) circle[radius=2pt];
+\node[above,ink] at (3.2,1.525) {$(\{x-q_i\},Y_i)$};
+\node[ink] at (5,1.23) {$Y_i-h\lambda_i$};
+\node[ink] at (7.3,.80) {$h$};
+\node[ink] at (7.3,-.53) {$-l$};
+\node[below,ink] at (0,0) {$0$};
+\node[below,ink] at (12,0) {$1$};
+\node[below,ink] at (6.4,-.8) {$x-q_3$};
+\node[below,ink] at (8.2,-.8) {$x$};
+\end{tikzpicture}\\
+{\small One upper excess. The plateau is widened for clarity.}
+\end{center}
+
+For $x<q_3$, write $x=qy$ and $\theta=9/(9d-10+10^{1-d})$.
+Then
+\begin{align*}
+ &0.08\le q\le1,\qquad 0\le y\le0.001,\qquad
+ 0\le\theta\le0.036,\qquad 1000y\le 1-3\theta+2^{-24},\\
+ &q_i=q(1-i\theta)10^{-i}+\epsilon_i,\qquad
+ \epsilon_i=\frac{q(1-10^{-i})10^{1-d}}{9d-10+10^{1-d}}<10^{-28}.
+\end{align*}
+The positions for $i=0,1,2$ have wrapped around.
+Work in coordinates $(n_t,Nu-n_t)$, in which twice the
+area divided by $N$ equals $A$. Put $z_i=q(1-i\theta)10^{-i}$.
+The integer calculation in \texttt{tail.py} covers this region
+by 520 boxes. For each it finds one $N\le300$ and integers
+$m_i$ such that the following points have doubled area at most
+$0.247N$ at all eight corners.
+\[
+ (0,0),\ (N,0),\ (0,Nx),\ (N,N(x-q/1000)),\qquad
+ (N-m_i,N(x-z_i)+m_i)\quad(0\le i\le2).
+\]
+The horizontal coordinates are fixed and lie in $[0,N]$.
+At fixed horizontal coordinates the hull area is convex in
+the vertical coordinates. Indeed at each abscissa the upper
+boundary is a maximum of linear functions and the lower boundary
+a minimum. The vertical coordinates are affine in each of
+$q,y,\theta$ separately. Successive convex interpolation proves
+the bound throughout each box. The errors in the $z_i$ change
+$A$ by at most $4N10^{-28}$ by vertical enlargement.
+The remaining positions, including $x$, fall on the two anchor
+segments as $q_i\le q/1000$ for $i\ge3$. The area bound forces
+all labels to be nearest integers, by the triangle with base
+$[0,N]$. Finally $H/N\ge4 Z_{\max(8,d-29)}$ since
+$H>Z_{d-1}\ge10^{20}Z_{\max(8,d-29)}$.
+\end{proof}
+
+For $d\ge29$ take $b_0=1$ and the row
+$(n,J,10^6\eta)=(840,9999999,4000)$, so $S/X>0.2488$
+and $V/X<2700000$. Use $b=0.2488$. The lemma gives both size
+conditions. Since $N\le H\le d10^d$ and $\log_{10}L<d(d+1)$,
+the right side of \eqref{eq:criterion} after subtracting $AY$
+is at most $2700000+30d^2$. On the other hand,
+\[
+ (b-A)Y\ge0.0005\cdot4 Z_{\max(8,d-29)}\log10>2700000+30d^2 .
+\]
+For $29\le d\le37$ use $Z_8=788888889$. Thereafter $Z_{i+1}>10Z_i$.
+This contradicts
+\eqref{eq:criterion}.
+
+\section{Covering bounded widths}\label{sec:verification}
+
+For $5\le d\le38$ we cover ranges of cuts and endpoints in two
+real variables. The area criterion covers the whole range when
+$d\ge12$. At smaller widths congruence tests exclude the remaining
+integer pairs. We describe the certificate for each proposed degree
+separately from the search.
+
+\subsection{Domains and results}
+Put $w_i=Z_{d-1-i}/Z_{d-1}$, so $w_0=1$, $w_{d-1}=0$.
+Allow the whole domain
+\[
+ Z_{d-1}/Z_d\le q\le 1,\qquad 0\le x\le1 .
+\]
+In band $h$, $0\le h<d$, restrict to $qw_h\le x\le qw_{h-1}$
+with upper bound $1$ if $h=0$. Besides the fixed endpoints
+the normalized positions can be written
+\begin{equation}\label{eq:band}
+ u_i=x-qw_i+\mathbf 1_{i<h},\qquad 0\le i<d .
+\end{equation}
+At a common boundary we may use either $0$ or $1$ since both
+fixed endpoints are present. The list ordered by $i=h,\ldots,d-1$,
+then $i=0,\ldots,h-1$, is nondecreasing.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+$d$& Endpoints & Bands & Prime exponents & Degree cap & Depth\\
+\midrule
+5 & $m\ge16384$ & all & $e\ge67$ & 4000 &21\\
+5 & $m\ge30000$ & all & $e\ge11$ & 4000 &21\\
+6 & all & all & $e\ge11$ &4000&21\\
+7--38 & all & $4$ to $d-1$ & all &6000&20\\
+7--8 & all & $0$ to $3$ & $e\ge7$ &100000&24\\
+9--11 & all & $0$ to $3$ & $e\ge5$ &150000&24\\
+12--38 & all & $0$ to $3$ & all &30000000&34\\
+\bottomrule
+\end{tabular}
+\caption{Domains covered completely by the area criterion.
+The first three rows use \texttt{bridge.cpp}, the rest \texttt{cover.cpp}.}
+\label{tab:cover}
+\end{table}
+
+Table~\ref{tab:cover} gives the seven domains covered in full. For a lower endpoint $m_0$ replace the upper bound
+on $q$ by $Z_{d-1}/D(m_0)$ rounded up and capped at one.
+Table~\ref{tab:mixed} gives the additional runs with a modular
+sieve on the remaining intervals. For all-exponent bounds take
+$b_0=1$ in Proposition~\ref{prop:area}. A lower bound $e\ge e_0$
+uses $b_0=2$ and the penalty $1/e_0$ in place of $1/e$.
+In the mixed runs $b_0=1$ is used for every exponent listed.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+$d$ & Prime exponents & Degree cap & Depth & Pair visits per exponent\\
+\midrule
+7 & $2,3,5$ & 10000 &15& $48\,629\,071\,522$\\
+8 & $2,3,5$ & 43000 &18& $91\,619\,750\,285$\\
+9 & $2,3$ & 180000 &20& $15\,441\,616\,471$\\
+10 & $2,3$ & 1250000 &23& $591\,134\,926$\\
+11 & $2,3$ & 2500000 &24& $7\,367\,657$\\
+\bottomrule
+\end{tabular}
+\caption{Mixed runs of \texttt{finite.cpp}, each on bands $0$ to $3$.
+Visits count with possible duplication after the test modulo nine.
+The tests exclude every pair.}
+\label{tab:mixed}
+\end{table}
+
+\subsection{A sufficient test in integers}\label{sec:rounding}
+Use $Q=2^{55}$ for the domain grid and $S_*=2^{30}$ for residuals.
+Here $S_*$ is independent of the profile constant $S$.
+For a closed interval $[l/Q,r/Q]$ of $q$ let
+\[
+ H_0=\min(5\cdot10^{17},\lfloor Z_{d-1}Q/r\rfloor).
+\]
+This is a lower bound on $H$ throughout the interval. For a trial
+$N<10^8$ round $\lfloor H_0/N\rfloor$ down to its leading nine
+binary digits, replacing the remaining digits by zeros, and call
+the result $U_0$. Skip the test if $\lfloor H_0/N\rfloor<100d$.
+For each profile row require $U_0\ge\max(100d,8n+50)$ so that
+\eqref{eq:size} (apart from the area test) and \eqref{eq:bigY}
+hold. Take $b$ equal to the tabulated lower bound for $S/X$
+times $b_0$, less $1/e_0$ if applicable, rounded down to
+a multiple of $10^{-9}$ and capped at $2/5$. Discard nonpositive
+values.
+
+Write $\operatorname{len}(a)$ for the number of decimal digits
+of a positive integer, $h_L=\operatorname{len}(L)$,
+$K_0=\#\{\ell:\ell\text{ prime},\,\ell\mid5n\}$ and
+$v=\operatorname{rad}(5n)(2n^2)^{K_0}$.
+For the row's upper bound $V_*$ on $V/X$ put
+\begin{align*}
+ C_0&=2(h_L+3)+8+\lceil h_L/2\rceil+1+8K_0+\operatorname{len}(v)
+          +\lceil435V_*/1000\rceil,\\
+ C_1&=\lceil(2/5)(15d+10)\rceil .
+\end{align*}
+In \eqref{eq:criterion} divide through by $Y$, use $\log_{10} N<8$,
+$\log_{10}(4(d+2))<3$, $1/\log10<0.435$ and
+$\mathcal D(n,N)=\log(vN^{K_0})$. A necessary condition for a power
+is $b\le A+C_0/U_0+C_1/H_0$. Thus we may use the largest
+positive tolerance
+\begin{equation}\label{eq:tol}
+ T_*=\lfloor S_* b\rfloor-\lceil C_0 S_*/U_0\rceil
+         -\lceil C_1 S_*/H_0\rceil-32
+\end{equation}
+available among these rows.
+
+\subsection{Proof of each interval removal}
+Choose integers $m_i$ approximating $Nqw_i$ at the centre
+of the interval and write $Nx=j+t$. Test the labels and residuals
+\begin{equation}\label{eq:labels}
+ n_i=j-m_i+N\mathbf 1_{i<h},\qquad y_i=t+m_i-Nqw_i.
+\end{equation}
+For a fixed list $m_i$ use only $j$ with all labels ordered
+as in \eqref{eq:band} and in $[0,N]$. Include the anchors
+$(0,0),(N,0)$. Twice the hull area divided by $N$ gives the
+value of $A$ if these are the nearest labels. A value below $1/2$
+implies this condition by the triangle at each vertex.
+
+The code rounds $w_i$ down on the grid of step $1/Q$ and rounds
+the product with each endpoint of $q$ down again on that grid.
+The error is less than $2/Q$. After multiplication by $N$
+and rounding down on the grid of step $1/S_*$, the vertical
+error is less than $2N/Q+1/S_*<7/S_*$. Moving each vertex
+vertically by at most $\epsilon$ changes the doubled area
+divided by $N$ by at most $4\epsilon$, by inclusion in the
+vertical enlargement of the hull and conversely. Hence a rounded
+area test of at most $T_*/S_*$ leaves a strict margin in
+\eqref{eq:tol}.
+
+Two convexity facts justify using entire intervals.
+\begin{enumerate}
+\item For fixed $j,t$ the area is convex in $q$ by the vertical
+coordinate argument in Lemma~\ref{lem:unbounded}. It suffices to
+test both endpoints of $q$.
+\item For each endpoint of $q$ the rounded area is jointly convex
+in $(j,t)$ on the ordered domain. Indeed the upper integral
+is the maximum of the trapezoidal integrals over paths
+following any subsequence of the ordered list between the anchors.
+The lower integral is the minimum. Each path integral is affine
+in $(j,t)$. Interior edge lengths are independent of $j$ and
+the contributions in $jt$ from the first and last edges cancel.
+This includes paths using tied labels, where vertical edges
+have zero integral. The extremal paths are attained by choosing
+vertices of the two hull boundaries.
+\end{enumerate}
+In particular at fixed $j$ any two certified $t$'s certify
+the whole intervening segment. Two such segments at distinct
+$j$'s certify their convex hull. All interpolation rounds inward.
+These arguments need only separate convexity in $q$ and joint
+convexity in $(j,t)$ at each fixed $q$.
+
+In \texttt{hull.hpp}, the two monotone chains compute the
+doubled area as the difference of sums
+$\sum (x_{i+1}-x_i)(y_i+y_{i+1})$. At each repeated label the
+upper chain uses the greatest ordinate and the lower the least,
+with the anchors retained. For a fixed label the ordinates
+in \eqref{eq:band} order are nondecreasing, which the code
+also checks. At a failing trial the two paths give an affine
+inequality used to shorten the trial segment. The resulting
+segment is accepted only after both ends pass. If an end is
+changed at the second $q$ endpoint, the first endpoint remains
+certified by convexity. An abandoned trial leaves the interval list unchanged.
+
+When $d>13$ and $h\le10$, $w_i<10^{-11}$ for $i\ge11$, so
+all $m_i$ there are zero. Keeping $i=11,d-1$ suffices by
+vertical interpolation. The search uses floating point only
+to suggest degrees. Each removal uses integer arithmetic.
+For overflow control, every tested ordinate in grid units
+has absolute value at most $S_*$, all labels are in $[0,N]$,
+and each chain has total horizontal length $N$. Cross products,
+area sums and the affine bounds fit within $16NS_*<2^{63}$.
+Products involving the domain grid and a degree or a bounded
+height use 128-bit integers. The exact $Z_i,L$ use GMP.
+
+\subsection{Subdivision and finite remainder}
+The initial lower bound on $q$ is rounded down. At each node
+the algorithm intersects the inherited list of $x$ intervals
+with the band, rounding the two moving boundaries outwards and
+adding slack away from $0,1$. For each certified interval of
+$t$ it removes the corresponding $x=(j+t)/N$ interval after
+inward rounding. Endpoints left on both sides may be counted
+more than once. The slack in the band bounds preserves tangencies,
+and every removed endpoint has a certificate. Bisect the $q$ interval at a grid point and give
+the remaining list to both closed children. At the specified
+depth any remainder causes failure in Table~\ref{tab:cover}.
+
+For Table~\ref{tab:mixed} let $w=d-h$. In a remaining rectangle
+$[q_-,q_+]\times[x_-,x_+]$ take all integer $m,k$ in
+\begin{align*}
+ 10^{d-1}\le m<10^d,\qquad
+ &Z_{d-1}/q_+\le d(m+1)-(10^d-1)/9\le Z_{d-1}/q_-,\\
+ 10^{w-1}-1\le k\le\min(m-1,10^w-1),\qquad
+ &H x_-\le w(k+1)-(10^w-1)/9\le H x_+ .
+\end{align*}
+These formulas include the left predecessor of the run of width
+$w$. The lower and upper integer limits use exact ceilings
+and floors. Section~\ref{sec:direct} gives the modular tests.
+
+\subsection{A direct check of the removed rectangles}\label{sec:recheck}
+The accompanying verification also runs the programs with
+\texttt{RECHECK} defined. This gives a second way to justify every
+removal, bypassing the guessed labels, the monotone chains, the
+affine inequalities and the interpolation in $j$ used for search.
+It checks the rectangles actually removed in the $(q,x)$ plane.
+The two calculations share the list of trial degrees, the
+threshold table and the traversal.
+
+The file \texttt{proofcheck.hpp} recomputes the $Z_i$ by summing
+run lengths. It rounds $w_i$ and then $qw_i$ \emph{up} on the
+grid of step $2^{-61}$. Thus the new residuals are accurate
+to $2N/2^{61}<0.1/S_*$. At all four corners of each removed
+rectangle it computes the nearest labels directly and requires
+them to agree across the four corners. It takes all original
+positions, including the tail. Combine equal labels into columns
+with bottom and top ordinates $l_i,h_i$ at distinct abscissas
+$u_i$. Starting with $B_0=T_0=0$, compute
+\[
+ B_i=\min_{j<i}\{B_j+(u_i-u_j)(l_i+l_j)\},\qquad
+ T_i=\max_{j<i}\{T_j+(u_i-u_j)(h_i+h_j)\}.
+\]
+The difference in the final column is the doubled area by the
+path argument above. After division by $N$ it must be at most
+$(T_*+30)/S_*$. Including the error still leaves the area
+strictly below $(T_*+31)/S_*$. With fixed labels the exact
+ordinates are affine in $(q,x)$, so this holds on the whole
+rectangle. For at least one eligible row the checker also
+requires
+\[
+ \big(\lfloor S_* b\rfloor-T_*-31\big)H_0>
+ S_*(NC_0+C_1).
+\]
+These tests imply the strict contradiction to
+\eqref{eq:criterion} directly. The checker also tests the band
+bounds at visited nodes and verifies that each old list is
+covered by the union of the new list and the certified intervals
+at every change. The recorded runs give the number of rectangles
+per band.
+The program \texttt{tables.cpp} exports every grid and all
+$1720$ lines used in these tests. The script \texttt{tables.py}
+recomputes them from the $43$ rows and also compares $C_0,C_1$
+directly with the logarithms in \eqref{eq:criterion}, using the
+largest allowed degree for the monotone terms.
+
+\section{The integer sieves and the conclusion}\label{sec:direct}
+Put $T_j=10^{D(j)}$. The rotation identity of
+\cite[Section 2]{Rotations} at an integer boundary is
+\begin{equation}\label{eq:rotation}
+ R_{m,k}=W_m T_k+(1-T_m)W_k .
+\end{equation}
+Indeed the initial part $W_k$ removed from $W_m$ has place value
+$T_m/T_k$. Formula~\eqref{eq:rotation} is valid also for $k=m$
+and then gives $W_m$, the same value as $k=0$. In the direct
+sieves we use $1\le k\le m$ so the final block is always $k$.
+
+\subsection{Small prime exponents}\label{sec:masks}
+For $p=2,3,5,7$ the file \texttt{low.cpp} treats every
+$2\le m\le999999$ and all $1\le k\le m$. It splits the pairs
+into runs of fixed decimal widths for $m,k$. This gives
+$499\,999\,499\,999$ pairs per exponent before any filtering.
+The same routine in \texttt{finite.hpp} is used for
+Table~\ref{tab:mixed}, with the cut convention of that table.
+
+Modulo nine the rotation equals $m(m+1)/2$. The terminal
+$\min(5,w)$ decimal digits come from $k$ of width $w$.
+When the left predecessor of a run is included, use
+$\min(5,w-1)$ digits throughout that run. Retain the $p$th-power residues
+in each of the two rings. For each of
+the first $74,46,32,32$ primes $q'\ge7$ congruent to one
+modulo $p$, respectively, tabulate all $p$th powers including
+zero, and apply \eqref{eq:rotation} modulo $q'$.
+
+To test many cuts at once, we use periodicity. In a run of width $w$,
+let $b=10^w\bmod q'$. Starting from the state at the left
+predecessor, the update to index $j$ is
+\[
+ (T,W)\longmapsto (bT,bW+j)\pmod{q'}.
+\]
+A period is $P=q'\operatorname{ord}_{q'}(b)$. If $b\ne1$,
+a block of $\operatorname{ord}_{q'}(b)$ updates fixes $T$
+and adds to $W$ a constant independent of the starting index
+since the full geometric sum vanishes. If $b=1$, the sum of
+$q'$ consecutive indices vanishes. The program checks closure
+of each table it stores. For the first $12,7,5,5$ primes
+respectively, it stores the allowed bits for all pairs of
+residues of $m,k$ modulo their two periods. Intersecting these
+bit strings tests 64 consecutive cuts at once, with 63 extra
+cyclic bits for wraparound. The remainder calculation uses
+$\lfloor(2^{64}-1)/P\rfloor$ as a reciprocal multiplier.
+For an unsigned 64-bit input the resulting quotient is at
+most one below the true quotient, so one correction suffices.
+The other primes are applied individually to surviving bits.
+Every test is necessary for an integer power. The resulting set
+of pairs is empty for each exponent.
+
+\subsection{Higher prime exponents at small endpoints}
+It remains by Table~\ref{tab:cover} to test
+\[
+  11\le p\le61,\quad m\le29999,\qquad\text{and}\qquad
+  p\ge67,\quad m\le16383.
+\]
+The program \texttt{high.cpp} uses simple state arrays indexed
+by the actual integers. For $m\le16383$ it first checks
+\eqref{eq:rotation} at every cut modulo $2^{28},3^{28},5^{27}$
+and finds a nonzero residue at each modulus. Hence a $p$th power with $p\ge67$
+must be coprime to $30$. This forces $\gcd(k,10)=1$ and
+$m\equiv1\bmod3$. Its base is at least seven. Since $7^6>10^5$,
+\[
+ 5p<6D(m)\le6D(16383)=424854,\qquad p\le84970.
+\]
+Thus the two ranges need a total of 8270 prime exponents.
+For each, generate primes $q'=cp+1$ by trial division and
+use \eqref{eq:rotation} modulo each in turn. The $p$th powers
+are zero and the subgroup of order $c$, tabulated by finding
+an element $g^p$ of order $c$. At most 24 fields are allowed
+per exponent. The run used $17600$ fields in total and excluded
+every pair. All moduli in the field loop are below $2^{30}$,
+so 64-bit products and sums suffice. The initial three
+prime-power loops use unsigned 128-bit arithmetic.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Every integer power with exponent at least two is a power
+with a prime exponent. The direct sieves and the first three
+rows of Table~\ref{tab:cover} cover all $m<10^6$.
+Tables~\ref{tab:cover} and \ref{tab:mixed} together cover
+every band and prime exponent for $7\le d\le38$.
+Section~\ref{sec:large} treats all $d\ge29$, so the two arguments overlap for ten widths. In each case
+a necessary condition for a power fails.
+\end{proof}
+
+\appendix
+\input{appendix}
+
+\begin{thebibliography}{10}
+\bibitem{OEIS}
+OEIS Foundation Inc., \href{https://oeis.org/A001292}{A001292},
+\emph{Concatenations of cyclic permutations of initial positive integers}.
+\bibitem{Kashihara}
+Kenichiro Kashihara,
+\href{https://fs.unm.edu/Kashihara.pdf\#page=25}{\emph{Comments and Topics on
+Smarandache Notions and Problems}} (1996), no.~30, Problem~2, p.~25.
+\bibitem{Ripa}
+Marco Rip\`a, \href{https://arxiv.org/abs/2205.10163v4}{On some
+open problems concerning perfect powers}, arXiv:2205.10163v4
+(2024), Sections 1--2.
+\bibitem{PR}
+Qichao Wang and Daoyu Dong, \emph{Perfect-Power Obstructions and
+Sparse Powerful Values in Cyclic Decimal Concatenations}.
+See also the companion notes \emph{Effective finiteness for Kashihara's
+cyclic concatenations} and
+\href{https://github.com/dongxuelian2/oeis-papers/blob/35b96f7b16084bc164a085d1c15d3030d424d337/papers/A001292/WITT_AUXILIARY.md}{\emph{A Witt auxiliary polynomial and a four-term square family}},
+\href{https://github.com/dongxuelian2/oeis-papers/tree/35b96f7b16084bc164a085d1c15d3030d424d337/papers/A001292}{OEIS papers, revision \texttt{35b96f7b1608}}.
+\bibitem{Height}
+OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{Absolute spectral height inequalities on the projective line},
+14 December 2026 edition, Sections 2, 6, 9 and 10, especially
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex\#L16271-L16285}{Theorem 10.2} and the local calculations in the proof of Lemma 10.3.
+\bibitem{Beal}
+OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}{Beal's conjecture and primes of order three},
+14 December 2026 edition, in particular the lemma on first-order
+coefficients.
+\bibitem{Pham}
+Minh Khoa Pham, \href{https://hexagonmath.org/2612.03207v2}{Optimal
+cyclotomic, pentagonal, and hexagonal Kummer covers for the
+spectral height inequality}, Hexagon 2612.03207v2 (2026).
+\bibitem{Ju}
+Quanxi Ju, \href{https://hexagonmath.org/2612.03879v2}{The
+inequality $c<\operatorname{rad}(abc)^3$ for all $abc$-triples},
+Hexagon 2612.03879v2 (2026).
+\bibitem{Pineda}
+Santiago Pineda Montoya, \href{https://hexagonmath.org/2612.06748v1}{Spectral
+gaps and powerful neighbours}, Hexagon 2612.06748v1 (2026).
+\bibitem{Runs}
+Qichao Wang, \href{https://github.com/dongxuelian2/oeis-papers/blob/ca4fdc812dd75b3a51249a43d1f7e010e971b9f8/papers/A075000-A075002/A075000-A075002.pdf}{Divisibility of Concatenated Arithmetic Progressions and Champernowne Prefixes}, 2026.
+\bibitem{Rotations}
+Qichao Wang, \href{https://github.com/dongxuelian2/oeis-papers/blob/ca4fdc812dd75b3a51249a43d1f7e010e971b9f8/papers/A181373/main.pdf}{Every Prime Except 2 and 5 Divides All Rotations of Some Champernowne Prefix}, 2026.
+\end{thebibliography}
+
+\end{document}

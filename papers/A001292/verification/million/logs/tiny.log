@@ -1,0 +1,2 @@
+N=1000000 H=5888896 threads=2 GMP=6.3.0 small=303 multi=31800 single=114293
+PASS tiny p_count=864144 base_exponent=71423420 short=17688744 exact=0 t=7.27

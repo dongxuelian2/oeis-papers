@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -eu
+# Look for GMP in the Sage or Conda environment as well as the system paths.
+prefix="${GMP_PREFIX:-${CONDA_PREFIX:-}}"
+if [[ -z "$prefix" && -f "$HOME/miniforge3/envs/sage/include/gmpxx.h" ]]; then
+    prefix="$HOME/miniforge3/envs/sage"
+fi
+args=()
+if [[ -n "$prefix" ]]; then
+    args=(-I"$prefix/include" -L"$prefix/lib" -Wl,-rpath,"$prefix/lib")
+fi
+"${CXX:-g++}" -std=c++20 -O3 -march=native -Wall -fopenmp "${args[@]}" "$@" -lgmpxx -lgmp

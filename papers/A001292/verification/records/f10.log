@@ -1,0 +1,12 @@
+PASS d=10 band=1 e<=3 cap=1250000 depth=23 maxN=6862 nodes=38383 leaves=0 intervals=0 rows=0 visits=0 count=0 rectangles=1513665 t=4.77163
+  p=2 pairs=0 blocks=0 scalar=0
+  p=3 pairs=0 blocks=0 scalar=0
+PASS d=10 band=3 e<=3 cap=1250000 depth=23 maxN=599806 nodes=16127 leaves=7614 intervals=80196 rows=1082081 visits=6299694 count=591131673 rectangles=519322 t=12.5341
+  p=2 pairs=591131673 blocks=12664124 scalar=24504
+  p=3 pairs=591131673 blocks=12664124 scalar=257916
+PASS d=10 band=0 e<=3 cap=1250000 depth=23 maxN=315130 nodes=128215 leaves=0 intervals=0 rows=0 visits=0 count=0 rectangles=10613886 t=42.7247
+  p=2 pairs=0 blocks=0 scalar=0
+  p=3 pairs=0 blocks=0 scalar=0
+PASS d=10 band=2 e<=3 cap=1250000 depth=23 maxN=652619 nodes=177019 leaves=4 intervals=4 rows=645 visits=323 count=3253 rectangles=9375067 t=61.4194
+  p=2 pairs=3253 blocks=323 scalar=0
+  p=3 pairs=3253 blocks=323 scalar=2

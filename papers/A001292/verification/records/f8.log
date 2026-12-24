@@ -1,0 +1,16 @@
+PASS d=8 band=3 e<=5 cap=43000 depth=18 maxN=39 nodes=165 leaves=0 intervals=0 rows=0 visits=0 count=0 rectangles=123 t=0.142509
+  p=2 pairs=0 blocks=0 scalar=0
+  p=3 pairs=0 blocks=0 scalar=0
+  p=5 pairs=0 blocks=0 scalar=0
+PASS d=8 band=1 e<=5 cap=43000 depth=18 maxN=32922 nodes=193981 leaves=36049 intervals=92641 rows=2250344 visits=2703749 count=214971943 rectangles=5568164 t=26.0695
+  p=2 pairs=214971943 blocks=4879316 scalar=8725
+  p=3 pairs=214971943 blocks=4879316 scalar=93506
+  p=5 pairs=214971943 blocks=4879316 scalar=11262
+PASS d=8 band=2 e<=5 cap=43000 depth=18 maxN=32968 nodes=97781 leaves=48799 intervals=10855290 rows=2897971 visits=339893044 count=56640816351 rectangles=26978806 t=146.15
+  p=2 pairs=56640816351 blocks=1061063542 scalar=2530294
+  p=3 pairs=56640816351 blocks=1061063542 scalar=24657913
+  p=5 pairs=56640816351 blocks=1061063542 scalar=3206544
+PASS d=8 band=0 e<=5 cap=43000 depth=18 maxN=8511 nodes=181587 leaves=77315 intervals=11912504 rows=5101947 visits=341518434 count=34763961991 rectangles=49998365 t=173.134
+  p=2 pairs=34763961991 blocks=727145508 scalar=1546711
+  p=3 pairs=34763961991 blocks=727145508 scalar=15138591
+  p=5 pairs=34763961991 blocks=727145508 scalar=1968500

@@ -1,0 +1,5 @@
+!verification/records/*.log
+!verification/million/logs/*.log
+lean/.lake/
+verification/run-*/
+verification/million/run-*/

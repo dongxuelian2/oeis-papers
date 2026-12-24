@@ -1,0 +1,13 @@
+PASS d=11 e=5 band=0 nodes=3231 depth=15 maxN=2057 tries=167428 rectangles=79037 t=0.257368
+PASS d=10 e=5 band=0 nodes=3761 depth=15 maxN=2088 tries=222134 rectangles=86478 t=0.337657
+PASS d=11 e=5 band=1 nodes=3311 depth=12 maxN=388 tries=106797 rectangles=50024 t=0.414383
+PASS d=11 e=5 band=2 nodes=827 depth=15 maxN=2183 tries=89598 rectangles=5091 t=0.475002
+PASS d=11 e=5 band=3 nodes=49 depth=8 maxN=18 tries=97 rectangles=30 t=0.47614
+PASS d=10 e=5 band=1 nodes=3313 depth=13 maxN=432 tries=109461 rectangles=55015 t=0.500624
+PASS d=9 e=5 band=0 nodes=5427 depth=16 maxN=2502 tries=495922 rectangles=113052 t=0.566526
+PASS d=10 e=5 band=2 nodes=1007 depth=15 maxN=2281 tries=131035 rectangles=5422 t=0.577165
+PASS d=10 e=5 band=3 nodes=49 depth=8 maxN=18 tries=99 rectangles=30 t=0.578025
+PASS d=9 e=5 band=1 nodes=3579 depth=12 maxN=467 tries=129135 rectangles=62486 t=0.728949
+PASS d=9 e=5 band=2 nodes=1583 depth=16 maxN=4557 tries=284282 rectangles=10979 t=0.871956
+PASS d=9 e=5 band=3 nodes=49 depth=8 maxN=18 tries=100 rectangles=30 t=0.872684
+summary 9..11 e=5 bands=0..3 N=150000 depth=24 open=0 t=0.873606
