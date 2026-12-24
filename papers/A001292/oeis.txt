@@ -1,0 +1,13 @@
+A001292
+
+Proposed COMMENTS
+
+For 2 <= m <= 10^6, every cyclic permutation of the integer blocks
+1, 2, ..., m gives a decimal concatenation distinct from y^e for all
+integers y, e >= 2. Wang and Dong verified this by congruences. Assuming
+Theorem 10.2 of OpenAI's 2026 preprint on absolute spectral height
+inequalities, they also proved Kashihara's conjecture for all m >= 2.
+
+Proposed LINKS
+
+Qichao Wang and Daoyu Dong, <a href="https://github.com/dongxuelian2/oeis-papers/blob/01181914dfb6292b7838818c4fdfab6e847644b3/papers/A001292/main.pdf">Perfect Powers in Cyclic Decimal Concatenations</a> (2026). See Theorem 1.1 and Proposition A.1.

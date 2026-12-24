@@ -1,0 +1,9 @@
+PASS d=8 e=7 band=0 nodes=577 depth=11 maxN=243 tries=8587 rectangles=4942 t=0.0194728
+PASS d=8 e=7 band=1 nodes=571 depth=10 maxN=64 tries=5657 rectangles=5910 t=0.0277737
+PASS d=8 e=7 band=2 nodes=33 depth=5 maxN=3 tries=31 rectangles=22 t=0.0286216
+PASS d=8 e=7 band=3 nodes=29 depth=5 maxN=3 tries=25 rectangles=15 t=0.0291272
+PASS d=7 e=7 band=0 nodes=1097 depth=14 maxN=463 tries=30117 rectangles=11005 t=0.0389691
+PASS d=7 e=7 band=1 nodes=847 depth=11 maxN=216 tries=11599 rectangles=8980 t=0.0526025
+PASS d=7 e=7 band=2 nodes=35 depth=6 maxN=3 tries=36 rectangles=22 t=0.0534038
+PASS d=7 e=7 band=3 nodes=33 depth=6 maxN=3 tries=32 rectangles=17 t=0.0540541
+summary 7..8 e=7 bands=0..3 N=100000 depth=24 open=0 t=0.0551194

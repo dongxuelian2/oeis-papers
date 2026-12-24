@@ -1,0 +1,5 @@
+N=1000000 H=5888896 threads=16 GMP=6.3.0 small=303 multi=31800 single=114293
+prime=2 q=268435456 divisible=250000000000 exact=0
+prime=5 q=7450580596923828125 divisible=99999700000 exact=0
+prime=3 q=22876792454961 divisible=333333333333 exact=0
+PASS valuation

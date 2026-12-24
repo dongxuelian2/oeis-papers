@@ -1,0 +1,787 @@
+\section{An unconditional bound for endpoints through one million}\label{sec:million}
+
+\begin{proposition}\label{prop:million}
+For $2\le m\le10^6$ and $0\le k<m$ we have $R_{m,k}\ne y^e$
+for all integers $y,e\ge2$.
+\end{proposition}
+
+The proof uses integer arithmetic and congruences. The programs in
+\texttt{verification/million} cover $500\,000\,499\,999$ rotations with
+up to $H_*=D(10^6)=5\,888\,896$ digits.
+
+\begin{proof}
+Use $1\le k\le m$ as in Section~\ref{sec:direct}, and consider
+only prime exponents $p$. We keep arrays of $D(j)$ and the
+multipliers $10^{D(j)-D(j-1)}$. All congruences of the rotated
+integer are obtained by \eqref{eq:rotation} or by using its
+terminal $D(k)$ digits.
+
+\paragraph{Valuations.}
+The program \texttt{valuation.cpp} checks that every word is nonzero
+modulo each of $2^{28},5^{27}$ and $3^{28}$. For the first two moduli
+test the suffix when long enough and use \eqref{eq:rotation}
+on the possible hits and short cuts. For $Q'=3^{28}$ set
+$X_k=W_k/T_k\bmod Q'$. We must find all $k\le m$ with
+\[
+ (T_m-1)X_k\equiv W_m\pmod{Q'}.
+\]
+For $m\equiv1\bmod3$ the digit sum excludes divisibility by three. For
+other $m$ divide out the gcd of $T_m-1$ and $Q'$ when possible,
+then search the sorted list of $(X_k\bmod Q'',k)$ at the
+reduced modulus $Q''$. The search returns the empty set. Hence for $p\ge29$
+we may assume $\gcd(k,10)=1$ and $m\equiv1\bmod3$.
+
+\paragraph{The 303 primes up to 2000.}
+For $p\le23$ discard $m\equiv2,3,5,6\bmod 9$, for which
+the $3$-adic valuation is one. When $D(k)$ permits, use
+$W_k\bmod2^{64}$ and $W_k\bmod5^{27}$. A nonzero residue must
+have valuation divisible by $p$. For $p=2$ its unit part must
+reduce to $1\bmod8$ or $\pm1\bmod5$, respectively, when the
+precision suffices. For $p=5$ a $5$-adic unit part with two
+digits of precision has fourth power one modulo 25.
+
+The program \texttt{small.cpp} uses successive primes $q'=1+cp$
+and the subgroup test of Section~\ref{sec:direct}. The optional
+vectorized first filter replaces the two entries of
+$(W_m,1-T_m)$ modulo $q'$ by their multiples by $2^{32}/q'$
+rounded up. Dotting with $(T_k,W_k)$ reduced modulo $q'$ changes
+the scaled result by a quantity in $[0,2q')\subset[0,2^{22})$.
+After reduction modulo $2^{32}$ and taking the high ten bits,
+an allowed residue $r$ therefore enters bucket
+$\lfloor1024r/q'\rfloor$ or its cyclic successor. Both are kept
+and every hit is retested exactly. The scalar build omits this
+filter. The two runs considered $837\,949\,574\,143$ and
+$19\,600\,078\,399\,902$ triples $(p,m,k)$ respectively after
+preliminary filtering. Both runs excluded every triple.
+
+A further test in \texttt{lines.cpp} groups the rows of the first
+field by projective direction for all 299 primes $11\le p\le2000$.
+A nonzero row $(W_m,1-T_m)$ yields a product $zV_k$, where
+$V_k=T_k+rW_k$ or $W_k$ and $z\ne0$. For $q'=1+cp$ the allowed
+classes are $V_k^c=0$ or $V_k^c=z^{-c}$. For each fixed direction
+maintain lists of $k\le m$ by these classes as $m$ increases.
+A zero row passes all eligible cuts. At the other fields the
+program lists powers directly for all residues as bases. For
+$p\le23$ in this test it starts with all pairs. For $p\ge29$ it uses the valuation restrictions above.
+For these latter 294 primes both programs give identical numbers
+of first-field hits prime by prime.
+
+\paragraph{Larger primes with $y<1000$.}
+Then $y\ge3$ and $p<9H_*/4$ since $3^9>10^4$.
+For each $3\le y<1000$ coprime to ten and prime $p>2000$ within
+the bound require $p\lfloor\log_{10}(y^{10})\rfloor<10H_*$.
+The program \texttt{tiny.cpp} checks the resulting
+$71\,423\,420$ pairs by computing $y^p\bmod10^{18}$. For
+every possible final width the last block specifies $k$.
+Compare the last $\min(18,D(k))$ digits with $W_k$. When
+$D(k)\le10$, necessarily $m>k$ by size, and the digits preceding
+$W_k$ determine all possible $m$ by trying the seven widths.
+Check \eqref{eq:rotation} modulo $2^{64}$ in this case. The tests exclude
+every pair.
+
+\paragraph{Larger primes with $y\ge1000$.}
+We have $3p<D(m)$ and $y<2^B$ where
+\[
+ B=\left\lceil\frac{10H_*}{3p}\right\rceil,\qquad
+ L_p=64\left\lceil\frac{B+12}{64}\right\rceil.
+\]
+There are $146093$ primes $p>2000$ with $3p<H_*$. For each
+of the $400000$ eligible cuts $k$ and each such prime with
+$D(k)\ge L_p$, every possible endpoint has the same residue
+$W_k$ modulo $2^{L_p}$. Since $p$ is odd, raising to the $p$th
+power permutes the units in that ring. The unique root must
+be $y$ as a least nonnegative representative. Reject roots
+outside $[1000,2^B)$ and compare the power modulo $5^{27}$
+with $W_k$. The latter congruence excludes every root in the size range.
+
+The file \texttt{portable.cpp} parses the required suffix directly
+from the decimal word, using only public GMP functions and unsigned
+integer arithmetic. For the first 64 bits it raises the suffix to
+the inverse of $p$ modulo $2^{64}$, using a table indexed by the
+eight bytes of that inverse. If $x^p\equiv W_k\bmod 2^{64m}$,
+one may lift to $j\le 2m$ limbs by
+\[
+ x'=x+(W_k-x^p)x W_k^{-1}p^{-1}\pmod {2^{64j}}.
+\]
+The correction is divisible by $2^{64m}$. Expansion to first order
+therefore proves the lifting identity. For two limbs the program
+uses unsigned 128-bit arithmetic. Before the size test it verifies
+each root by direct powering. Uniqueness therefore certifies the
+computed residue.
+
+As a separate check, \texttt{suffix.cpp} uses a rolling suffix
+and the internal binary root routine of GMP 6.3.0 for more than
+one limb. Its counts agree with the direct verification, including
+the $177\,327$ roots that pass the size test.
+
+For $D(k)<L_p$, \texttt{short.cpp} tests
+\eqref{eq:rotation} directly modulo successive primes
+$q'\equiv1\bmod p$ for each $m\ge k$ with $3p<D(m)$ and
+$m\equiv1\bmod3$. To initialize a long prefix it doubles a run
+of $j$ blocks by appending a copy with $j$ added to each
+block, then appends one block if necessary. This gives binary
+evaluation of the same concatenation recurrence.
+The long- and short-suffix tests account respectively for $58\,433\,682\,531$
+and $3\,517\,469$ pairs $(k,p)$, summing to
+$400000\cdot146093$. The short-cut program checked
+$817\,162\,402\,408$ triples. The two runs excluded every candidate.
+\end{proof}
+
+\section{Reproduction and scope of the formal checks}\label{sec:checks}
+Run the following commands in \texttt{verification}.
+The main runs use C++20 on a 64-bit
+LP64 system with OpenMP and GMP. The integer verification of the
+spectral table and the large-width boxes uses Python's standard
+library. Regeneration of the table additionally uses SageMath.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Command in the verification directory & Purpose\\
+\midrule
+\texttt{bash reproduce.sh quick} & Check constants, large widths, recorded logs\\
+\texttt{bash reproduce.sh proof} & Recompute both tests of the interval cover\\
+\texttt{bash reproduce.sh checked} & Also enable undefined-behaviour checks\\
+\texttt{bash reproduce.sh sage} & Regenerate the 43 rows with SageMath\\
+\texttt{bash million/run.sh} & Independent proof of Proposition~\ref{prop:million}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The short log check verifies domains, parameters and counts.
+Recomputing the interval and congruence tests requires the longer
+runs. The second check of Section~\ref{sec:recheck} tested
+$1\,183\,219\,728$ rectangles. The optional instrumentation in
+the mixed runs also checks the rounded integer endpoints against
+the defining inequalities and tests their immediate neighbours.
+As an additional check of the periodic filters, \texttt{modcheck.cpp}
+uses powers of the matrix
+\[
+ \begin{pmatrix}10^w&1&1\\0&1&1\\0&0&1\end{pmatrix}
+ \quad\text{on}\quad (W_j,j,1)^{\mathsf T}.
+\]
+It compares the run tables with this recurrence, checks the
+power sets by the subgroup test, and checks all stored bits,
+including the appended wraparound bits.
+
+\paragraph{Lean.}
+The directory \texttt{lean} contains separate proofs of selected
+lemmas in Lean~4.33.1 with Mathlib. The names below are in the
+namespace \texttt{Kashihara}.
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item \texttt{Runs.polynomial\_survives} proves Lemma~\ref{lem:nonempty}
+for arbitrary lists of runs, from the append recurrence and a
+factorization of the resulting polynomial in $\Q[X]$.
+\item \texttt{energy\_transfer} proves \eqref{eq:transfer3} for
+arbitrary indexed real logarithms and a finite set of places,
+with height defined as half the sum of the means of their absolute
+values. The product formula identifies this with the height used
+in the paper at the two endpoints.
+\item \texttt{Vandermonde} proves the complex determinant estimate
+via the eigenvalues of the Gram matrix, then \eqref{eq:transfer1}
+using the product formula and ultrametric bounds derived in
+\texttt{Places.Roots.product} and \texttt{Places.Roots.ultra}.
+\item \texttt{Newton.area\_estimate} proves the summation identity
+and \eqref{eq:transfer2} from the pointwise bounds for the three
+polygons and the off-decimal Gauss norm identity.
+\item \texttt{orbit\_bound} proves the directed-pair estimate for
+\eqref{eq:excess} from the integral orbit valuations and the
+congruence at the prime in question.
+\item \texttt{pade\_divisibility} proves the polynomial contact of
+Lemma~\ref{lem:poly}. The files \texttt{Coprimality} and
+\texttt{MarkDenominator} prove coprimality, positivity and the
+denominator bound using integer congruences.
+\item \texttt{Local} proves the nearest-root estimate,
+\eqref{eq:W} given the height identities, and the local
+normalization in \eqref{eq:padebound}. \texttt{Profile} evaluates
+the integrals for both layers and checks stability from the
+mass bounds. \texttt{Criterion} combines these estimates, given
+the analytic and arithmetic inputs.
+\item \texttt{Polygon.rectangle} proves the bounds on path differences
+throughout a rectangle from corner certificates and a uniform
+ordinate error, including repeated abscissas.
+\item \texttt{Tent} checks the bounds on $e_1,e_2$ and integrates
+the section polynomial. \texttt{Lattice} proves convexity and
+symmetry, computes the determinant and applies Minkowski's theorem
+given the volume bound. \texttt{Widths} and \texttt{Cost} check the
+dimension tests and the final comparison for all $d\ge29$.
+\item \texttt{Screen} and \texttt{Suffix} prove the rotation and
+subgroup rules, the bit-length bound, uniqueness of odd roots on
+units modulo powers of two, and the long-suffix test.
+\end{itemize}
+Appendix~\ref{sec:alternative} gives a path argument and a volume
+estimate suited to Lean. Appendix~\ref{sec:reduction} specifies the
+number-field and spectral hypotheses in the formal statement.
+The programs above verify the finite search.
+
+\subsection*{Independent arithmetic checks for Appendix~\ref{sec:million}}
+Run \texttt{bash million/run.sh audit}. For $p=2,3,5,7$
+the periodic check and a separate test of the final endpoint
+cover all the pairs. The latter test, \texttt{last.py}, moves
+the first block $j$ to the end by the recurrence
+$R\mapsto 10^{\operatorname{len}(j)} R+(1-T_m)j$.
+For $11\le p\le2000$ use the direction classes in \texttt{lines.cpp}.
+The valuation check \texttt{valuationcheck.py} reads literal
+suffixes for $2,5$ and reverses the search for $3$. At cut
+$k$ it has the required classes of $X_k$ for all $m\ge k$
+in sets indexed by the reduced modulus.
+
+For each of the 399 small bases the file \texttt{baselog.py}
+uses rational logarithm bounds to obtain $a<2^{38}\log_{10}y<a+1$.
+Hence $D(m)$ must be one of
+\[
+  \left\lfloor pa/2^{38}\right\rfloor+1,\ \ldots,\
+  \left\lceil p(a+1)/2^{38}\right\rceil.
+\]
+The program \texttt{tinycheck.cpp} uses this restriction on the
+total length to recover $m$ and then compares literal suffixes of
+18 digits, trying all possible final block widths. Of $69\,933\,107$
+pairs in this refined range, 340 required both possible lengths.
+Every pair was excluded. This check uses successive prime gaps
+to update the residue of $y^p$.
+
+For short cuts \texttt{shortcheck.cpp} generates the first-field
+prefixes sequentially from $1$ and uses the telescoping formula
+of Section~\ref{sec:compression} in later fields, with direct
+summation of an arithmetic progression if the denominator would
+vanish. First-field counts agree at every checkpoint. The second
+implementation for long cuts in \texttt{suffix.cpp} is optional
+and needs an internal GMP entry point. Both long-cut implementations
+agree at all 245 checkpoints.
+
+\section{Alternative geometric arguments}\label{sec:alternative}
+The following arguments allow a direct check in Lean of the
+geometry used in the area estimate and of all cuts for $d\ge39$.
+
+\subsection*{From the roots to a bound on all paths}
+Let $j_i=n_{t_i}$ and $y_i=Nt_i/H-j_i$. A path starts at the first
+endpoint and finishes at the last, moving weakly to the right through
+the labelled points. Write
+\[
+ D(p)=\sum_{i\to k\text{ in }p}(j_k-j_i)(y_i+y_k).
+\]
+Suppose $D(p)-D(p')\le NA'$ for any two such paths. We show
+\eqref{eq:transfer2} with $A'$ replacing $A$ by bounding paths directly. The two-edge paths and the
+direct path already imply $|y_i|\le A'$.
+
+Put $\ell_v=\log|10|_v$, $K_\infty=\log(4(d+2)L)$ and
+$K_2=K_5=0$. For every real $u$ and integer $0\le k\le N$,
+\[
+ B_v(k)\le K_v+\max_i\big\{t_i\ell_v+(j_i-k)u\big\}.
+\]
+Indeed add $ku$ on the left and replace each root contribution
+by $\max(u,\log|\alpha|_v)$, now summing over all $N$ roots.
+Including the leading coefficient, the result is the log Mahler
+measure of $P(e^u X)$ at infinity, or the log Gauss norm at radius
+$e^u$ at $2,5$. Bound the former by the log of the sum of the
+absolute values of the terms, the latter by the log of their
+maximum. The bound holds before collecting like powers.
+
+Plot $z_i=t_i\ell_v+K_v$ against $j_i$. Begin at the highest
+point in the column $0$. At each step take a segment of greatest
+slope to a point strictly to the right. Each line so obtained is
+above all the points. It dominates those to the right by construction,
+and the successive slopes are nonincreasing since each new endpoint
+is below the preceding line. Hence the line also dominates all
+earlier columns. Take $u$ equal to minus its slope. The preceding
+inequality bounds $B_v(k)$ by this line at every integer on the
+segment. Add vertical edges at the ends as necessary.
+
+Writing $p_v$ for this path and $Q_v=\sum_{k=0}^{N-1}
+(B_v(k)+B_v(k+1))$, trapezoidal summation gives
+\[
+ Q_v\le (H/N)\ell_v\big(D(p_v)+N^2\big)+2NK_v .
+\]
+The $N^2$ terms cancel on summing. Use the two bounds on
+$D(p_\infty)-D(p_\ell)$ for $\ell=2,5$ and the product formula
+of Section~\ref{sec:area}. This proves the assertion. The Lean
+entry point is \texttt{Polygon.three\_places}, with a splitting
+at each place and the off-decimal content identity as inputs.
+
+\subsection*{A smaller body with a simple volume bound}
+The finite cover already reaches $d=38$. For $d\ge39$ and
+$x\ge q_3$ we can thus replace the volume calculation in
+Section~\ref{sec:large} by the following one. Take $r=29$ for
+$39\le d\le44$ and $r=35$ for $d\ge45$. The lattice and the
+body are unchanged apart from the dimension. Of the first two
+coordinates choose $g$ with $\lambda_g\ge q_0-q_1>W=0.9q$.
+Write $b$ for the other, and $a$ for the third coordinate.
+Set $c'=0.241$ and $\delta=0.007$.
+
+For $0\le t\le c'$ consider the following box in the coordinates
+other than $a$.
+\[
+ |Y_b|\le\delta,\qquad -w_i t\le Y_i\le w_i(c'-t)
+ \quad(i\ne a,b),\qquad w_g=W,\quad w_i=1\ (i\ne g).
+\]
+Its volume is $2\delta W(c')^r$. Fix the coordinates of this box
+and vary $t$. If any $t$ are possible, let $t_0,t_1$ be the least
+and greatest. In the original body one can then take every
+$|Y_a|\le t_1-t_0$. Indeed choose $l=t_0$, $h=c'-t_1$ and bound the two
+excesses by $|Y_a|$ and $\delta$ at $a,b$. This costs at most
+$c'+\delta=0.248$. Integrating in the two orders gives
+\[
+ \operatorname{vol}(\text{body})\ \ge\
+ 2\int_0^{c'}2\delta W(c')^r\,dt=4\delta W(c')^{r+1}.
+\]
+The ratio of this bound to $2^{r+2}q10^{-r}$ exceeds $0.338$ for
+$r=29$ and $1.03$ for $r=35$. In the first range
+$3\cdot10^{29}Z_{d-30}<Z_{d-1}$ by six integer comparisons.
+In the second, $10^{35}Z_{d-36}<Z_{d-1}$. This suffices for
+Minkowski's theorem in both ranges.
+
+The strip argument still gives $A\le0.2483$. In the path formulation,
+on each path move visits to a repeated column to the highest point
+for an upper bound, or the lowest for a lower bound, retaining
+vertical edges at the ends. The positions are then ordered. Replacing
+$j_i$ by $j_i+y_i$ changes each edge score by $y_k^2-y_i^2$, which
+telescopes to zero. Chords of the concave upper and convex lower
+boundaries thus give the same bound $D(p)-D(p')\le0.2483N$.
+The scale is now $H/N\ge4Z_{\max(9,d-36)}$, which suffices since
+$0.004Z_9>30\,000\,000+30\cdot45^2$ and $Z_i$ grows by more than a
+factor of ten per step. This is \texttt{Lattice.long\_seams}.
+
+\subsection*{A second certificate for short cuts}
+For $d\ge39$, $0\le x<q_3$, we also give an alternative to the
+520 boxes. Put $\theta'=9/(9d-10)$. For $i=0,1,2$ set
+$z_i=q(1-i\theta')10^{-i}$. Then
+\[
+ 0\le q_i-z_i=\frac{1-(1-i\theta')10^{-i}}{9H}\le\frac1{9H}.
+\]
+The tree in \texttt{Tree.lean} covers the entire box
+\[
+ (10^6q,10^4\theta',16000x/q)\in
+ [0,10^6]\times[0,264]\times[0,16].
+\]
+Each of its 169 leaves supplies $1\le N\le180$ and
+$N\ge m_0\ge m_1\ge m_2\ge0$. Use the five columns
+$0,N-m_0,N-m_1,N-m_2,N$. The three middle ordinates are
+$N(x-z_i)+m_i$. At the ends use the intervals $[0,Nx]$ and
+$[N(x-q/1000),0]$, containing all remaining points.
+On each of the eight corners take the maximum path score with
+the upper endpoints and subtract the minimum with the lower
+endpoints. At most eight increasing subsequences of the middle
+columns are needed for either extremum. If columns coincide,
+use their highest ordinate for the upper bound and lowest for
+the lower. A vertical step contributes zero.
+
+The Lean kernel checks that the difference is at most $0.248N$
+at all $1352$ corners using the scale $160000000000000$ for
+ordinates. Each path score is affine separately in the three
+parameters, so the same bound holds throughout. The actual middle
+ordinates differ by at most $N/(9H)<0.00005$. The two scores
+together change by at most $4N\cdot0.00005$. This gives the
+required path bound since $0.248+4\cdot0.00005<0.2483$.
+
+The combined theorem \texttt{Decimal.every\_rotation} starts with
+integers $d\ge39$, $10^{d-1}\le m<10^d$, $0\le k<m$. It uses the
+actual digit counts, residues modulo $H$, nearest-integer labels
+and common denominator. It proves existence of a degree satisfying
+the path and size conditions and violating the numerical inequality
+\eqref{eq:criterion} with $A'=0.2483$, $b=0.2488$, $n=840$ and
+$V/X$ replaced by $30\,000\,000$. Deriving the necessary inequality
+from a perfect power still uses the independent arithmetic and
+spectral arguments of the main text.
+
+\section{The combined reduction for large widths}\label{sec:reduction}
+For $d\ge39$ the Lean file \texttt{Reduction.lean} combines
+the geometric, arithmetic and spectral estimates in a single
+implication. We describe its hypotheses and conclusion.
+
+\paragraph{Starting with $m,k$.}
+The function \texttt{Word.rotation} appends each positive integer $i$
+by multiplying by $10^{1+\lfloor\log_{10}i\rfloor}$ and adding $i$.
+Theorem \texttt{Word.reduce\_large} takes only the width bounds and
+$k<m$, with a Galois extension of $\Q$ as the ambient field. It provides
+one degree $N$ and one vector of $d+2$ integer coefficients. Both are
+independent of the proposed exponent. The degree has the certificate
+in Appendix~\ref{sec:alternative}. The coefficients represent
+$LA_t$, have absolute value at most $4L$, and include a zero at a
+redundant seam. In \texttt{Word.identify} the polynomial identity holds
+before evaluation. The theorem \texttt{Word.factorization} separates
+the content and the sign, factors the primitive part in $\Z[X]$,
+and applies Gauss's lemma to its distinct irreducible factors.
+Their retained product divides $P$, is separable and has degree $g$.
+For any factorization into positive-degree factors
+as in \texttt{Word.Factors}, an equality $R=y^p$ with $p$ prime implies
+$1\le g\le N$.
+
+\paragraph{The product formula.}
+For an enumeration $r_1,\ldots,r_g$ of the distinct roots of the
+retained product, put
+\[
+ q=\frac{\det(r_i^{j-1})_{1\le i,j\le g}^{\,2}}
+         {(r_1\cdots r_g)^{g-1}}.
+\]
+In \texttt{Places.rational} the Galois group permutes the rows, so
+$q\in\Q^\times$. The proof of \texttt{Places.Roots.product} factors
+the numerator and denominator of $q$ separately and sums their log
+norms. The determinant expansion gives the local expressions in
+Section~\ref{sec:area}. This also covers $g=1$, when $q=1$.
+
+\paragraph{Local and spectral hypotheses.}
+Theorem \texttt{Word.reduce\_large} shows that a power is incompatible with
+\texttt{Word.Evidence}. Its fields have the following interpretation.
+\begin{enumerate}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
+\item For the given primitive factorization, index the roots with
+multiplicity, placing the $g$ selected roots first in increasing
+order of complex modulus. Supply the local splittings and the
+absolute values of the endpoint coefficients and content.
+Each place may reorder the full list independently. Identify the
+selected list with the distinct roots of the retained product.
+Specify normalized finite absolute values and a finite set of
+primes containing the supports of the endpoint coefficients,
+the content and $q$ above.
+\item At primes outside $2,3,5,7$ give the inertia partition, local
+valuations, the different and derivative estimates, and the values
+at $1$ obtained by grouping the positive contacts. At the four
+remaining primes give the bound per prime from
+Section~\ref{sec:family}. Divide the summed local losses by $g$
+to obtain the mean used by the tests.
+\item For $n=840$, $J=9\,999\,999$ and $\eta=1/250$, use
+\texttt{Spectral.Test.external}. This is the inequality of
+\cite[Theorem 10.2]{Height} for our data if the line masses
+satisfy the bound below. Multiply it by $m_K/2$ and use the
+archimedean majorant of Section~\ref{sec:spectral}. Thus the
+local term uses the original volume and corrections divided by
+$2[E:K]$. Give the local product-formula data, $h\ge8n+50$,
+the local row bounds, and the pointwise matrices, uniformizer
+data and integrability from Appendix~\ref{sec:joint}.
+\end{enumerate}
+
+\paragraph{Deriving the spectral estimate.}
+For $x=(1-r)/r$ one has $xU^{840}=x+2$ and $(x+1)^2=1-\alpha$.
+The triangle inequality with multiplier $A_v$ ($2$ at infinity,
+$1$ elsewhere) gives
+\[
+ 1680\log^+|U|_v+2\log|x|_v\le\log^+|\alpha|_v+3\log A_v .
+\]
+Summation gives the cover bound. The product formula for $U-\tau$
+bounds each flag mass. Even adding the entire mark mass leaves
+it below $W/2$, as verified in \texttt{Spectral.stable}.
+In integrating the isolated tests, write the second layer as
+$I_2-I_1=\min(I_1,w_v-\lambda_v-I_1)$, using $d_v=w_v-\lambda_v$.
+Since $I_1\le uw_v/2$ and $c_v\ge w_v$ there, the new reading is
+at least $f_1(u)w_v-\lambda_v$. The formal proof then integrates,
+cancels the row norms against the height, and derives
+\texttt{Tests.Bounds.analytic}. For the two numerical comparisons
+see Appendix~\ref{sec:factorials}.
+
+\paragraph{Conclusion.}
+Lean then derives the full energy and height bounds, including
+Lemma~\ref{lem:tenpart}, the loss estimate, the frequency sums,
+and the contradiction to the degree certificate.
+Theorem \texttt{Word.exclusion} makes the remaining existence
+hypothesis explicit as \texttt{Word.Remaining} and allows arbitrary
+integer exponents $e\ge2$. The main text supplies the number-field
+arguments and the application of the external spectral theorem
+that enter this hypothesis.
+
+\section{Finite checks of the two spectral constants}\label{sec:factorials}
+In Appendices~\ref{sec:alternative} and~\ref{sec:reduction} the
+choice $n=840$, $J=9\,999\,999$, $\eta=1/250$ permits a proof
+independent of the spectral parameter table. We give it here because
+it reduces a sum of $480$ million logarithms to nine differences
+of log factorials. The Lean theorem
+\texttt{Tests.parameter\_bounds} proves
+\[
+  S/X\ge0.2488,\qquad V/X\le30\,000\,000.
+\]
+The second bound uses the extra room from the two dimensions in
+Appendix~\ref{sec:alternative}.
+
+\subsection*{The slope from a finite product}
+For an integer $M>0$ put
+\[
+ T(a,r)=\sum_{l=0}^{M-1}\sum_{\substack{1\le i\le a\\(i,r)=1}}
+           \log(l+i/a),\qquad O(b)=T(2b,2).
+\]
+Writing $D_M$ for the sum of $\log(1-\beta_k^2/(2l+1)^2)$ over
+$k\in\mathcal K_{840}$ and $0\le l<M$, reflection gives
+\[
+ D_M=T(840,210)-192O(1).
+\]
+Indeed each factor is
+$(l+k/840)(l+(840-k)/840)/(l+1/2)^2$.
+The 96 indices and their reflections exhaust the residues prime to
+$840$, equivalently prime to $210$.
+Removing multiples of $p$ gives $T(pa,pr)=T(pa,r)-T(a,r)$ for
+a prime $p\nmid r$. Hence
+\begin{align*}
+ T(840,210)={}&O(420)-O(140)-O(84)-O(60)\\
+               &+O(28)+O(20)+O(12)-O(4),\\
+ O(b)={}&T(2b,1)-T(b,1),\qquad
+ T(a,1)=\log((aM)!)-aM\log a .
+\end{align*}
+Let $s_t=\log(t!)-\frac12\log(2t)-t(\log t-1)$.
+The elementary Stirling difference bound in Mathlib is
+$0\le s_t-s_{t+1}\le 1/(12t(t+1))$ for $t\ge1$.
+Summing to $2t-1$ gives
+\[
+ O(b)=bM(\log M-1)+\tfrac12\log 2-\epsilon_b,\qquad
+ 0\le\epsilon_b=s_{bM}-s_{2bM}\le\frac1{24M}.
+\]
+The linear terms cancel since $420-140-84-60+28+20+12-4=192$.
+The four positive terms and the $196$ negative terms counted
+with multiplicity yield
+\[
+ -\frac4{24M}\le D_M+96\log2\le \frac{196}{24M}.
+\]
+Take $M=5\,000\,000$. In
+\[
+ 4S=(\beta_1-\eta)X-\log(1-\eta^2)-(D_M+96\log2)
+\]
+use $\eta^2\le-\log(1-\eta^2)\le\eta^2/(1-\eta^2)$.
+With $X=500/62499$ this gives $0.2488\le S/X\le0.25$.
+
+\subsection*{A uniform bound for the archimedean form}
+Fix $k$, put $h=420/k$ and use reciprocal intervals. Split the
+order-two part off as a separate interval, leaving the two pieces
+on its sides. There are at most $P=10^7$ intervals contained in
+$[0,h]$, of orders at most two. Write
+\[
+ G_a(t)=F_0(a+t)-F_0(a)-F_0(t),\qquad a>0,\ t\ge0 .
+\]
+Its derivative for $t>0$ is $\log(1+a/t)>0$ and $G_a(0)=0$.
+If $a+t\le2h$, then
+\[
+ G_a(t)\le a(1+\log((a+t)/a))\le 25a+h/P .
+\]
+The first inequality uses $t\log(1+a/t)\le a$ for $t>0$.
+For the second use $\log(2P)\le25$ and
+$a\log(h/(Pa))\le h/P-a$.
+
+Fix an interval $[l,u]$ of length $a$. Its diagonal term before
+the order and the factor $1/2$ is $G_a(l)-\Gamma_0a\le G_a(l)$.
+Each interaction with $[L,U]$ on its right is
+$G_a(U-u)-G_a(L-u)$. Summing the disjoint increments gives at
+most $G_a(h-u)$. The sum kernel uses
+$G_a(U+l)-G_a(L+l)$ over all intervals and is bounded by
+$G_a(h+l)$. In all three cases the argument plus $a$ is at most
+$2h$. This proof includes touching endpoints. Taking all signs
+positive and bounding products of orders by four gives
+\[
+ C_k\le 4\cdot26h,\qquad D_k\le26h,\qquad
+ \tfrac12(C_k+D_k)\le65h,
+\]
+since $\sum_a(25a+h/P)\le26h$, with one term per interval.
+
+\subsection*{The other costs}
+Legendre's formula and $z\le2\lfloor z\rfloor$ for $z\ge1$
+give, for positive integers $t$,
+\[
+ t\Psi(t)\le2\sum_{p^j\le t,\ j\ge1}\!\lfloor t/p^j\rfloor\log p
+ =2\log(t!)\le2t\log t .
+\]
+Consequently $\Psi(4\,200\,000\,000)+\Psi(421)\le82$, using
+$4\,200\,000\,000<2^{32}$ and $421<2^9$. Since $D_K\le\log840\le10$
+and $R(a_k^i)\le 2^ih$, we have $Q_k\le102h$.
+The bounds $\binom{2l}l\le 2^{2l}$ and $v_p(l!)\log p\le l$ at
+each of the four primes give $K_l\le1/2+16l$.
+
+The integer sum $\sum_{k\in\mathcal K_{840}}\lfloor420/k\rfloor=785$
+gives $\sum_k h\le881$. For $l\ge1$ the reciprocal length
+is at most $1/(2l(l+1))$. Thus its sum per $k$ is at most
+$1/2$ and its first moment at most $(\log M)/2\le23/2$.
+Including the head and the extra layer, total mass is at most
+$881+48+1=930$ and the first moment at most $1104$.
+Hence $0\le B\le1569$ and the integrated mark costs are at most
+$930/2+16\cdot1104=18129$. Finally
+\[
+ V\le10(X/2+1569)+3\cdot1569+18129+167\cdot881
+ <30\,000\,000X .
+\]
+This argument is independent of the finer estimate used in
+Sections~\ref{sec:numerics} and~\ref{sec:large}.
+
+\section{A direct local estimate over the large field}\label{sec:joint}
+
+We justify the local step in Section~\ref{sec:spectral}. The argument
+uses the same embedding matrix and local parameters as the proof of
+\cite[Lemma 10.3]{Height}. For this application we need only one
+inequality. We take the determinant on one group of readings at a time
+and bound the scalar contacts directly in $E$. This also makes the
+cancellation of the different visible for each order.
+
+\paragraph{Local volume conventions.}
+Fix $v\mid\ell$, and write $\delta_E,\delta_K$ for the valuations
+of the two local differents over $\Q_\ell$, in units of $\nu_v$.
+The value for $K$ is independent of the embedding, as $K$ is Galois.
+Let $e_E=[E:\Q]$, $d_0=[E:K]$, and $R_i=\sum_g R(a_g^i)$ for
+$i=1,2$. The local term of \cite[Theorem 10.2]{Height} is
+\[
+ G_v^E=\frac{1}{e_E}\left(V_v^E-\tfrac12 C_v^E-\tfrac14\delta_E R_2\right).
+\]
+Here $C_v^E$ uses unordered pairs. We will prove
+\begin{align}
+ e_E G_v^E &\ge
+ d_0\sum_\sigma\int I_{a_\sigma}\,dR
+ -\tfrac12\delta_K R_2-\tfrac12 P_\ell R_1,\label{eq:directlocal}\\
+ P_\ell&=\sum_{b\ge1}\frac{\log\ell}{\ell^b}
+ \left(\mathbf 1_{\ell^b\le U_{\max}/U_{\min}}+
+       \mathbf 1_{\ell^b\le U_2/U_{\min}}\right).\notag
+\end{align}
+We recall how to read the volume defining this term, in the notation
+of Sections 6 and 10 of \cite{Height}. At base frequency $1\le u<\ell$
+the slots are $(g,s)$ with $g\in\operatorname{Gal}(E/\Q)$ and
+$s\in\Z$, at frequencies $z=\ell^s u$ of positive order.
+Use $A=A_{\rm inf}$ and $S_L=A\otimes_\Z\mathcal O_L$ for $L=K,E$.
+Evaluate on $A$ by $\theta\varphi^s$, with $\varphi$ Witt Frobenius,
+and on $\mathcal O_E$ by $g$ followed by the chosen embedding at $v$.
+Write $\theta_g$ for this evaluation and $\xi_g$ for the parameter generating the evaluation kernel at
+this slot, suppressing $s$.
+
+An input has two coordinates in $S_E$. In the flag basis the
+coordinates are multiplied by opposite brackets giving valuations
+$x/2,-x/2$ on evaluation, $x=zw_v$. Read the primitive marked row
+on this column modulo $\xi_g^q$ where $q=a_{g|_K}(z)$. Read layer
+$j=0,\ldots,q-1$ by dividing by $\xi_g^j$ and evaluating on the
+kernel of all previous readings. Each pivot of valuation $m$
+contributes $\ell^{-s}m$ to the integrand of $V_v^E$. We may take
+the slots in any order that respects the layers at each slot.
+
+For clarity, the rule follows from the defining cokernel length.
+First clear the rows and translate both bracket valuations up by the
+same amount. Adding a reading projects the new target to the old one
+with kernel $\xi_g^j S_E/\xi_g^{j+1} S_E\simeq\mathcal O_{\C_\ell}$.
+The increase of the cokernel is this kernel modulo the outputs from
+the previous input kernel. On a free basis select a column of least
+nonzero output valuation. Integral ratios lift through evaluation,
+so elimination followed by multiplying that column by $\xi_g$
+again gives a free basis of the next kernel. A nonzero output exists
+by multiplying an input by the powers of the other slot parameters
+and by $\xi_g^j$. Distinct slot parameters have finite contact.
+Thus the increment is a valuation-ring quotient of length
+$\ell^{-s}m$ by the normalization of the volume. Undoing the common
+translation and clearing factors gives the rule above. As in the
+definition we first work with bracket valuations in the value group
+and extend by continuity.
+
+\paragraph{Parameters and the embedding matrix.}
+For the restriction $\sigma=g|_K$ let $\xi_\sigma$ denote the
+corresponding parameter in $S_K$. In $S_E$ write
+$\xi_\sigma=w_g\xi_g$. Then
+\[
+ \nu_v(\theta_g w_g)=\delta_E-\delta_K=:D_v .
+\]
+Indeed, in either field the absolute parameter
+$\varphi^{-s}(\ell-\langle\ell\rangle)$ is a multiple of the slot
+parameter, and the evaluated multiplier has valuation equal to the
+different. On the component of the slot, choose a uniformizer $\pi$
+with Eisenstein polynomial $f$ over the maximal unramified subfield.
+Let $b$ be a bracket evaluating to the image of $\pi$ at shift $s$.
+The slot parameter is $\pi-b$. In $A$ the element $f(b)$ is the
+absolute parameter times a unit. It lies in the kernel and, modulo
+$\ell$, both elements have the same tilt valuation
+$\ell^{-s}\log\ell$ since $f$ reduces to a power of its variable.
+Expanding $f(b)$ at $\pi$ gives the asserted multiplier valuation
+$\nu_v(f'(\pi))$. Comparing the two fields proves the formula.
+
+Take a basis $b_1,\ldots,b_{d_0}$ of
+$\mathcal O_E\otimes\Z_\ell$ over $\mathcal O_K\otimes\Z_\ell$.
+It exists componentwise over discrete valuation rings. For fixed
+$\sigma$ put $B=(g(b_i))_{g|_K=\sigma,\,i}$ in $\C_\ell$.
+The trace form has matrix $B^{\mathsf T}B$. Its determinant generates
+the relative discriminant, and the local degrees over the selected
+completion of $K$ sum to $d_0$. All relative differents have the
+same valuation by Galois symmetry and transitivity. Hence
+\[
+           \nu_v(\det B)=d_0D_v/2 .
+\]
+
+\paragraph{One isolated reading over $K$.}
+At $(\sigma,s)$ consider a single input in $S_K^2$. The evaluated
+mark is allowed to have coordinates in $E$, using its unique
+algebraic lift after inverting $\ell$ modulo $\xi_\sigma^q$.
+If the first coefficient in the flag basis is a unit, use the row
+\[
+       (T_{x/2},(\langle t\rangle+\xi_\sigma Z)T_{-x/2}),
+\]
+with notation after the Frobenius shift. The preceding parameter
+comparison gives $\nu_v(\theta_\sigma Z)\ge\nu_v(\partial t)$.
+The first output has valuation at least
+$r=\min(x/2,c_v-x/2)$. When this output vanishes, eliminate the bracket
+of larger valuation by the one of smaller valuation using their
+integral ratio. After division by $\xi_\sigma$ the part from the
+two brackets has valuation at least $r$. The other part has valuation
+at least $d_v-r$. Indeed if the second bracket is smaller, the
+second input coordinate has evaluated valuation at least $x-c_v$
+by the vanishing. Thus the bound for the next output is
+$r'=\min(r,d_v-r)$, and $r+r'=I_2$. If the first coefficient is
+a nonunit at order one the second is a unit and $r=-x/2$.
+At zero weight we may change the integral basis separately for
+this isolated estimate and use the stated truncations.
+
+\paragraph{The determinant bound.}
+Group all $d_0$ lifts of $(\sigma,s)$ together and read layer zero
+on all of them before layer one. Write an input in the basis
+$(b_i)$ as $d_0$ inputs over $S_K$. The flag basis is defined over
+$K$. Uniqueness of the algebraic lifts and the identical evaluated
+marks imply that the column of first outputs is $B$ times the column
+of the smaller first outputs. If it vanishes, all the smaller outputs
+vanish since $B$ is invertible. The second outputs are then obtained
+from the smaller second outputs by $\operatorname{diag}(\theta_g w_g)B$,
+by the change of parameter. These statements apply on any further
+kernel imposed by earlier groups.
+
+For each pivot within layer $j$ take one column realizing it and
+record all outputs of the group at this layer. Earlier entries vanish,
+so the matrix is lower triangular. It factors as
+\[
+      \operatorname{diag}((\theta_g w_g)^j)\,B\,Z_j .
+\]
+The entries of $Z_j$ have valuation at least $r_j$, where
+$r_0=r$, $r_1=r'$. The ultrametric determinant bound gives a sum
+of pivot valuations at least $d_0(r_j+(j+1/2)D_v)$. Consequently
+the complete group contributes at least
+$d_0(I_q+q^2D_v/2)$ before the factor $\ell^{-s}$. Integrated
+using $\ell^{-s}dR(u)=dR(z)$, this proves
+\[
+ V_v^E\ge d_0\sum_\sigma\int I_{a_\sigma}\,dR
+                   +\tfrac12(\delta_E-\delta_K)R_2 .
+\]
+
+\paragraph{The remaining contacts.}
+At equal shifts, for fixed $g$ the valuations of differences with
+the other images of the uniformizer on the same component sum to
+$\delta_E$. Thus $2ab\le a^2+b^2$ bounds the unordered contact
+sum by $\delta_E R_2/2$. At shift difference $b\ge1$ only embeddings
+on the same component contribute. There are $e_v$ possible later
+embeddings before restricting their orders, where $e_v$ is the
+ramification index in $E$. In units of $dR(z)$ each contributes
+$\ell^{-b}(\log\ell)/e_v$, by the different valuations of the
+two uniformizer images after shifting. The later order is bounded
+by the two indicators in $P_\ell$. This gives
+$C_v^E\le\delta_E R_2/2+P_\ell R_1$.
+Substitution proves \eqref{eq:directlocal}.
+
+\paragraph{Matching the formal input of Appendix~\ref{sec:reduction}.}
+For positive weight and order two use the actual finite $c_v$
+in both layers. It is finite since $U\ne\tau_v$ and is unchanged
+by inversion. As a function of $c_v$, the difference $I_2-I_1$
+can decrease on an interval where $I_2$ is constant. With weight zero one
+can choose an integral chart with both coefficients units, adding
+or subtracting $1$ in the chart when needed. The differential
+bound modulo integral elements then suffices. At order one $I_1$ is nondecreasing in $c_v$, so any finite lower
+bound suffices when the contact is infinite.
+
+In \texttt{Jets.lean} the cancelling part after division is
+written $aP+bQ$ for the two original evaluated brackets $a,b$
+including the leading coefficients. One of $P,Q$ can be zero.
+For example, if the first bracket is an integral multiple of the
+second by $C$, vanishing means that $CX+Y$ is in the parameter
+ideal, with $X,Y$ the input coordinates. The quotient gives $Q$.
+The differential part is a multiple of $Y$. The file checks the
+bound on $Y$ from vanishing in all the lifts. For real weights
+the inputs give the pivot sums to arbitrary precision at nearby
+value-group weights, with the active set fixed. This follows by
+continuity of the volumes for all prefixes. Both layer bounds
+vary by at most half the change in $x$.
+
+For $n=840$ one may take $1<u\le\ell$ without changing the
+integrals. Only $-9\le s\le23$ occur, since the frequency range
+is contained in $[1/420,10^7]$. The actual upper ratio for the
+second layer is $420\cdot251/250=421.68$. The cutoff for the
+prime powers is therefore $421$. In \texttt{Towers.lean} all
+three integral inequalities above follow from the pointwise
+presentations of the readings and contacts and integrability.
+The mathematical inputs are the presentations in Fontaine's ring
+and the spectral hypothesis of Section~\ref{sec:spectral}.

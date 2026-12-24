@@ -1,8 +1,8 @@
 # OEIS papers
 
-This index groups 58 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
+This index groups 59 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
 
-The 39 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
+The 40 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
 
 - **[A001040 / A001053](papers/A001040-A001053/)**
   - [A001040](https://oeis.org/A001040) (published): a(n+1) = n*a(n) + a(n-1) with a(0)=0, a(1)=1.
@@ -13,6 +13,10 @@ The 39 groups are ordered by their lowest OEIS number. Each group links to its m
   - [A001130](https://oeis.org/A001130) (published): Number of graphical basis partitions of 2n.
   - [A066447](https://oeis.org/A066447) (published): Number of basis partitions (or basic partitions) of n.
   - **Result:** We proved the 1998 conjecture of Nolan, Sivaraman, Savage and Tiwari: `A001130(n)/A066447(2n) -> 0`, using a conditioned signed-partition model and a Laplace prefix-process zero-one argument.
+
+- **[A001292](papers/A001292/)**
+  - [A001292](https://oeis.org/A001292): Concatenations of cyclic permutations of initial positive integers.
+  - **Result:** We proved Kashihara's conjecture for `2 <= m <= 10^6` by congruences. Assuming the independent-orders spectral height inequality (OpenAI, Theorem 10.2), we proved that 1 is the only perfect power in the sequence.
 
 - **[A003630](papers/A003630/)**
   - [A003630](https://oeis.org/A003630) (published): Inert rational primes in Q[sqrt(3)].
