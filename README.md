@@ -16,7 +16,7 @@ The 40 groups are ordered by their lowest OEIS number. Each group links to its m
 
 - **[A001292](papers/A001292/)**
   - [A001292](https://oeis.org/A001292): Concatenations of cyclic permutations of initial positive integers.
-  - **Result:** We proved Kashihara's conjecture for `2 <= m <= 10^6` by congruences. Assuming the independent-orders spectral height inequality (OpenAI, Theorem 10.2), we proved that 1 is the only perfect power in the sequence.
+  - **Result:** We proved that no cyclic concatenation of the integer blocks `1, ..., m` is a perfect power for `2 <= m <= 10^6` ([Proposition A.1](papers/A001292/main.pdf)). Assuming OpenAI's independent-orders spectral height inequality (Theorem 10.2), we proved Kashihara's conjecture for all `m >= 2` (Theorem 1.1).
 
 - **[A003630](papers/A003630/)**
   - [A003630](https://oeis.org/A003630) (published): Inert rational primes in Q[sqrt(3)].
