@@ -1,5 +1,17 @@
 # A001292: cyclic concatenations and perfect powers
 
+## Effective finiteness and the remaining interval
+
+The [effective finiteness paper](effective_finiteness.pdf) ([LaTeX](effective_finiteness.tex)) proves that only finitely many pairs `(m,k)` with `m >= 2` and `0 <= k < m` can yield a perfect power. The bound is computable and uniform in the cut and exponent. Theorem 1.1 also permits a small multiplier and a fixed number of short digit edits.
+
+The proof uses the single-point effective Subspace Theorem cited in Section 3. The real, 2-adic and 5-adic expansions of the same root force a short sum of powers of ten. The separated width transitions in Section 2 exclude such a representation for sufficiently large endpoints.
+
+A separate [exhaustive sieve](finiteness_checks/README.md) excludes all 2,147,450,879 pairs through endpoint 65,535, including the unrotated words. The [reference counts](finiteness_checks/expected_65535.txt) cover every prime exponent. Kashihara’s conjecture remains open between this range and the effective cutoff in Appendix A.
+
+The [Witt auxiliary polynomial note](WITT_AUXILIARY.md) proves nonvanishing at a prescribed point, exhibits a four-term square family that defeats a compressed polynomial test, and derives an exact restriction at each run of equal-width blocks. This separate argument identifies a limitation of the proposed test for individual candidates.
+
+To rebuild the paper, run `pdflatex effective_finiteness.tex` twice from this directory. The existing [main manuscript](main.pdf) and [pointwise paper](pointwise_rotation.pdf) treat complementary local and finite questions.
+
 ## Pointwise middle-digit test and a terminated modular route
 
 The [three-page pointwise note](pointwise_rotation.pdf) and its

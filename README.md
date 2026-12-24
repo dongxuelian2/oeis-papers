@@ -16,7 +16,7 @@ The 40 groups are ordered by their lowest OEIS number. Each group links to its m
 
 - **[A001292](papers/A001292/)**
   - [A001292](https://oeis.org/A001292): Concatenations of cyclic permutations of initial positive integers.
-  - **Result:** We proved full-prefix bounds of `O(X)` for square pairs and `O(X^2/log X)` for perfect-power pairs, and exhibited an actual rotation that passes every square and cube test at the primes of the full cyclic modulus and decimal base, but is excluded by actual middle digits together with real root intervals. Kashihara's integer perfect-power conjecture remains open.
+  - **Result:** We proved that only finitely many whole-block rotations can be perfect powers, with a computable endpoint bound uniform in the cut and exponent. Kashihara’s conjecture asks whether the exceptional set is empty.
 
 - **[A003630](papers/A003630/)**
   - [A003630](https://oeis.org/A003630) (published): Inert rational primes in Q[sqrt(3)].

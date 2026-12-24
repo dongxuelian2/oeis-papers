@@ -1,0 +1,319 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={Effective finiteness for Kashihara's cyclic concatenations}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\htd}{h_{10}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Effective finiteness for Kashihara's cyclic concatenations}
+\author{}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Only finitely many endpoints $m$ admit a cyclic concatenation of $1,\ldots,m$ that is a perfect power.
+The effective Subspace Theorem yields a computable bound on $m$, also for a small multiplier and a fixed number of changes in short blocks of digits.
+Real, $2$-adic and $5$-adic expansions of a hypothetical root force a short sum of powers of ten. The transitions between successive decimal widths exclude such a sum.
+A separate exhaustive search excludes all $2\,147\,450\,879$ pairs with $2\le m\le65\,535$. The existence of an exception between the search range and the theoretical bound remains open.
+\end{abstract}
+
+\section{Result}
+Let $D(n)$ be the length of the decimal word $W_n=1\,\Vert\,2\,\Vert\cdots\Vert\,n$, with $D(0)=0$. For $m\ge2$ and $0\le k<m$ put
+\[
+ R=R_{m,k}=(k+1)\,\Vert\,\cdots\,\Vert\, m\,\Vert\, 1\,\Vert\,\cdots\,\Vert\, k,
+ \qquad H=D(m),\qquad s=D(k).
+\]
+Here $k=0$ gives $W_m$. The words are exactly the nontrivial entries of OEIS A001292, up to ordering and multiplicity. Kenichiro Kashihara's question concerns the possible equality $R=y^e$, with integers $y,e\ge2$ \cite{OEIS,Ripa}.
+
+\begin{theorem}\label{thm}
+For each fixed integer $J\ge0$ there are effectively computable $\delta_J>0$ and $m_J$ such that, for every $m\ge m_J$ and every cut $k$, the equation
+\begin{equation}\label{eq:pert}
+ R=a y^e+\sum_{i=1}^{J} b_i10^{n_i}
+\end{equation}
+has no solution in integers with $y\ge1$, $e\ge2$, $0\le n_i\le H$,
+$1\le a\le 10^{\delta_J H}$ and $|b_i|\le 10^{\delta_J H}$.
+\end{theorem}
+
+\noindent
+Allowing zero coefficients includes all smaller numbers of summands. The proof gives finite recursions for the constants. Appendix~\ref{recipe} specifies one choice.
+
+\begin{corollary}\label{conseq}
+Only finitely many pairs $(m,k)$ can give a perfect power. For sufficiently large $m$, uniformly in $k$, every perfect power divisor of $R$ is at most $R^{1-\delta_0}$, and $|R-y^e|>R^{\delta_1}$ for every $y\ge1$, $e\ge2$.
+\end{corollary}
+\begin{proof}
+Use $J=0$ with $a=R/y^e$ for divisors, and $J=1$, $a=1$, $n_1=0$ for the gap. In both cases $R<10^H$.
+\end{proof}
+
+For any fixed number $J$ of intervals, changing digits on those intervals cannot produce a positive perfect power when the total length changed is at most $\delta_J H$ and $m$ is sufficiently large. Indeed, each interval contributes one signed term to \eqref{eq:pert}, after merging overlaps. In particular the minimum number of digit changes required tends to infinity.
+
+\section{The positions of the width transitions}
+Let $d$ be the number of digits of $m$. Put $c_w=10^w-1$ and $f_w(u)=(uc_w+1)/c_w^2$. A consecutive run $u,\ldots,v$ of $w$-digit integers represents
+\begin{equation}\label{eq:run}
+ f_w(u)10^{w(v-u+1)}-f_w(v+1).
+\end{equation}
+This follows by telescoping $10^w f_w(u)-f_w(u+1)=u$. Split the word at each change of width and at the return from $m$ to $1$. Formula \eqref{eq:run} yields an exact expansion
+\begin{equation}\label{eq:word}
+ R=\sum_{t\in\calS} A_t10^t,\qquad \calS\subset[0,H]\cap\Z.
+\end{equation}
+We keep the two endpoints $0,H$. The internal positions consist of the return at $s$ if $k>0$, and the residues
+\[
+ t_w\equiv s-D(10^w-1)\pmod H,\qquad 1\le w<d,
+\]
+in $(0,H)$, omitting a zero residue. At any such internal width transition,
+\begin{equation}\label{eq:jump}
+ A_{t_w}=f_{w+1}(10^w)-f_w(10^w)<0.
+\end{equation}
+The sign follows from $f_w(u)=u/c_w+1/c_w^2$. All coefficients have absolute value at most $4$ and common denominator dividing $P_d=\prod_{w=1}^d c_w^2$, with $\log_{10}P_d<d(d+1)$. In particular $d^2=O((\log H)^2)$.
+
+\paragraph{Partial sums at either end.}
+At the real end normalize by $10^H$ and use depths $H-t$. At the other end use $t$ itself. For $0\le l<H$ the sum of all terms of depth $\le l$ at the real end has the form
+\[
+ 10^{-q}(P+f_w(u)),\qquad 0\le q\le l,
+\]
+where $P$ is the integer represented by the first $q$ digits, ending at the last included boundary, and $u$ starts the following run. At the terminal end the corresponding sum has the form
+\[
+ S-10^q f_w(v+1),\qquad 0\le q\le l,
+\]
+where $S$ is the $q$-digit suffix and $v$ ends the preceding run. These formulas include $q=0$ and follow directly from \eqref{eq:run}. The fractional term has reduced denominator $c_w^2>1$ coprime to ten. Thus even after subtracting any integer-coefficient edit terms of depths $\le l$, neither partial sum vanishes. At the real end multiply first by $10^{\lfloor l\rfloor}$ to see this.
+
+\begin{lemma}[Separated transitions]\label{sep}
+For every positive integer $Q$ there are computable $\epsilon_Q>0$ and $H_Q$ such that, whenever $H\ge H_Q$, no representation
+\[
+ R=\sum_{i=1}^{Q} u_i10^{z_i},\qquad z_i\in\Z,\quad
+ u_i\in\Q,\quad \htd(u_i)\le\epsilon_Q H
+\]
+is possible. Here $\htd(A/B)=\log_{10}\max(|A|,|B|)$ in lowest terms.
+\end{lemma}
+\begin{proof}
+Take $d\ge 2Q+20$. On the circle of circumference $H$ the $Q+2$ positions coming from $w=d-j$ for $2\le j\le Q+3$ are each separated from every other width transition and from the return by at least $10^{-Q-5}H$. Indeed the adjacent spacings before rotation are $9w10^{w-1}$ and $9(w+1)10^w$, and $H\le d10^d$. Each arc from the chosen point to the original seam contains the adjacent width block in that direction. Rotation preserves these circular distances.
+
+Put $\gamma=10^{-Q-6}$. Discard at most one of the chosen points within $2\gamma H$ of the new seam, including a possible zero residue. At least one remaining point $t_*$ lies at distance $>\gamma H$ from each of the $Q$ exponents $z_i$. By \eqref{eq:jump} its coefficient is nonzero. Clear denominators in the difference of the two expansions with $P_d\prod_i\operatorname{den}(u_i)$. Every resulting coefficient is an integer of magnitude at most
+$4\cdot10^{d(d+1)+(Q+1)\epsilon_Q H}$. Take $\epsilon_Q=\gamma/(10(Q+1))$ and $H_Q$ large enough that the sum of their absolute values is $<10^{\gamma H/2}$. This is effective since there are at most $d+2+Q$ terms and $d\le 1+\log_{10} H$.
+
+The terms below $t_*$ then have total magnitude $<10^{t_*-\gamma H/2}$. Together with the term at $t_*$ they have nonzero magnitude less than $10^{t_*+\gamma H}$. All higher terms are integer multiples of $10^{\lceil t_*+\gamma H\rceil}$. This contradicts equality, even if some of the lower exponents are negative.
+\end{proof}
+
+\section{From local approximations to a short power sum}
+We specify the external input because the number field and the forms will vary with $m$. For a number field $K$ of degree $D$ use the absolute values extending the usual ones on $\Q$, weighted by $\lambda_v=[K_v:\Q_v]/D$. Thus $\sum_{v\mid p}\lambda_v=1$, also for $p=\infty$. Write
+\[
+ \htd(x)=\sum_v\lambda_v\log_{10}\|x\|_v,\qquad
+ \|x\|_v=\max_i |x_i|_v,
+\]
+for projective height, and $\htd(\alpha)=\htd(1,\alpha)$ for a scalar. The affine height of a vector $a$ is $\htd(1,a)$. Let $S_K$ consist of all places above $\infty,2,5$.
+
+\paragraph{Effective Subspace Theorem used here \cite{EST,Verification,Guide}.}
+At each $v\in S_K$ choose $r\ge2$ independent linear forms $L_{v,i}$ in $r$ variables from a list of $F$ forms over $K$. Write $L$ for the maximum affine height of their coefficient vectors. For an integer $n\ge0$ suppose
+\begin{align}
+ \prod_{v\in S_K}\prod_{i=1}^r
+ \left(\frac{|L_{v,i}(x)|_v}{\|x\|_v}\right)^{\lambda_v}
+ &\le 10^{-(r+1/(n+1))\htd(x)},\label{eq:est1}\\
+ \htd(x)&>\calB\big(1+L+\log_{10}|\Delta_K|+D\big),\label{eq:est2}\\[-4pt]
+ \calB&=2^{(16(r+F+1))^{3r+70}(D+1)^7(n+1)^6
+  (\lfloor\log_2((D+1)(n+1))\rfloor+1)^7}.\notag
+\end{align}
+Then a nonzero $c\in K^r$ satisfies
+\[
+ c\cdot x=0,\qquad \htd(c)\le 4^r(r+1)^2(1+L).
+\]
+Here $x\in K^r\setminus\{0\}$ and $\Delta_K$ is the absolute field discriminant. We used the slightly stronger threshold \eqref{eq:est2} after changing log base and bounding the sum of $\log_{10}Nv$ over the finite places in $S_K$ by $D$. Formula \eqref{eq:est1} takes the $D$-th root of the relative product in the cited statement.
+
+\begin{lemma}[Eliminating coordinates]\label{elim}
+Fix $e\ge2$, positive integers $M,D_0$, and positive rationals $\xi,\theta$. There is a computable $\eta>0$ such that the following holds for effectively large $H$. Suppose
+\[
+ 10^{\theta H}\le y\le 10^H,\qquad y\in\Z,\qquad
+ U,V\in[0,H],\quad U+V\ge 3H/4.
+\]
+Let $K$ have degree $\le D_0$ and $\log_{10}|\Delta_K|\le\eta H$. Suppose there are $l\le M$ powers $x_i=10^{z_i}$, $z_i\in[-H,H]\cap\Z$, including $1$, and at each $v\in S_K$ coefficients $\alpha_{v,i}\in K$ with $\htd(\alpha_{v,i})\le\eta H$, such that
+\begin{equation}\label{eq:errors}
+ \left|y-\sum_{i=1}^l\alpha_{v,i}x_i\right|_v
+ \le
+ \begin{cases}
+ 10^{H/e-U+H/32},&v\mid\infty,\\
+ p^{-V+H/32},&v\mid p,\quad p=2,5.
+ \end{cases}
+\end{equation}
+Then $y=\sum_{i=1}^l u_i x_i$ with rational $u_i$ of height at most $\xi H$.
+\end{lemma}
+
+\begin{proof}
+Apply the preceding theorem with $n=15$ to the vector $(y,x_1,\ldots,x_l)$, using the error form and all the coordinate forms except the first. The coefficient of $y$ in the error form is one. Independent choices of that form at each place require at most $3D_0$ such forms. The height $h$ of the vector satisfies $\theta H\le h\le2H$ since $1$ is present, and the norm is one off $S_K$. Each power of ten has product one over $S_K$. The numerator in \eqref{eq:est1} therefore has bound
+\[
+ 10^{H/e-U-V+H/16}\le 10^{-3H/16}\le 10^{-h/16}.
+\]
+This proves \eqref{eq:est1}.
+
+If the relation obtained involves $y$, solve for it. Otherwise, solve for one power of ten other than the distinguished $1$ and substitute into every error form. Such a coordinate exists, since a nonzero multiple of $1$ cannot vanish. Delete this coordinate. The error values stay unchanged, and the product argument still applies. In dimension two a relation has to involve $y$.
+
+For clarity, put $r_0=M+1$, $C=4^{r_0}(r_0+1)^2$, and let $B_*$ be $\calB$ for $r=r_0,F=M+3D_0,D=D_0,n=15$. If the maximum scalar coefficient height is $T$, then $L\le r_0 T$. Solving a relation gives ratios of height at most $C(1+r_0T)$ by projective invariance. Thus after one substitution a bound is
+$2T+C(1+r_0T)+1$, by the elementary sum and product height inequalities. Starting with $T=\eta H$, iterate this bound $r_0$ times and call the result $T_*$. Require
+\[
+ B_*(1+r_0 T_*+\eta H+D_0)<\theta H,\qquad
+ D_0 C(1+r_0T_*)+2\log_{10}(2D_0)\le\xi H.
+\]
+These inequalities hold by first choosing $\eta$ sufficiently small and then $H$ sufficiently large, since $T_*$ is affine in $\eta H$. They ensure \eqref{eq:est2} throughout. Finally apply $\Tr_{K/\Q}/D$ to the expression for $y$. The height of a normalized trace of $u$ is at most $D\htd(u)+2\log_{10}(2D)$ by summing conjugates. The second inequality gives the claimed heights.
+\end{proof}
+
+\section{Two local expansions of one integer root}
+For a proposed solution of \eqref{eq:pert} put $Z=R-\sum_i b_i10^{n_i}=ay^e$. Keep the edit terms as separate terms in \eqref{eq:word}, even at coincident positions. The depth of a term of exponent $t$ is $H-t$ at the real end and $t$ at the terminal end. Depths will be compared with real cutoffs.
+
+\begin{lemma}[Two ends]\label{ends}
+Fix $e,J$, a positive integer $M$ and a rational $0<\tau\le1/64$. There is an effectively calculable rational $0<\sigma<\tau/2$ with the following property for all effectively large $H$. Choose depths $U,V\in[0,H]$ with $U+V\ge3H/4$, each either $0$ or in $[H/16,H]$. Consider terms of depth $<U$ at the real end and $<V$ at the terminal end. Suppose that at each active end
+\begin{itemize}
+\item every considered depth is either $\le\sigma H$ or $\ge\tau H$,
+\item at most $M$ considered terms have depth $\ge\tau H$.
+\end{itemize}
+Then \eqref{eq:pert} is impossible with $1\le a\le10^{\sigma H}$, $|b_i|\le10^{\sigma H}$.
+\end{lemma}
+
+\begin{proof}
+All constants below are computable, for fixed $e,J,M,\tau$. We give the choice order because the order of the binomial expansion must be fixed before applying the height bounds.
+
+\paragraph{Initial coefficients.}
+For each active end collect the terms of depth $\le\sigma H$ into $A$, normalizing by $10^H$ at the real end only. The partial-sum observation in Section 2 shows $A\ne0$, including after the edits. In either case
+\begin{equation}\label{eq:height}
+ \htd(A)\le 2\sigma H+O_J(d^2+1).
+\end{equation}
+Indeed, at the real end the common denominator divides $P_d10^{\lfloor\sigma H\rfloor}$ and the absolute sum is at most $4(d+2)+J10^{\sigma H}$. At the terminal end the denominator divides $P_d$ and the sum is at most $10^{\sigma H}$ times the same bound.
+For a lower bound on $y$ at all cuts, apply Lemma~\ref{sep} with $Q=J+1$ to the $J$ edits and the single term $ay^e10^0$. If $\sigma<\epsilon_{J+1}/2$ then
+\[
+ \log_{10} y>(\epsilon_{J+1}-\sigma)H/e>\theta H,\qquad
+ \theta=\epsilon_{J+1}/(2e).
+\]
+Also $y\le10^{H/e+H/32}$ for large $H$ by $Z\le10^H+J10^{(1+\sigma)H}$ and $e\ge2$.
+
+\paragraph{Truncation.}
+At the real end write $Z/10^H=A(1+u)$ and at the terminal end write $Z=A(1+u)$, with the respective $A,u$. Let $u_0$ use only the considered terms of depth $\ge\tau H$, divided by $A$. Set $E=\sigma H+d^2+\log_{10}(J+d+3)$. At each active end,
+\begin{align*}
+ |u|,\ |u_0|&\le 10^{-\tau H+O(E)},&
+ |u-u_0|&\le10^{-U+O(E)} &&\text{(real)},\\
+ |u|_p,\ |u_0|_p&\le p^{-\tau H+O(E)},&
+ |u-u_0|_p&\le p^{-V+O(E)} &&(p=2,5).
+\end{align*}
+These bounds follow termwise from \eqref{eq:height}, using $p\nmid P_d$ at the finite places and $\log_p10<4$. The constants are absolute. Choose $\sigma$ small and $H$ large so that the bounds in the first column are at most the respective bases to the power $-\tau H/2$.
+
+Let $L_0=\lceil 4/\tau\rceil$ and $P(X)=\sum_{j=0}^{L_0}\binom{1/e}{j}X^j$. At infinity use the approximation
+\[
+ 10^{\lfloor H/e\rfloor}\beta_\infty P(u_0),\qquad
+ \beta_\infty^e=10^{H\bmod e}A/a.
+\]
+At $p=2,5$ use $\beta_0 P(u_0)$ with $\beta_0^e=A/a$ for the terminal $A$. Take the splitting field $K$ of the active binomials. Its degree is at most $(e!)^2$. At each infinite place choose the root mapping to the positive real root, since $Z>0$ and $1+u>0$. At each finite place take the root mapping to $y/(1+u)^{1/e}$, where the root of $1+u$ is defined by the binomial series near one. All these choices are possible in the same field: at each embedding the list of roots maps onto the full root set. At an inactive end use the zero approximation.
+
+At the real place the binomial coefficients have absolute value at most one. At $p=2,5$, their valuations are at least $-j(v_p(e)+1)$ by the formula for binomial coefficients and $v_p(j!)\le j$. Thus both series converge in the indicated ranges. The tail after $L_0$ terms of positive degree is bounded by $10^{-H}$ or $p^{-H}$ for large $H$, by a geometric series. Replacing $u$ by $u_0$ in $P$ costs at most a constant depending on $e,\tau$ times $|u-u_0|_v$. Expand $P(u_0)$, discarding monomials whose sums of depths reach $U$ or $V$, respectively. Each discarded term is bounded by $10^{-U+O_{e,M,\tau}(E)}$ or $p^{-V+O_{e,M,\tau}(E)}$ before the outside factor. The root factors $\beta$ have height $O_e(E)$. These estimates give \eqref{eq:errors} after decreasing $\sigma$ and increasing $H$, with the same conclusion for inactive ends by integrality at $p$ and the upper bound for $Z$ at infinity.
+
+
+\paragraph{Height and sparsity.}
+The powers of ten left after expansion have integer exponents between $-H$ and $H$. At the real end they are $\lfloor H/e\rfloor$ minus a sum of depths, and at the terminal end they are sums of depths. A common list for all places including $1$ has length at most
+\[
+ M'=1+2(M+1)^{L_0+1}.
+\]
+Keep repeated powers as separate slots. The scalar coefficients have heights $O_{e,J,M,\tau}(E)$ by the sum and product height inequalities, with a bounded number of operations. Also $\log_{10}|\Delta_K|=O_e(E+1)$. To see the latter, for each binomial $X^e-u/v$ in lowest terms scale each root by $v$ to make it integral. The resulting generators have height $O_e(E+1)$. An integral linear combination of them with bounded coefficients separates all embeddings: each pair excludes a proper hyperplane, and a grid with more than $\binom{[K:\Q]}{2}$ choices per coordinate suffices. The discriminant of the resulting power basis bounds $|\Delta_K|$ and is a product of boundedly many squared differences of conjugates of size at most $10^{O_e(E+1)}$.
+
+Put $Q=(M')^e+J$, $\xi=\epsilon_Q/(2e)$, and take $\eta$ from Lemma~\ref{elim} with $M',D_0=(e!)^2$. Choose $\sigma$ below $\epsilon_Q/2$ and $\epsilon_{J+1}/2$ and small enough for the preceding height and error bounds. This choice is effective: for fixed $e,J,M,\tau$ all the displayed $O(E)$ constants can be obtained by the indicated products, sums and finite series bounds. Each required upper bound has a positive prescribed multiple of $H$ on its right, whereas $E/H\le\sigma+O_J((1+\log H)^2/H)$. Thus one can halve $\sigma$ until all linear coefficients fit with strict slack, and then increase the lower cutoff on $H$.
+
+Lemma~\ref{elim} now expresses $y$ as a sum of at most $M'$ powers of ten with rational coefficients of height at most $\xi H$. Raise this expression to the $e$-th power without collecting terms, multiply by $a$ and restore the $J$ edits. This gives at most $Q$ terms with heights at most $(e\xi+\sigma)H\le\epsilon_QH$, contradicting Lemma~\ref{sep}.
+\end{proof}
+
+\section{Uniformity in the cut and the exponent}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+First fix $e$ and $J$. We explain how to choose depths meeting Lemma~\ref{ends} for every cut. The following finite procedure will be used twice.
+
+\paragraph{Choice of scale.}
+Count up to $M$ specified positive depths, with multiplicity across the two ends. Start at $\tau_0=1/64$. At step $i=0,\ldots,M$, apply Lemma~\ref{ends} with parameters $e,J,M,\tau_i$ to obtain $\sigma_i$ and a lower bound on $H$, and put $\tau_{i+1}=\sigma_i$. Of the $M+1$ disjoint open intervals
+\[
+ (\tau_{i+1}H,\tau_iH)
+\]
+at least one contains none of the specified depths. If all other considered depths are at most $\tau_{M+1}H$, the lemma applies at that step, provided the edit and multiplier bounds use $\tau_{M+1}$ or less. Take the maximum of the finitely many lower bounds on $H$.
+
+\paragraph{Cuts close to the start.}
+First perform this procedure with $M=J+1$ and call the final scale $\rho$. If $s\le\rho H$, choose $U=0$ and $V=3H/4$. Since $D(10^{d-2}-1)<H/4$ for large $d$, every transition with $w\le d-2$ either lies at depth at most $s$ or has terminal depth greater than $3H/4$. The return, if present, is at $s$. Only the $d-1$ transition and the $J$ edits can require avoidance. The first procedure therefore covers these cuts, including $k=0$.
+
+\paragraph{All other cuts.}
+Now $s>\rho H$. Start with $U=H-s-H/16$ and $V=s-H/16$, setting either to zero if it is below $H/16$. Then $U+V\ge3H/4$. Choose an integer $I\ge2$ with $10^{1-I}<\rho/2$. For $w\le d-I$,
+\[
+ D(10^w-1)/H\le d10^{d-I}/H\le 2\cdot10^{1-I}<\rho
+\]
+for large $d$, since $H\ge(d-2)10^{d-1}$. These positions lie in $[s-\rho H,s]$, outside both considered ends. The return is outside as well. Each remaining internal term, including an edit, occurs in at most one considered end, since $U+V\le H$. Use the scale procedure with $M=J+I+2$. This covers the second range. Taking the smaller tolerance from the two procedures gives an effective constant $\delta(e,J)>0$ for this fixed exponent.
+
+\paragraph{All exponents.}
+Shrink the square tolerance $\delta(2,J)$ to at most $1/10$ and put $E_*=\lceil 4/\delta(2,J)\rceil$. For $e\ge E_*$, \eqref{eq:pert} with tolerance $\delta(2,J)/2$ implies $y^e\le10^{2H}$ for large $H$. Consequently
+\[
+ ay^e=\big(a y^{\,e\bmod 2}\big)\big(y^{\lfloor e/2\rfloor}\big)^2,\qquad
+ \log_{10}\big(a y^{\,e\bmod 2}\big)\le
+ \tfrac12\delta(2,J)H+2H/e\le\delta(2,J)H.
+\]
+This contradicts the square case with the same edits. Take the minimum of $\delta(2,J)/2$ and the finitely many tolerances for $2\le e<E_*$, and the maximum of their cutoffs. Finally $H\ge m$ converts a length cutoff to an endpoint cutoff.
+\end{proof}
+
+\section{Exhaustive finite check}
+A separate exact sieve found no perfect powers for $2\le m\le65\,535$ and $0\le k<m$. This covers $2\,147\,450\,879$ pairs and all prime exponents. The largest word length is $316\,569$. The analytic cutoff in Theorem~\ref{thm} exceeds this range.
+
+For each modulus the program uses $T_j=10^{D(j)}$ and the exact identity
+\[
+ R_{m,k}=W_mT_k+(1-T_m)W_k .
+\]
+At the first prime $r<1000$ dividing a word, compute its valuation using the largest $r^j<2^{31}$. A zero residue goes to a full GMP perfect-power test. Otherwise any prime exponent must divide the known valuation. For words with no such factor, a root is greater than $1000$, so a possible prime exponent $p$ satisfies $3p<H$. The counts at this stage were
+\[
+\begin{array}{lr}
+ \text{Valuation one}&1\,258\,752\,059\\
+ \text{Higher known valuation}&801\,771\,300\\
+ \text{Zero residue, checked by GMP}&205\\
+ \text{No prime divisor below }1000&86\,927\,315.
+\end{array}
+\]
+For candidate exponents one may reject a word if its residue modulo a prime $q=cp+1$ is nonzero and its $c$-th power is not one. All surviving cases go to exact integer tests. The program also uses a shorter test for words without small factors when $38p\ge316\,569$ and $D(k)\ge128$. Here $p$ is odd and the root is less than $10^{38}<2^{128}$. Its residue is uniquely determined by $W_k\bmod 2^{128}$ because taking an odd power permutes the odd units. This determines the whole root. When $19p\ge316\,569$, the bound $10^{19}<2^{64}$ permits using $64$ bits. Check also modulo $5^{13}$, then compare any surviving power with its literal word. The strict increase of $D(m)$ recovers at most one endpoint for a given power.
+
+The earlier finite bound in \cite{Ripa} was $m\le447$. The present proof uses the width-run identity also employed in \cite{PR}. The new argument uses the height of the exceptional hyperplane to treat isolated candidates with a varying cut. The remaining question is whether an exceptional pair exists above $65\,535$ and below the effective cutoff.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{OEIS} OEIS Foundation, \href{https://oeis.org/A001292}{A001292, Concatenations of cyclic permutations of initial positive integers}.
+\bibitem{Ripa} M. Rip\`a, \href{https://arxiv.org/abs/2205.10163}{On some open problems concerning perfect powers}, arXiv:2205.10163v4 (2024), Sections 1--2.
+\bibitem{PR} Q. Wang and D. Dong, \emph{Perfect-Power Obstructions and Sparse Powerful Values in Cyclic Decimal Concatenations} and companion notes, \href{https://github.com/dongxuelian2/oeis-papers/pull/2}{\texttt{dongxuelian2/oeis-papers}, pull request 2}, especially \href{https://github.com/dongxuelian2/oeis-papers/blob/2b74fe87926c43dff076fe69146af5c2842dfaa2/papers/A001292/UNIFIED_FULL_PREFIX_FIXED_EXPONENT.md}{the full-prefix determinant argument}, revision \texttt{2b74fe87926c}.
+\bibitem{EST} L. Alp\"oge, anonymous collaborator and Claude, effective Subspace Theorem (December 2026). A. V. Sutherland's edition, project 11, \href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/11-abc-roth-subspace-class-groups/src/Statements/EffectiveSubspace.lean}{statement} and \href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/11-abc-roth-subspace-class-groups/src/Statements/EffectiveSubspaceProved.lean}{proof interface}, \texttt{ExplicitBounds.SubspaceTheorem.effectiveSubspace}.
+\bibitem{Verification} A. V. Sutherland, \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html}{Project 11 verification records}, entry \texttt{EffectiveSubspaceProved}. The verification concerns the external theorem. The argument in this note is a mathematical proof in prose.
+\bibitem{Guide} Claude, Codex and Gemini, under the direction of M. O. Rubinstein, \href{https://math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}{Alp\"oge--Anonymous--Claude Lean files (Sernau's version) described}, draft 0.6 (19 December 2026), Section VI.13.
+\end{thebibliography}
+\clearpage
+\appendix
+\section{One explicit choice of bounds}\label{recipe}
+This appendix gives deliberately loose parameters for the effective steps. Heights are in base ten. The recipe uses only finite operations and searches with decreasing error bounds.
+
+\paragraph{Separated transitions.}
+For Lemma~\ref{sep} take $H_Q=10^n$, with $n\ge4Q+50$ increased until
+\[
+ (n+2)(n+3)+4(n+Q+4)<(\gamma/4)10^n .
+\]
+For $10^j\le H<10^{j+1}$ use $d\le j+2$. The left side with $j$ replacing $n$ divided by $10^j$ decreases for $j\ge n$, and $(Q+1)\epsilon_Q=\gamma/10$. This ensures the required coefficient bound and $d\ge2Q+20$.
+
+\paragraph{Elimination.}
+In Lemma~\ref{elim}, replace the term $2\log_{10}(2D_0)$ by $4D_0$. Write $T_*=A_1\eta H+A_2$ using the given affine iteration. Choose a dyadic $\eta\le1$ making the slopes in the two displayed requirements less than $\theta/2$ and $\xi/2$, respectively. Take $H$ larger than twice the constant term in each left side divided by $\theta$ or $\xi$, respectively.
+
+\paragraph{Expansion.}
+In Lemma~\ref{ends} compute $L_0,M',Q,\theta,\xi,\eta$ in that order, using $M'$ in place of $M$ in Lemma~\ref{elim}. Put
+\[
+ C_0=10^4(e+1)^2(D_0+1)^4(L_0+1)^3(M'+1)^2,\qquad
+ \lambda=\min(\eta,\tau/4,1/64).
+\]
+Take a dyadic $0<\sigma<\min(\epsilon_Q/2,\epsilon_{J+1}/2,\tau/2,\lambda/(4C_0))$.
+In addition to the previous lemmas' length thresholds require $H\ge6(e+1)/\tau$ and $H\ge10^n$, where $n\ge10$ is increased until
+\[
+ C_0\big((n+2)^2+J+n+5\big)<(\lambda/2)10^n .
+\]
+Then $C_0 E<\lambda H$. In particular the bound on $Z$ gives $y\le10^{H/e+H/32}$.
+
+Here are details checking the margins. We have $\htd(A)\le4E$, and individual coefficients before division by $A$ have height at most $3E$. Thus each resulting ratio has height at most $7E$. The bounds for $u,u_0,u-u_0$ may all use $32E$ as the additive error in the respective exponents. Each $\beta$ has height at most $6E$. The real tail is at most $2\cdot10^{-2H}$, and at a finite place the term of degree $j>L_0$ has norm at most $p^{-j\tau H/3}$. Keep monomials separate, including repeated powers. Each coefficient with its root factor has height at most $C_1E$ where
+\[
+ C_1=6+7L_0+L_0(1+eL_0),
+\]
+by bounding numerator and denominator of the binomial coefficient by $(1+eL_0)^{L_0}$. Every conjugate thus has local norm at most $10^{D_0C_1E}$ or $p^{4D_0C_1E}$. For substitution use $|u^j-u_0^j|_v\le j|u-u_0|_v$ on the unit ball. The tail, substitution and discarded terms together cost at most $(40+4D_0C_1+2L_0+2M')E<C_0E$ in the error exponents of \eqref{eq:errors}, beyond $H/e-U$ or $-V$.
+\par For the discriminant, the scaled generators have height at most $6(e+1)E$. Use grid coefficients from $0$ through $D_0^2$. Differences of conjugates have magnitude at most $4eD_0^2\,10^{6D_0(e+1)E}$, so $\log_{10}|\Delta_K|\le C_0 E$.
+All remaining choices are the finite recursions in Section 5. Already for $J=0$ the first square step has $L_0=256$ and $M'=1+2^{258}$. Even this first step gives an exceptional interval far larger than the finite search range.
+
+\end{document}

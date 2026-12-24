@@ -1,0 +1,7 @@
+m=2..65535 threads=5 GMP=6.3.0
+pairs=2147450879 digits=316569
+literal GMP audit through m=240 passed
+valuation_one=1258752059 higher=801771300 saturated_GMP=205 known_exponent_GMP=0 rough=86927315
+suffix_exponents=9022 suffix_trials=236259114 suffix_GMP=0
+prime_exponents=10067 rough_exponent_trials=91316349705 passed_first=265345929 rough_GMP=0
+PASS m=65535 pairs=2147450879 perfect_powers=0
