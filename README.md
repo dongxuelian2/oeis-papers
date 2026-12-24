@@ -1,11 +1,18 @@
 # OEIS papers
 
-Mathematical papers and research notes, ordered by OEIS sequence number. Each entry retains the sequence's OEIS description and briefly states the mathematical result established by its accompanying manuscript. Sequences treated in the same paper are grouped together.
+This index groups 59 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
+
+The 40 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
 
 - **[A001040 / A001053](papers/A001040-A001053/)**
   - [A001040](https://oeis.org/A001040) (published): a(n+1) = n*a(n) + a(n-1) with a(0)=0, a(1)=1.
-  - [A001053](https://oeis.org/A001053): a(n+1) = n*a(n) + a(n-1) with a(0)=1, a(1)=0.
+  - [A001053](https://oeis.org/A001053) (published): a(n+1) = n*a(n) + a(n-1) with a(0)=1, a(1)=0.
   - **Result:** We proved Kurkov's endpoint-refined rook-tour conjectures for every positive board size: the numbers of directed Hamilton tours with endpoints in opposite and equal columns are respectively `2*n!*A001040(n)` and `2*n!*A001053(n)`.
+
+- **[A001130 / A066447](papers/A001130/)**
+  - [A001130](https://oeis.org/A001130) (published): Number of graphical basis partitions of 2n.
+  - [A066447](https://oeis.org/A066447) (published): Number of basis partitions (or basic partitions) of n.
+  - **Result:** We proved the 1998 conjecture of Nolan, Sivaraman, Savage and Tiwari: `A001130(n)/A066447(2n) -> 0`, using a conditioned signed-partition model and a Laplace prefix-process zero-one argument.
 
 - **[A001292](papers/A001292/)**
   - [A001292](https://oeis.org/A001292): Concatenations of cyclic permutations of initial positive integers.
@@ -53,7 +60,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - **Result:** We proved the exact zero classification: `A077183(n)>0` precisely when `n` is neither 1 nor 3, and the associated quotient terms are then positive. More generally, a prime `p` divides an appropriate descending concatenation in base `b` if and only if `p` does not divide `b`.
 
 - **[A079495](papers/A079495/)**
-  - [A079495](https://oeis.org/A079495): Numbers k such that the sum of the squares of the digits of k in base 3 is 0 (mod 3).
+  - [A079495](https://oeis.org/A079495) (published): Numbers k such that the sum of the squares of the digits of k in base 3 is 0 (mod 3).
   - **Result:** We proved that squared-digit sums are equidistributed modulo `b` in every base `b>=2`. Each residue class has natural density `1/b`, and its sequence of positions has asymptotic slope `b`.
 
 - **[A083468 / A083469](papers/A083468-A083469/)**
@@ -66,7 +73,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - **Result:** We proved `A084043(n)=0` exactly when `10` divides `n`, and gave an exact finite-state procedure for the least qualifying palindromic multiple at every other index.
 
 - **[A085124](papers/A085124/)**
-  - [A085124](https://oeis.org/A085124): Smallest multiple of n whose digital product is also a positive multiple of n, or 0 if no such number exists.
+  - [A085124](https://oeis.org/A085124) (published): Smallest multiple of n whose digital product is also a positive multiple of n, or 0 if no such number exists.
   - **Result:** We proved that a positive term exists exactly when `n` is 7-smooth and `10` does not divide `n`. A finite automaton determines every nonzero minimum exactly.
 
 - **[A086558](papers/A086558/)**
@@ -85,11 +92,11 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
 
 - **[A088862 / A090335](papers/A088862-A090335/)**
   - [A088862](https://oeis.org/A088862): Smallest number with exactly n prime factors (possibly with repetitions) such that in binary representation the divisors >1 form a prefix code.
-  - [A090335](https://oeis.org/A090335): Smallest number with exactly n distinct prime factors such that in binary representation the divisors >1 form a prefix code.
+  - [A090335](https://oeis.org/A090335) (published): Smallest number with exactly n distinct prime factors such that in binary representation the divisors >1 form a prefix code.
   - **Result:** We proved both existence conjectures: every prescribed prime-factor signature has infinitely many representatives whose nontrivial divisors form a prefix-free code in any base, with an explicit witness bound.
 
 - **[A092635](papers/A092635/)**
-  - [A092635](https://oeis.org/A092635): Coefficients in asymptotic expansion of (Pi\*n/16^n)\*binomial(2n,n)^2 in powers of 1/(8n).
+  - [A092635](https://oeis.org/A092635) (published): Coefficients in asymptotic expansion of (Pi\*n/16^n)\*binomial(2n,n)^2 in powers of 1/(8n).
   - **Result:** We proved the Euler-polynomial coefficient formula and all three conjectured generating-function identities, including `H(x)*H(-x)=-x^2`.
 
 - **[A115038 / A115039 / A115041](papers/A115038-A115041/)**
@@ -99,11 +106,12 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - **Result:** We proved the shared perfect-power existence statement for every prime, and derived exact finite formulas for the least solution and both companion quantities. For odd primes, a solution follows from the difference-of-squares identity.
 
 - **[A136050](papers/A136050/)**
-  - [A136050](https://oeis.org/A136050): Sum of digits of product of twin primes A037074.
+  - [A136050](https://oeis.org/A136050) (published): Sum of digits of product of twin primes A037074.
   - **Result:** We proved that every term arising from a twin-prime pair other than `(3,5)` is congruent to 8 modulo 9, settling the digit-sum congruence conjecture.
+  - **Exceptional difficulty:** The proof required the formidable identity `(6k-1)(6k+1)=36k^2-1` and the full power of reduction modulo 9.
 
 - **[A152009 / A214972](papers/A214972-A152009/)**
-  - [A152009](https://oeis.org/A152009): (L)-sieve transform of {1,4,7,10,...,3n-2,...} (A016777).
+  - [A152009](https://oeis.org/A152009) (published): (L)-sieve transform of {1,4,7,10,...,3n-2,...} (A016777).
   - [A214972](https://oeis.org/A214972): a(n) = a(floor(2\*(n-1)/3)) + 1, where a(0) = 0.
   - **Result:** We proved an exact recurrence for the L-sieve thresholds, identified all jump positions of A214972, and proved deterministic coordinatewise convergence of iterated L-sieves to the triangular numbers.
 
@@ -113,13 +121,13 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
 
 - **[A191980 / A191981 / A191982 / A191983](papers/Lucas-coefficient-families/)**
   - [A191980](https://oeis.org/A191980): Ordered sums f+5g, where f and g are Lucas numbers (A000032 beginning at 1).
-  - [A191981](https://oeis.org/A191981): Ordered sequence of nonnegative differences f-5g, where f and g are Lucas numbers (A000032 beginning at 1).
-  - [A191982](https://oeis.org/A191982): Ordered sequence of nonnegative differences 5*f-g, where f and g are Lucas numbers (A000032 beginning at 1).
+  - [A191981](https://oeis.org/A191981) (published): Ordered sequence of nonnegative differences f-5g, where f and g are Lucas numbers (A000032 beginning at 1).
+  - [A191982](https://oeis.org/A191982) (published): Ordered sequence of nonnegative differences 5*f-g, where f and g are Lucas numbers (A000032 beginning at 1).
   - [A191983](https://oeis.org/A191983): Ordered sequence of nonnegative differences c*f-d*g, where f and g are Lucas numbers (A000032 beginning at 1) and {c,d}={1,5}.
   - **Result:** We proved direct piecewise formulas for every term of A191980–A191983, with exact counting and asymptotic growth laws. A191981 has unique positive representations; A191980 and A191982 each have exactly five repeated values; both pairwise intersections are completely classified. For general integer coefficients, we classified infinite-collision families of weighted Lucas sums and reverse differences and bounded all collisions of `L_i-qL_j` for `q>=2`.
 
 - **[A195608](papers/A195608/)**
-  - [A195608](https://oeis.org/A195608): Numbers n such that Sum\_{i=1..n} A(i) = A(n)\*A(n+1)/4, where A(n) = A001969(n).
+  - [A195608](https://oeis.org/A195608) (published): Numbers n such that Sum\_{i=1..n} A(i) = A(n)\*A(n+1)/4, where A(n) = A001969(n).
   - **Result:** We proved an exact binary-parity membership criterion for every index, settling the conjectured gap set `{1,4,6}`, maximal block lengths and the block-start identity.
 
 - **[A236383](papers/A236383/)**
@@ -131,7 +139,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - **Result:** We proved that none of the six residue classes `11,13,23,61,71,73 (mod 84)` can contain a prime divisor of a sequence term, and gave an exact multiplicative-order test for other primes.
 
 - **[A248520 / A248521](papers/A248520-A248521/)**
-  - [A248520](https://oeis.org/A248520): Numbers k such that floor(cot(Pi/(2k+2))) = floor(cot(Pi/(2k))).
+  - [A248520](https://oeis.org/A248520) (published): Numbers k such that floor(cot(Pi/(2k+2))) = floor(cot(Pi/(2k))).
   - [A248521](https://oeis.org/A248521): Numbers k such that floor(cot(Pi/(2k+2))) = floor(cot(Pi/(2k))) + 1.
   - **Result:** We proved both conjectured asymptotic formulas with bounded additive errors, and derived exact counting and nth-term formulas for both cotangent-floor sequences.
 
@@ -140,7 +148,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - **Result:** We proved the column binomial-sum formula and the precise finite-difference order, and identified the alternating antidiagonal generating function.
 
 - **[A308090](papers/A308090/)**
-  - [A308090](https://oeis.org/A308090): a(n) = gcd(2^n + n!, 3^n + n!, n+1).
+  - [A308090](https://oeis.org/A308090) (published): a(n) = gcd(2^n + n!, 3^n + n!, n+1).
   - **Result:** We proved the complete formula `a(n)=n+1` when `n+1` is a prime at least 5, and `a(n)=1` otherwise.
 
 - **[A308620](papers/A308620/)**
@@ -148,7 +156,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - **Result:** We derived the conjectured rational generating function and order-10 recurrence from the exact state-count formula. The recurrence applies from `n=12`, with an exceptional value at `n=11`.
 
 - **[A334595](papers/A334595/)**
-  - [A334595](https://oeis.org/A334595): Binary interpretation of the right diagonal of the XOR-triangle with first row generated from the binary expansion of n.
+  - [A334595](https://oeis.org/A334595) (published): Binary interpretation of the right diagonal of the XOR-triangle with first row generated from the binary expansion of n.
   - **Result:** We proved both XOR-triangle conjectures: the record positions are 1 and `2^m+1`, and the value 1 occurs exactly at powers of 2. We also characterized the finite binary transform.
 
 - **[A334958](papers/A334958/)**
@@ -160,7 +168,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - **Result:** We proved that the published greedy digital-root sequence is a permutation of the nonnegative integers, and generalized the argument to every base `b>=2`.
 
 - **[A346644](papers/A346644/)**
-  - [A346644](https://oeis.org/A346644): Least k >= 1 such that sigma(k)/tau(k) has denominator n or zero if no k exists.
+  - [A346644](https://oeis.org/A346644) (published): Least k >= 1 such that sigma(k)/tau(k) has denominator n or zero if no k exists.
   - **Result:** We proved existence and an exact finite arithmetic minimum formula for every index, including composite denominators. In particular, `a(2^s)=2^(2^s-1)` and `a(q)=2^(q-1)` for every prime `q`.
 
 - **[A357127](papers/A357127/)**
@@ -168,7 +176,7 @@ Mathematical papers and research notes, ordered by OEIS sequence number. Each en
   - **Result:** We proved that every nonunit value is a prime congruent to 1 modulo 3 and occurs exactly twice. We also disproved the second gcd conjecture by counterexample and established a corrected identity.
 
 - **[A382357 / A382360](papers/A382357-A382360/)**
-  - [A382357](https://oeis.org/A382357): Lexicographically earliest sequence of distinct positive integers such that the 2-adic valuations of adjacent terms differ exactly by one.
+  - [A382357](https://oeis.org/A382357) (published): Lexicographically earliest sequence of distinct positive integers such that the 2-adic valuations of adjacent terms differ exactly by one.
   - [A382360](https://oeis.org/A382360): a(n) is the unique k such that A382357(k) = 2^n.
   - **Result:** We proved that A382357 is a permutation of the positive integers and established the adjacent-pair formula `A382360(2m+1)=A382360(2m)+1`, along with a general theorem for valuation-jump greedy sequences.
 

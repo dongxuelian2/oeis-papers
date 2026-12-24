@@ -301,25 +301,25 @@ SHA256 hashes in the generated report; the supplementary manifest is
 
 \begin{enumerate}[leftmargin=*,itemsep=3pt]
 \item \textbf{Existence.} The 56 determinant rows are in
-\path{certificates/finite_56_cubic_order_shapes.txt}.
-The checker \path{verify_56_plus_forcing.py} reconstructs their block lengths,
+\href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A006063/certificates/finite_56_cubic_order_shapes.txt}{\nolinkurl{certificates/finite_56_cubic_order_shapes.txt}}.
+The checker \href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A006063/verify_56_plus_forcing.py}{\nolinkurl{verify_56_plus_forcing.py}} reconstructs their block lengths,
 generates the 25 template instances and verifies the increasing reflection
 closure through 364. The complete forced-neighbor rounds in
-Appendix~\ref{app:peeling} are checked by \path{verify_forced_peeling.py}.
+Appendix~\ref{app:peeling} are checked by \href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A006063/verify_forced_peeling.py}{\nolinkurl{verify_forced_peeling.py}}.
 \item \textbf{Small classification.}
-\path{certificates/exact_classification_below_173.json} contains the
+\href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A006063/certificates/exact_classification_below_173.json}{\nolinkurl{certificates/exact_classification_below_173.json}} contains the
 48 positive permutations and 124 Hall-deficient sets for $1\le n\le172$.
 \item \textbf{Multiplicity.} The cycles in
-\path{certificates/second_solutions.json} and
-\path{certificates/third_solutions.json} refer to the small positive
+\href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A006063/certificates/second_solutions.json}{\nolinkurl{certificates/second_solutions.json}} and
+\href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A006063/certificates/third_solutions.json}{\nolinkurl{certificates/third_solutions.json}} refer to the small positive
 permutations just described and, for $175\le n\le364$, the permutations in
-\path{certificates/base_permutations.json} at zero-based index $n-173$.
+\href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A006063/certificates/base_permutations.json}{\nolinkurl{certificates/base_permutations.json}} at zero-based index $n-173$.
 For $n=554, 555$, the reference permutations are the cube-729 extensions
 of that archive's permutations at 174 and 173, respectively.
-The checker \path{verify_extended.py} validates the reference permutations,
+The checker \href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A006063/verify_extended.py}{\nolinkurl{verify_extended.py}} validates the reference permutations,
 Hall deficits, acyclicity tests and the distinctness of all alternatives.
 \item \textbf{Involutions.} The checker
-\path{verify_eventual_involutions.py} reconstructs the two finite parity
+\href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A006063/verify_eventual_involutions.py}{\nolinkurl{verify_eventual_involutions.py}} reconstructs the two finite parity
 windows in Theorem~\ref{thm:involtail} from the elementary seeds.
 \end{enumerate}
 
