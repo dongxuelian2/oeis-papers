@@ -2,7 +2,7 @@
 
 Qichao Wang and Daoyu Dong
 
-[Paper](main.pdf) · [LaTeX](main.tex) · [Proposed comments](oeis.txt) · [Common table](b192993.txt) · [Search counts](counts.txt)
+[Paper](main.pdf) · [LaTeX](main.tex) · [Lean proof](CutBound.lean) · [Proposed comments](oeis.txt) · [Common table](b192993.txt) · [Search counts](counts.txt)
 
 The two cuts $1\mid64$ and $16\mid4$ both split 164 into nonzero squares. Can a number have three cuts? In 2026 Zhuorui He conjectured that [A192993](https://oeis.org/A192993), which requires at least two cuts, equals [A038670](https://oeis.org/A038670), which requires exactly two. [A193095](https://oeis.org/A193095) counts the cuts.
 
@@ -22,6 +22,14 @@ $$
 The [product estimate at three places](https://github.com/ddy314/decimal-fraction-concatenation-conjecture/blob/08a0fcbb591822623fa9146c7701ed810dec1fff/proofs/a2-special-denominators.md#a2-g19) from the decimal fraction concatenation project gives finiteness. A [continued fraction test](https://github.com/ddy314/decimal-fraction-concatenation-conjecture/blob/08a0fcbb591822623fa9146c7701ed810dec1fff/proofs/a2-ray24-digit-transport-crt.md) supplies exact integer inequalities for whole rectangles of exponents. The finite bound through a million digits uses 2,217 such exclusions and 46 direct checks of individual cells. The finiteness proof uses the Subspace Theorem and gives no numerical cutoff for the last possible exception.
 
 ## Verification
+
+[CutBound.lean](CutBound.lean) proves the uniform bounds of five and four, the equivalence of the width test with decimal digit length, and the identity $w(100N)=w(N)$. It uses integer powers throughout. For example, $2^{10}>10^3$ gives $178m<130k+160$ for three widths $m<l<k$ of an odd integer. The proof shares the pinned Lean and Mathlib environment of [A265432](../A265432/lean/). Run these commands from this directory.
+
+```sh
+cd ../A265432/lean
+lake exe cache get
+lake env lean ../../A038670/CutBound.lean
+```
 
 From this directory, `python3 -B verify.py` checks the table and compares its initial segment with a direct enumeration of all concatenations below $10^8$. For the full calculation use a C++20 compiler with 128-bit integers, Python, `cypari2` and `gmpy2`. The reference run used GCC 16.2.1, PARI 2.19.1, cypari2 2.2.9 and gmpy2 2.3.2. The worker count in the second search is adjustable.
 
