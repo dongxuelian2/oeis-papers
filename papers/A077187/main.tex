@@ -71,16 +71,15 @@ Then $\underline d(W_p)>0$ under any of the following conditions:
 \item $v\le99$,
 \item $p>(10t)^{32t^2}$ with $t=v/\gcd(v,9)$ and either
       $v$ is a power of three or $v=3^a s q^e$ with $q\ge7$ its largest
-      prime factor, $a\ge0$, $e\ge1$, $(s,30q)=1$ and
+      prime factor, $a\ge0$, $e\ge1$, $(s,30q)=1$, $s_0=\prod_{l\mid s,\ l\ {\rm prime}}l$, and
       \[
-       s=1\quad\text{or}\quad q>8^s\quad\text{or}\quad q^e>(10s)^{12s^2}.
+       s=1\quad\text{or}\quad q>24s_0\quad\text{or}\quad q^e>64^{s_0}.
       \]
 \end{enumerate}
 \end{theorem}
 For each $v$ in the third family, this leaves an explicit finite
 test even though both exponents in $u$ are unrestricted.
-For fixed $s$ the family includes all sufficiently large prime
-powers $q^e$ with $q$ larger than every prime factor of $s$.
+The inequalities on $q$ and $q^e$ use only the set of prime factors of $s$.
 The first case and the block translation formulas are due to~\cite{notes},
 which also treats $v=7$ and $v\mid99$. We give details for the
 extension. The second case uses integer arithmetic in cyclotomic
@@ -651,7 +650,7 @@ The sequence $\eta_i$ has period $f$, and its first $f$ values
 are linearly independent over $\Q$. For $w^l=1$ put
 $A_w^\pm=\sum_{i:w_i=w}\eta_i^{\pm1}$ over the above range.
 These are nonzero elements of $\Q(\mu_s)$.
-For $q>f^2$ we can choose the embedding so that
+For $q>s_0$ we can choose the embedding so that
 $\sum_i\eta_i$ and $\sum_i\eta_i^{-1}$ are both units.
 \end{lemma}
 \begin{proof}
@@ -671,16 +670,24 @@ the degrees of coprime cyclotomic fields. The first $f$ exponent
 tuples are distinct. This includes $s=1$ with the single value $1$.
 
 Each $A_w^\pm$ uses a nonempty subset of those $f$ indices modulo $f$.
-For a nonzero sum of at most $f$ roots of unity the average of its
-valuations over all embeddings above $q$, counted with multiplicity,
-is at most $\log_q f$ by the absolute norm bound. For $q>f^2$ the
-two sums over one period therefore have combined valuation less than
-one at some embedding. The valuations are integral and $L/f$ is a
-unit. This proves the last assertion.
+For any such subset of size $k_0$ let $Z$ denote the corresponding
+sum with either sign. It is nonzero as just proved. By orthogonality,
+summing the squared absolute values over all $s$th roots $\alpha$
+gives $s k_0$. The average over primitive roots is therefore at most
+$s k_0/\varphi(s)\le s_0$, since $f\le\varphi(s_0)$ by the
+order calculation above. The arithmetic-geometric mean inequality
+and the absolute norm give
+\[
+ \operatorname{avg}_{\sigma}\nu(\sigma Z)\le\tfrac12\log_q s_0
+\]
+over embeddings above $q$ counted with multiplicity.
+For $q>s_0$ the two sums over one period thus have combined
+valuation less than one at some embedding. These valuations are
+integral and $L/f$ is a unit.
 \end{proof}
 
 \subsection{Different periods}
-First suppose $q>f^2$ and either $l=1$ or $l\nmid f$.
+First suppose $q>s_0$ and either $l=1$ or $l\nmid f$.
 This includes $s=1$. Choose the embedding of Lemma~\ref{lem:weights}
 and put $\pi=\xi-1$, $\nu(\pi)=1/\varphi(q^e)$. Thus $L_*$ and
 $\overline{L_*}$ are units. For $l=1$ and $q\ne11$ put $x=DM$.
@@ -726,10 +733,170 @@ Otherwise invert $\zeta$ if needed so that $\nu(U_2)\ge\nu(V_2)=w$.
 This preserves all the preceding bounds. The two terms of the resultant
 have valuations at least $2w$ and exactly $w+2z<2w$, respectively.
 
+\subsection{Coincident periods in large characteristic}
+Here is a short-series criterion. It handles overlapping frequencies
+without a lower bound for the distance between distinct sums of
+roots of unity.
+
+\begin{lemma}\label{lem:short}
+Suppose $l\ge2$, $q>103$, $q>24l$ and the two sums in the last
+assertion of Lemma~\ref{lem:weights} are units at some embedding.
+Then the quadratic resultant of $U,V$ is nonzero.
+\end{lemma}
+\begin{proof}
+Put $N=(q-3)/2$. Work modulo $(\xi-1)^{q-1}$, over the residue field
+of the unramified part. This is a truncated series ring in $\xi-1$
+by Eisenstein for $\Phi_{q^e}(1+X)$. We can use $z=C\log\xi$
+as parameter, with logarithm and exponential truncated below degree $q$.
+In the algebraic closure of the residue field form the polynomials
+\[
+ A(z)=\sum_i\eta_i^{-1}\exp(w_i z),\qquad
+ B(z)=\sum_i\eta_i\exp(-w_i z)
+\]
+through degree $q-1$. Both have unit constant term. Write
+$a=A'/A$, $b=B'/B$, $c=A''/A$, $d_1=B''/B$.
+In particular $A^{(l)}=A+O(z^{q-l})$,
+$B^{(l)}=(-1)^l B+O(z^{q-l})$.
+
+Assume the quadratic resultant vanishes. Lemma~\ref{lem:qd}
+gives, up to nonzero constant factors and exponential units,
+$11A-2X A'+11X^2 A''$ and $-9B+22X B'+11X^2 B''$,
+where $X=10DM$. We use only degrees below $q-2$, so both
+derivatives of the truncated series have the required precision.
+The resultant of the reciprocal quadratics therefore vanishes to
+order at least $q-2$, also after inversion of all phases.
+The first reciprocal quadratic splits in series in $z^{1/2}$ by
+the quadratic formula. Since its leading coefficient is a unit,
+one root makes the second quadratic vanish to order at least
+$(q-2)/2$. Hence for the two choices of phases we get $x,y$
+satisfying, up to terms of order $\ge N$,
+\begin{align}
+ 11x^2-2ax+11c&=0,& -9x^2+22bx+11d_1&=0,\nonumber\\
+ -9y^2-22ay+11c&=0,& 11y^2+2by+11d_1&=0.
+ \label{eq:shortroot}
+\end{align}
+
+At least one of $x,y$ is a unit. Indeed if $v$ is the smaller
+order, $v\le l-2$ by the order of $c$. Suppose $v>0$.
+If $a$ has positive order $j$, then $j\le l-1$ and
+$c=a'+a^2$ has order $j-1$, so $j-1\ge\min(2v,j+v)$.
+Thus $j>2v$. The same holds for $b$. Write $X_0,Y_0$ for the
+coefficients of $z^v$ in $x,y$. Eliminating $c,d_1$ gives
+\[
+ \begin{cases}
+ X_0=11Y_0 & (a\text{ a unit}),\\
+ 11X_0^2+9Y_0^2=0 & (\text{otherwise}),
+ \end{cases}\qquad
+ \begin{cases}
+ Y_0=11X_0 & (b\text{ a unit}),\\
+ 9X_0^2+11Y_0^2=0 & (\text{otherwise}).
+ \end{cases}
+\]
+Every combination forces both coefficients to vanish.
+Interchanging $A(z),B(-z)$ if necessary, take $x$ a unit.
+
+Put $r=y/x$ and use the following rational functions, with primes
+on these functions denoting differentiation in $r$:
+\[
+ A_1=\frac{11+9r^2}{2-22r},\quad
+ B_1=\frac{9+11r^2}{22-2r},\quad
+ C_1=-1+\tfrac2{11} A_1-A_1^2,\quad
+ E_1=\tfrac9{11}-2 B_1-B_1^2 .
+\]
+Eliminating $c,d_1$ in~\eqref{eq:shortroot} gives
+$a=x A_1$, $b=x B_1$ to order $N$.
+The two denominators are units since at their zeros the respective
+numerators are nonzero for $q>103$. Hence $a'=x^2 C_1$, $b'=x^2 E_1$
+to the same precision. Define
+\[
+ D_1=A_1B_1'-B_1 A_1',\quad
+ P=\frac{C_1B_1'-E_1 A_1'}{D_1},\qquad
+ Q=\frac{A_1 E_1-B_1 C_1}{D_1}.
+\]
+Direct simplification gives
+\[
+ D_1=\frac{-10h}{(r-11)^2(11r-1)^2},\qquad
+ h=297r^4-22r^3+850r^2-22r+297 .
+\]
+Both $110hP$ and $110hQ$ are integral polynomials, of degrees
+at most $6,7$ respectively. The polynomial $h$ has simple roots
+and is coprime to $110hQ$ in our characteristic. For a short check,
+the absolute resultants of $h$ with $h'$ and with $110hQ$ are
+\[
+ 2^{11}3^4 5^2 7\cdot11^3\cdot31\cdot67^2\cdot103^2,
+ \qquad 2^{16}3^5 5^{16}11^6\cdot31\cdot67^6 .
+\]
+These follow by taking the Sylvester determinants.
+Differentiating the two expressions for $a,b$ gives
+\[
+ h(r)x'=h(r)P(r)x^2+O(z^{N-1}),\qquad
+ h(r)r'=h(r)Q(r)x+O(z^{N-1}).
+\]
+If $h(r(0))=0$, the second equation forces
+$\operatorname{ord}(r-r(0))=1/2$, by the simple zero and unit
+right hand side. Otherwise either this order is $1$ or it is
+at least $N$: for $Q(r(0))=0$ a first varying term of order
+below $N$ would differentiate to strictly lower order.
+Here and below a positive half-integer below $N$ is nonzero in
+the residue field.
+
+Define $R_1=A_1$, $R_2=-1+2A_1/11$ and
+\[
+ R_{j+1}=(A_1+jP)R_j+Q R_j'\quad (j\ge2).
+\]
+At a zero of $h$, $R_j$ has pole order at most $2j-5$ for $j\ge3$,
+by induction. The only other possible finite pole is $1/11$, of
+order at most $j-1$ for $j\ge2$. The growth at infinity is at most
+$r^{2j-3}$ for $j\ge2$. For $2\le j\le l+1$ we have
+\[
+ A^{(j)}/A=x^j R_j(r)+O(z^{N-j}).
+\]
+Indeed the first equation in~\eqref{eq:shortroot} starts the induction.
+Differentiate the identity and add $a$ times it. Differentiation
+costs one order. The errors in $x',r'$ have order at least $N-3/2$,
+and the evaluated $R_j,R_j'$ have orders at least $2-j$
+by the pole bounds, including when $h(r)$ has order $1/2$.
+This proves the asserted precision.
+
+In particular $x^l R_l(r)=1+O(z^{N-l})$ and
+\[
+ (R_{l+1}-A_1 R_l)(r)=O(z^{N-l-1}).
+\]
+If $r=r(0)+O(z^N)$, the first identity makes $x$ constant to
+order $N-l$, since $q\nmid l$. The formulas for $a,b$ then give
+$C_1(r(0))=E_1(r(0))=0$. Their numerators after clearing denominators
+are proportional to $R_*(r)$ and its reciprocal in~\eqref{eq:recip}
+below, which have no common zero for $q>103$.
+
+In the other two cases the numerator of $R_{l+1}-A_1 R_l$ has
+degree at most
+$l+4(2l-3)+2l-1=11l-13$
+by the pole bounds. It is nonzero. Indeed take a root of $h$
+at which $A_1'\ne0$ and $A_1\ne11$. Such a root exists:
+$A_1$ and $B_1$ have simple disjoint zeros, so neither vanishes
+at a root of $h$, and $A_1'=0$ there requires $B_1'=0$.
+The two derivative numerators are nonproportional quadratics,
+and $A_1=11$ excludes at most two further points. Also $h$
+is nonzero at $11,1/11$ for $q>103$.
+At the chosen root, $Q$ has a simple pole and $A_1P+A_1'Q=C_1$.
+Thus the polar part of $R_3$ is that of
+\[
+ Q\bigl(R_2'-2A_1' R_2/A_1\bigr)
+ =2Q A_1'(1/A_1-1/11),
+\]
+which has a simple pole. Each further recursion raises the pole
+order by two, since $Q R_j'$ dominates and $2j-5<q$.
+Therefore $R_{l+1}-A_1R_l$ has a pole of order $2l-3$.
+As $r-r(0)$ has order at most one, the numerator can vanish
+to order at most $11l-13<N-l-1$, a contradiction.
+\end{proof}
+
 \subsection{The remaining large prime powers}
-We now assume $s>1$ and either $q>8^s$ or $q^e>(10s)^{12s^2}$.
-By the preceding case we may suppose $l\le s^2$. Indeed if
-$q>f^2$ we still need only $l\mid f$, and otherwise $l<q\le s^2$.
+For $s>1$ and $q>24s_0$ Lemma~\ref{lem:short} completes the proof:
+the different-period case leaves $2\le l\le f\le s_0$ and $s_0\ge7$.
+It remains to consider $s>1$, $q\le24s_0$ and $q^e>64^{s_0}$.
+Again $l\le s_0$, since either $q\le s_0$ or $l\mid f$ in the
+remaining cases.
 
 Put $r_0=F/D$, $H_0=(r_0^2-1)/9$, and set
 \[
@@ -764,9 +931,9 @@ stays the same and the argument of $R_0$ inverts.
 At least one of $R_0(t),R_0(t^{-1})$ has valuation at most one for
 $t=z/w$, and at least one is a unit for $q\notin\{11,13,47\}$.
 Indeed substituting $r_0\equiv10\bmod q$ gives the reduction of
-\[
+\begin{equation}\label{eq:recip}
  R_*(t)=11(1331t^4-484t^3+7466t^2+396t+891).
-\]
+\end{equation}
 The difference $R_*(t)-t^4R_*(1/t)=4840(t-1)^3(t+1)$
 leaves $t=\pm1$ when $q\ne11$, since the order of $t$ divides $q-1$.
 Here $R_*(1)=105600$, $R_*(-1)=107536$. For $q=11$ we also have
@@ -779,28 +946,15 @@ For $q=11,13,47$, respectively, $r_0\bmod q^2$ is $21,166,1890$
 using $\lambda\equiv(10^{q-1}-1)/(q-1)\bmod q^2$.
 The two formulas give the assertion at these primes.
 
-If $q>8^s$, we may take $l\le f\le s$. Distinct frequencies
-remain distinct modulo $q$ since the absolute norm of a nonzero
-difference in $\Q(\mu_l)$ is at most $8^{\varphi(l)}<q$.
-There are at most $l^4<q$ frequencies.
-Choose the embedding of $\theta$ so that the product in
-\eqref{eq:extreme} is a unit, using the norm average in
-Lemma~\ref{lem:weights} and $2\log_q f<1$. Choose the orientation
-giving a unit value of $R_0$.
-The resulting sum is nonzero modulo $\pi^{q-1}$, where $\pi=\xi-1$.
-Indeed over the unramified coefficient ring reduced modulo $q$
-this quotient has basis $1,\pi,\ldots,\pi^{q-2}$ by Eisenstein
-for $\Phi_{q^e}(1+X)$. Powers of $1+\pi$ depend only on the
-exponent modulo $q$, with the sole relation up to scalars being
-the sum of all $q$ powers, since $(X-1)^{q-1}=1+\cdots+X^{q-1}$
-in characteristic $q$. The error in Lemma~\ref{lem:qd} is zero
-in this quotient.
-
-Finally let $q\le8^s$ and $q^e>(10s)^{12s^2}$. Then
+Since $s_0\ge7$, both $24s_0\cdot8^{s_0}$ and
+$(24s_0)^4s_0^4$ are smaller than $64^{s_0}$.
+Hence
 \[
- q^{e-1}>8^{s^2},\qquad b_0=\lfloor(e-1)/2\rfloor>1+4\log_q s .
+ q^{e-1}>8^{s_0},\qquad b_0=\lfloor(e-1)/2\rfloor>1+2\log_q s_0.
 \]
-The same norm bound separates frequencies modulo $q^{e-1}$.
+Different frequencies stay distinct modulo $q^{e-1}$: the
+absolute norm of their nonzero difference in $\Q(\mu_l)$ is at most
+$8^{\varphi(l)}\le 8^{s_0}$ by the triangle inequality.
 Distinct powers of $\xi$ with exponents distinct modulo $q^{e-1}$
 are independent over the unramified coefficient ring modulo $q^{b_0}$.
 To see this, use the integral basis of powers below
@@ -808,9 +962,9 @@ $\varphi(q^e)$. Reduction by $\Phi_{q^e}$ replaces a higher power,
 with exponent below $q^e$, by a sum with coefficients $-1$
 and the same residue modulo $q^{e-1}$. Different residues have
 disjoint supports in the basis.
-Choose the embedding so that $\nu(A_w^-A_z^+)\le2\log_q f$
+Choose the embedding so that $\nu(A_w^-A_z^+)\le\log_q s_0$
 by averaging, and orient so that $\nu(R_0(z/w))\le1$.
-Then~\eqref{eq:extreme} has valuation at most $1+4\log_q s<b_0$.
+Then~\eqref{eq:extreme} has valuation at most $1+2\log_q s_0<b_0$.
 The error has valuation at least $b_0$, so again the exact
 resultant is nonzero.
 

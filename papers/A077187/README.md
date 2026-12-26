@@ -8,7 +8,9 @@ For every fixed `J`, the primes satisfying both `(p−1)/ord_p(b) ≤ J` and `lo
 
 Section 5 removes the index restriction using Wagstaff's near-primitive-root densities under the extended Riemann hypothesis for Dedekind zeta functions. With this input, the nonzero entries of A077187 have density one.
 
-In base 10 write `ord_p(10) = uv` with `u` supported on 2 and 5 and `gcd(v,10) = 1`. Sections 6–8 prove positive lower density for every prime with `u | 20` or `v ≤ 99`. The second range allows both exponents in `u` to grow arbitrarily. For each `v` in the infinite families of Theorem 1.2(3), a nonvanishing theorem for cyclotomic resultants reduces the possible exceptions to an explicit finite set. The pointwise question asks whether every prime other than 2 and 5 divides a decimal mountain.
+In base 10 write `ord_p(10) = uv` with `u` supported on 2 and 5 and `gcd(v,10) = 1`. Sections 6–8 prove positive lower density for every prime with `u | 20` or `v ≤ 99`. The second range allows both exponents in `u` to grow arbitrarily. For each `v` in the infinite families of Theorem 1.2(3), a nonvanishing theorem for cyclotomic resultants reduces the possible exceptions to an explicit finite set. For example, if `v = 3^a s q^e` with largest prime factor `q ≥ 7` and `gcd(s,30q) = 1`, put `s₀` equal to the product of the distinct prime factors of `s`. The criterion applies when `s = 1`, `q > 24s₀`, or `q^e > 64^s₀`. The proof uses a differential equation for truncated exponential sums to handle coincident periods.
+
+The pointwise question asks whether every prime other than 2 and 5 divides a decimal mountain.
 
 ## Arithmetic checks
 
