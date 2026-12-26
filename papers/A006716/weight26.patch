@@ -1,0 +1,56 @@
+--- verify_sparse.cpp
++++ weight26.cpp
+@@ -7,0 +8 @@
++#include <sstream>
+@@ -15 +16 @@
+-constexpr int upper_weight = 8, lower_weight = 16;
++constexpr int upper_weight = 9, lower_weight = 17;
+@@ -77 +78 @@
+-std::vector<Entry> table[10000][100];
++std::vector<Entry> table[100000][100];
+@@ -81 +82 @@
+-// Extend a leading word p by the four highest digits of the lower part.
++// Extend a leading word p by the five highest digits of the lower part.
+@@ -106,2 +107,2 @@
+-            if (v < 1000000000000000ULL)
+-                overlap(v.convert_to<Wide>(), 0, 4, e);
++            if (v < 100000000000000ULL)
++                overlap(v.convert_to<Wide>(), 0, 5, e);
+@@ -109 +110 @@
+-                overlap(v, 0, 4, e);
++                overlap(v, 0, 5, e);
+@@ -146 +147 @@
+-    // x is the lower k digits, b=10^k, h=floor(x^2/b), key tracks the four highest
++    // x is the lower k digits, b=10^k, h=floor(x^2/b), key tracks the five highest
+@@ -161 +162 @@
+-            int w = weight + (d != 0), next = d * 1000 + key / 10;
++            int w = weight + (d != 0), next = d * 10000 + key / 10;
+@@ -173 +174 @@
+-        low<Wide>(u, u * u / 10, 10, 1, 1, u * 1000);
++        low<Wide>(u, u * u / 10, 10, 1, 1, u * 10000);
+@@ -175 +176,2 @@
+-        std::cout << "units=" << u << " cuts=" << cuts << " matches=" << matches
++        std::ostringstream row;
++        row << "units=" << u << " cuts=" << cuts << " matches=" << matches
+@@ -177,2 +179,5 @@
+-        for (const auto& r : roots) std::cout << " " << r;
+-        std::cout << std::endl;
++        for (const auto& r : roots) row << " " << r;
++#ifdef _OPENMP
++        #pragma omp critical
++#endif
++        std::cout << row.str() << std::endl;
+@@ -207,5 +212,8 @@
+-    bool pass = true;
+-    for (char c : units)
+-        if (!Search().run(c - '0')) pass = false;
+-    return pass ? 0 : 1;
+-}
++    int failed = 0;
++#ifdef _OPENMP
++    #pragma omp parallel for schedule(dynamic,1) reduction(+:failed)
++#endif
++    for (int i = 0; i < int(units.size()); ++i)
++        failed += !Search().run(units[i] - '0');
++    return failed ? 1 : 0;
++}
