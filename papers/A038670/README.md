@@ -2,7 +2,7 @@
 
 Qichao Wang and Daoyu Dong
 
-[Paper](main.pdf) · [LaTeX](main.tex) · [Lean proof](CutBound.lean) · [Proposed comments](oeis.txt) · [Common table](b192993.txt) · [Search counts](counts.txt)
+[Paper](main.pdf) · [LaTeX](main.tex) · [Lean proof](CutBound.lean) · [OEIS review notes](oeis.txt) · [Common table](b192993.txt) · [Search counts](counts.txt)
 
 The two cuts $1\mid64$ and $16\mid4$ both split 164 into nonzero squares. Can a number have three cuts? In 2026 Zhuorui He conjectured that [A192993](https://oeis.org/A192993), which requires at least two cuts, equals [A038670](https://oeis.org/A038670), which requires exactly two. [A193095](https://oeis.org/A193095) counts the cuts.
 

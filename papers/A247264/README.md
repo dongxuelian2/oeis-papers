@@ -2,7 +2,7 @@
 
 Qichao Wang and Daoyu Dong
 
-[Paper](main.pdf) · [LaTeX](main.tex) · [OEIS A247264](https://oeis.org/A247264) · [Proposed comments](oeis.txt) · [Algorithm](prefixes.py) · [Checks](verify.py)
+[Paper](main.pdf) · [LaTeX](main.tex) · [OEIS A247264](https://oeis.org/A247264) · [Lean proof](FirstNewTerm.lean) · [OEIS review notes](oeis.txt) · [Algorithm](prefixes.py) · [Checks](verify.py)
 
 For a fixed $n$, prefix the decimal square $v^2$ by a 1 followed by $n$ zeros. A247264 asks for the least positive $v$ with nonzero final digit for which the result is again a square.
 
@@ -27,3 +27,13 @@ The square has $s+2-n$ digits. The [first ten values](expanded.txt) are also giv
 Run `python3 -B verify.py` to check all compact expressions at two fixed precisions and the first ten minima by an independent integer search. Use `--write` to regenerate all three files. The calculations use Python's integer arithmetic throughout.
 
 For the external comparison add `--tables DIRECTORY` with [b242268](https://oeis.org/A242268/b242268.txt), [b247261](https://oeis.org/A247261/b247261.txt), [b247262](https://oeis.org/A247262/b247262.txt), [b247263](https://oeis.org/A247263/b247263.txt) and [b247312](https://oeis.org/A247312/b247312.txt). The last four tables matched in their original order. Two passes of `pdflatex main.tex` rebuild the manuscript.
+
+### Lean verification
+
+The theorem `PrefixSix.least` checks the full decimal condition and minimality at $n=6$. For each of the 2167 possible square lengths up to the target, it suffices to test the two powers of 25 bracketing a scaled power of ten. Run from this directory using the pinned [Lean and Mathlib environment](../A265432/lean/).
+
+```sh
+cd ../A265432/lean
+lake exe cache get
+lake env lean ../../A247264/FirstNewTerm.lean
+```

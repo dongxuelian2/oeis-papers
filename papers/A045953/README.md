@@ -2,7 +2,7 @@
 
 Qichao Wang and Daoyu Dong
 
-[Paper](main.pdf) · [LaTeX](main.tex) · [OEIS A045953](https://oeis.org/A045953) · [Proposed comment](oeis.txt) · [Exact checks](verify.py)
+[Paper](main.pdf) · [LaTeX](main.tex) · [OEIS A045953](https://oeis.org/A045953) · [Lean proof](Insertion.lean) · [OEIS review notes](oeis.txt) · [Exact checks](verify.py)
 
 For example, inserting `02` between the digits of 95 gives $95^2=9025$. Write $C(k)$ for the number of $k$-digit terms. Following the entry, count 0 and 1 at $k=1$.
 
@@ -18,3 +18,13 @@ Let $Z_k$ count consecutive repetitions among $r_1,\ldots,r_{k-1}$. The elementa
 - [Counts for 1 through 1,000 digits](counts.txt).
 
 Run `python3 -B verify.py` to check both files, or add `--write` to regenerate them. The script tests all integers of two through six digits. It also lifts roots one digit at a time and tests the decimal strings through 120 digits, independently of the CRT computation and four candidate tests. With `--table PATH` it compares to [Zumkeller's first 100 terms](https://oeis.org/A045953/b045953.txt). Build the paper with two passes of `pdflatex main.tex`.
+
+### Lean verification
+
+The Lean proof enumerates all insertions, removes duplicates and checks the counts through 14 digits. The theorem `Insertion.counterexample` gives a list of length 27 and proves membership in both directions. Run from this directory using the pinned [Lean and Mathlib environment](../A265432/lean/).
+
+```sh
+cd ../A265432/lean
+lake exe cache get
+lake env lean ../../A045953/Insertion.lean
+```

@@ -2,7 +2,7 @@
 
 Qichao Wang and Daoyu Dong
 
-[Paper](main.pdf) · [LaTeX](main.tex) · [OEIS drafts](oeis.txt) · [Exact checks](verify.py)
+[Paper](main.pdf) · [LaTeX](main.tex) · [OEIS review notes](oeis.txt) · [Exact checks](verify.py)
 
 **Growth.** Start with a positive $q$th power and keep extending it to another $q$th power in base $b$. Choose the shortest positive block, then the smallest value at that width. The ratio of successive prefix lengths tends to $q$, both for ordinary concatenation and for extensions allowing initial zeros. The limiting base-$b$ fraction is transcendental, even without greediness.
 
@@ -21,3 +21,17 @@ The [relative length argument](https://github.com/ddy314/decimal-fraction-concat
 Run `python3 -B verify.py`. The program verifies the transition formula through 10,000, the four progressions for 516, the first divergence, and the local tables [A061110](b061110.txt) ($1\le n\le12$), [A051671](b051671.txt) ($0\le n\le10$) and [A048559](b048559.txt) ($0\le n\le9$). Use `--write` to regenerate them.
 
 For an independent table comparison, download [b048557](https://oeis.org/A048557/b048557.txt), [b048563](https://oeis.org/A048563/b048563.txt) and [b359800](https://oeis.org/A359800/b359800.txt) into one directory and pass `--tables DIRECTORY`. The checks cover 11 squares, 7 cubes and 10,000 one-step values respectively. Two passes of `pdflatex main.tex` rebuild the paper.
+
+### Lean verification
+
+[LeastExtension.lean](LeastExtension.lean) proves existence of the least suffix, the even-length formula and uniqueness, and unbounded recurrence for odd-length values. [Growth.lean](Growth.lean) takes a three-variable instance of the Subspace Theorem as an explicit hypothesis. In its notation, the real forms are $w$, $w-\sqrt{c}u$ and $w-\sqrt{10}v$, with coordinate forms at 2 and 5. The product is at most $RS/(w10^{p+q})\le w^{-1/8}$, and $w$ is the height. The finitely many rational hyperplanes supply the bound on the squared integer coefficients in `ThreePlaceBound`.
+
+For the blocks indexed from zero after the seed, `SquareGrowth.double_exponential` then gives $a_i\ge 10^{2^k}$ whenever $i\ge N+4k$. The sharp rate in Theorem 1.1 uses longer tuples of roots. Run from this directory using the pinned [Lean and Mathlib environment](../A265432/lean/).
+
+```sh
+cd ../A265432/lean
+lake exe cache get
+lake build
+lake env lean -R ../../A048557 -o .lake/build/lib/lean/LeastExtension.olean ../../A048557/LeastExtension.lean
+lake env lean ../../A048557/Growth.lean
+```

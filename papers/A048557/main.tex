@@ -55,6 +55,10 @@ large $n$ we have $10^{c^n}<a_n\le 10^{C\,2^n}$.
 The same assertions hold for the seed $4$ in \oeis{051671}.
 \end{theorem}
 
+The Lean proof in \texttt{Growth.lean} derives a doubly exponential
+lower bound from an explicit three-variable instance of the Subspace
+Theorem. Section~2 uses arbitrarily many variables to obtain the sharp rate.
+
 A related rule takes the least larger square beginning with the current
 square, excluding extensions by zeros alone. This rule allows the
 added block to start with zero. It gives De Geest's \oeis{048557}
@@ -253,12 +257,12 @@ is the least even-width candidate. Its length determines $e$ and
 then its value determines $M$.
 \end{proof}
 
-This answers Thomas Scheuerle's 2023 question \cite{OEIS}. For odd
-widths the behavior reverses. Put $\epsilon=19+6\sqrt{10}$ and take
-$\eta_e=\epsilon^{h}$, where $h$ is the least positive exponent for
-which the coefficient of $\sqrt{10}$ is divisible by $10^e$.
-Such an exponent exists because $\epsilon$ has norm 1 and hence finite
-order modulo $10^e$ in $\Z[\sqrt{10}]$.
+This answers Scheuerle's question \cite{OEIS}. The file
+\texttt{LeastExtension.lean} proves this and recurrence at odd lengths.
+Put $\epsilon=19+6\sqrt{10}$ and $\eta_e=\epsilon^h$ for the least
+$h>0$ making the $\sqrt{10}$ coefficient divisible by $10^e$.
+Such $h$ exists since the unit $\epsilon$ has finite order modulo
+$10^e$ in $\Z[\sqrt{10}]$.
 
 \begin{theorem}\label{thm:odd}
 Fix $m$ of length $2e+1$. It occurs as $F(M)$ if and only if

@@ -1,39 +1,38 @@
-A061110
+Author review notes for A359800
 
-Proposed COMMENTS
+Qichao Wang and Daoyu Dong, 26 December 2026
+Growth of Nested Perfect Powers and Least Square Extensions
 
-Wang and Dong proved that log(log(a(n)))/n tends to log(2). In particular, for any 1 < c < 2, a(n) > 10^(c^n) for all sufficiently large n, answering Greathouse's question. - ~~~~
+Primary entry   A359800   https://oeis.org/A359800
+Review focus    Thomas Scheuerle's question, 14 January 2023
+Paper           Theorems 3.1 and 3.2
+Lean            LeastExtension.lean, namespace LeastExtension
+                exists_minimum, even_formula, even_unique, odd_unbounded
 
-Proposed replacement for the second sentence in the cross-reference to A048557
+Checks for the author
+- For even-length minima check m = 2*n*10^digits(2*n)+1 and uniqueness
+  of the index. For odd-length minima check unbounded recurrence.
+- Distinguish an attained odd-length value from an arbitrary integer
+  of odd length. The finite orbit criterion appears in Theorem 3.2.
 
-The concatenations agree with A048557 through n = 9. At n = 10, A048557 appends 175 digits beginning with 0, whereas here a(10) has 176 digits.
+Related entry   A061110   https://oeis.org/A061110
+Review focus    Charles R. Greathouse IV's question, 19 September 2012
+Paper           Theorem 1.1 and Section 2
+Lean            Growth.lean, SquareGrowth.double_exponential
+- Check the external input ThreePlaceBound against the cited Subspace
+  Theorem. The Lean reduction gives 10^(2^k) for all block indices
+  i >= N+4*k. Here i = 0 is the first block after the seed.
+  The paper proves the sharper limit log(log(a(n)))/n -> log(2).
+- Compare the two rules at step 10. The square in A048557 has 351
+  digits and the cumulative square in A061110 has 352 digits.
 
-A048557
+Optional data
+- b061110.txt covers 1..12, b051671.txt covers 0..10 and b048559.txt
+  covers 0..9. Check whether the entry calls for blocks or full squares.
 
-Proposed COMMENTS
-
-The ratio of consecutive digit lengths tends to 2. The decimal fraction with these terms as prefixes is transcendental. The first 9 terms agree with the concatenations of A061110, whose 10th concatenation has 352 digits. - ~~~~
-
-A048559
-
-Proposed COMMENTS
-
-The ratio of consecutive digit lengths tends to 2. The decimal fraction with these terms as prefixes is transcendental. - ~~~~
-
-A048563
-
-Proposed COMMENTS
-
-The ratio of consecutive digit lengths tends to 3. The decimal fraction with these terms as prefixes is transcendental. - ~~~~
-
-A051671
-
-Proposed COMMENTS
-
-The ratio of consecutive digit lengths tends to 2 and log(log(a(n)))/n tends to log(2). - ~~~~
-
-A359800
-
-Proposed COMMENTS
-
-Every even-length term equals 2*n*10^d + 1 with d the number of digits of 2*n, answering Scheuerle's question. Each such term occurs once. Every odd-length term occurs infinitely often. For a fixed m of length 2*e+1, the criterion for occurrence is 100 not dividing m and solvability of u^2 - 10^(2*e+1)*v^2 = m in integers. - ~~~~
+Editorial guidance
+- Verify the mathematics, data and code independently. Preserve the
+  original question and attribution. Prefer a single proof link with
+  authors, title and year. Write any entry text and replies personally.
+- https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions
+- https://oeis.org/SubmitB.html

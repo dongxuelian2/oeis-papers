@@ -2,7 +2,7 @@
 
 Qichao Wang and Daoyu Dong
 
-[Paper](main.pdf) · [LaTeX](main.tex) · [OEIS A272678](https://oeis.org/A272678) · [Proposed comments](oeis.txt) · [Algorithm](gaps.py) · [Checks](verify.py)
+[Paper](main.pdf) · [LaTeX](main.tex) · [OEIS A272678](https://oeis.org/A272678) · [Lean proof](PrefixGaps.lean) · [OEIS review notes](oeis.txt) · [Algorithm](gaps.py) · [Checks](verify.py)
 
 How small can a prefix be if the shortest square beginning with it needs $n$ extra digits? For $n\ge3$ put $H=10^{n-1}$. The exact answer is
 $$
@@ -21,3 +21,13 @@ At length $n-1$, the skipped prefixes occur at the jumps of $\lfloor u^2/H\rfloo
 Run `python3 -B verify.py` to enumerate the small cases and check the exact table. Add `--million` for the scan and a separate computation with full integers at each record, using `gmpy2`. Use `--write --million` to regenerate both data files.
 
 For the external comparison add `--tables DIRECTORY` containing [a272678](https://oeis.org/A272678/a272678.txt), [b018796](https://oeis.org/A018796/b018796.txt), [b018851](https://oeis.org/A018851/b018851.txt) and [b272677](https://oeis.org/A272677/b272677.txt). Two passes of `pdflatex main.tex` rebuild the paper.
+
+### Lean verification
+
+The theorem `PrefixGaps.formula` proves the first surviving gap criterion for $n\ge3$. The proof reads [b272678.txt](b272678.txt) directly. Theorems `indices` and `all_minima` verify the indices and the exact minimum at each one, including $n=0,1,2$. Run from this directory using the pinned [Lean and Mathlib environment](../A265432/lean/).
+
+```sh
+cd ../A265432/lean
+lake exe cache get
+lake env lean ../../A272678/PrefixGaps.lean
+```

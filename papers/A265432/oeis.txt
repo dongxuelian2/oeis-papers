@@ -1,51 +1,36 @@
-A265432
+Author review notes for A265432
 
-Proposed COMMENTS
+Qichao Wang and Daoyu Dong, 26 December 2026
+Least Common Decimal Suffixes of Two Squares
 
-The range is exactly A272684, answering the question of Fox, Logan and Sloane. Every such k occurs infinitely often. If B = 10^A055642(k), v^2 = B+k and m(t) = 1+2*v*t+B*t^2, then for each integer t >= 10*v at least one of a(m(t)), a(m(2*t)) equals k. Wang and Dong also proved that every block of 33 consecutive positive t contains a witness. - ~~~~
+Primary entry   A265432   https://oeis.org/A265432
+Review focus    Nathan Fox, Brooke Logan and N. J. A. Sloane, 23 May 2016
+Paper           Theorem 1.1, with the proofs in Sections 2 and 3
+Lean            lean/LeastSuffix.lean and lean/Forward.lean
+                LeastSuffix.common_suffix, range_total, unbounded_indices
+                inverse_at, no_minus_one, minus_one_iff
 
-A272685
+Checks for the author
+- Check the order of the two arguments in decimal concatenation,
+  positivity of the suffix and minimality against every smaller suffix.
+- The range question asks for all of A272684, including values first
+  attained at index 0. Check infinite recurrence separately.
+- For A272685 and A273369 distinguish the two enumerations. A272685
+  always returns an index. A273369 gives -1 precisely at terms of
+  A272671 ending in zero. Both inverse tables start at n = 1.
 
-Proposed COMMENTS
+Optional data
+- b272684.txt, b272685.txt and b273369.txt each cover 1..10000.
+  Retain Nathan Fox's credit for terms 1..62 of A273369.
+- A247885   https://oeis.org/A247885
+  Compare Hiroaki Yamanouchi's 10000-term table with b247885.txt.
+  The list corrections.txt gives roots for all 63 smaller replacements.
+  At index 1494 check 225^2 = 50625 and 12225^2 = 149450625, and
+  compare the former value 75076. Preserve credit for the old table.
 
-Every term is nonnegative. Put k = A272684(n) and B = 10^A055642(k). Then a(n) < 1156*B. Averaged over k with d digits, a(n)/B tends to 37/3472 as d tends to infinity. - ~~~~
-
-A273369
-
-Proposed COMMENTS
-
-Wang and Dong proved that a(n) = -1 if and only if A272671(n) is divisible by 10. Every other value of A272671 occurs infinitely often in A265432. - ~~~~
-
-A272671
-
-Proposed COMMENTS
-
-The members of this sequence with nonzero last digit are exactly the values attained by A265432. - ~~~~
-
-A272684
-
-Proposed COMMENTS
-
-Exactly the distinct values of A265432, in increasing order. - ~~~~
-
-A272672
-
-Proposed COMMENTS
-
-The number of primitive terms below 10^D is asymptotic to c*D, where c = 2*log((sqrt(2)+sqrt(3))/(sqrt(11/10)+sqrt(21/10)))/log(5). Including all shifts by powers of 100, the count is asymptotic to c*D^2/4. - ~~~~
-
-A272682 and A272683
-
-Proposed replacement for the comment about possible undefined terms
-
-The minimum A265432(n) exists for every n >= 0. In fact any two distinct nonnegative prefixes admit infinitely many common square-producing suffixes with nonzero last digit. - ~~~~
-
-A247885
-
-Proposed COMMENTS
-
-A solution exists for every n >= 1. For each d >= 1 take positive integer pairs u,v with 4*u*v = n*10^d and 10^(d-1) <= (u-v)^2 < 10^d. Then a(n) is the least (u-v)^2 over all such pairs. - ~~~~
-
-Table correction
-
-The table of 10000 terms by Hiroaki Yamanouchi contains 63 nonminimal values. The first change is a(1494) = 50625 = 225^2 since 149450625 = 12225^2. The replacement b-file gives the least solution at each index.
+Editorial guidance
+- Verify the mathematics, data and code independently. Preserve the
+  original question and attribution. Prefer a single proof link with
+  authors, title and year. Write any entry text and replies personally.
+- https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions
+- https://oeis.org/SubmitB.html

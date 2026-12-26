@@ -2,7 +2,7 @@
 
 Qichao Wang and Daoyu Dong
 
-[Paper](main.pdf) · [LaTeX](main.tex) · [Lean proof](lean/Forward.lean) · [OEIS drafts](oeis.txt) · [Integer algorithms](squares.py)
+[Paper](main.pdf) · [LaTeX](main.tex) · [Lean proof](lean/Forward.lean) · [OEIS review notes](oeis.txt) · [Integer algorithms](squares.py)
 
 For prefixes $a,m\ge0$, let $F_a(m)$ be the least positive integer $k$ for which both $a\Vert k$ and $m\Vert k$ are squares. Here $0\Vert k=k$. [A265432](https://oeis.org/A265432) is $F_1$.
 

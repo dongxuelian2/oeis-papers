@@ -1,31 +1,30 @@
-A247264
+Author review notes for A247264
 
-Proposed COMMENTS
+Qichao Wang and Daoyu Dong, 26 December 2026
+When Prefixing a Power of Ten Preserves a Square
 
-a(6) = 5^619*abs(5^935 - 2^2171), with 1084 digits. The lengths of a(7), a(8) and a(9) are 1491, 744 and 10040. - ~~~~
+Primary entry   A247264   https://oeis.org/A247264
+Review focus    The first root after the six listed terms at n = 0..5
+Paper           Theorem 2.1 and the example at n = 6
+Lean            FirstNewTerm.lean, PrefixSix.certificate, PrefixSix.least
 
-Proposed FORMULA
+Checks for the author
+- Check the root 5^619*abs(5^935-2^2171) and minimality. The proof
+  considers every possible square length up to and including 2167.
+- The root has 1084 digits. Use an auxiliary a-file for long values.
+  indices.txt encodes 0..1000 by (n,s,j) with root
+  abs(5^(j+1)-2^s*5^(s+1-j)). expanded.txt gives 0..9 in full.
+- Inspect Derek Orr's PARI program dated 13 September 2014. The last
+  expression returns k^2. At n = 0 the entry calls for k = 15.
 
-Put alpha = log(10)/log(25) and delta(n) = arcsinh(10^(-n/2))/log(5). For n >= 1 take the least positive integer s such that delta(n+1) < abs(s*alpha-j) < delta(n) for some integer j. Then a(n) = abs(5^(j+1) - 2^s*5^(s+1-j)). For n = 0 take s = j = 1. - ~~~~
+Optional data   A242268   https://oeis.org/A242268
+- b242268.txt covers 1..704. Credit Reiner Moewald for the original
+  list. His file has 103 rows. To sort them, exchange each of rows
+  52, 58, 64, 69, 74 and 79 with its successor. Compare Section 4.
 
-Program correction
-
-The final expression of a(n) in the PARI code should be k to return the root. The current k^2 returns the corresponding square.
-
-A242268
-
-Table correction
-
-The ascending order exchanges each of the entries at indices 52, 58, 64, 69, 74 and 79 with the following entry. The replacement table gives all 704 terms below 10^1000.
-
-A242268, A247261, A247262
-
-Proposed FORMULA
-
-Take n = 0, 1, 2 respectively. For s >= 1 and 0 <= j <= s put v = abs(5^(j+1) - 2^s*5^(s+1-j)). List v^2 in increasing order whenever 10^(s+1-n) <= v^2 < 10^(s+2-n). - ~~~~
-
-A247263, A247312
-
-Proposed FORMULA
-
-Take n = 3, 2 respectively. For s >= 1 and 0 <= j <= s list v = abs(5^(j+1) - 2^s*5^(s+1-j)) in increasing order whenever 10^(s+1-n) <= v^2 < 10^(s+2-n). - ~~~~
+Editorial guidance
+- Verify the mathematics, data and code independently. Preserve the
+  original question and attribution. Prefer a single proof link with
+  authors, title and year. Write any entry text and replies personally.
+- https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions
+- https://oeis.org/SubmitB.html
