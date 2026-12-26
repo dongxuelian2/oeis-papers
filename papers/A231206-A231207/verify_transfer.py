@@ -90,28 +90,33 @@ def audit_recovery(a,C):
 
 
 def audit_congruences():
+    # Compare the polynomial at the true exponent with positional evaluation.
     checks = 0
-    for p in (3, 5, 7, 11, 13, 17, 19, 23):
+    for p in (3, 5, 7, 11, 13, 17, 19, 23, 29, 31):
         for base in (2, 3, 5, 7, 10, 16):
-            if base * (base - 1) % p == 0:
-                continue
-            q = pow(base, 29, p)
-            assert q != 1
-            # The multiples of p-1 below represent every class modulo p.
-            for i in range(1, p + 1):
-                j = i * (p - 1)
-                m = j * (j - 1) // 2
-                for e in range(min(j, 7)):
-                    acc = 0
-                    for x in range(m, m+j):
-                        if x != m+e:
-                            acc = (acc*q + x) % p
-                    for f in range(7):
-                        value = (acc*q + m+j+f) % p
-                        rhs = pow(q, -e, p) - 1 + (q-1)*f
-                        assert (value*(q-1) + j - rhs) % p == 0
-                        checks += 1
-    print(f'{checks} offset congruences checked')
+            for width in (2, 5, 29):
+                q = pow(base, width, p)
+                if q in (0, 1):
+                    continue
+                delta = q - 1
+                for length in range(1, 2*p+1):
+                    z = pow(q, length, p)
+                    for shift in (0, 1, p+5):
+                        m = length*(length-1)//2 + shift
+                        for e in range(min(length, 7)):
+                            acc = 0
+                            for x in range(m, m+length):
+                                if x != m+e:
+                                    acc = (acc*q + x) % p
+                            a = 1 + delta*(shift + pow(q, -e, p))
+                            for f in range(7):
+                                value = (acc*q + m+length+f) % p
+                                b = q + delta*shift - delta**2*f
+                                poly = (delta*(z-1)*length**2
+                                        - delta*(z+1)*length + 2*(a*z-b))
+                                assert (2*delta**2*value - poly) % p == 0
+                                checks += 1
+    print(f'{checks} block polynomial identities checked')
 
 
 if __name__ == '__main__':
