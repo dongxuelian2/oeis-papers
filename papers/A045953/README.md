@@ -1,6 +1,6 @@
 # Counting squares obtained by inserting a block of digits
 
-Haoze Tian and Daoyu Dong
+Haoze Tian (Tongji University) and Daoyu Dong (University of Electronic Science and Technology of China)
 
 [Paper](main.pdf) · [LaTeX](main.tex) · [OEIS A045953](https://oeis.org/A045953) · [Lean proof](Insertion.lean) · [OEIS review notes](oeis.txt) · [Exact checks](verify.py)
 
@@ -21,7 +21,9 @@ Run `python3 -B verify.py` to check both files, or add `--write` to regenerate t
 
 ### Lean verification
 
-The Lean proof enumerates all insertions, removes duplicates and checks the counts through 14 digits. The theorem `Insertion.counterexample` gives a list of length 27 and proves membership in both directions. Run from this directory using the pinned [Lean and Mathlib environment](../A265432/lean/).
+The Lean proof starts from the digit insertion rule. For every `k >= 2`, `Insertion.values_iff` proves that the enumeration finds exactly the qualifying integers. The theorem `Insertion.initial_counts` checks the first 14 counts, and `Insertion.counterexample` certifies a list of 27 distinct 14-digit terms. [Section 3 of the paper](main.pdf#page=2) proves the strict deficit at every greater length.
+
+Run from this directory using the pinned [Lean and Mathlib environment](../A265432/lean/).
 
 ```sh
 cd ../A265432/lean

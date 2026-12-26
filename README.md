@@ -41,17 +41,17 @@ The 46 groups are ordered by their lowest OEIS number. Each group links to its m
   - [A018851](https://oeis.org/A018851): a(n)^2 is smallest square beginning with n.
   - [A272677](https://oeis.org/A272677): Number of digits in A018796 - number of digits in n.
   - [A272678](https://oeis.org/A272678): Smallest number m such that A272677(m) = n.
-  - **Result:** We proved an exact formula for the first prefix requiring n extra digits to reach a square, bounded its correction parameter by $O(n^6(\log n)^3)$ and confirmed all 1001 upper bounds in Wu’s table.
+  - **Result:** We proved an [exact formula for A272678](papers/A272678/main.pdf) and showed that all 1,001 upper bounds in Wu’s table are minima. We bounded the correction parameter by `O(n^6 (log n)^3)`, leaving open whether a constant suffices.
 
 - **[A038670 / A192993 / A193095](papers/A038670/)**
   - [A038670](https://oeis.org/A038670): Concatenations of two squares in exactly two ways.
   - [A192993](https://oeis.org/A192993): Numbers that are in more than one way the concatenation of the decimal representation of two nonzero squares.
   - [A193095](https://oeis.org/A193095): Number of times n can be written as concatenation of exactly two nonzero squares in decimal representation.
-  - **Result:** We proved an upper bound of five square cuts, finiteness of integers with four or more cuts up to trailing pairs of zeros, and an asymptotic formula for exactly two cuts at each fixed distance. The two-cut conjecture holds through 48 digits.
+  - **Result:** We proved that every integer has [at most five square cuts](papers/A038670/main.pdf) and that only finitely many integers with a nonzero last digit have four or more. A192993 and A038670 agree on all values below `10^48`, but whether any integer admits a third cut remains open.
 
 - **[A045953](papers/A045953/)**
   - [A045953](https://oeis.org/A045953): Numbers m such that m^2 can be obtained from m by inserting an internal block of (contiguous) digits.
-  - **Result:** We proved that the number of k-digit terms equals `2k` precisely for `1 <= k <= 13`. There are 27 terms at 14 digits and fewer than `2k` at every length from 14 onward.
+  - **Result:** We proved that [Ianakiev’s proposed count](papers/A045953/main.pdf) of `2k` terms with `k` digits holds exactly for `1 <= k <= 13`. The first counterexample consists of [27 terms with 14 digits](papers/A045953/b045953.txt#L183-L209), and every greater length also has fewer than `2k` terms.
 
 - **[A048557 / A048559 / A048563 / A051671 / A061110 / A359800](papers/A048557/)**
   - [A048557](https://oeis.org/A048557): a(1) = 1; a(n+1) is next smallest nontrivial square beginning with a(n).
@@ -60,7 +60,7 @@ The 46 groups are ordered by their lowest OEIS number. Each group links to its m
   - [A051671](https://oeis.org/A051671): Smallest positive number whose digits concatenated with all previous terms forms a perfect square.
   - [A061110](https://oeis.org/A061110): a(1) = 1; a(n) = smallest number such that the concatenation a(1)a(2)...a(n) is a square.
   - [A359800](https://oeis.org/A359800): a(n) is the least m such that the concatenation of n^2 and m is a square.
-  - **Result:** We proved that greedy extensions to q-th powers multiply the digit length by a factor tending to q, giving the double exponential lower bound for A061110. Every value of A359800 occurs once for even length and infinitely often for odd length.
+  - **Result:** We proved that successive digit lengths of greedy extensions to `q`-th powers have ratio tending to `q`, giving the [doubly exponential lower bound for A061110](papers/A048557/main.pdf) with `log(log(a(n)))/n -> log(2)`. In A359800 each even-length value occurs once and each odd-length value occurs infinitely often.
 
 - **[A048702](papers/A048702/)**
   - [A048702](https://oeis.org/A048702) (published): Binary palindromes of even length divided by 3.
@@ -171,7 +171,7 @@ The 46 groups are ordered by their lowest OEIS number. Each group links to its m
   - [A247263](https://oeis.org/A247263): Positive numbers not divisible by 10 whose squares remain squares when prefixed with 1000.
   - [A247264](https://oeis.org/A247264): Smallest positive number not divisible by 10 whose square remains a square when prefixed with 10^n.
   - [A247312](https://oeis.org/A247312): Positive numbers not divisible by 10 whose squares remain squares when prefixed with 100.
-  - **Result:** We proved a two-candidate continued fraction formula for A247264 and a polynomial-time algorithm in n for its compact representation. We determined the first 1001 terms and the growth rates in terms of an irrationality exponent.
+  - **Result:** We proved that A247264 grows doubly exponentially and gave a [continued fraction algorithm](papers/A247264/main.pdf) that computes each minimum in compact form in polynomial time in `n`. The 1,084-digit root `a(6) = 5^619 * abs(5^935 - 2^2171)` is among the [first 1,001 exact values](papers/A247264/indices.txt).
 
 - **[A247885 / A265432 / A272671 / A272672 / A272682 / A272683 / A272684 / A272685 / A273369](papers/A265432/)**
   - [A247885](https://oeis.org/A247885): Smallest square that remains a square when prefixed with n.
@@ -183,7 +183,7 @@ The 46 groups are ordered by their lowest OEIS number. Each group links to its m
   - [A272684](https://oeis.org/A272684): Terms of A272671 which are not a power of 100 times an earlier term of A272671.
   - [A272685](https://oeis.org/A272685): a(n) = smallest m such that A265432(m) = A272684(n), or -1 if no such m exists.
   - [A273369](https://oeis.org/A273369): a(n) is the smallest m such that A265432(m) = A272671(n), or -1 if no such m exists.
-  - **Result:** We proved that A265432 takes every value in A272684 infinitely often, and determined the limiting distribution of the first index by digit length. A factorization of common square suffixes gives 63 corrected minima in A247885.
+  - **Result:** We proved that the [range of A265432](papers/A265432/main.pdf) is exactly A272684 and that each value occurs infinitely often, so A272685 never returns `-1`. We also determined the limiting distribution of first occurrences by digit length and found [63 corrected minima for A247885](papers/A265432/corrections.txt).
 
 - **[A248520 / A248521](papers/A248520-A248521/)**
   - [A248520](https://oeis.org/A248520) (published): Numbers k such that floor(cot(Pi/(2k+2))) = floor(cot(Pi/(2k))).
