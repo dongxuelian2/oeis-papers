@@ -1,8 +1,8 @@
 # OEIS papers
 
-This index groups 59 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
+This index groups 65 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
 
-The 40 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
+The 41 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
 
 - **[A001040 / A001053](papers/A001040-A001053/)**
   - [A001040](https://oeis.org/A001040) (published): a(n+1) = n*a(n) + a(n-1) with a(0)=0, a(1)=1.
@@ -35,6 +35,15 @@ The 40 groups are ordered by their lowest OEIS number. Each group links to its m
 - **[A006154](papers/A006154/)**
   - [A006154](https://oeis.org/A006154) (published): Number of labeled ordered partitions of an n-set into odd parts.
   - **Result:** We proved eventual periodicity modulo every positive integer, with a period dividing `2*phi(m)` (or `phi(m)` for odd `m`). The least eventual period modulo 10 is 4.
+
+- **[A048557 / A048559 / A048563 / A051671 / A061110 / A359800](papers/A048557/)**
+  - [A048557](https://oeis.org/A048557): a(1) = 1; a(n+1) is next smallest nontrivial square beginning with a(n).
+  - [A048559](https://oeis.org/A048559): a(n+1) is next smallest nontrivial square beginning with a(n), initial square is 4.
+  - [A048563](https://oeis.org/A048563): a(n+1) is next smallest nontrivial cube beginning with a(n), initial cube is 1.
+  - [A051671](https://oeis.org/A051671): Smallest positive number whose digits concatenated with all previous terms forms a perfect square.
+  - [A061110](https://oeis.org/A061110): a(1) = 1; a(n) = smallest number such that the concatenation a(1)a(2)...a(n) is a square.
+  - [A359800](https://oeis.org/A359800): a(n) is the least m such that the concatenation of n^2 and m is a square.
+  - **Result:** We proved that greedy extensions to q-th powers multiply the digit length by a factor tending to q, giving the double exponential lower bound for A061110. Every value of A359800 occurs once for even length and infinitely often for odd length.
 
 - **[A048702](papers/A048702/)**
   - [A048702](https://oeis.org/A048702) (published): Binary palindromes of even length divided by 3.

@@ -1,0 +1,336 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={Growth of Nested Perfect Powers and Least Square Extensions},pdfauthor={Qichao Wang and Daoyu Dong}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=7000\widowpenalty=7000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\oeis}[1]{\href{https://oeis.org/A#1}{A#1}}
+\title{Growth of Nested Perfect Powers and Least Square Extensions}
+\author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}\\[0.4em]Daoyu Dong\\{\small University of Electronic Science and Technology of China, Chengdu, China}}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Starting with 1, append at each step the least positive integer that
+makes the accumulated decimal word a square. For the appended terms $a_n$
+we prove $\log\log a_n\sim n\log 2$, answering a question of Greathouse.
+More generally, greedy extensions to $q$th powers in any base multiply
+the prefix length by $q+o(1)$, even with leading zeros permitted in the
+new block. The proof applies the $p$-adic Subspace Theorem to several
+successive roots. For a single square extension we classify the even
+lengths and give a finite orbit description of every odd-length value.
+\end{abstract}
+
+\section{How fast do the blocks grow?}
+
+Write $u\Vert v$ for the concatenation of the ordinary decimal expansions
+of two positive integers. In Murthy's sequence \oeis{061110} take $a_1=1$
+and, for $n\ge2$, choose the least positive $a_n$ for which
+$P_n=a_1\Vert\cdots\Vert a_n$ is a square. The first few steps give
+\[
+  1,\qquad 1\Vert6=4^2,\qquad 16\Vert9=13^2,\qquad
+  169\Vert744=412^2.
+\]
+In 2012 Charles R. Greathouse IV asked for a doubly exponential lower
+bound for $a_n$ \cite{OEIS}.
+
+\begin{theorem}\label{thm:greathouse}
+For \oeis{061110}, the decimal lengths of $P_n$ and $a_n$ each have
+successive ratio tending to $2$. In particular
+\[
+ \lim_{n\to\infty}\frac{\log\log a_n}{n}=\log 2.
+\]
+There is a constant $C$ such that for each $1<c<2$ and all sufficiently
+large $n$ we have $10^{c^n}<a_n\le 10^{C\,2^n}$.
+The same assertions hold for the seed $4$ in \oeis{051671}.
+\end{theorem}
+
+A related rule takes the least larger square beginning with the current
+square, excluding extensions by zeros alone. This rule allows the
+added block to start with zero. It gives De Geest's \oeis{048557}
+and \oeis{048559} for seeds 1 and 4. The distinction first matters for
+seed 1 at step 10. The common ninth prefix has 176 digits. Its least
+extension in \oeis{048557} appends 175 digits beginning with
+$01681387\ldots$, whereas $a_{10}$ in \oeis{061110} has 176 digits.
+The length of the resulting square is respectively 351 or 352.
+For a direct check at width $d$, take the least square at least
+$10^dP+1$ or $10^dP+10^{d-1}$, respectively, and compare it with
+$10^d(P+1)$.
+
+Fix a base $b\ge2$ and an exponent $q\ge2$. Consider positive integers
+$P_i=x_i^q$ with $x_i>0$ and base-$b$ lengths $L_i$ satisfying
+\begin{equation}\label{eq:chain}
+ P_i=b^{d_i}P_{i-1}+s_i,\qquad d_i=L_i-L_{i-1}\ge1,\qquad
+ 1\le s_i<b^{d_i}.
+\end{equation}
+Let $h_i$ be the length of $s_i$ and $z_i=d_i-h_i$ the number of
+initial zeros in the appended block. The two greedy rules minimize
+$(d_i,s_i)$ in lexicographic order, with $z_i=0$ required for ordinary
+concatenation and $z_i\ge0$ for padded blocks.
+
+\begin{theorem}\label{thm:chain}
+Suppose a chain \eqref{eq:chain} satisfies $L_i\le qL_{i-1}+O(1)$.
+Then
+\[
+ \frac{L_i}{L_{i-1}}\longrightarrow q,\qquad
+ \frac{z_i}{L_{i-1}}\longrightarrow 0,\qquad
+ \frac{h_i}{L_{i-1}}\longrightarrow q-1 .
+\]
+Both greedy rules satisfy the hypothesis, for any initial $q$th power.
+In particular the prefix length ratio tends to $3$ for the cubes in
+\oeis{048563}.
+\end{theorem}
+
+\begin{proof}[Greedy upper bound]
+For any fixed prefix $P$, the interval
+$[b^{d/q}(P+1/b)^{1/q},\,b^{d/q}(P+1)^{1/q})$
+eventually has length greater than 1, giving an extension under either
+rule. For a large prefix $P=x^q$, take $D=b^a$ with
+$D/b\le qx^{q-1}<D$. Then
+\[
+ \frac{(Dx+1)^q-(Dx)^q}{D^{q-1}}
+     =qx^{q-1}+O_q(x^{q-2}/D).
+\]
+The correction is positive and eventually less than 1. Since the
+leading term is an integer, the quotient belongs to $[D/b,D)$.
+Thus an ordinary extension has width $qa\le(q-1)L+O_{b,q}(1)$,
+where $L$ is the length of $P$.
+\end{proof}
+
+\section{A product estimate for consecutive roots}
+
+The key is to keep an arbitrary fixed number of successive roots.
+As in the local estimates for decimal fraction concatenation
+\cite{Lift}, we use small real differences at the infinite place and
+powers of the base at the finite places. Here each additional root
+contributes a previous prefix length to the lower bound.
+
+We use Schlickewei's $p$-adic Subspace Theorem in the form of
+\cite[Theorem~1.1]{ST}. For every $v\in S=\{\infty\}\cup\{p:p\mid b\}$
+take $m\ge2$ independent algebraic linear forms $F_{j,v}$ in $m$
+variables, with $|p|_p=p^{-1}$. For any $\eta>0$, nonzero integer vectors
+satisfying
+\[
+ \prod_{v\in S}\prod_{j=1}^m |F_{j,v}(X)|_v
+       \le \|X\|_\infty^{-\eta}
+\]
+lie in finitely many proper rational linear subspaces. The primitive
+version suffices, since dividing by the common factor $g$ divides the
+left side by $(g\prod_{p\mid b}|g|_p)^m\ge1$ and decreases the height.
+
+Put $u_i=b^{-L_i/q}x_i$. The $u_i$ increase strictly to a limit
+in $[b^{-1/q},1]$. Since $u_i^q-u_{i-1}^q=b^{-L_i}s_i$,
+\begin{equation}\label{eq:gap}
+ \Delta_i=u_i-u_{i-1}\asymp_{b,q} b^{-L_{i-1}-z_i}.
+\end{equation}
+Fix $r\ge1$. For $n-r\le j\le n$ define
+\[
+ X_j=b^{\lfloor (L_n-L_j)/q\rfloor}x_j,\qquad
+ c_j=b^{((L_n-L_j)\bmod q)/q},\qquad
+ c_j X_j=b^{L_n/q}u_j.
+\]
+The tuple $(c_{n-r},\ldots,c_n)$ takes finitely many values.
+
+\begin{lemma}\label{lem:product}
+Write
+\[
+ E_r(n)=L_n-(q-1)\sum_{j=n-r}^{n-1}L_j
+                  -q\sum_{i=n-r+1}^n z_i.
+\]
+If $E_r(n)\le-\varepsilon L_n$ infinitely often for some $\varepsilon>0$,
+there is an infinite subsequence of those indices with fixed $c_j$
+(indexed by $j-n$) and fixed rational $a_0,\ldots,a_r$, not all zero,
+such that
+\begin{equation}\label{eq:relation}
+  \sum_{i=0}^r \lambda_i u_{n-r+i}=0,\qquad
+  \sum_{i=0}^r \lambda_i=0,\qquad
+  \lambda_i=a_i/c_{n-r+i}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At infinity take $c_{n-r}X_{n-r}$ and the $r$ successive differences
+$c_jX_j-c_{j-1}X_{j-1}$. They form a triangular system. By
+\eqref{eq:gap} their product in absolute value is
+\[
+ \ll b^{(r+1)L_n/q-\sum_{i=n-r+1}^n(L_{i-1}+z_i)}.
+\]
+At each prime dividing $b$ take the coordinates. Their combined
+contribution is at most
+$b^{-\sum_{j=n-r}^{n}\lfloor (L_n-L_j)/q\rfloor}$.
+Multiplying gives $\ll_{b,q,r}b^{E_r(n)/q}$, while
+$\|X\|_\infty\asymp b^{L_n/q}$. Fix the tuple of coefficients on a
+subsequence. The Subspace Theorem gives a fixed nonzero rational
+relation among the $X_j$ infinitely often. Division by $b^{L_n/q}$
+gives the first equality in \eqref{eq:relation}, and passage to the
+common positive limit gives the second.
+\end{proof}
+
+\begin{lemma}\label{lem:unbounded}
+Under the hypothesis of Theorem~\ref{thm:chain}, $h_n\to\infty$.
+\end{lemma}
+\begin{proof}
+For $r=1$ strict increase rules out \eqref{eq:relation}. Thus
+\[
+ qh_n-(q-1)d_n-(q-2)L_{n-1}=E_1(n)\ge-o(L_n).
+\]
+This suffices for $q\ge3$, since $L_n\le qL_{n-1}+O(1)$.
+For $q=2$ and integral $b^{d_n/2}$, consecutive squares give
+$s_n\ge2b^{d_n/2}x_{n-1}+1$. The remaining case has $b$ nonsquare
+and $d_n$ odd. Apply Lemma~\ref{lem:product} with $r=2$ along these
+indices. The three $c_j$ include both 1 and $\sqrt b$.
+Rational independence of $1$ and $1/\sqrt b$ in the second equality
+of \eqref{eq:relation} forces the coefficient in the singleton class
+to vanish. Strict increase then rules out the first equality.
+Consequently
+\[
+ 2h_n-d_n-L_{n-2}-2z_{n-1}=E_2(n)\ge-o(L_n).
+\]
+Here $d_n+L_{n-2}\ge L_n/2-O(1)$ by the upper bound at $n-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:chain} and \ref{thm:greathouse}]
+By \eqref{eq:gap} and Lemma~\ref{lem:unbounded},
+$\Delta_{i+1}/\Delta_i\ll b^{-h_i-z_{i+1}}\to0$.
+For fixed $r$, the first sum in \eqref{eq:relation} is therefore
+\[
+ \sum_{i=1}^r\left(\sum_{j=i}^r\lambda_j\right)\Delta_{n-r+i}.
+\]
+At least one coefficient is nonzero, and the first such term
+dominates all later terms. This precludes \eqref{eq:relation}, so
+$E_r(n)\ge-o(L_n)$ for each fixed $r$. Iterating the upper bound
+backwards gives $L_{n-i}\ge q^{1-i}L_{n-1}-O_r(1)$ for $1\le i\le r$.
+Hence
+\[
+ \liminf_{n\to\infty}\frac{L_n-qz_n}{L_{n-1}}
+      \ge(q-1)\sum_{i=1}^r q^{1-i}=q(1-q^{-r}).
+\]
+Let $r$ tend to infinity. The upper bound and $z_n\ge0$ give both
+limits for $L_n$ and $z_n$, and $h_n=L_n-L_{n-1}-z_n$ gives the third.
+In particular $h_{n+1}/h_n\to q$, so $\log h_n=n\log q+o(n)$.
+Also $h_n\le L_n=O(q^n)$. Taking $b=10$ and $q=2$ proves the stated
+growth of the appended integers. The lower bound is ineffective.
+\end{proof}
+
+\begin{corollary}\label{cor:trans}
+For every infinite chain \eqref{eq:chain}, the real number
+$\alpha=\lim_i b^{-L_i}P_i$ is transcendental.
+\end{corollary}
+\begin{proof}
+Suppose $\alpha$ is algebraic. Pass to an infinite subsequence with
+$L_i=qm+u$ for a fixed $0\le u<q$. The tail after the $i$th prefix
+is positive and at most $b^{-L_i}$, giving
+$0<\beta b^m-x_i\ll b^{-(q-1)m}$ for $\beta=(b^u\alpha)^{1/q}$.
+On $(x_i,b^m)$ use $X-\beta Y,Y$ at infinity and $X,Y$ at the
+primes dividing $b$. The product is $\ll b^{-(q-1)m}$, so a rational
+line contains infinitely many pairs. Their ratios $x_i/b^m=b^{u/q}u_i$
+increase strictly, a contradiction.
+\end{proof}
+
+\section{Which suffixes recur?}
+
+Let $F(M)$ be the least positive integer $m$ for which $M^2\Vert m$
+is a square, as in \oeis{359800}. Let $\ell$ denote decimal length.
+
+\begin{theorem}\label{thm:even}
+If $F(M)$ has even length, then
+$F(M)=2M\,10^{\ell(2M)}+1$. It occurs only at $M$.
+\end{theorem}
+\begin{proof}
+At width $2e$ the first square strictly above $(10^e M)^2$ differs
+from it by $2M\,10^e+1$. For $10^e\le 2M$ this exceeds the block
+capacity. At $e=\ell(2M)$ it lies in $[10^{2e-1},10^{2e})$, so this
+is the least even-width candidate. Its length determines $e$ and
+then its value determines $M$.
+\end{proof}
+
+This answers Thomas Scheuerle's 2023 question \cite{OEIS}. For odd
+widths the behavior reverses. Put $\epsilon=19+6\sqrt{10}$ and take
+$\eta_e=\epsilon^{h}$, where $h$ is the least positive exponent for
+which the coefficient of $\sqrt{10}$ is divisible by $10^e$.
+Such an exponent exists because $\epsilon$ has norm 1 and hence finite
+order modulo $10^e$ in $\Z[\sqrt{10}]$.
+
+\begin{theorem}\label{thm:odd}
+Fix $m$ of length $2e+1$. It occurs as $F(M)$ if and only if
+$100\nmid m$ and the following set is nonempty:
+\[
+ \mathcal R_m=\{U+V\sqrt{10}:\ U,V\in\Z,\ U^2-10V^2=m,\,
+    10^e\mid V,\ \sqrt m\le U+V\sqrt{10}<\eta_e\sqrt m\}.
+\]
+For $100\nmid m$ the number of occurrences with $1\le M\le X$ is
+\[
+ \frac{\#\mathcal R_m}{\log\eta_e}\log X+O_m(1).
+\]
+In particular every odd-length value occurs infinitely often.
+\end{theorem}
+\begin{proof}
+A suffix ending in two zeros admits a smaller suffix by division of
+the square by 100. Now suppose $100\nmid m$, and write $D=10^{2e+1}$.
+Admissibility is equivalent to $U^2=DM^2+m$ with $U>0$,
+so take $V=10^e M$. Multiplication by $\eta_e$ or its inverse preserves
+integrality, the norm and $10^e\mid V$. Every solution with $U>0$,
+$V\ge0$ has a unique expression $\rho\eta_e^j$ with
+$\rho\in\mathcal R_m$, $j\ge0$, by reduction into the displayed interval.
+Indeed the conjugate of a positive number $w$ of norm $m$ is $m/w$,
+so $V\ge0$ is equivalent to $w\ge\sqrt m$. The interval also bounds
+both coordinates, making the test finite.
+
+For $2M\ge\sqrt D$, any shorter even width is impossible by the gap
+calculation in Theorem~\ref{thm:even}. A competing suffix $s\le m$
+of width $2f+1\le2e+1$ gives a square $DM^2+100^{e-f}s$ by scaling.
+The interval $[DM^2,D(M^2+1))$ contains at most one square, since
+successive squares there are more than $D$ apart. Thus
+$m=100^{e-f}s$, forcing $e=f$ and $m=s$. Hence every admissible
+sufficiently large $M$ gives the minimum. Finally
+\[
+ M=\frac{\rho\eta_e^j-m/(\rho\eta_e^j)}
+             {2\sqrt{10}\,10^e}
+\]
+grows geometrically along each orbit, giving the count.
+\end{proof}
+
+\paragraph{Example.}
+Scheuerle observed $F(M)=516$ at $8,1352,632958674,\ldots$.
+All such $M$ come from four progressions of exponents. First reduce
+by $\epsilon$ without a congruence condition. The bound
+$0\le V<6\sqrt{516}$ and the test $U^2=516+10V^2$ give the four
+pairs in the first row. Here $\eta_1=\epsilon^5=39480499+12484830\sqrt{10}$.
+Testing the five exponents modulo 5 gives
+\[
+\begin{array}{c|rrrr}
+ (U,V)&(26,4)&(34,8)&(166,52)&(254,80)\\
+ j_0&4&2&2&0\\
+ \text{first }M&1270690&1352&7534&8
+\end{array}
+\]
+For each column take the $\sqrt{10}$ coefficient of
+$(U+V\sqrt{10})\epsilon^{j_0+5j}$, $j\ge0$, and divide by 10.
+Only $M=8$ falls below the gap threshold, and $8^2\Vert516=254^2$
+with smaller suffixes excluded by direct inspection.
+
+\begin{thebibliography}{9}
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+entries \oeis{048557}, \oeis{048559}, \oeis{048563}, \oeis{051671},
+\oeis{061110} (C.~R. Greathouse IV, 19 September 2012) and
+\oeis{359800} (T. Scheuerle, 14 January 2023).
+\bibitem{ST}
+J.-H. Evertse,
+\href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}{\emph{The $p$-adic Subspace Theorem}},
+Leiden lecture notes, May 2011, Theorem~1.1.
+\bibitem{Lift}
+\emph{Three-Block Decimal Concatenation Exact Lift},
+\href{https://github.com/ddy314/decimal-fraction-concatenation-conjecture/blob/08a0fcbb591822623fa9146c7701ed810dec1fff/proofs/a1-two-denominators.md#subspace}{relative length bounds}
+and \href{https://github.com/ddy314/decimal-fraction-concatenation-conjecture/blob/08a0fcbb591822623fa9146c7701ed810dec1fff/proofs/a2-special-denominators.md#a2-g19}{the fixed-head argument, A2-G19}.
+\end{thebibliography}
+\end{document}
