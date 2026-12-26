@@ -1,8 +1,8 @@
 # OEIS papers
 
-This index groups 81 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
+This index groups 85 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
 
-The 44 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
+The 45 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
 
 - **[A001040 / A001053](papers/A001040-A001053/)**
   - [A001040](https://oeis.org/A001040) (published): a(n+1) = n*a(n) + a(n-1) with a(0)=0, a(1)=1.
@@ -35,6 +35,13 @@ The 44 groups are ordered by their lowest OEIS number. Each group links to its m
 - **[A006154](papers/A006154/)**
   - [A006154](https://oeis.org/A006154) (published): Number of labeled ordered partitions of an n-set into odd parts.
   - **Result:** We proved eventual periodicity modulo every positive integer, with a period dividing `2*phi(m)` (or `phi(m)` for odd `m`). The least eventual period modulo 10 is 4.
+
+- **[A018796 / A018851 / A272677 / A272678](papers/A272678/)**
+  - [A018796](https://oeis.org/A018796): Smallest square that begins with n.
+  - [A018851](https://oeis.org/A018851): a(n)^2 is smallest square beginning with n.
+  - [A272677](https://oeis.org/A272677): Number of digits in A018796 - number of digits in n.
+  - [A272678](https://oeis.org/A272678): Smallest number m such that A272677(m) = n.
+  - **Result:** We proved an exact formula for the first prefix requiring n extra digits to reach a square, bounded its correction parameter by $O(n^6(\log n)^3)$ and confirmed all 1001 upper bounds in Wu’s table.
 
 - **[A045953](papers/A045953/)**
   - [A045953](https://oeis.org/A045953): Numbers m such that m^2 can be obtained from m by inserting an internal block of (contiguous) digits.

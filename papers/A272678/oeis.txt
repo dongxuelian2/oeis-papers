@@ -1,0 +1,13 @@
+A272678
+
+Proposed COMMENTS
+
+All 1001 upper bounds in Chai Wah Wu's table are exact. In the formula below, k = O(n^6*log(n)^3). Its largest value for 3 <= n <= 10^6 is 17, attained at n = 872260. - ~~~~
+
+Proposed FORMULA
+
+For n >= 3 set H = 10^(n-1) and M(k) = H/4 + ceiling(sqrt(k*H)) + k - 1. Then a(n) = M(k) for the least k >= 1 with floor(sqrt((M(k)+1)*H/10-1))^2 < M(k)*H/10. - ~~~~
+
+Suggested wording for the first comment
+
+Given n, this is the smallest m such that the smallest square beginning with m has n more digits than m.

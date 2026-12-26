@@ -1,0 +1,277 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={The First Decimal Prefix Requiring a Given Square Extension},pdfauthor={Qichao Wang and Daoyu Dong}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=7000\widowpenalty=7000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\oeis}[1]{\href{https://oeis.org/A#1}{A#1}}
+\title{The First Decimal Prefix Requiring a Given Square Extension}
+\author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}\\[0.4em]Daoyu Dong\\{\small University of Electronic Science and Technology of China, Chengdu, China}}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\newcommand{\dist}[1]{\left\|#1\right\|}
+\begin{abstract}
+Let $a(n)$ be the least decimal prefix for which the shortest square
+extension uses $n$ extra digits. For $n\ge3$ and $H=10^{n-1}$ we prove
+\[
+ a(n)=H/4+\lceil\sqrt{kH}\rceil+k-1
+ \quad\text{with}\quad 1\le k\ll n^6(\log n)^3.
+\]
+An exact test determines $k$ in increasing order and certifies all
+1001 upper bounds in Wu's table for OEIS A272678. The proof bounds
+simultaneous approximations to square roots by constructing a signed
+sum with vanishing moments and controlling it on a short interval.
+\end{abstract}
+
+\section{The first missing prefixes}
+
+For $m\ge1$ let $d(m)$ be the least $j\ge0$ such that
+$[m10^j,(m+1)10^j)$ contains a square. Set $d(0)=0$.
+The smallest square is \oeis{018796}$(m)$, its root is \oeis{018851}$(m)$,
+and its extra digit count is $d(m)=$ \oeis{272677}$(m)$.
+Write $a(n)=\min\{m:d(m)=n\}$ as in \oeis{272678} \cite{OEIS}.
+In 2016 Chai Wah Wu conjectured $a(n)\sim25\cdot10^{n-3}$ and suggested
+a correction of the form $\sqrt{k\,10^{n-1}}$ with a small positive
+integer $k$. Corneth observed the exceptional behavior at $n=13$.
+A Lean argument by \texttt{simondev-yt-bot} \cite{Prior} proves the
+leading ratio using two missed intervals. Here we determine the
+correction by listing all missed intervals and bounding the first
+one that survives the other parity.
+
+\begin{theorem}\label{thm:main}
+We have $a(0)=0$, $a(1)=2$, $a(2)=5$. For $n\ge3$ set
+$H=10^{n-1}$, $T=H/4$ and
+\[
+ M_k=T+\lceil\sqrt{kH}\rceil+k-1\qquad(1\le k\le T).
+\]
+Let $k_n$ be the first $k$ for which
+\begin{equation}\label{eq:test}
+ \left\lfloor\sqrt{(M_k+1)H/10-1}\right\rfloor^2<M_kH/10.
+\end{equation}
+Then $a(n)=M_{k_n}$ and $k_n\ll n^6(\log n)^3$ effectively.
+In particular
+\[
+ \sqrt H\le a(n)-T\ll\sqrt H\,n^3(\log n)^{3/2}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof of the exact formula]
+For $0\le m\le H$, a square in $[10Hm,10H(m+1))$ is guaranteed by
+the gap between consecutive squares, since $2\sqrt{10Hm}+1<10H$.
+An extension by $j$ digits gives one by $j+2$ upon multiplying by
+100. Thus $d(m)=n$ precisely when extensions by $n-1$ and $n-2$
+both fail in this range.
+
+For $0\le s\le H/2$ the values $\lfloor s^2/H\rfloor$ cover $0$
+through $T$ without a gap. For $s=H/2+u$, $0\le u\le H/2$,
+\[
+ \lfloor s^2/H\rfloor=T+u+\lfloor u^2/H\rfloor.
+\]
+The last summand jumps by one at $u=\lceil\sqrt{kH}\rceil$,
+$1\le k\le T$. At each jump exactly $M_k$ is skipped. This lists
+all failures of length $n-1$ up to $H$. A length $n-2$ success at
+such a gap needs a root in $[H/(2\sqrt{10}),H/\sqrt{10})$.
+There are at most $H/(2\sqrt{10})+1<T$ such integers because $H\ge100$.
+Thus some gap survives, and \eqref{eq:test} tests precisely for this
+event. The three initial values follow by inspection.
+\end{proof}
+
+\section{A bound for simultaneous square-root approximations}
+
+We write $\dist{x}$ for the distance to the nearest integer.
+If a gap $M_k$ has an extension by $n-2$ digits, its square root $z$
+satisfies
+\[
+ H/2+\lceil\sqrt{kH}\rceil-1<\sqrt{10}z
+ <H/2+\lceil\sqrt{kH}\rceil.
+\]
+Indeed these endpoints are the consecutive integer roots on either
+side of the missed interval at width $n-1$. Hence
+\begin{equation}\label{eq:near}
+ \dist{H/(2\sqrt{10})+\sqrt{kH/10}}<1/\sqrt{10}.
+\end{equation}
+We first cancel the constant part of this approximation by using
+several scales, as in the decimal concatenation estimates \cite{Lift}.
+
+\begin{lemma}\label{lem:ap}
+If $\dist{x+l y}<\gamma=1/\sqrt{10}$ for $1\le l\le L$ and $L\ge4$,
+then $\dist{2y}<2/(L-2)$.
+\end{lemma}
+\begin{proof}
+Take the signed errors in $(-\gamma,\gamma)$. Consecutive differences
+belong to $(-2\gamma,2\gamma)$ and are congruent to $y$ modulo 1.
+If all agree, their sum gives $\dist{2y}<4\gamma/(L-1)$.
+Otherwise the two possible differences are a unit apart and each has
+magnitude at least $1-2\gamma$. Two equal successive differences
+would give a change of at least $2(1-2\gamma)>2\gamma$.
+Thus they alternate. Summing disjoint pairs gives
+$\dist{2y}<2\gamma/\lfloor(L-1)/2\rfloor$.
+\end{proof}
+
+The next lemma holds for every real $t\ge1$. It supplies a quantitative
+obstruction to \eqref{eq:near} for all $k$ in a long initial segment.
+
+\begin{lemma}\label{lem:simultaneous}
+Put
+\[
+ p=128+\lceil4\log_2(2+t)\rceil,\qquad
+ m=16p^2\lceil\log_2 p\rceil,\qquad
+ h=2^{16}p^2,\qquad R=4hm .
+\]
+For some integer $1\le r\le R$ one has
+\[
+ \dist{t\sqrt r}>\frac1{32\sqrt{m\log(8R)}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose instead that each $t\sqrt r$ differs from an integer by an
+error $e_r$ of magnitude at most $\eta=1/(32\sqrt{m\log(8R)})$.
+Extend $e_r$ by zero outside $[1,R]$.
+
+\paragraph{A signed sum with small errors.}
+Choose independent uniform signs $\sigma_0,\ldots,\sigma_{m-1}$.
+For each integer $u$,
+\[
+ \Pr\left(\left|\sum_{j=0}^{m-1}\sigma_j e_{u+hj}\right|\ge1/8\right)
+ \le 2\exp\left(-\frac{1}{128m\eta^2}\right)=2(8R)^{-8}.
+\]
+This follows by bounding the exponential moment with
+$\cosh z\le\exp(z^2/2)$ and optimizing the exponential parameter.
+There are at most $2R$ shifts with a nonzero summand, so more than
+$2^{m-1}$ sign vectors obey the strict bound for every shift.
+
+The integer moment vector
+$(\sum_{j=0}^{m-1}\sigma_j j^i)_{0\le i<p}$ has at most
+$3^p m^{p(p+1)/2}<2^{m-1}$ possibilities, using
+$16p^2\log_2 p\le m\le p^3$. Take half the difference of two good
+vectors with the same moments. Remove the initial zero coefficients
+and translate the indices to start at 0. This preserves vanishing
+of the moments by the binomial theorem and preserves the error bound
+because it holds for every shift. After filling with zeros on the
+right we have
+\[
+ a_j\in\{-1,0,1\},\quad |a_0|=1,\quad
+ \sum_{j=0}^{m-1}a_j j^i=0\ (0\le i<p),\qquad
+ \left|\sum_{j=0}^{m-1}a_j e_{u+hj}\right|<1/8.
+\]
+Define $F(x)=\sum_{j=0}^{m-1}a_j\sqrt{x+j}$ and
+$G(x)=t\sqrt h\,F(x)$. By integrality of the $a_j$,
+\begin{equation}\label{eq:grid}
+ \dist{G(u/h)}<1/8\qquad(1\le u\le R-h(m-1),\ u\in\Z).
+\end{equation}
+
+\paragraph{A transition on the real axis.}
+For $1/16\le x\le1/4$, the term at $j=0$ in
+$-4F''(x)=\sum a_j(x+j)^{-3/2}$ has magnitude at least 8,
+while the others together have magnitude at most
+$\sum_{j\ge1}j^{-3/2}\le3$. Thus $F''$ has constant sign and
+$|F''|\ge1$. The second difference at $1/16,2/16,3/16$ has magnitude
+at least $1/256$, so $|F|\ge1/1024$ at one of these points.
+There $|G|>1/2$.
+
+For $x\ge2m$, expand $\sqrt{x+j}=\sqrt x(1+j/x)^{1/2}$.
+The first $p$ terms cancel and the binomial coefficients have magnitude
+at most one. Hence
+\[
+ |G(x)|\le2t\sqrt h\,m\sqrt x(m/x)^p
+ \le 2t\sqrt h\,m\sqrt{2m}\,2^{-p}<1/64.
+\]
+Here and below $2t\sqrt h\,m\sqrt{3m}\,2^{-p}<1/64$ follows from
+$t\le2^{p/4}$, $m\le p^3$ and $p\ge128$.
+Let $x_*$ be the last point with $|G(x_*)|=1/2$.
+Then $1/16\le x_*\le2m$, and $|G|\le1/2$ on $[x_*,3x_*/2]$.
+
+\paragraph{Returning to the grid.}
+On this interval expand each radical about $x_*$ through degree $p-1$.
+Since $0\le(x-x_*)/(x_*+j)\le1/2$, the resulting polynomial $P$
+approximates $G$ to within $2t\sqrt h\,m\sqrt{3m}\,2^{-p}<1/64$.
+Thus $|P|<1$ there. Markov's polynomial inequality
+\cite[Theorem~5.16]{Markov}, rescaled to this interval, gives
+$|P'|\le4p^2/x_*\le64p^2$. Take $u=\lceil hx_*\rceil$.
+Then $u/h\in[x_*,3x_*/2]$ and $u+h(m-1)\le R$. We obtain
+\[
+ |G(u/h)-G(x_*)|<2/64+64p^2/h<1/8,
+\]
+contradicting \eqref{eq:grid}.
+\end{proof}
+
+\begin{proof}[Proof of the bound in Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:simultaneous} with $t=2\sqrt{H/10}$, and put
+$L=\lceil128\sqrt{m\log(8R)}\rceil$. If $k_n>RL^2$ then
+\eqref{eq:near} holds for every $k=rl^2$ with $1\le r\le R$ and
+$1\le l\le L$. Lemma~\ref{lem:ap} gives
+$\dist{t\sqrt r}<2/(L-2)$ for every such $r$, a contradiction.
+Thus $k_n\le RL^2\ll p^6(\log p)^3$ with $p=O(n)$.
+Substitution into the exact formula finishes the proof.
+\end{proof}
+
+\section{Exact values and large indices}
+
+The integer test \eqref{eq:test} agrees with every upper bound in
+Wu's table for $0\le n\le1000$, including the three initial cases
+handled separately. For example, $k_{13}=4$ gives $a(13)=250002000003$.
+For $3\le n\le10^6$ the largest observed parameter is
+$k_{872260}=17$. A uniform constant bound for $k_n$ remains open.
+
+For reproducibility, the large-index calculation in \texttt{gaps.py}
+uses decimal digits of a small set of square roots. Write
+$V=\sqrt{kH}$, $u=\lceil V\rceil$, $s=H/2+u$,
+$\rho=\{s/\sqrt{10}\}$, where braces denote fractional part.
+The only possible root at width $n-2$ is $z=\lfloor s/\sqrt{10}\rfloor$.
+With $\xi=u-V-\sqrt{10}\rho$ we have
+\[
+ \frac{10z^2-(M_k+1)H}{H}
+ =-\sqrt{10}\rho+\frac{\xi(2V+\xi)}H .
+\]
+For $H\ge10^{50}$ and $k\le100$ the correction has magnitude
+$<10^{-22}$. The interval test for the left side is $[-1,0)$.
+
+Put $n-1=2b+e$, $e\in\{0,1\}$. The three contributions to
+$s/\sqrt{10}$ are
+\[
+ 10^{n-2}\sqrt{5/2},\qquad
+ \begin{cases}
+ 10^{b-1}\sqrt{10k}&e=0,\\
+ 10^b\sqrt{k}&e=1,
+ \end{cases}
+ \qquad (u-V)/\sqrt{10},
+ \quad V=10^b\sqrt{10^e k}.
+\]
+One integer square root per distinct radical supplies all needed
+digits. Truncating fractional parts to 18 places and rounding down
+the product in the last contribution gives total error at most
+$5\cdot10^{-18}$ modulo 1, with integral $V$ handled separately.
+The program uses \eqref{eq:test} directly within $32\cdot10^{-18}$
+of a decision boundary, outside the stated range, and at every new
+record as a cross-check.
+
+\begin{thebibliography}{9}
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+\oeis{018796}, \oeis{018851}, \oeis{272677}, \oeis{272678} and
+C.~W. Wu's \href{https://oeis.org/A272678/a272678.txt}{table of upper bounds}.
+\bibitem{Prior}
+\texttt{simondev-yt-bot},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/98939}{Lean proof for A272678},
+\href{https://lefttosolve.com/p/oeis-a272678}{Left to Solve}, 1 December 2026.
+\bibitem{Markov}
+N.~L. Carothers,
+\href{https://fourier.math.uoc.gr/~mk/approx1011/carothers.pdf}{\emph{A Short Course on Approximation Theory}},
+Bowling Green State University, Chapter~5.
+\bibitem{Lift}
+\emph{Three-Block Decimal Concatenation Exact Lift},
+\href{https://github.com/ddy314/decimal-fraction-concatenation-conjecture/blob/08a0fcbb591822623fa9146c7701ed810dec1fff/proofs/a2-ray24-angle-approx.md}{cancellation at two different scales}.
+\end{thebibliography}
+\end{document}
