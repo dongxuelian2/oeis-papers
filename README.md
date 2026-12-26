@@ -47,7 +47,7 @@ The 46 groups are ordered by their lowest OEIS number. Each group links to its m
   - [A038670](https://oeis.org/A038670): Concatenations of two squares in exactly two ways.
   - [A192993](https://oeis.org/A192993): Numbers that are in more than one way the concatenation of the decimal representation of two nonzero squares.
   - [A193095](https://oeis.org/A193095): Number of times n can be written as concatenation of exactly two nonzero squares in decimal representation.
-  - **Result:** We proved that a decimal integer has at most five cuts into two nonzero squares. Up to trailing pairs of zeros only finitely many can have five. The bounds are two through 36 digits and four through a million digits.
+  - **Result:** We proved that every decimal integer has at most five cuts into two nonzero squares and that only finitely many have at least four up to trailing pairs of zeros. The bound is two through 36 digits.
 
 - **[A045953](papers/A045953/)**
   - [A045953](https://oeis.org/A045953): Numbers m such that m^2 can be obtained from m by inserting an internal block of (contiguous) digits.

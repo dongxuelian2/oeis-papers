@@ -26,10 +26,10 @@
 A square cut splits the decimal expansion of an integer into two
 nonzero squares, each written without leading zeros. We prove that
 there are at most five square cuts. Up to appending pairs of zeros,
-only finitely many numbers can have five. The proof couples the
+only finitely many numbers can have four or more. The proof couples the
 spacing of square prefixes with congruences between square suffixes.
-The exceptional case reduces to approximation to a square root of
-$-1$ at $5$, with a simultaneous restriction at $2$. We also give
+At the limiting configuration the Subspace Theorem applied to
+eight quadratic expressions rules out an infinite family. We also give
 a counting bound and two finite searches. Below $10^{36}$ there are
 at most two cuts, and through a million digits there are at most four.
 \end{abstract}
@@ -58,9 +58,8 @@ to \emph{primitive} integers, those with $10\nmid N$.
 
 \begin{theorem}\label{thm:main}
 Every decimal integer has at most five square cuts. For integers
-coprime to $5$ the bound is four. There are only finitely many
-primitive integers with five cuts. More generally, only finitely many
-primitive integers admit four widths $u<m<l<k$ with $u\equiv m\bmod2$.
+coprime to $5$ the bound is four. Only finitely many primitive
+integers have four or more cuts.
 \end{theorem}
 
 \begin{theorem}\label{thm:count}
@@ -68,7 +67,7 @@ For fixed $k\ge2$ and any $\varepsilon>0$,
 \[
  \#\{1\le N\le X:w(N)\ge k\}\ll_{k,\varepsilon} X^{1/(2k)+\varepsilon}.
 \]
-For $k=5$ the count is $O(\log X)$.
+For $k\ge4$ the count is $O(\log X)$.
 \end{theorem}
 
 \begin{theorem}[Computer-assisted bounds]\label{thm:finite}
@@ -78,7 +77,8 @@ have $u\not\equiv m\bmod2$. There are exactly $19804$ integers below
 $10^{23}$ with two cuts.
 \end{theorem}
 
-The bounds of Theorems~\ref{thm:main} and \ref{thm:count} are
+For five cuts the three smallest widths must have parities even,
+odd, even (Corollary~\ref{cor:order}). The bounds of Theorems~\ref{thm:main} and \ref{thm:count} are
 independent of the finite searches. The existence of an integer
 with three or more cuts remains open.
 
@@ -184,6 +184,181 @@ Indeed $u\ge2$ and $ru>0.85-r$. Any earlier width $i<u$ would
 be odd, hence $5^v\mid Y_i^2$ and $i>sv\ge\lambda_m$,
 contradicting \eqref{eq:valuation}. Thus $u$ is the first width.
 
+\section{Finiteness for four cuts}\label{sec:four}
+
+We prove the finiteness assertion of Theorem~\ref{thm:main}.
+Suppose infinitely many primitive integers admit four widths
+$m_1<m_2<m_3<m_4$. Put
+\[
+ H=\sqrt N,\quad t_i=\lim m_i/n,\quad
+ (t_1,t_2,t_3,t_4)=(a,b,c,d),\quad
+ X_i=\sqrt{\delta_i}\,T_i,\quad
+ T_i=10^{\lfloor m_i/2\rfloor}b_{m_i},\quad Y_i=y_{m_i},
+\]
+where $\delta_i=1$ or $10$ according to the parity of $m_i$.
+Here and throughout this section subscripts on $X,Y$ index the four
+cuts. We take subsequences to fix the parities and all sign choices
+and to obtain the stated limits. Choose a fixed $p\in\{2,5\}$ for
+which the other prime is a unit in $N$. Put
+\[
+ w=\ellog p,\qquad V=\lim w v_p(N)/n,\qquad L(t)=\min(wt,V).
+\]
+Thus $X_i\asymp H$, $Y_i=H^{t_i+o(1)}$, and
+\begin{equation}\label{eq:real}
+ X_i-X_j=H^{2t_j-1+o(1)}\qquad(i<j).
+\end{equation}
+Indeed $Y_j^2-Y_i^2$ is a positive multiple of $10^{m_i}$, and is
+at least $0.09\cdot10^{m_j}$ when $m_j-m_i\ge2$.
+
+\paragraph{The three places.}
+We use Schlickewei's Subspace Theorem \cite[Theorem~1.1]{ST} in the
+form used for decimal concatenation in \cite{Lift}. For integral
+vectors of size $H^{O(1)}$, choose a basis of linear forms with
+algebraic coefficients at each of $\infty,2,5$.
+If the product of their local absolute values is at most $H^{-\eta}$
+for some fixed $\eta>0$, then a fixed rational linear relation holds
+on an infinite subsequence. Indeed division by a common factor $g$
+divides the product in dimension $q$ by $(g|g|_2|g|_5)^q\ge1$.
+The same statement holds inside any fixed rational subspace of
+dimension at least two, by using a rational basis and clearing a
+fixed denominator.
+
+For a form of size $H^{e+o(1)}$ at infinity call $e$ its real exponent.
+At a finite place $q$ we record a lower bound for
+$-\log_H|\cdot|_q$ and call it the saving. A total saving strictly
+larger than the sum of the real exponents gives the stated relation.
+The combined savings at $2,5$ for $T_i,Y_i$ are at least $t_i,L(t_i)$,
+respectively, up to $o(1)$. For $i<j$ the forms
+\begin{equation}\label{eq:signs}
+ Y_i-\sigma_q Y_j,\qquad \sigma_q\in\{1,-1\},
+ \quad\text{have combined saving at least }2t_i-L(t_i).
+\end{equation}
+To see this, factor $Y_j^2-Y_i^2$ at each prime.
+At $p$, if $v_p(N)<m_i$, one factor has valuation at most
+$v_p(N)/2+v_p(2)$, and otherwise both have valuation at least
+$m_i/2$. At the other prime use the unit case.
+
+\begin{lemma}\label{lem:suffix}
+We have $b+c\le d+L(b)$ and $c<1$.
+\end{lemma}
+\begin{proof}
+A pair $Y_i,Y_j$ with $t_j>0$ satisfies no fixed rational
+proportionality on an infinite subsequence. If $t_i=t_j$, such a
+proportionality contradicts \eqref{eq:signs} at the prime where $N$
+is a unit, since $Y_j>Y_i$ and $m_i\to\infty$. Different exponents
+give the assertion directly.
+
+The three roots $Y_2,Y_3,Y_4$ likewise have no fixed rational linear
+relation. By the parity pigeonhole principle and \eqref{eq:prefix},
+$c\ge1/2$. The sign argument on these three roots gives
+$d\ge 2b-L(b)$, hence $d>b$. If $d>c$ the largest term dominates.
+If $d=c>b$, a relation would give $Y_3-\rho Y_4=O(H^{b+o(1)})$
+with fixed rational $\rho$. Use this form and $Y_4$ at infinity,
+and the sign difference of $Y_3,Y_4$ and $Y_4$ at both finite places.
+The saving is at least $2c-L(c)+L(d)=2c>b+d$, giving the excluded
+proportionality.
+
+Now use the three roots as coordinates at infinity and the two
+successive sign differences and $Y_4$ at each finite place. The
+absence of a relation requires
+\[
+ b+c+d\ge 2b-L(b)+2c-L(c)+L(d).
+\]
+As $L(d)\ge L(c)$ this proves the first inequality. If $c=1$ it
+forces $b=0$. If the first two widths were both
+even, \eqref{eq:prefix} gives $b\ge1/2$.
+An odd width among the first two gives $V\le b$ by the opposite
+parities of the valuations of the two summands of $N$. Hence $V=0$.
+The sign difference at 5 for $Y_3,Y_4$ now gives $d\ge 2sc>1$.
+\end{proof}
+
+\begin{lemma}\label{lem:boundary}
+The only possible limiting configuration has
+\[
+ a=V=0,\qquad b+c=d=1,\qquad 0<b<1/2<c<1.
+\]
+\end{lemma}
+\begin{proof}
+The three integers $T_1,T_2,T_3$ satisfy no fixed rational linear
+relation on an infinite subsequence. Indeed $X_i/H\to1$ for $i\le3$.
+For mixed parities, the irrationality of $\sqrt{10}$ forces separate
+cancellation in each parity group, leaving equality of two $X_i$.
+For equal parities, $2c\ge1+b$ by \eqref{eq:prefix}, so $c>b$.
+After cancellation of the leading terms, \eqref{eq:real} separates
+the two differences.
+
+Use $X_1,X_1-X_2,X_1-X_3$ at infinity and the three coordinates
+at $2,5$. Comparing exponents gives
+\begin{equation}\label{eq:prefixST}
+ 1+a\le b+c\le 1+L(b).
+\end{equation}
+Suppose $V>0$. Thus $V\ge a$ and $V>wa$. If $p=2$ or $m_1$ is odd, the valuation calculation of
+Section~2 gives an additional saving $V-wa$ for $T_1$. This would
+give $1+V+(1-w)a\le b+c\le1+V$, hence $a=0$, contrary to
+$V\le a$ from the divisibility of $Y_1^2$.
+
+It remains to treat $p=5$ with $m_1$ even. Here $b>0$, since
+$b=0$ forces an odd width among the first two and hence $V\le b$.
+Adjoin $Y_1$ to the preceding three coordinates. These four integers
+are linearly independent along the sequence in the same sense.
+Indeed a relation
+$A T_1+B T_2+C T_3+D Y_1=0$ with fixed integer coefficients and
+$D\ne0$ forces $m_1$ bounded by reduction at 2, since $Y_1$ is odd.
+Reduction modulo $5^{\lfloor m_2/2\rfloor}$, followed by squaring
+and using $T_1^2+Y_1^2=N$, then gives
+\[
+ 5^{\min(\lfloor m_2/2\rfloor,v_5(N))}\mid (A^2+D^2)Y_1^2,
+\]
+impossible since $a=0$ and $b,V>0$.
+
+Keep the previous forms and $Y_1$ at infinity and at 2. At 5 take
+$T_2,T_3,T_1+\iota Y_1,T_1-\iota Y_1$, where $\iota^2=-1$
+in $\Q_5$. The last two forms multiply to $N$. We obtain
+\[
+ a+2b+2c-1\ge b+c+ra+2V,\qquad b+c\ge1+2V-sa>1+V,
+\]
+a contradiction. Thus $V=a=0$ and $b+c=d=1$. Finally the sign
+differences at 5 imply $c\ge2sb$ and $1\ge2sc$, giving the stated
+strict inequalities.
+\end{proof}
+
+\paragraph{The boundary.}
+The preceding linear comparisons are equalities at the boundary.
+To obtain a strict inequality, use the eight integer coordinates
+\[
+ N,\quad Y_1^2,Y_2^2,Y_3^2,Y_4^2,\quad
+ T_1T_2,\quad Y_2Y_3,\quad Y_3Y_4.
+\]
+At infinity replace $T_1T_2$ by $(X_1-X_2)^2$, a linear form in the
+coordinates since $X_i^2=N-Y_i^2$. At each prime replace the four
+squares by $X_i^2$ and the two suffix products by the squares of
+the corresponding sign differences in \eqref{eq:signs}. Each list is
+a basis, by expansion of the squares. In the indicated order the
+exponents and savings are
+\[
+\begin{array}{c|cccccccc}
+ &1&2&3&4&5&6&7&8\\ \hline
+ \text{real exponent}&2&0&2b&2c&2&4b-2&b+c&c+1\\
+ \text{combined saving}&0&0&2b&2c&2&b&4b&4c
+\end{array}
+\]
+up to $o(1)$. At each $q=2,5$ the separate lower bounds are the
+second row times $\ellog q$, since $V=0$. The excess of the second
+row over the first in total is $2c-1>0$.
+
+The Subspace Theorem gives a fixed rational hyperplane on an infinite
+subsequence. Every relation in the real basis must use both forms
+of exponent 2, since all the other exponents are distinct and smaller.
+Thus there is room for at most one independent relation.
+On the hyperplane omit one of the two forms of exponent 2.
+At each finite place omit a form of nonzero coefficient in the
+relation whose entry in the second row is at most 2. Such a choice
+exists because only the last entry exceeds 2 and its form never
+vanishes. The seven retained forms at each place restrict to a
+basis, and the excess is still at least $2c-1$. The Subspace
+Theorem on this hyperplane supplies a second independent relation,
+a contradiction. This proves finiteness.
+
 \section{The exceptional congruence}
 
 Assume $N$ is primitive with two early widths $u<m$ of equal parity
@@ -255,27 +430,6 @@ $2h^2<10^{2m-2a-n}$. Use $n>1.37m-1.05$ from \eqref{eq:width}
 and $m=2(a+d)$.
 \end{proof}
 
-\begin{proof}[Proof of finiteness in Theorem~\ref{thm:main}]
-The congruence is especially restrictive because the large real
-coordinate $2^a h$ also has a prescribed factor at $2$.
-This use of three places follows the decimal concatenation estimates
-in \cite{Lift}. Apply the $p$-adic Subspace Theorem
-\cite[Theorem~1.1]{ST} to the integer vector $(U,V)=(2^a h,x)$.
-Use the coordinates at infinity and at 2, and the two independent
-forms $U\pm\iota V$ at 5. The product of the six absolute values is
-\[
- \le hx\,5^{-d}\ll 10^{-(s-0.63)(a+d)}.
-\]
-The height is at most $10^{O(a+d)}$ and $s>0.63$. Dividing the
-coordinates by their gcd $c$ divides this product by
-$(c|c|_2|c|_5)^2\ge1$ and weakly decreases the height, so the primitive
-version of the theorem applies. Thus for large $a+d$ all such vectors lie on finitely many rational
-lines. On each line $v_2(U/V)$ is fixed, so $a$ is bounded because
-$x$ is odd. Then $x$, $h$ and finally $d$ are bounded, the last by
-$5^d\mid U^2+V^2$. Bounded $m$ bounds $n$ by \eqref{eq:prefix}.
-This finishes the proof.
-\end{proof}
-
 \section{Counting several cuts}\label{sec:count}
 
 Consider two widths $d$ and $d+g$. The square cut identities are
@@ -341,7 +495,7 @@ use Lemma~\ref{lem:narrow}. In the second case the two outer roots
 have at most $10^{n_0/(2k)}$ choices jointly, so use
 Lemma~\ref{lem:wide} on the extreme cuts.
 Summing over the polynomially many choices in $\log X$ gives the
-result. For $k=5$ Theorem~\ref{thm:main} leaves finitely many
+result. For $k\ge4$ Theorem~\ref{thm:main} leaves finitely many
 primitive integers, each contributing $O(\log X)$ terms.
 \end{proof}
 
@@ -462,6 +616,31 @@ $(l,k,t)=(35,36,22)$ or $(32,36,24)$.
 For $1\le B\le124999$ the right side of \eqref{eq:R} for $Y_m^2$
 never gives a square of $m=26$ digits. This proves
 Theorem~\ref{thm:finite}.
+
+\begin{corollary}\label{cor:order}
+If five cuts occur, their three smallest widths are even, odd, even,
+in that order.
+\end{corollary}
+\begin{proof}
+Remove any trailing pairs of zeros. By the bounds just proved,
+$n\ge10^6$. Section~2 gives two even early widths $u<m$ with $u$
+first, and one odd early width. Suppose $m$ is second, with
+$m<j<l<k$ the last four widths. By \eqref{eq:R} and
+Lemma~\ref{lem:small}, $5^{(m+u)/2}\mid R$. Thus
+\[
+ 5^{(m+u)/2}\le R<2\cdot10^u h^2<10^{2m-n},
+ \qquad n<(2-s/2)m<1.651m.
+\]
+If $v\ge m$, \eqref{eq:pair} at $m$ and \eqref{eq:triple} at $j$
+give $k>(1+r)^2m-2$. Otherwise put $\lambda=sv$.
+Then $j>2rm+\lambda-0.85$ and $l>2m-\lambda-0.85$. Applying
+\eqref{eq:triple} at $j$ and using $5^{l-v/2}\le Y_l+Y_k$ gives
+\[
+ k>\max\{4rm+\lambda,\ 4sm-(1+2s)\lambda\}-2.55
+ \ge\left(4r+\frac{2(s-r)}{1+s}\right)m-2.55.
+\]
+In both cases $n>k>1.67m-2.55$, a contradiction.
+\end{proof}
 
 \begin{thebibliography}{9}
 \bibitem{OEIS}
