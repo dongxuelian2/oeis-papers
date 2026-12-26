@@ -65,21 +65,25 @@ A077187 have natural density one under this input.
 \begin{theorem}\label{th:pointwise}
 For $b=10$ and $p\ne2,5$, write $r_p=uv$, where
 $u$ is a product of powers of $2,5$ and $(v,10)=1$.
-Then $\underline d(W_p)>0$ under any of the following conditions:
+Then $\underline d(W_p)>0$ under any of the following conditions.
 \begin{enumerate}
-\item $u\mid20$,
-\item $v\le99$,
-\item $p>(10t)^{32t^2}$ with $t=v/\gcd(v,9)$ and either
-      $v$ is a power of three or $v=3^a s q^e$ with $q\ge7$ its largest
-      prime factor, $a\ge0$, $e\ge1$, $(s,30q)=1$, $s_0=\prod_{l\mid s,\ l\ {\rm prime}}l$, and
-      \[
-       s=1\quad\text{or}\quad q>24s_0\quad\text{or}\quad q^e>64^{s_0}.
-      \]
+\item $u\mid20$.
+\item $v\le99$.
+\item $p>(10t)^{32t^2}$ with $t=v/\gcd(v,9)$, and $v$ belongs
+to the following family. Include all powers of three. Otherwise
+write $v=3^a s q^e$ with $q\ge7$ its largest prime factor,
+$a\ge0$, $e\ge1$, $(s,30q)=1$, and let $s_0$ be the product of
+the distinct prime divisors of $s$. Require at least one of
+\begin{gather*}
+ s=1,\qquad q^e>64^{s_0},\qquad q>\max(103,10s_0),\\
+ q>\max(103,s_0)\ \text{and either $e\ge2$ or $s$ is a prime power.}
+\end{gather*}
 \end{enumerate}
 \end{theorem}
-For each $v$ in the third family, this leaves an explicit finite
-test even though both exponents in $u$ are unrestricted.
-The inequalities on $q$ and $q^e$ use only the set of prime factors of $s$.
+For instance, part 3 applies to $v=3^a w^d q^e$ for arbitrary primes
+$7\le w<q$, $q>103$, and $a\ge0$, $d,e\ge1$.
+For each $v$ in this family the remaining test is finite even though
+both exponents in $u$ are unrestricted.
 The first case and the block translation formulas are due to~\cite{notes},
 which also treats $v=7$ and $v\mid99$. We give details for the
 extension. The second case uses integer arithmetic in cyclotomic
@@ -569,8 +573,10 @@ successive sums proves the remaining entries, since
 $(z-1)\mathcal T(z)=z$ and $(z-1)\mathcal S(z)=\mathcal T(z)$ away from $1$.
 
 \subsection{A local calculation}
-Suppose $t=3^b s q^e$, where $q\ge7$ is the largest prime divisor,
-$e\ge1$ and $(s,30q)=1$. Here $b$ counts the factors of three
+Suppose $t=3^b s q^e$, where $q\ge7$ is a prime,
+$e\ge1$, $(s,30q)=1$ and $q\nmid\ord_s(10)$. The largest
+prime divisor of $t$ always qualifies when $t$ has a prime divisor
+above $3$. Put $s_0=\prod_{p\mid s,\ p\text{ prime}}p$. Here $b$ counts the factors of three
 remaining after the division by $\delta_0$. Write
 \[
  h=\lcm(3^b s,\ord_s(10),\ord_q(10)),\quad
@@ -650,7 +656,8 @@ The sequence $\eta_i$ has period $f$, and its first $f$ values
 are linearly independent over $\Q$. For $w^l=1$ put
 $A_w^\pm=\sum_{i:w_i=w}\eta_i^{\pm1}$ over the above range.
 These are nonzero elements of $\Q(\mu_s)$.
-For $q>s_0$ we can choose the embedding so that
+If $q>s_0$, or $s$ is a prime power with $f<q$, we can choose
+the embedding so that
 $\sum_i\eta_i$ and $\sum_i\eta_i^{-1}$ are both units.
 \end{lemma}
 \begin{proof}
@@ -683,13 +690,16 @@ and the absolute norm give
 over embeddings above $q$ counted with multiplicity.
 For $q>s_0$ the two sums over one period thus have combined
 valuation less than one at some embedding. These valuations are
-integral and $L/f$ is a unit.
+integral and $L/f$ is a unit. When $s=w^d$ for a prime $w$
+we can replace $s_0$ in this bound by $wf/(w-1)\le f+1$.
+For $f<q$ the latter estimate gives $wf/(w-1)<q$, as equality
+would require $f=w-1$ and $w=q$.
 \end{proof}
 
 \subsection{Different periods}
-First suppose $q>s_0$ and either $l=1$ or $l\nmid f$.
-This includes $s=1$. Choose the embedding of Lemma~\ref{lem:weights}
-and put $\pi=\xi-1$, $\nu(\pi)=1/\varphi(q^e)$. Thus $L_*$ and
+Suppose that the two sums in Lemma~\ref{lem:weights} are units
+at some embedding and either $l=1$ or $l\nmid f$.
+This includes $s=1$. Work at that embedding and put $\pi=\xi-1$, $\nu(\pi)=1/\varphi(q^e)$. Thus $L_*$ and
 $\overline{L_*}$ are units. For $l=1$ and $q\ne11$ put $x=DM$.
 After division by the respective sums $\sum_i\eta_i^{\pm1}$
 the polynomials modulo $\pi$ are
@@ -733,53 +743,80 @@ Otherwise invert $\zeta$ if needed so that $\nu(U_2)\ge\nu(V_2)=w$.
 This preserves all the preceding bounds. The two terms of the resultant
 have valuations at least $2w$ and exactly $w+2z<2w$, respectively.
 
-\subsection{Coincident periods in large characteristic}
-Here is a short-series criterion. It handles overlapping frequencies
-without a lower bound for the distance between distinct sums of
-roots of unity.
+\subsection{Coincident periods}
+The differential argument below has two useful features. In a
+prime-power extension it retains more than one layer of the uniformizer.
+At prime level a symmetry gives two roots of a single polynomial with
+large multiplicities.
 
 \begin{lemma}\label{lem:short}
-Suppose $l\ge2$, $q>103$, $q>24l$ and the two sums in the last
-assertion of Lemma~\ref{lem:weights} are units at some embedding.
-Then the quadratic resultant of $U,V$ is nonzero.
+Suppose $q>103$, $2\le l\le(q-1)/2$, and both sums
+$\sum_i\eta_i^{\pm1}$ are units at one embedding. The quadratic
+resultant of $U,V$ is nonzero in each of the following cases:
+\begin{enumerate}
+\item $e\ge2$ or $q>10l$,
+\item $q>11l/2$ and the two lists $(A_w^+)_w,(A_w^-)_w$
+are nonproportional modulo the chosen prime,
+\item $l$ is even and $(A_{-w}^+)_w$ is proportional to $(A_w^-)_w$
+modulo the chosen prime,
+\item $l=f$ is odd, $s=2l+1$ is prime and $q=4l+1$.
+\end{enumerate}
 \end{lemma}
 \begin{proof}
-Put $N=(q-3)/2$. Work modulo $(\xi-1)^{q-1}$, over the residue field
-of the unramified part. This is a truncated series ring in $\xi-1$
-by Eisenstein for $\Phi_{q^e}(1+X)$. We can use $z=C\log\xi$
-as parameter, with logarithm and exponential truncated below degree $q$.
-In the algebraic closure of the residue field form the polynomials
+Put $\pi=\xi^C-1$, a uniformizer, and let $m_0=q-1$ for $e=1$,
+$m_0=q(q-2)$ for $e\ge2$. By Eisenstein for
+$\Phi_{q^e}(1+X)$, reduction modulo $\pi^{m_0}$ amounts to
+using series over the residue field modulo $z^{m_0}$, with $z$
+representing $\pi$. The errors of Lemma~\ref{lem:qd} vanish since
+$m_0\le\varphi(q^e)$, and for $e\ge2$ already
+$(1-1/(q-1))\varphi(q^e)\ge m_0$.
+Use ordinary series over the algebraic closure of the residue field,
+with differentiation $\partial=(1+z)d/dz$. Set
 \[
- A(z)=\sum_i\eta_i^{-1}\exp(w_i z),\qquad
- B(z)=\sum_i\eta_i\exp(-w_i z)
+ A=\sum_i\eta_i^{-1}(1+z)^{w_i},\qquad
+ B=\sum_i\eta_i(1+z)^{-w_i},\qquad
+ a=\frac{\partial A}A,\quad b=\frac{\partial B}B,\quad
+ c=\frac{\partial^2 A}A,\quad d_1=\frac{\partial^2 B}B.
 \]
-through degree $q-1$. Both have unit constant term. Write
-$a=A'/A$, $b=B'/B$, $c=A''/A$, $d_1=B''/B$.
-In particular $A^{(l)}=A+O(z^{q-l})$,
-$B^{(l)}=(-1)^l B+O(z^{q-l})$.
+Choose integer representatives for $w_i$ modulo $q^e$, using
+opposite representatives for opposite roots.
+Thus $\partial^l A=A$, $\partial^l B=(-1)^l B$ exactly.
 
 Assume the quadratic resultant vanishes. Lemma~\ref{lem:qd}
-gives, up to nonzero constant factors and exponential units,
-$11A-2X A'+11X^2 A''$ and $-9B+22X B'+11X^2 B''$,
-where $X=10DM$. We use only degrees below $q-2$, so both
-derivatives of the truncated series have the required precision.
-The resultant of the reciprocal quadratics therefore vanishes to
-order at least $q-2$, also after inversion of all phases.
-The first reciprocal quadratic splits in series in $z^{1/2}$ by
-the quadratic formula. Since its leading coefficient is a unit,
-one root makes the second quadratic vanish to order at least
-$(q-2)/2$. Hence for the two choices of phases we get $x,y$
-satisfying, up to terms of order $\ge N$,
+gives, up to unit factors, $11A-2X\partial A+11X^2\partial^2 A$
+and $-9B+22X\partial B+11X^2\partial^2 B$, where $X=10DM$.
+Their reciprocal quadratics have resultant of order at least
+$m_0$, also after inversion of all phases. Write $N=\lfloor m_0/2\rfloor$.
+By the quadratic formula the first reciprocal quadratic splits in
+series in $z^{1/2}$. At one root the second vanishes to order at
+least $N$, since the leading coefficients are units.
+Thus for the two choices of phases we get $x,y$ satisfying,
+up to terms of order at least $N$,
 \begin{align}
  11x^2-2ax+11c&=0,& -9x^2+22bx+11d_1&=0,\nonumber\\
  -9y^2-22ay+11c&=0,& 11y^2+2by+11d_1&=0.
  \label{eq:shortroot}
 \end{align}
 
+In case 3 the series $B$ is proportional to $A$, so the first two equations give
+$c(275c+336a^2)=O(z^{m_0})$ by their resultant.
+Here $\operatorname{ord} c\le l-2$ and $\operatorname{ord} a\le l-1$
+by $\partial^l A=A$. If $a$ has positive order $j$ then $c$ has
+order $j-1$, contradicting $2(l-2)<m_0$. Thus $a$ is a unit, and
+$\partial a=-(611/275)a^2+O(z^{m_0})$. Induction gives
+\[
+ (\partial^k A/A)(0)=a(0)^k
+ \prod_{j=0}^{k-1}(1-611j/275)\qquad(1\le k\le l+1).
+\]
+The values at $l,l+1$ must be $1,a(0)$, impossible as
+$q\nmid611l$.
+
+In cases 1, 2 and 4 $N\ge l+3$.
+
 At least one of $x,y$ is a unit. Indeed if $v$ is the smaller
 order, $v\le l-2$ by the order of $c$. Suppose $v>0$.
 If $a$ has positive order $j$, then $j\le l-1$ and
-$c=a'+a^2$ has order $j-1$, so $j-1\ge\min(2v,j+v)$.
+$c=\partial a+a^2$ has order $j-1$, so $j-1\ge\min(2v,j+v)$.
 Thus $j>2v$. The same holds for $b$. Write $X_0,Y_0$ for the
 coefficients of $z^v$ in $x,y$. Eliminating $c,d_1$ gives
 \[
@@ -793,7 +830,10 @@ coefficients of $z^v$ in $x,y$. Eliminating $c,d_1$ gives
  \end{cases}
 \]
 Every combination forces both coefficients to vanish.
-Interchanging $A(z),B(-z)$ if necessary, take $x$ a unit.
+Inverting all phases if necessary, take $x$ a unit. Indeed the
+operation replaces $A,B$ by $B(\iota),A(\iota)$ with
+$\iota=(1+z)^{-1}-1$, interchanging the two pairs of equations
+under the same substitution since $\partial$ changes sign.
 
 Put $r=y/x$ and use the following rational functions, with primes
 on these functions denoting differentiation in $r$:
@@ -806,14 +846,14 @@ on these functions denoting differentiation in $r$:
 Eliminating $c,d_1$ in~\eqref{eq:shortroot} gives
 $a=x A_1$, $b=x B_1$ to order $N$.
 The two denominators are units since at their zeros the respective
-numerators are nonzero for $q>103$. Hence $a'=x^2 C_1$, $b'=x^2 E_1$
+numerators are nonzero for $q>103$. Hence $\partial a=x^2 C_1$, $\partial b=x^2 E_1$
 to the same precision. Define
 \[
  D_1=A_1B_1'-B_1 A_1',\quad
  P=\frac{C_1B_1'-E_1 A_1'}{D_1},\qquad
  Q=\frac{A_1 E_1-B_1 C_1}{D_1}.
 \]
-Direct simplification gives
+In this proof use $h$ for the following polynomial. Direct simplification gives
 \[
  D_1=\frac{-10h}{(r-11)^2(11r-1)^2},\qquad
  h=297r^4-22r^3+850r^2-22r+297 .
@@ -829,74 +869,211 @@ the absolute resultants of $h$ with $h'$ and with $110hQ$ are
 These follow by taking the Sylvester determinants.
 Differentiating the two expressions for $a,b$ gives
 \[
- h(r)x'=h(r)P(r)x^2+O(z^{N-1}),\qquad
- h(r)r'=h(r)Q(r)x+O(z^{N-1}).
+ h(r)\partial x=h(r)P(r)x^2+O(z^{N-1}),\qquad
+ h(r)\partial r=h(r)Q(r)x+O(z^{N-1}).
 \]
 If $h(r(0))=0$, the second equation forces
 $\operatorname{ord}(r-r(0))=1/2$, by the simple zero and unit
-right hand side. Otherwise either this order is $1$ or it is
-at least $N$: for $Q(r(0))=0$ a first varying term of order
-below $N$ would differentiate to strictly lower order.
-Here and below a positive half-integer below $N$ is nonzero in
-the residue field.
+right hand side.
 
-Define $R_1=A_1$, $R_2=-1+2A_1/11$ and
+Define
 \[
- R_{j+1}=(A_1+jP)R_j+Q R_j'\quad (j\ge2).
+ R_1=A_1,\quad R_2=-1+2A_1/11,\qquad
+ R_{j+1}=(A_1+jP)R_j+Q R_j'\quad(j\ge2).
 \]
-At a zero of $h$, $R_j$ has pole order at most $2j-5$ for $j\ge3$,
-by induction. The only other possible finite pole is $1/11$, of
-order at most $j-1$ for $j\ge2$. The growth at infinity is at most
-$r^{2j-3}$ for $j\ge2$. For $2\le j\le l+1$ we have
+Use $S_1=B_1$, $S_2=9/11-2B_1$ and the same rule with $B_1$.
+At a root of $h$, $R_j,S_j$ have pole order at most $2j-5$ for
+$j\ge3$ by induction. For $2\le j\le l+1$, and also for $j=3,4$,
 \[
- A^{(j)}/A=x^j R_j(r)+O(z^{N-j}).
+ \partial^j A/A=x^j R_j(r)+O(z^{N-j}),\qquad
+ \partial^j B/B=x^j S_j(r)+O(z^{N-j}).
 \]
-Indeed the first equation in~\eqref{eq:shortroot} starts the induction.
-Differentiate the identity and add $a$ times it. Differentiation
-costs one order. The errors in $x',r'$ have order at least $N-3/2$,
-and the evaluated $R_j,R_j'$ have orders at least $2-j$
-by the pole bounds, including when $h(r)$ has order $1/2$.
-This proves the asserted precision.
+Indeed start with~\eqref{eq:shortroot}, then differentiate and
+add $a$ or $b$ times the previous expression. Differentiation
+costs at most one order. Even for $\operatorname{ord} h(r)=1/2$,
+the errors in $\partial x,\partial r$ have order $\ge N-3/2$,
+and $R_j,R_j',S_j,S_j'$ evaluated at $r$ have order $\ge 2-j$
+for $j\ge2$.
 
-In particular $x^l R_l(r)=1+O(z^{N-l})$ and
+In fact $h(r(0))\ne0$, since at each root of $h$ either $R_3$
+or $R_4$ has a pole, impossible in these identities. Here are
+details for checking that assertion by small polynomial operations.
+Writing $R_3=-J/(605(11r-1)h)$, the absolute resultant of $h,J$ is
 \[
- (R_{l+1}-A_1 R_l)(r)=O(z^{N-l-1}).
+ 2^{14}3^6 5^{14}11^7\cdot31\cdot67^8\cdot39301^2.
 \]
-If $r=r(0)+O(z^N)$, the first identity makes $x$ constant to
-order $N-l$, since $q\nmid l$. The formulas for $a,b$ then give
-$C_1(r(0))=E_1(r(0))=0$. Their numerators after clearing denominators
-are proportional to $R_*(r)$ and its reciprocal in~\eqref{eq:recip}
+For $q=39301$ their monic gcd is $r^2-3693r+1$, which divides
+the reduced denominator of $(A_1+3P)R_3+Q R_3'$ modulo $q$.
+In particular $R_3$ has a simple pole at some root of $h$ in
+every case.
+
+The identity $x^l R_l(r)=1+O(z^{N-l})$ shows that $Q(r(0))\ne0$.
+Otherwise the differential equations give $(\partial r)(0)=0$,
+so differentiating the identity gives $(\partial x)(0)=0$ as
+$q\nmid l$. The derivatives have finite values by the equations.
+This would force $C_1(r(0))=E_1(r(0))=0$. Their numerators are
+proportional to the two reciprocal polynomials in~\eqref{eq:recip}
 below, which have no common zero for $q>103$.
+Thus $r-r(0)$ has order one.
 
-In the other two cases the numerator of $R_{l+1}-A_1 R_l$ has
-degree at most
-$l+4(2l-3)+2l-1=11l-13$
-by the pole bounds. It is nonzero. Indeed take a root of $h$
-at which $A_1'\ne0$ and $A_1\ne11$. Such a root exists:
-$A_1$ and $B_1$ have simple disjoint zeros, so neither vanishes
-at a root of $h$, and $A_1'=0$ there requires $B_1'=0$.
-The two derivative numerators are nonproportional quadratics,
-and $A_1=11$ excludes at most two further points. Also $h$
-is nonzero at $11,1/11$ for $q>103$.
-At the chosen root, $Q$ has a simple pole and $A_1P+A_1'Q=C_1$.
-Thus the polar part of $R_3$ is that of
+We may now increase $N$ to $m_0-4$. For the first pair
+of quadratics, eliminating the squares gives a linear coefficient
+proportional to $121b-9a$. After division by $x$ this is, up to
+a constant and a unit denominator,
 \[
- Q\bigl(R_2'-2A_1' R_2/A_1\bigr)
- =2Q A_1'(1/A_1-1/11),
+ r(364r^2-11r+297)+O(z^N)
 \]
-which has a simple pole. Each further recursion raises the pole
-order by two, since $Q R_j'$ dominates and $2j-5<q$.
-Therefore $R_{l+1}-A_1R_l$ has a pole of order $2l-3$.
-As $r-r(0)$ has order at most one, the numerator can vanish
-to order at most $11l-13<N-l-1$, a contradiction.
+since $121B_1-9A_1=-20r(364r^2-11r+297)/((r-11)(11r-1))$.
+For the other pair use the reciprocal homogeneous cubic.
+Consequently both linear coefficients have orders at most two.
+Solving each linear equation exactly changes the corresponding
+root only in orders $\ge N-2$. Its substitution in either quadratic
+gives the resultant divided by the square of the linear coefficient,
+up to a unit, by elimination. This proves the increased precision,
+preserving the constant terms and the order-one variation of $r$.
+Use these new $x,y,r$ and $N$ henceforth.
+
+\paragraph{Cases 1 and 2.}
+The relations for derivatives $l,l+1$ imply
+\[
+ G(r),\ S_{l+1}(r)-B_1(r)S_l(r)=O(z^{N-l-1}),\qquad
+ G=R_{l+1}-A_1R_l.
+\]
+We first bound the degree of a numerator for $G$.
+At $r=1/11$ the value of $Q$ equals the residue of $A_1$
+by $A_1P+A_1'Q=C_1$. This cancels the double pole in the
+recursion, so each $R_j$ has at most a simple pole there.
+At infinity $R_j=O(r^j)$: the terms of degrees two and three
+in the expansions of $P,Q$ have opposite coefficients, so the
+term of degree $j+2$ cancels. Thus
+\[
+ D_G=(11r-1)^2h^{2l-3},\qquad D_G G\in\mathbb F_q[r],\qquad
+ \deg(D_G G)\le 2+4(2l-3)+l+1=9l-9.
+\]
+This polynomial is nonzero. At a simple pole of $R_3$ above $h$,
+each further recursion raises the pole order by two, since
+$Q R_j'$ dominates and $2j-5<q$. Hence $G$ has pole order $2l-3$.
+
+In case 1 we have $N-l-1>9l-9$, already a contradiction.
+For case 2 direct substitution gives
+\[
+ S_j(r)=(-r)^j R_j(1/r)
+\]
+by induction, using $r^3 Q(1/r)=Q(r)$ and
+$P(r)+Q(r)/r=-rP(1/r)$. Thus both $D_G G$ and its reciprocal
+of formal degree $9l-9$ vanish at $r(0)$ to order at least
+$N-l-1$, including the case $r(0)=0$. These multiplicities sum
+to more than $9l-9$ because $q>11l/2$ and $l\mid q-1$.
+This is impossible unless $r(0)=\pm1$.
+At $-1$ the function $Q$ vanishes. At $1$ the derivative formulas
+give
+\[
+ \frac{(\partial^j B)(0)}{B(0)}=(-1)^j
+ \frac{(\partial^j A)(0)}{A(0)}\qquad(0\le j<l).
+\]
+The $l$ distinct frequencies $w$ give an invertible Vandermonde
+matrix, so the lists of coefficients are proportional, again
+a contradiction.
+
+\paragraph{The last case.}
+Assume $s=w=2l+1$ is prime, $q=4l+1$, $f=l$ and $l$ is odd.
+Then $l>25$. In $\mathbb F_w^\times$ the powers $u_i=10^{h_0 i}$
+run once through the group of squares, and $-1$ is a nonsquare.
+There is a character $\chi$ of order $l$ with
+$\chi(u_i)=w_i$ and $\chi(-1)=1$, taking values in $\mathbb F_q$.
+After constant rescaling of $A,B$ their coefficients at frequencies
+$w_i,-w_i$ are $\alpha^{u_i},\alpha^{-u_i}$ for a primitive
+$w$th root $\alpha$ in the residue field closure.
+Let $H=A(0)$ and $K=B(0)$ after rescaling. Thus $H+K=-1$.
+
+For a multiplicative character $\psi$ on $\mathbb F_w^\times$
+write $G(\psi)=\sum_{t\ne0}\psi(t)\alpha^t$. Let $\epsilon$
+be the quadratic character. Orthogonality gives
+$G(\psi)G(\psi^{-1})=\psi(-1)w$ for nontrivial $\psi$, so
+$(H-K)^2=G(\epsilon)^2=-w=-1/2$ in characteristic $q$.
+For $j=1,2,3,4$ the duplication identity gives
+\begin{equation}\label{eq:dup}
+ \chi(4)^j G(\chi^j)G(\chi^j\epsilon)=G(\chi^{2j})G(\epsilon).
+\end{equation}
+Indeed put $\psi=\chi^j$ and extend nontrivial characters by zero.
+Writing $J(\psi,\nu)=\sum_t\psi(t)\nu(1-t)$, grouping a product
+of Gauss sums by the sum of its indices gives
+$G(\psi)G(\nu)=J(\psi,\nu)G(\psi\nu)$ for $\nu=\psi,\epsilon$.
+Counting the preimages of $4t(1-t)$ gives
+$\psi(4)J(\psi,\psi)=J(\psi,\epsilon)$. Combining proves~\eqref{eq:dup}.
+
+Write $\tau=2(H-K)$, so $\tau^2=-2$. Evaluate all rational
+functions at $r(0)$. For $1\le j\le8$ we have
+\[
+ G(\chi^j)=x(0)^j\bigl(H R_j+(-1)^j K S_j\bigr),\qquad
+ G(\chi^j\epsilon)=x(0)^j\bigl(H R_j-(-1)^j K S_j\bigr)
+\]
+by the formulas for $\partial^j A,\partial^j B$.
+Since $x(0)\ne0$, equation~\eqref{eq:dup} now gives
+$\chi(4)^j U_j^*=V_j^*$ for $1\le j\le4$, where
+\begin{align*}
+ U_j^*&=R_j^2-S_j^2-2\tau(R_j^2+S_j^2),\\
+ V_j^*&=2(S_{2j}-R_{2j})-2\tau(R_{2j}+S_{2j}).
+\end{align*}
+
+Here is the integer elimination, with the full calculation specified
+by these recursions. For $j=2,3,4$ form
+$E_j=U_j^*(V_1^*)^j-V_j^*(U_1^*)^j$ over $\Q(\sqrt{-2})(r)$.
+Take the numerator of $E_j(\tau)E_j(-\tau)$ in reduced form over
+$\mathbb Z[r]$. Remove all factors dividing $(11r-1)(r-11)h$
+and the content, which is a power of two. Denote the resulting
+polynomials by $N_j$. The denominators involve only these three
+polynomial factors and $2,5,11$. Thus $r(0)$ is a common zero of
+$N_2,N_3,N_4$ modulo $q$. The degrees are $60,108,156$, and
+the primes above $103$ in
+\[
+ \gcd\bigl(\operatorname{Res}(N_2,N_3),\operatorname{Res}(N_2,N_4)\bigr)
+\]
+are $349,353,1931,3499,9403,12071,39301$. These integer operations
+can also be checked with \texttt{verify\_periods.py} in the paper
+directory. Only $349,39301$ are $5\bmod8$, as required for $q$,
+and the corresponding $(q+1)/2$ are $175$ and $43\cdot457$.
+This contradiction finishes the last case.
 \end{proof}
 
+\subsection{Interchanging two primes}
+For $q>s_0$ we have the two units of Lemma~\ref{lem:weights}.
+The different-period argument leaves $2\le l\mid f$ with
+$f\le\varphi(s_0)<q-1$ for $s>1$. Thus $l\le(q-1)/2$, and
+Lemma~\ref{lem:short} applies if $q>103$ and either $e\ge2$ or
+$q>10l$. In particular this proves the assertion for
+$q>\max(103,10s_0)$.
+
+Suppose $q>103$, $s=w^d$ for a prime $w<q$, $e=1$ and $q\le10l$.
+Then $l\mid f\mid w-1$, so $w>10$. In fact $w\ge13$.
+We have $w\nmid q-1$, since $q-1$ is a multiple of $l$ smaller
+than $10l$. Hence we can repeat the local calculation at $w$,
+with $q$ as the other factor. The periods $l,f$ exchange roles.
+Indeed in $h_0=g/q$ the factor $w^d$ is replaced by $q$,
+and both are coprime to the orders of $10$ modulo $w$ and $q$.
+The calculation modulo $w^d$ gives the period modulo $w$
+after raising to $g/q$, since $w^d\mid g/q$.
+Both sums can be made units at $w$ since $l<w$.
+Thus $l<f$ is covered by the different-period argument there.
+
+It remains that $l=f$. For even $l$, the shift by $l/2$ negates
+$w_i$ and takes $\eta_i$ to a constant times $\eta_i^{-1}$,
+since the only element of order two modulo $w^d$ is $-1$.
+This gives case 3 of Lemma~\ref{lem:short} at $q$.
+For odd $l$, the first $l$ values of $\eta_i^2$ are pairwise
+distinct even after reduction at $q$, and $L=l$. Hence the two
+lists in case 2 are nonproportional. Both $w-1$ and $q-1$
+are even multiples of $l$. If $q\ge6l+1$ apply case 2.
+The remaining values are $w=2l+1$, $q=4l+1$.
+Here $w>103$. Indeed the only prime $53\le w\le103$ congruent
+to $3\bmod4$ with $2w-1$ prime is $79$, where
+$\ord_{79}(10)=13<39$. For $d\ge2$ apply case 1 at $w$.
+For $d=1$ apply case 4 at $q$.
+
 \subsection{The remaining large prime powers}
-For $s>1$ and $q>24s_0$ Lemma~\ref{lem:short} completes the proof:
-the different-period case leaves $2\le l\le f\le s_0$ and $s_0\ge7$.
 It remains to consider $s>1$, $q\le24s_0$ and $q^e>64^{s_0}$.
-Again $l\le s_0$, since either $q\le s_0$ or $l\mid f$ in the
-remaining cases.
+Indeed $24s_0>103$ here. Again $l\le s_0$, since either $q\le s_0$
+or $l\mid f$ in the remaining cases.
 
 Put $r_0=F/D$, $H_0=(r_0^2-1)/9$, and set
 \[
