@@ -1,0 +1,9 @@
+A045953
+
+Proposed COMMENTS
+
+Let C(k) count the k-digit terms, with C(1) = 2. Wang and Dong proved that C(k) = 2*k exactly for 1 <= k <= 13, and C(k) < 2*k for all k >= 14. The first failure of Ianakiev's conjecture is C(14) = 27, at indices 183 through 209. The smaller nontrivial solution of x^2 = x (mod 10^t) is 81787109376 for both t = 12 and t = 13, causing a repeated pair of candidates. - ~~~~
+
+Proposed FORMULA
+
+For k >= 2 set M = 10^k, A = M/10. Include A and A+1. For t = 1,...,k-1 set T = 10^t and let r be the smaller root of x^2 = x (mod T) other than 0 and 1 in [0,T). Include M+1-r always, A+r if 2*r*A+r^2 < T*A, M-T+r if (T-2*r)*M <= (T-r)^2, and M-T+1-r if 2*(r-1)*M <= (T+r-1)^2. Take the distinct values in increasing order. - ~~~~

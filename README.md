@@ -1,8 +1,8 @@
 # OEIS papers
 
-This index groups 65 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
+This index groups 66 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
 
-The 41 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
+The 42 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
 
 - **[A001040 / A001053](papers/A001040-A001053/)**
   - [A001040](https://oeis.org/A001040) (published): a(n+1) = n*a(n) + a(n-1) with a(0)=0, a(1)=1.
@@ -35,6 +35,10 @@ The 41 groups are ordered by their lowest OEIS number. Each group links to its m
 - **[A006154](papers/A006154/)**
   - [A006154](https://oeis.org/A006154) (published): Number of labeled ordered partitions of an n-set into odd parts.
   - **Result:** We proved eventual periodicity modulo every positive integer, with a period dividing `2*phi(m)` (or `phi(m)` for odd `m`). The least eventual period modulo 10 is 4.
+
+- **[A045953](papers/A045953/)**
+  - [A045953](https://oeis.org/A045953): Numbers m such that m^2 can be obtained from m by inserting an internal block of (contiguous) digits.
+  - **Result:** We proved that the number of k-digit terms equals `2k` precisely for `1 <= k <= 13`. There are 27 terms at 14 digits and fewer than `2k` at every length from 14 onward.
 
 - **[A048557 / A048559 / A048563 / A051671 / A061110 / A359800](papers/A048557/)**
   - [A048557](https://oeis.org/A048557): a(1) = 1; a(n+1) is next smallest nontrivial square beginning with a(n).

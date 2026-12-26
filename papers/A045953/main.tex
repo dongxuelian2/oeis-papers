@@ -1,0 +1,216 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={Counting Squares Obtained by Inserting a Block of Digits},pdfauthor={Qichao Wang and Daoyu Dong}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=7000\widowpenalty=7000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\oeis}[1]{\href{https://oeis.org/A#1}{A#1}}
+\title{Counting Squares Obtained by Inserting a Block of Digits}
+\author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}\\[0.4em]Daoyu Dong\\{\small University of Electronic Science and Technology of China, Chengdu, China}}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $C(k)$ count the $k$-digit integers $x$ for which $x^2$ is obtained
+from $x$ by inserting one contiguous block at an internal cut.
+With the one-digit convention of OEIS A045953 we prove that
+$C(k)=2k$ precisely for $1\le k\le13$. At $k=14$ there are 27 terms,
+and a repeated idempotent modulo consecutive powers of 10 forces a
+deficit at every greater length. We give an exact enumeration using
+four candidates per cut and relate the asymptotic count to repetitions
+among the smaller nontrivial idempotents.
+\end{abstract}
+
+\section{The first failure is permanent}
+
+For $k\ge2$ we require both pieces of the original word to be nonempty.
+The inserted block may start with zero, as in $95^2=9025$.
+For $k=1$ count $0,1$ as in Knoderer's \oeis{045953} \cite{OEIS}.
+In 2021 Ivan N. Ianakiev proposed the count $2k$.
+
+Let $r_t$ be the smaller of the two nontrivial idempotents modulo
+$T=10^t$, represented in $[0,T)$. The four roots of $v^2\equiv v\bmod T$
+are
+\[
+ 0,\quad 1,\quad r_t,\quad T+1-r_t.
+\]
+Indeed $v$ must be 0 or 1 independently modulo $2^t$ and $5^t$.
+The two mixed choices add to $T+1$ and $r_t\le T/2$.
+Write
+\[
+ Z_k=\#\{t:2\le t<k,\ r_t=r_{t-1}\}.
+\]
+
+\begin{theorem}\label{thm:main}
+The count satisfies
+\[
+ C(k)=2k\quad(1\le k\le13),\qquad C(14)=27,\qquad
+ C(k)\le 2k-Z_k<2k\quad(k\ge14).
+\]
+Moreover $C(k)=2k-2Z_k+o(k)$ as $k\to\infty$.
+\end{theorem}
+
+The finite threshold and upper bound are elementary. The asymptotic
+uses the $p$-adic Subspace Theorem to control how close $r_t$ can be to
+either 0 or $10^t/2$.
+
+\section{Four candidates at each cut}
+
+Fix $k\ge2$ and put $M=10^k$, $A=M/10$. For a cut leaving $t$ digits
+on the right, set $T=10^t$, $1\le t<k$, and $r=r_t$.
+
+\begin{proposition}\label{prop:four}
+The integers $A,A+1$ always qualify. The remaining terms are the union,
+over all cuts, of the following candidates subject to their tests:
+\[
+\begin{array}{cll}
+\toprule
+ &\text{candidate}&\text{test}\\
+\midrule
+ U_t & M+1-r       & \text{always}\\
+ L_t & A+r         & 2r+r^2/A<T\\
+ B_t & M-T+r       & T-2r\le (T-r)^2/M\\
+ X_t & M-T+1-r     & 2(r-1)\le (T+r-1)^2/M\\
+\bottomrule
+\end{array}
+\]
+At most one of $L_t$ and $B_t$ passes.
+\end{proposition}
+\begin{proof}
+Write $x=pT+v$, $0\le v<T$. The square has $2k-1$ or $2k$ digits.
+Accordingly put $S=A$ or $S=M$. Matching the two ends is equivalent to
+\begin{equation}\label{eq:interval}
+ v^2\equiv v\pmod T,\qquad pST\le x^2<(p+1)ST.
+\end{equation}
+Here $A/T\le p<M/T$. Comparing with $pT\le x<(p+1)T$ gives
+$p^2<(p+1)S/T$ and $pS/T<(p+1)^2$. Thus
+$S/T-2\le p\le S/T$, since $S/T$ is integral and $p\ge1$.
+This is the real interval restriction on the four modular roots.
+
+For $S=A$ we get $x=A+v$, with $2v+v^2/A<T$. This gives $A,A+1$
+and the row $L_t$. For $S=M$ the possibilities are $x=M-T+v$ and
+$x=M-2T+v$. In the first case set $h=T-v$.
+The test is $2h-h^2/M\le T$. The roots 0 and 1 give
+$h\ge0.9T$ and fail, the larger mixed root gives $h=r-1$ and passes,
+and $v=r$ gives $B_t$. In the second case $h=2T-v$.
+Since $T<h\le2T$ and $M\ge10T$, we have $2h-h^2/M>T$.
+The remaining test $2h-h^2/M\le2T$ forces
+$h-T\le2T^2/M\le T/5$. Thus only $v=T+1-r$ can qualify, giving $X_t$.
+
+Finally $B_t$ requires $r\ge0.45T$, as $(T-r)^2/M\le T/10$.
+Then $10r^2>(T-r)^2$, whereas coexistence with $L_t$ would require
+$10r^2/M<T-2r\le(T-r)^2/M$.
+\end{proof}
+
+\section{Counting coincidences}
+
+\begin{lemma}\label{lem:charge}
+If $X_t$ passes and $t\le k-2$, then $t\ge2$, $r_t=r_{t-1}$, and
+$L_t=L_{t-1}$ with both tests satisfied.
+\end{lemma}
+\begin{proof}
+At $t=1$ the test fails even for $M=100$. Otherwise $T\ge100$ and
+$M\ge100T$, so
+\[
+ r\le1+\frac{(3T/2)^2}{2M}\le0.02125T.
+\]
+The reduction of $r$ modulo $T/10$ is a mixed root and is smaller than
+$T/20$, hence is $r_{t-1}$. Also $A\ge10T$ gives
+$2r+r^2/A<T/10$, as required.
+\end{proof}
+
+\begin{proof}[Proof of the exact part of Theorem~\ref{thm:main}]
+The Chinese remainder formula
+$u=2^t(2^{-t}\bmod 5^t)$, $r_t=\min(u,T+1-u)$ gives
+\[
+\begin{array}{c|rrrrrrr}
+t&1&2&3&4&5&6&7\\
+r_t&5&25&376&625&9376&109376&2890625\\[2pt]
+t&8&9&10&11&12&13\\
+r_t&12890625&212890625&1787109376&18212890625&81787109376&81787109376
+\end{array}
+\]
+At $t=1$ we obtain $U_1=M-4$ and $B_1=M-5$.
+For $2\le t\le12$ the table gives $r_t/T\le0.4$ and
+$(r_t-1)/T\ge0.06$. Thus $L_t$ passes since
+$2(0.4)+(0.4)^2<1$, and $X_t$ fails since
+$2y>(1+y)^2/10$ for $0.06\le y\le1/2$. Each of these cuts contributes
+two fresh terms, one near $A$ and one near $M$, as the listed roots
+increase strictly. Together with $A,A+1$ this gives $2k$ for $2\le k\le13$.
+
+For $t=13$ both $U_{13}$ and $L_{13}$ repeat the preceding terms,
+and $B_{13}$ fails. The $X_{13}$ test becomes
+\[
+ 2\cdot81787109375\cdot 10^k\le(10^{13}+81787109375)^2.
+\]
+It holds at $k=14$ and fails at every $k\ge15$. The new term
+$89918212890625$ therefore raises the count from 26 to 27 at $k=14$.
+
+For arbitrary $k\ge15$ start with $A,A+1$ and allow one $U_t$ and
+one of $L_t,B_t$ per cut, giving a budget of $2k$.
+Equal consecutive roots cost one repeated $U_t$ each, reducing this
+to $2k-Z_k$. By Lemma~\ref{lem:charge} each successful $X_t$ with
+$t\le k-2$ uses a distinct index $t$ at which $L_t$ duplicates $L_{t-1}$.
+There is one further duplicate $L_{13}=L_{12}$, since $X_{13}$ fails.
+This accounts for the possible extra $X_{k-1}$. Hence $C(k)\le2k-Z_k$,
+and $Z_k\ge1$ for every $k\ge14$.
+\end{proof}
+
+\section{The size of the deficit}
+
+A mixed root modulo $10^t$ reduces to a mixed root modulo $10^{t-1}$.
+Consequently $r_t\ge r_{t-1}$ and the number of distinct $r_t$
+for $1\le t<k$ is $k-1-Z_k$.
+
+\begin{lemma}
+For every $\varepsilon>0$ and all sufficiently large $t$,
+\[
+  \min(r_t,\,10^t-2r_t)>10^{(1-\varepsilon)t}.
+\]
+\end{lemma}
+\begin{proof}
+Put $w=r_t$ or $w=10^t-2r_t$. In the two cases put $c=1$ or
+$c=-2$ respectively. At one prime $p\in\{2,5\}$ we have
+$w\equiv0\bmod p^t$, and at the other $p'$ we have
+$w\equiv c\bmod (p')^t$. The integers $w$ are eventually positive
+and escape any finite set, since a fixed $w$ satisfying these
+congruences infinitely often would equal both 0 and $c$.
+For fixed choices of $p,c$, apply the $p$-adic Subspace Theorem
+\cite[Theorem~1.1]{ST} to $(w,1)$ with the forms $X,Y$ at infinity
+and $p$, and $X-cY,Y$ at $p'$. The product is at most $w/10^t$.
+If $w\le10^{(1-\varepsilon)t}$, it is at most $w^{-\varepsilon}$.
+Finitely many rational lines contain only finitely many points of
+this form.
+\end{proof}
+
+\begin{proof}[Proof of the asymptotic in Theorem~\ref{thm:main}]
+Fix $0<\delta<1$. For $t\le(1-\delta)k$ the quantities
+$r^2/A$, $(T-r)^2/M$ and $(T+r-1)^2/M$ are all $O(T^{1-\delta})$.
+The lemma with $\varepsilon=\delta/2$ shows that, apart from a bounded
+initial segment, precisely $U_t,L_t$ occur at these cuts.
+Their two ranges are disjoint. Including the last $\delta k+O(1)$ cuts
+changes the count by $O(\delta k+1)$, with an absolute implied constant.
+Thus $C(k)=2(k-1-Z_k)+O(\delta k)+O_\delta(1)$.
+Divide by $k$ and let $\delta\downarrow0$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+\oeis{045953}, J.~W. Knoderer, comment by I.~N. Ianakiev, 17 August 2021.
+\bibitem{ST}
+J.-H. Evertse,
+\href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}{\emph{The $p$-adic Subspace Theorem}},
+Leiden lecture notes, May 2011, Theorem~1.1.
+\end{thebibliography}
+\end{document}
