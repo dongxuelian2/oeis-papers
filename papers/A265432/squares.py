@@ -116,8 +116,8 @@ def first(k):
             m = (w*w - k)//B
             if forward(m) == k:
                 return m
-        # The primitive witness w = v + tB occurs within 33 blocks.
-        if t >= 33:
+        # The bound m < 10B gives w < 4B.
+        if t >= 3:
             raise ArithmeticError("first-occurrence bound exceeded")
 
 

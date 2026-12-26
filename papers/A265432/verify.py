@@ -109,7 +109,7 @@ def inverse_tables(write):
             primitive.append(k)
             inv.append(m)
             B = scale(k)
-            assert m >= 0 and m < 1156*B
+            assert 0 <= m < 10*B
             assert forward(m) == k and is_square(m*B+k)
             if len(primitive) <= 500:
                 assert minimum_at(m, k)
@@ -119,6 +119,18 @@ def inverse_tables(write):
             assert m == -1
         if len(primitive) == 10000:
             break
+    for d, expected in enumerate([1, 15, 217], 1):
+        indices = []
+        for k in range(10**(d-1), 10**d):
+            if k % 10 and is_square(10**d+k):
+                indices.append(next(m for m in range(218) if minimum_at(m, k)))
+        assert max(indices) == expected
+    for k in primitive:
+        B = scale(k)
+        if B >= 10**4:
+            v = isqrt(B+k)
+            assert any(minimum_at(1+v*t+B*t*t//4,k)
+                       for j in range(1,7) for t in (-j,j))
     assert inv[:20] == [1, 15, 14, 13, 12, 217, 0, 215, 45, 213,
                         44, 43, 209, 42, 207, 2, 573, 1327, 572, 130]
     assert is_square(12996) and forward(129) == 6

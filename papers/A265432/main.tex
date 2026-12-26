@@ -27,7 +27,8 @@ We prove that $F_a$ is everywhere defined and takes exactly those
 admissible values for $a$ whose last digit is nonzero. Each such value
 occurs infinitely often. This proves the conjecture of Fox, Logan and
 Sloane on OEIS A265432. For a $d$-digit value the first occurrence in
-A265432 is below $1156\cdot10^d$, and the order of this bound is sharp.
+A265432 is below $10^{d+1}$. For all sufficiently large $d$ it is at most
+$10^d/4+\sqrt{2\cdot10^d}+1$.
 We determine the limiting distribution of the first index divided by
 $10^d$. Its mean is $37/3472$.
 \end{abstract}
@@ -73,9 +74,10 @@ bound on competing suffixes in the definition of a minimum.
 \begin{theorem}\label{thm:linear}
 In Theorem~\ref{thm:range} with $a\ge1$, every 33 consecutive positive
 integers $t$ include one with $F_a(m_t)=k$. For $a=0$, 65 suffice.
-Consequently for $a=1$ the first index $I(k)$ satisfies
+For $a=1$ the first index $I(k)$ satisfies
 \[
- I(k)<1156\,B.
+ I(k)<10B\quad\text{for every }d,\qquad
+ I(k)\le B/4+v+1\quad\text{for all sufficiently large }d .
 \]
 For every sufficiently large $d$ there are primitive $d$-digit values
 with $I(k)\ge (1/16-o(1))10^d$.
@@ -225,7 +227,7 @@ count. This gives $c_{a,k}=\sum_j r_j/(2\log\eta)$.
 \section{A linear bound for the first index}
 
 We first separate two factors whose product is an odd power of ten.
-Only the quantitative bound uses a theorem on linear forms in logarithms.
+The explicit bound uses a theorem on linear forms in logarithms.
 
 \begin{lemma}\label{lem:gap}
 If $B=10^d$, $d\ge2$, and positive integers $U<V$ satisfy
@@ -268,7 +270,7 @@ Since $u<q$, the integer $up-wq$ is nonzero. Hence
 $\Gamma>0.9/q>3/\sqrt B$.
 \end{proof}
 
-\begin{proof}[Proof of the upper bounds in Theorem~\ref{thm:linear}]
+\begin{proof}[Proof of the consecutive block assertion in Theorem~\ref{thm:linear}]
 Suppose that $N$ consecutive positive integers $t$ all fail, where
 $N=33$ for $a\ge1$ and $N=65$ for $a=0$. Necessarily $d\ge2$.
 As in \eqref{eq:norm}, write $D=B/10$ and choose $j_t$ of width
@@ -316,9 +318,110 @@ $s-|c|$ and $s+|c|$ have product $BD$. Lemma~\ref{lem:gap} gives
 $|c|\ge3\sqrt B/8$. Among any three indices two have $u+ct$ of the
 same sign, so their $Y_t$ differ by at least $|c|$. This contradicts
 the interval above, of length at most $(1-1/\sqrt{10})\sqrt D$.
-For $a=1$, taking $1\le t\le33$ and using $v<B$ yields
-$m_t\le1+66v+1089B<1156B$.
 \end{proof}
+
+\subsection{Twelve candidates for the prefix 1}
+
+We now use both signs of the root and a step of $B/2$. For $d\ge4$
+write $v^2=B+k$, $10\nmid k$, and put
+\[
+ W_t=v+tB/2,\qquad m(t)=1+vt+Bt^2/4,\qquad W_t^2=m(t)B+k .
+\]
+We prove that $F_1(m(t))=k$ for some $1\le |t|\le6$.
+Suppose all twelve indices have a smaller suffix. Since
+$2|W_t|-1>0.9B$, an even length difference is impossible by
+\eqref{eq:alignment}. As in \eqref{eq:norm}, take $D=B/10$ and
+$H=\sqrt D$. The competing roots satisfy
+\[
+ Z_t^2-Y_t^2=D(m(t)-1),\qquad
+ \sqrt{1.1}\,H\le Y_t<\sqrt2\,H,\qquad
+ |Z_t-W_t/\sqrt{10}|<0.30/|t| .
+\]
+Indeed choose the sign of $Z_t$ to match $W_t$ and use
+$|10Z_t^2-W_t^2|<0.9B$ and $|W_t|>0.485|t|B$.
+
+The integers $Z_t$ lie on a single line $b+st$.
+On each side of zero their second differences have magnitude
+less than $0.30(1+1+1/3)<1$. The two integral slopes are each
+within $0.30(1+1/6)/5=0.07$ of $B/(2\sqrt{10})$, so agree.
+The intercepts are each within $0.37$ of $v/\sqrt{10}$, so also agree.
+Averaging at $\pm6$ gives $|b-v/\sqrt{10}|<0.05$. Set $Y_0=b$.
+All thirteen $Y_t$ lie in an interval of length $<0.37H$ and
+\[
+ Y_t^2=P(t)=b^2+2et+ft^2,\qquad
+ e=bs-Dv/2,\qquad f=s^2-B^2/40 .
+\]
+We have $e\ne0$. Indeed $|f|<2.1D/36$ by averaging at $\pm6$.
+If $e=0$, then $|f|=B^2|v^2-10b^2|/(400b^2)\ge B/84$,
+since $b^2<2.1D$ and $10\nmid v$.
+Also $P$ cannot be a square of an affine function. Otherwise its
+slope in absolute value is an integer $c>0$ by interpolation with
+signed integral roots at consecutive indices. The factors
+$2(s-c),2(s+c)$ have product $B^2/10$, so Lemma~\ref{lem:gap}
+gives $c\ge3\sqrt B/16>0.37H$, impossible for two indices with
+the same sign.
+
+\paragraph{A common modulus.}
+Put $q_p=\min(v_p(b),v_p(s),\lfloor(d-1)/2\rfloor)$ for $p=2,5$,
+$G=2^{q_2}5^{q_5}$ and $M_p=G p^{d-1-2q_p}$.
+Every $Z_t,Y_t$ is divisible by $G$, since $G^2\mid D$.
+As $M_2M_5=D$, choose $p$ with $M=M_p\ge H$.
+Then $p^j=M/G$, $j=d-1-2q_p$, exceeds 4. Otherwise
+$H/G\le4$ and all $Y_t/G$ lie in an interval of length $<2$,
+giving at most two values for a nonconstant quadratic at thirteen indices.
+
+At most one residue class of $t\bmod p$ gives $p\mid Z_t/G$,
+since $p^j>4$ implies $\min(v_p(b),v_p(s))=q_p$.
+Thus at least three $t\in\{1,\ldots,6\}$ have both $Z_t/G,Z_{-t}/G$
+units at $p$. For each such pair there are signs satisfying
+\[
+ \sigma_tY_t+\sigma_{-t}Y_{-t}\equiv2b\pmod M .
+\]
+At $5$ this follows by factoring the difference of the unit squares
+after division by $G^2$. At $2$ choose each sign so that
+$(\sigma_tY_t-Z_t)/G$ is divisible by 4. The other factor has
+valuation one, so $(\sigma_tY_t-Z_t)/(G2^{j-1})$ is an integer
+of the same parity as $m(t)-1$. The two parities agree at $t,-t$,
+giving the extra factor of two in the sum.
+
+Write $S_t=Y_t+Y_{-t}$ and $E_t=Y_t-Y_{-t}$, so $S_t E_t=4et\ne0$.
+The $S_t$ for $0\le t\le6$ are distinct. If a sum $S$ repeats,
+$P(x)$ agrees with $(S/2+2ex/S)^2$ at the corresponding signed
+indices, at least three points. This would make $P$ a
+square. The same argument with a repeated $|E_t|$ in place of $S$
+shows that the absolute differences at positive indices are distinct.
+All sums lie in an interval of length $<0.74H$ and
+$|E_t|<0.37H$. Hence two positive signs would give $S_t=2b=S_0$,
+two negative signs are possible for at most one $t$, and mixed signs
+for at most one $t$. This contradicts the three pairs above.
+
+It follows that $I(k)\le9B+6v+1<10B$. For $d=1,2,3$ the maximum
+first indices are $1,15,217$, respectively, by testing
+$0\le m\le217$ and $1\le k<1000$ for the two squares.
+
+\subsection{Two candidates at large widths}
+
+For all sufficiently large $d$ one of $m(1),m(-1)$ already works.
+Otherwise take an infinite sequence of failures at both signs.
+For either $t=\pm1$ and either choice $R=Z_t\pm Y_t$,
+\[
+ R=tB/(2\sqrt{10})+O(\sqrt B),\qquad
+ 5^{v_5(R)}\le B^{1/2+o(1)}.
+\]
+Indeed on $(B,R)$ take $X,Y-tX/(2\sqrt{10})$ at infinity and
+the coordinates at 2 and 5. The product is $O(\sqrt B\,5^{-v_5(R)})$.
+A violation by a fixed power of $B$ would give a rational line
+by the Subspace Theorem \cite[Theorem~1.1]{ST}, while $R/B$ tends
+to an irrational number.
+
+Since $5^{d-1}\mid(Z_t-Y_t)(Z_t+Y_t)$, both factors and hence $Z_t$
+are divisible by a power of 5 at least $B^{\log_{10}5-1/2-o(1)}$.
+Now $Z_1-Z_{-1}=B/\sqrt{10}+O(1)$ has the same divisibility.
+Use $(B,Z_1-Z_{-1})$ with $X,Y-X/\sqrt{10}$ at infinity and
+the coordinates at 2 and 5. The product is at most
+$B^{1/2-\log_{10}5+o(1)}$, again contradicting the irrational
+limiting ratio. This proves the large-width bound in
+Theorem~\ref{thm:linear}.
 
 \section{How early does a typical value occur?}\label{sec:law}
 
