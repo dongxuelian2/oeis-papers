@@ -1,0 +1,608 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\cat}{\mathbin\Vert}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\lcm}{\operatorname{lcm}}
+\title{Self-Describing Prime Runs\\Greedy Permutations, Forward Jumps and Block Boundaries}
+\author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}\\[0.4em]Daoyu Dong\\{\small University of Electronic Science and Technology of China, Chengdu, China}}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Partition a sequence into consecutive blocks whose lengths are the terms
+of the sequence itself. Require each block to concatenate to a prime
+and choose the lexicographically least sequence of distinct positive
+integers. In every integer base this defines a computable permutation
+with computable inverse. We prove that the record forward jump at block
+ends up to position $N$ is at least $c_b\sqrt{\log N}$. The proof
+sieves pairs of offsets at two neighboring boundaries. We also give a
+modular distribution theorem, a criterion for quadratic growth of the
+boundaries and a second-order law in terms of endpoint ratios.
+A bound for the total size of earlier choices gives a conditional
+quadratic asymptotic for prime-gap exponents below two.
+\end{abstract}
+
+\section{The greedy permutation}
+In the decimal problem of Angelini and Hasler \cite{angelini,oeis},
+the first blocks of the sequence are
+\[
+ (2,3),\quad(1,4,9),\quad(5),\quad(6,7,8,19),\quad
+ (10,11,12,13,14,15,16,17,139).
+\]
+Their lengths $2,3,1,4,9$ are the first five entries. Their
+concatenations $23,149,5,67819,1011121314151617139$ are prime.
+We address the existence and computability questions underlying
+A231206 and its prime companion A231207.
+
+Fix an integer base $b\ge2$. Use ordinary expansions of positive integers,
+with $\ell_b(t)$ digits for $t$. Appending $t$ to a prefix of value $P$
+gives $P\cat t=Pb^{\ell_b(t)}+t$ (an empty prefix has value $0$).
+Let $\mathcal T$ be an infinite set of positive integers excluding $1$,
+and suppose that
+\begin{equation}\label{eq:extension}
+ \text{for each }P\ge1\text{ there are infinitely many }t\ge1
+ \text{ with }P\cat t\in\mathcal T .
+\end{equation}
+Call a sequence $a$ admissible if its entries are distinct positive integers
+and the concatenation at positions $S_{j-1}+1,\ldots,S_j$ belongs to
+$\mathcal T$ for every $j$, where
+\[
+ S_0=0,\quad S_j=\sum_{i=1}^j a(i),\quad v_j=a(S_j),\quad
+ E(N)=\#\{j\ge1:S_j\le N\},\quad T_n=n(n+1)/2 .
+\]
+We call $S_j$ an endpoint, $v_j$ its value, and positions other than
+the first and the endpoints ordinary.
+
+\begin{theorem}\label{thm:greedy}
+There is a unique lexicographically least admissible sequence. It is a
+permutation of the positive integers. For a decidable target, the
+permutation, its inverse and the sequence of block concatenations are
+computable. These results apply to the prime target in every base.
+\end{theorem}
+\begin{proof}
+Starting with $1$ would force a singleton of value $1$. Start with $2$
+and take the least unused suffix completing its two-term block.
+At block $j\ge2$, $S_{j-1}\ge j$ by positivity and the seed, so its
+length $a(j)$ is already known. Choose the least unused positive integer
+at each ordinary position and the least unused successful suffix at an
+endpoint. Condition \eqref{eq:extension} provides a completion after any
+nonempty prefix, and infinitude provides one for a singleton.
+Thus the choice at every stage extends indefinitely. At the first
+difference from any competitor it is smaller, proving the assertion
+about order.
+
+Distinct positive lengths give $S_j\ge T_j$, hence
+\begin{equation}\label{eq:E}
+ E(N)\le\floor{(\sqrt{8N+1}-1)/2}.
+\end{equation}
+Infinitely many ordinary choices therefore advance the least unused
+value without bound. Every positive integer occurs. Decidability makes
+each step a terminating search, and surjectivity does the same for
+inversion.
+
+For primes and fixed $P\ge1$ the prime number theorem gives
+$\sim(1-1/b)b^k/(k\log b)$ primes in
+$[(P+1/b)b^k,(P+1)b^k)$ as $k\to\infty$. Each has exactly $k$ suffix
+digits with a nonzero first digit. This proves \eqref{eq:extension},
+and trial division suffices for decidability.
+\end{proof}
+
+\begin{proposition}\label{prop:dist}
+For the greedy sequence and its inverse $u$,
+\[
+ a(n)\ge n-1-E(n-1),\qquad a(n)\le n\ \text{at ordinary positions},
+ \qquad u(t)\le t+\frac{3+\sqrt{8t+1}}2 .
+\]
+Both $a(n)/n$ and $u(n)/n$ tend to $1$ in natural density.
+\end{proposition}
+\begin{proof}
+Before position $n\ge2$, at least $n-2-E(n-1)$ distinct earlier ordinary
+choices are below the current least unused number, which itself is at
+most $n$. For the inverse put $n=u(t)$ and $d=n-t-1$.
+If $d>0$, then $E(n-1)\ge d$ and $T_d\le n-1=t+d$.
+Solving gives the stated bound, also valid for $d\le0$.
+By \eqref{eq:E} the exceptional positions through $N$ number $O(\sqrt N)$.
+The inverse bound places the preimages of $[1,N]$ within
+$[1,N+O(\sqrt N)]$, so at most $O(\sqrt N)$ of them are exceptional as well.
+On ordinary positions and their images the relative errors tend to zero.
+\end{proof}
+
+\section{Unconditional forward jumps for primes}
+For the prime target put
+\[
+ J(N)=\max\bigl(\{0\}\cup\{v_j-S_j:S_j\le N\}\bigr).
+\]
+We first exclude one residue per small prime among the possible offsets
+at a block end. This saves a logarithm in the number of larger primes
+needed for the remaining pairs.
+
+\begin{lemma}\label{lem:sieve}
+Fix a positive integer $D$. Let $F\subseteq\{0,\ldots,C\}$ omit at least
+one residue modulo each prime $p\le\sqrt C$ with $p\nmid D$.
+Then $|F|\ll_D C/\log C$ for $C\ge3$.
+\end{lemma}
+\begin{proof}
+Put $\ee(t)=\exp(2\pi\mathrm i t)$ and $W(t)=\sum_{f\in F}\ee(ft)$.
+For each squarefree positive $d\le\sqrt C$ coprime to $D$, choose $z$ agreeing
+with the omitted residues at the primes dividing $d$. Since
+$(f-z,d)=1$, summing $\ee(a(f-z)/d)$ over reduced residues $a$ gives
+$\mu(d)$, by factoring into sums of $-1$ at the primes. Hence
+Cauchy--Schwarz gives
+\[
+ \sum_{\substack{a\bmod d\\(a,d)=1}}|W(a/d)|^2\ge |F|^2/\varphi(d).
+\]
+Here and below a sum over reduced residues uses one complete system.
+The fractions from these denominators have circular separation at least
+$1/C$. On an arc $I$ of length $1/C$ centered at a fraction $x$,
+\[
+ |W(x)|^2\le C\int_I|W|^2+2\int_I|W W'|.
+\]
+Summing on disjoint interiors and using Parseval and
+$\|W'\|_2\le 2\pi C\|W\|_2$ bounds the total by $(1+4\pi)C|F|$.
+Finally $\sum_d1/\varphi(d)\ge\sum_d1/d\gg_D\log C$ over these $d$:
+write each $n\le\sqrt C$ coprime to $D$ as $d u^2$, compare the harmonic
+sum with $\sum_d d^{-1}\sum_{u\ge1}u^{-2}$, and use the terms
+$n\equiv1\bmod D$ for the lower bound.
+\end{proof}
+
+\begin{theorem}\label{thm:record}
+For prime runs in every base $b\ge2$, as $N\to\infty$,
+\[
+ \boxed{J(N)\gg_b\sqrt{\log N}.}
+\]
+\end{theorem}
+\begin{proof}
+Fix a large integer $C$ and suppose that $J(b^k)\le C$, where $k$ will
+be chosen below. For $2\le i\le b^k$ outside the intervals
+$[S_l,S_l+C]$, all $i$ values already used lie in $[1,i]$, so $S_i=T_i$.
+Likewise, if $s=S_j\le b^k$ with $s\ge3$ and $a(j)>C$, every earlier
+endpoint is at most $s-C-1$. The values before $s$ are then exactly
+$1,\ldots,s-1$, and $v_j-s\in[0,C]$.
+
+Take $1<\lambda<\nu<b$, $X=b^{(k-1)/2}$ and consider block indices
+\begin{equation}\label{eq:window}
+ \sqrt{2\lambda}\,X\le j\le\sqrt{2\nu}\,X
+\end{equation}
+for which $j-2,j-1,j$ all avoid those intervals. Then
+$a(j-1)=j-1$, $a(j)=j$. Put $m=S_{j-1}=T_{j-1}$, so $S_j=m+j$.
+For $X$ large compared to $C$ both lengths exceed $C$.
+Write $v_{j-1}=m+e$, $v_j=m+j+f$, with $0\le e,f\le C$.
+The ordinary terms in block $j$ are the integers from $m$ to $m+j-1$
+in order, skipping $m+e$. All entries have exactly $k$ digits since
+$m\ge\lambda X^2-O_b(X)$ and $m+j+C\le\nu X^2+O_b(X+C)$.
+With $q=b^k$, the block prime equals
+\begin{equation}\label{eq:concat}
+ p_j=\sum_{i=1}^j(m+i)q^{j-i}-\sum_{i=1}^e q^{j-i}+f .
+\end{equation}
+The subtraction lowers the first $e$ entries by one.
+
+For a prime $p\nmid b$ with $q\not\equiv1\bmod p$ and $p-1\mid j$,
+the geometric sum vanishes modulo $p$. Its derivative gives
+$\sum_{i=1}^j i q^{j-i}\equiv-j/(q-1)$, while the skipped sum is
+$(1-q^{-e})/(q-1)$. Consequently
+\begin{equation}\label{eq:crt}
+ p\mid p_j\quad\Longleftrightarrow\quad
+ j\equiv q^{-e}-1+(q-1)f\pmod p .
+\end{equation}
+
+Use as small primes all $p\le\sqrt C$ with $p\nmid b(b-1)$.
+Take $Y=K_b C^2$ with a sufficiently large constant $K_b$ and as large
+primes all $Y<p<2Y$. For both sets impose $p-1\mid j$ and for the small
+ones impose $p\mid j$ as well. Let $L$ be the least common multiple of
+these requirements and $Q=L\prod_{p\ {\rm large}}p$.
+Every large prime is coprime to $L$: the predecessor of another large
+prime is even and less than twice the first prime. By the prime number
+theorem $\log Q=O(Y)$, also clear by bounding $L$ by the product of the
+requirements. Choose a prime $k$ between $A_bY$ and $2A_bY$, with $A_b$
+large enough that
+\[
+ k>2Y,\qquad X\ge (C+3)^2 Q^2\,C .
+\]
+This is possible by the prime number theorem with a fixed $A_b$.
+At every chosen prime the order of $b$ is greater than one and less
+than $k$, hence $q\not\equiv1\bmod p$.
+
+For each $e$, equation \eqref{eq:crt} with $j\equiv0$ at a small prime
+eliminates one residue of $f$. By Lemma~\ref{lem:sieve} the total number
+of surviving pairs is $O_b(C^2/\log C)$. The prime number theorem and
+our choice of $K_b$ supply a different large prime for every surviving
+pair. At that prime impose \eqref{eq:crt}. Together with $j\equiv0\bmod L$
+these conditions define a residue class modulo $Q$ by the Chinese
+remainder theorem, choosing arbitrary residues at unused large primes.
+
+This class has $\gg_b X/Q$ representatives in \eqref{eq:window}.
+By \eqref{eq:E}, only $O_b((C+3)\sqrt X)$ indices there are excluded by
+the three avoidance conditions. Our choice of $X$ leaves a representative.
+For its actual pair $(e,f)$ a chosen prime therefore divides $p_j$,
+which exceeds $2Y$ by \eqref{eq:window}. This contradicts primality.
+We have found $J(b^k)>C$ with $\log(b^k)\ll_b C^2$ for every sufficiently
+large $C$. Monotonicity, with $C$ a sufficiently small constant times
+$\sqrt{\log N}$ rounded down, proves the theorem.
+\end{proof}
+
+\section{Runs, missing values and modular distribution}
+The next results apply to any target satisfying \eqref{eq:extension}.
+Partition $a(1),\ldots,a(R)$ into maximal runs on which
+$a(i+1)=a(i)+1$. Let $B(R)$ be their number and set
+$C_i=S_i-T_{a(i)}$.
+
+\begin{lemma}\label{lem:runs}
+One has $B(R)\le3E(R)+3$, and $C_i$ is constant on each run.
+At an ordinary position $i$ put $x=a(i)$ and
+$Q_i=(\{2\}\cup\{v_j:S_j<i\})\cap(x,\infty)$. Then
+\[
+ i=x+|Q_i|,\qquad C_i=\sum_{q\in Q_i}q,\qquad
+ S_i-T_i=\sum_{q\in Q_i}(q-x)-T_{|Q_i|}.
+\]
+\end{lemma}
+\begin{proof}
+Pairs meeting an endpoint or the seed give at most $2E(R)+1$ breaks.
+Ordinary choices form a strictly increasing subsequence. A break between
+two adjacent ordinary choices skips an integer already used by the seed
+or an endpoint. These skipped intervals are disjoint, giving at most
+$E(R)+1$ further breaks. On a run the increments of $S_i$ and $T_{a(i)}$
+agree. At an ordinary choice $x$, the used set is precisely
+$[1,x]\cup Q_i$ by minimality. Counting and summing gives all three
+identities.
+\end{proof}
+
+\begin{theorem}\label{thm:mod}
+For any modulus $m\ge1$ the count of $a(i)\equiv t\bmod m$ through
+$R$ differs from $R/m$ by at most $B(R)$. For $m=2^k$, $k\ge1$,
+and either parity $\epsilon$,
+\[
+ \left|\#\{i\le R:S_i\equiv t\bmod m,\ a(i)\equiv\epsilon\bmod2\}
+          -R/(2m)\right|\le B(R).
+\]
+For general $m=2^k d$ with $d$ odd, $S_i$ is equidistributed modulo $m$
+exactly when $C_i$ is equidistributed modulo $d$, with modulus one
+automatic. For an odd prime $p$ and its quadratic character $\chi_p$,
+extended by zero, one has
+\[
+ \#\{i\le R:S_i\equiv t\bmod p\}
+ =\frac Rp+\frac1p\sum_{i\le R}\chi_p(8(t-C_i)+1)+\eta,\qquad
+ |\eta|\le2B(R).
+\]
+\end{theorem}
+\begin{proof}
+A run visits consecutive integers $x=a(i)$, proving the first assertion.
+There $S_i=T_x+C$ for a constant $C$. For $x=2z+\epsilon$,
+$T_x=T_\epsilon+z(2z+2\epsilon+1)$. The difference for $z,w$ factors as
+$(z-w)(2z+2w+2\epsilon+1)$, whose second factor is odd.
+Thus each specified pair of residues occurs once per $2m$ consecutive
+integers for dyadic $m$. A final partial period costs at most one per run.
+For an odd prime the congruence becomes
+$(2x+1)^2\equiv 8(t-C)+1\bmod p$, giving $1+\chi_p(8(t-C)+1)$
+solutions per period and absolute remainder error at most two.
+
+For the equivalence, write $\ee_d(x)=\exp(2\pi\mathrm i x/d)$.
+For odd $d$ the triangular numbers have period $d$ modulo $d$. Splitting
+each run into full periods and a remainder gives
+\[
+ \left|\frac1R\sum_{i\le R}\ee_d(h S_i)
+       -G_d(h)\frac1R\sum_{i\le R}\ee_d(h C_i)\right|
+       \le\frac{2dB(R)}R,\qquad
+ G_d(h)=\frac1d\sum_{x\bmod d}\ee_d(hT_x).
+\]
+Reducing the frequency to $u$ coprime to $l=d/(d,h)$ yields
+$G_d(h)=G_l(u)$. For $l>1$ the difference variable $z=x-y$ gives
+\[
+ |l G_l(u)|^2=\sum_{z\bmod l}\ee_l(uT_z)
+                     \sum_{y\bmod l}\ee_l(uzy)=l .
+\]
+Hence $|G_d(h)|=\sqrt{(h,d)/d}$, also at frequency zero.
+All multipliers are nonzero, and $B(R)=O(\sqrt R)$, giving the assertion
+for odd moduli by finite Fourier inversion. For a character of even order
+$l$, translation by $l$ adds $l/2$ to $T_x$ modulo $l$.
+Thus its triangular character sums cancel in every period of length $2l$,
+leaving $O_m(B(R))$ on the runs. The remaining characters factor through
+$d$, proving both directions.
+\end{proof}
+
+For $\mathcal T=\{2,3,\ldots\}$ the permutation is $2,1,3,4,\ldots$,
+so $C_i=0$ eventually. Thus the moduli giving equidistribution for
+every target are exactly the powers of two. For primes in any even base,
+$v_j$ is eventually odd since each block prime is then greater than two.
+At least $R/2-O(\sqrt R)$ of the first $R$ differences $v_j-S_j$ are odd.
+Also, eventually $S_i-i\equiv T_{a(i)-1}\bmod2$ at ordinary positions:
+the finitely many even exceptions have left $Q_i$, so $C_i\equiv |Q_i|$.
+
+\section{Quadratic and second-order boundary laws}
+Define
+\[
+ \Delta(N)=S_N-T_N,\qquad V(N)=\sum_{S_j\le N}v_j,\qquad
+ A(N)=\sum_{S_j\le N}(v_j-S_j)_+,\qquad y_+=\max(y,0).
+\]
+\begin{lemma}\label{lem:excess}
+For $N\ge2$ put $H_N=[1,N]\setminus\{a(1),\ldots,a(N)\}$,
+let $m_N$ be the next unused positive integer, and set $d_N=N+1-m_N$.
+Then
+\[
+ \Delta(N)=\sum_{S_j\le N}(v_j-N)_++\sum_{t\in H_N}(N-t),\quad
+ 0\le\sum_{t\in H_N}(N-t)\le T_{d_N-1},\quad 0\le d_N\le1+E(N),
+\]
+where $T_{-1}=0$. In particular,
+$\Delta(N)=V(N)+O(N^{3/2})$ and
+$S_N\sim N^2/2$ exactly when $V(N)=o(N^2)$.
+\end{lemma}
+\begin{proof}
+By Proposition~\ref{prop:dist} the used integers above $N$ are exactly
+the endpoint values above $N$. They balance the missing integers in number.
+Subtract the two sums, measuring both from $N$. Each missing integer
+is at least $m_N$, with $N-E(N)\le m_N\le N+1$ by counting the ordinary
+choices. Thus the deficit is at most $0+1+\cdots+(d_N-1)=O(N)$.
+Replacing each positive part by $v_j$ costs at most $NE(N)$ in total.
+\end{proof}
+
+In particular $v_j=O(S_j^\alpha)$ for some $\alpha<3/2$ suffices for
+quadratic growth. The extension condition alone allows a wide range of
+growth.
+
+\begin{proposition}\label{prop:other}
+For any nondecreasing computable function $F$ on the positive integers
+with positive integer values there is a decidable target satisfying
+\eqref{eq:extension} with $v_j\ge F(S_j)$ eventually.
+\end{proposition}
+\begin{proof}
+Choose computable $M(d)\ge1$ such that $b^{M(d)}\ge F(2b^d)$.
+Take the canonical words $w0^h1$ with $|w|=d\ge1$ and $h\ge M(d)$.
+Testing finitely many splits decides membership. For prefix $P$, take
+$w$ to be its expansion followed by $1$, so suffixes $1\cat0^{[h]}\cat1$ with
+$h$ zeros give infinitely many completions.
+Eventually the block ends at $n=S_j$ with $a(j)\ge2$ and $v_j>1$.
+Its prefix $P$ before the final term ends with the ordinary value
+$a(n-1)\ge n/2$. The first digit of $v_j$ must lie inside $w$ because
+it is nonzero and the final digit alone would give $1$. Thus
+$n/2<b^{\ell_b(P)}\le b^d$ and $v_j\ge b^{h+1}\ge F(n)$.
+Taking $F(n)=n^3$ gives unbounded $S_n/n^2$ along the endpoints.
+\end{proof}
+
+\begin{theorem}\label{thm:second}
+Set $c_j=v_j/S_j$. Suppose the empirical measures
+$M^{-1}\sum_{j\le M}\delta_{c_j}$ converge weakly to $\mu$ and
+\[
+ \lim_{K\to\infty}\limsup_{M\to\infty}
+ \frac1M\sum_{j\le M} c_j\mathbf1_{\{c_j>K\}}=0 .
+\]
+Then $\mu$ has finite first moment, is supported on $[1,\infty)$, and
+\[
+ \begin{aligned}
+ S_N&=T_N+K(\mu)N^{3/2}+o(N^{3/2}),\\
+ E(N)&=\sqrt{2N}-K(\mu)(2N)^{1/4}+o(N^{1/4}),\\
+ K(\mu)&=\frac{\sqrt2}{3}\int_1^\infty (c-3+2/\sqrt c)\,d\mu(c).
+ \end{aligned}
+\]
+The coefficient vanishes precisely for $\mu=\delta_1$.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:dist} gives $c_j\ge1-O(1/j)$. Truncation together
+with the tail condition gives bounded means and finite first moment.
+For $M=E(N)$ we have $V(N)\le N\sum_{j\le M}c_j=O(N^{3/2})$.
+By Lemma~\ref{lem:excess}, $S_N\sim N^2/2$, $M\sim\sqrt{2N}$, and
+$S_j/N=(j/M)^2+o(1)$ uniformly for $j\le M$ (separate any fixed initial
+segment).
+
+In the excess formula divide by $MN$ and truncate $c_j$ at $K$. The error
+from truncation is at most the corresponding tail mean. For fixed $K$
+the sum becomes
+\[
+ \frac1M\sum_{j\le M}\bigl(\min(c_j,K)(j/M)^2-1\bigr)_++o(1).
+\]
+On $uM<j\le vM$ the mean of a bounded continuous function $g(c_j)$ with
+denominator $M$ tends to $(v-u)\int g\,d\mu$, by subtracting the two
+prefix sums. Step approximation in $j/M$ now gives the limiting double
+integral. Letting $K$ grow and using the tail condition yields
+\[
+ \lim_{N\to\infty}\Delta(N)/N^{3/2}
+ =\sqrt2\int\!\int_0^1 (cx^2-1)_+\,dx\,d\mu(c)=K(\mu).
+\]
+The inner integral is positive precisely for $c>1$ on the support.
+Finally $S_M\le N<S_{M+1}$ gives $N=M^2/2+K(\mu)M^{3/2}+o(M^{3/2})$.
+Factoring the difference of squares gives the inverse expansion.
+\end{proof}
+
+\begin{theorem}\label{thm:crit}
+For every target satisfying \eqref{eq:extension}, the following are equivalent:
+\[
+ \Delta(N)=o(N^{3/2}),\qquad E(N)=\sqrt{2N}+o(N^{1/4}),\qquad
+ \frac1M\sum_{j\le M}|c_j-1|\longrightarrow0 .
+\]
+\end{theorem}
+\begin{proof}
+The first condition gives the second by inversion as above. Conversely
+substitute $N=S_r$ in the second and square, first obtaining $S_r\sim r^2/2$
+and then the first condition. The last implies the first since
+\[
+ \Delta(N)\le A(N)+O(N),\qquad
+ A(N)\le N\sum_{j\le E(N)}(c_j-1)_+ .
+\]
+
+For the remaining implication take $0<\delta\le1$ and
+$r_i=N(1+\delta)^{-i}$. Group the endpoints in $(r_{i+1},r_i]$.
+At $s=S_j$ in this group,
+$(v_j-s)_+\le(v_j-\lfloor r_i\rfloor)_++\delta r_i$. Hence
+\begin{equation}\label{eq:bins}
+ A(N)\le\sum_{i:r_i\ge1}\Delta(\lfloor r_i\rfloor)+\delta N E(N).
+\end{equation}
+For fixed $\delta$ the geometric sum is $o(N^{3/2})$ under the first
+condition, by separating finitely many small scales. Send $\delta$
+to zero to obtain $A(N)=o(N^{3/2})$. This also proves
+$\Delta(N)=o(N^\beta)\Longleftrightarrow A(N)=o(N^\beta)$ for every
+$\beta\ge3/2$ by the same argument.
+Now $\sum_{j\le M}S_j(c_j-1)_+=A(S_M)=o(M^3)$. On $M/2<j\le M$ one
+has $S_j\ge M^2/8$. Thus this interval contributes $o(M)$ to the
+unweighted sum. Summing the geometric bounds on successive halves
+above a fixed threshold and then increasing the threshold gives $o(M)$
+on the whole interval. The negative parts sum to $O(\log(M+1))$ by
+Proposition~\ref{prop:dist}.
+\end{proof}
+
+For $1\le\beta<3/2$, $\Delta(N)=O(N^\beta)$ makes the right side
+of \eqref{eq:bins} $O(N^\beta/\delta+\delta N^{3/2})$. Taking
+$\delta=N^{(\beta-3/2)/2}$ and applying the same halving argument gives
+$A(N)=O(N^{(\beta+3/2)/2})$ and mean absolute error
+$O(M^{\beta-3/2})$. Conversely a mean $O(M^{-\gamma})$, $0<\gamma\le1$,
+gives $\Delta(N)=O(N^{3/2-\gamma/2}+N)$ by the direct bound on $A(N)$.
+
+\section{From prime gaps to boundary growth}
+Return to primes. Let $n=S_j$, $L=a(j)$, and let $P$ be the prefix of
+block $j$ before its final term. Eventually $L\ge2$ and $L\to\infty$,
+since $a$ is a permutation. All logarithms are natural.
+
+\begin{proposition}\label{prop:prime}
+Suppose $[x,x+C x^\theta]$ contains a prime for every sufficiently large
+$x$, with $0<\theta<1$. Then
+\[
+ \log v_j\le\frac{\theta}{1-\theta}\log(P+1)+O_{b,C,\theta}(\log n),
+ \qquad
+ 1\le\liminf_j\frac{\log p_j}{a(j)\log S_j}
+ \le\limsup_j\frac{\log p_j}{a(j)\log S_j}\le\frac1{1-\theta}.
+\]
+Baker, Harman and Pintz \cite{bhp} give the unconditional constants
+$21/19$ and $40/19$, respectively.
+\end{proposition}
+\begin{proof}
+Let $B$ be the least power of $b$ at least
+\[
+ K\max\{b(n+1),\ (j+1)^{1/(1-\theta)}(P+1)^{\theta/(1-\theta)}\}
+\]
+for large fixed $K$. In $[PB+B/b,(P+1)B)$ fit $j+1$ disjoint intervals
+of length $C((P+1)B)^\theta$. They fit with room between them by the
+choice of $K$. Each supplies a prime suffix in $[B/b,B)$, beyond all
+ordinary values used so far. At most $j-1$ previous endpoints can
+exclude them, so $v_j<B$. Taking logarithms gives the first bound.
+
+The prefix consists of ordinary entries for $j\ge2$.
+Proposition~\ref{prop:dist} gives $\log a(i)=\log i+O(i^{-1/2})$ there
+for large $i$. The average of $\log i$ over the last $L-1$ indices
+through $n-1$ is at least the average over $[1,n-1]$, namely
+$\log n-O(1)$. Thus digit lengths give
+$\log P=(L-1)\log n+O_b(L)\sim L\log n$.
+Since $\log p_j=\log P+\log v_j+O_b(1)$ the remaining conclusions
+follow, taking $\theta=21/40$ in the cited theorem.
+\end{proof}
+
+In particular $\log v_j\ll_b L\log n$. For all but $O(\sqrt R)$
+of the first $R$ blocks this gives $\log v_j\ll_b\sqrt n\log n$
+because $a(j)\le j$ at ordinary $j$. Also
+$\log S_N\ll_b N\log N$ by bounding the largest term through $N$,
+so $E(N)\gg_b\log N/\log\log N$ for large $N$.
+
+\begin{theorem}[Conditional growth]\label{thm:gaps}
+Suppose that for some fixed $\kappa\ge1$ and $C>0$ every sufficiently
+large interval $[x,x+C(\log x)^\kappa]$ contains a prime. Then
+$\log p_j\sim a(j)\log S_j$ and
+\[
+ 0\le\Delta(R)\le V(R)+O(R)
+ \ll_{b,C,\kappa}
+ \begin{cases}
+ R^{1+\kappa/2}(\log R)^\kappa,&1\le\kappa\le2,\\
+ R^\kappa(\log R)^\kappa,&\kappa>2.
+ \end{cases}
+\]
+In particular for $\kappa<2$,
+\[
+ S_R\sim R^2/2,\qquad E(N)=\sqrt{2N}+O_{b,C,\kappa}
+        \bigl(N^{\kappa/4}(\log N)^\kappa\bigr).
+\]
+\end{theorem}
+\begin{proof}
+As in Proposition~\ref{prop:prime}, take the first base power above
+$K\max\{b(n+1),(j+1)(L\log n)^\kappa\}$. This is polynomial in $n$
+for fixed parameters, and the logarithm of the upper end of the search
+interval is $O_b(L\log n)$ for all large $n$ (with constants also
+depending on $\kappa$). The disjoint intervals now give
+\begin{equation}\label{eq:crude}
+ v_j\ll n+(j+1)(L\log n)^\kappa.
+\end{equation}
+In particular $\log v_j=O(\log n)$, giving the prime-size asymptotic.
+
+The decisive estimate charges large choices to earlier endpoint
+values. Fix $R$ and $j\le M=E(R)$ with $v=v_j>b^2R$. Take the largest
+power $B$ of $b$ at most $v$. Every suffix in $[B/b,B)$ lies above $R$
+and below $v$. Every successful one has already been used as an endpoint
+value, by minimality. Throughout $[PB+B/b,(P+1)B)$ the gap assumption
+supplies a prime in every subinterval of length
+$G=K'(L\log R)^\kappa$ for a sufficiently large fixed $K'$, using
+\eqref{eq:crude}. If $v$ is larger than a sufficiently large constant
+times $G$, there are $\gg_b v/G$ distinct such suffixes by using
+separated subintervals. Each is at least $v/b^2$, hence $v^2\ll V(R)G$.
+For $v\ll G$ the same inequality follows from $V(R)\ge v$.
+
+Summation, with all smaller choices bounded by $b^2R$, gives
+\[
+ V(R)\ll R^{3/2}+\sqrt{V(R)}(\log R)^{\kappa/2}
+                  \sum_{j\le M}a(j)^{\kappa/2}.
+\]
+Here $\sum_{j\le M}a(j)=S_M\le R$. For $\kappa\le2$ concavity bounds
+the last sum by $M^{1-\kappa/2}R^{\kappa/2}\ll R^{1/2+\kappa/4}$.
+For $\kappa>2$ it is at most $R^{\kappa/2}$. Absorb half of $V(R)$
+using $2xy\le x^2+y^2$, and apply Lemma~\ref{lem:excess}.
+For $\kappa<2$ the inverse estimate follows by placing $N$ between
+$S_{E(N)}$ and $S_{E(N)+1}$ and factoring the difference of squares.
+\end{proof}
+
+For $1\le\kappa<2$ one also has
+$v_j=O_\varepsilon(S_j^{1/(2-\kappa)+\varepsilon})$.
+Indeed $A=\limsup_{n\to\infty}\log a(n)/\log n$ is finite by
+\eqref{eq:crude}. Using $j\le\sqrt{2n}$ there gives
+$A\le\max(1,(1+\kappa A)/2)$, proving the claim.
+
+The proof also gives $S_R\sim R^2/2$ if the gaps are
+$o((\log x/\log\log x)^2)$ uniformly. In the estimate for $v^2$ use
+$G=O((L\log R)^2)$ for $L<R^{1/4}$ and $G=o(L^2)$ uniformly for
+$L\ge R^{1/4}$. In the latter range $\log x\asymp_b L\log n$
+and $\log\log x\gg\log R$ on the search interval by the prefix estimate
+and $n\ge L$. Hence $\sum_{j\le M}\sqrt G\ll R^{3/4}\log R+o(R)$,
+giving $V(R)=o(R^2)$ as before. The unconditional quadratic asymptotic
+for prime targets remains open.
+
+\section{Decimal checks}
+The companion program \texttt{prime\_runs.gp} uses the rigorous
+\texttt{isprime} decision of PARI/GP \cite{pari}. Through $120$ blocks
+it rejects $92101$ unused candidates and reaches $7471$ terms. The
+following checkpoints include the length of the entire block prime.
+\begin{center}
+\begin{tabular}{r|rrrrrrr}
+\toprule
+$j$&1&5&11&19&51&74&120\\\midrule
+$S_j$&2&19&74&311&1470&2993&7471\\
+$v_j$&3&139&189&581&2581&5473&7571\\
+$\ell_{10}(p_j)$&2&19&21&417&184&756&460\\\bottomrule
+\end{tabular}
+\end{center}
+The first $76$ entries and first $51$ primes agree with the two OEIS
+tables \cite{oeis}. The separate \texttt{verify.py} checks the first
+$11$ blocks by complete Lucas certificates and verifies compositeness
+witnesses for all $416$ smaller unused choices at their endpoints.
+The general results above use the defining rule directly.
+
+\begin{thebibliography}{9}
+\bibitem{angelini} E. Angelini and M. F. Hasler,
+\href{https://oeis.org/A231206/a231206.pdf}{\emph{Prime Runs}},
+correspondence, November 2010.
+\bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of
+Integer Sequences}, \href{https://oeis.org/A231206}{A231206},
+\href{https://oeis.org/A231207}{A231207} and their tables
+\href{https://oeis.org/A231206/b231206.txt}{b231206} and
+\href{https://oeis.org/A231207/b231207.txt}{b231207}.
+\bibitem{bhp} R. C. Baker, G. Harman and J. Pintz,
+\emph{The difference between consecutive primes, II},
+Proc. London Math. Soc. (3) \textbf{83} (2001), 532--562.
+\href{https://doi.org/10.1112/plms/83.3.532}{doi:10.1112/plms/83.3.532}.
+\bibitem{pari} The PARI Group,
+\href{https://pari.math.u-bordeaux.fr/dochtml/html-stable/Basic_number_theory.html}{\emph{PARI/GP}, basic number theory, function \texttt{isprime}}.
+\end{thebibliography}
+\end{document}
