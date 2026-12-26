@@ -14,7 +14,7 @@
 \newcommand{\len}{\ell}
 \newcommand{\cat}{\mathbin\Vert}
 \newcommand{\nn}[1]{9^{[#1]}}
-\title{Squares Made of Squares\\A Four-Thirds Digit Bound and the First 37 Minima}
+\title{Squares Made of Squares\\A Five-Fourths Digit Bound and the First 37 Minima}
 \author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}\\[0.4em]Daoyu Dong\\{\small University of Electronic Science and Technology of China, Chengdu, China}}
 \date{December 26, 2026}
 \begin{document}
@@ -22,14 +22,15 @@
 \begin{abstract}
 Let $a(n)$ be the least square whose decimal representation splits into
 $n$ positive square blocks. We construct such squares with at most
-$\lfloor(4n+54)/3\rfloor$ digits for every $n$. Four quartic polynomials
-supply witnesses in all twelve residue classes. A prefix algorithm then
-computes the minimum using $O(n^{O(1)}(343/10)^{n/3})$ bit operations.
+$\lfloor(5n+118)/4\rfloor$ digits for every $n$. Four quintic polynomials
+supply witnesses in all sixteen residue classes for $n\ge61$.
+An algorithm using both ends of the square then
+computes the minimum using $O(n^{O(1)}\,2.59^n)$ bit operations.
 We give an exact integer enumeration through $n=37$ and show that $29$
 is the first index requiring two extra digits.
 \end{abstract}
 
-\section{Four quartic constructions}
+\section{Splitting the values of squared polynomials}
 A block is the ordinary decimal expansion of a positive integer square.
 Repetition is allowed, and a zero inside a block is part of its value.
 Write $\len$ for decimal length, $\cat$ for concatenation and $D(n)=\len(a(n))$.
@@ -40,7 +41,7 @@ control total length when the blocks can repeat.
 \begin{theorem}\label{thm:bound}
 For every $n\ge1$,
 \[
- n\le D(n)\le\left\lfloor\frac{4n+54}{3}\right\rfloor .
+ n\le D(n)\le\left\lfloor\frac{5n+118}{4}\right\rfloor .
 \]
 The lower bound is attained exactly at the lengths of squares whose digits
 belong to $\D=\{1,4,9\}$, the sequence A006716 \cite{oeis}.
@@ -48,71 +49,87 @@ belong to $\D=\{1,4,9\}$, the sequence A006716 \cite{oeis}.
 \begin{proof}
 Every block contributes a digit, and the one-digit blocks are precisely
 the elements of $\D$. The explicit witnesses in Section~\ref{sec:values}
-give the upper bound through $37$ by squaring and splitting. For larger
-indices put
+give the upper bound through $37$ by squaring and splitting.
+The construction for larger indices uses
 \[
- t=10^k,\qquad X=A t^4-Bt^3-Ct^2-Et+F .
+ t=10^k,\qquad X=A t^d-\sum_{i=1}^{d-1} b_i t^{d-i}+F
 \]
-For the four rows below take
-$k=k_0+2s$ with any integer $s\ge0$. The columns $L_0$ and $I$ give
-the length of $X^2$ and available block counts at $s=0$.
-\begin{center}
-\begin{tabular}{crrrrrrrl}
-\toprule
-Row&$A$&$B$&$C$&$E$&$F$&$k_0$&$L_0$&$I$\\ \midrule
-I&1000&400&575&550&7776&8&70&$39,\ldots,43$\\
-II&100&90&340&1099&4505&9&76&$44,45,47$\\
-III&3105&30&90&30&315&7&63&$34,36,38,40$\\
-IV&1000&400&330&1060&7463&9&78&$47,\ldots,50$\\ \bottomrule
-\end{tabular}
-\end{center}
+with $d=3$ or $5$. We give the parameters and the expansions so that
+all the verifications are short integer calculations.
+If $c_j$ is the coefficient of $t^j$ in $X^2$, take
+$\epsilon_j=1$ for $0<j<2d$ with $j\ne d$ and zero elsewhere.
+The digits in base $t$ after borrowing are
+\[
+ V_j=c_j+t\epsilon_j-\epsilon_{j-1},\qquad 0\le j\le 2d.
+\]
+The leading term $V_{2d}=A^2-1$ is written at its natural width,
+and the rest at width $k$. Move the initial zeros of $V_d,V_0$
+to the ends of $V_{d+1},V_1$ respectively. Write $U_j$ for the
+resulting pieces, so $X^2=U_{2d}\cat\cdots\cat U_0$.
+All entries below satisfy $0\le V_j<t$ for $j<2d$ at the stated
+$k_0$ and thus for all $k\ge k_0$.
 
-We give the expansion and all the required splits. Write $H=A^2-1$,
-and write each of $W_7,\ldots,W_0$ with exactly $k$ digits, padding on
-the left with zeros. Squaring and borrowing in base $t$ gives
-$X^2=H\cat W_7\cat\cdots\cat W_0$ with
+For each increase of $k$ by two, every piece with $\epsilon_j=1$
+gains a prefix $99$, and $U_{d+1},U_1$ also gain a suffix $00$.
+Each prefix adds two blocks. Each suffix multiplies the last block
+by $100$, preserving squareness. Consequently \emph{every} split
+made separately in the pieces at $k_0$ continues at $k=k_0+2s$,
+$s\ge0$, with $4(d-1)s$ more blocks and $4ds$ more digits.
+
+For the cubic take $(A,b_1,b_2,F)=(10000,4275,1190,232)$,
+$k_0=8$. Here are $U_6,\ldots,U_0$, where $\nn m$ denotes $m$
+one-digit blocks equal to $9$ and vertical bars separate blocks:
 \[
-\begin{array}{ll}
- W_7=t-2AB-1,& W_3=t-2BF+2CE-1,\\
- W_6=t-2AC+B^2-1,& W_2=t-2CF+E^2-1,\\
- W_5=t-2AE+2BC,& W_1=t-2EF,\\
- W_4=2AF+2BE+C^2-1,& W_0=F^2 .
-\end{array}
+ \nn8,\quad 1|4|4|\nn5,\quad 9|4|4|75625,\quad
+ 1|4|81|4|4|9|9,\quad 9|9|4|324|9|9,\quad
+ 9|9|4|4|7840000,\quad 53824 .
 \]
-All eight entries lie in $[0,t)$ already at $k_0$ and hence for every
-allowed $k$. Move the initial zeros of $W_4$ and $W_0$ into the preceding
-pieces $W_5$ and $W_1$, respectively. Denote the resulting pieces by
-$U_i$. Here are splits at $k_0$. The notation $\nn m$ means $m$
-individual blocks equal to $9$. Vertical bars separate blocks.
+This gives $39$ blocks. In $U_5$ merge $4|9$ or $1|4|4$ to save
+one or two blocks. Independently merge $4|9$ in $U_3$, $324|9$
+in $U_2$ and $9|4|4|7840000$ in $U_1$ to save $1,1,3$ respectively.
+Thus all counts from $32$ to $39$ occur with $56$ digits.
+For $0\le s\le3$ the intervals $[32+8s,39+8s]$ cover $38$ through $60$,
+and $56+12s\le(5(32+8s)+118)/4$.
+
+For the quintics the columns $L_0,I$ give the length and block
+counts at $k_0$.
 \begin{center}
+\begin{tabular}{crrrrrrrrl}
+\toprule
+ & $A$ & $b_1$ & $b_2$ & $b_3$ & $b_4$ & $F$ & $k_0$ & $L_0$ & $I$\\\midrule
+ I&370&250&267&300&300&10650&9&96&$61,\ldots,68$\\
+ II&10&9&9&10&45&28301&10&102&$69$\\
+ III&3105&30&190&140&840&16105&9&97&$54$\\
+ IV&10000&2500&3465&4050&1650&10775&11&118&$71,\ldots,77$\\\bottomrule
+\end{tabular}
+
+\medskip
 \begin{tabular}{c@{\quad}llll}
 \toprule
- &I&II&III&IV\\ \midrule
-$H$&$\nn6$&$\nn4$&$9|64|1024$&$\nn6$\\
-$U_7$&$9|9|1|\nn5$&$\nn4|81|\nn3$&$9|81|36|9|9$&$\nn3|1|\nn5$\\
-$U_6$&$9|900|\nn4$&$\nn4|400|9|9$&$9|4|4|1|9|9|9$&$\nn3|4|\nn5$\\
-$U_5$&$9|9|360000$&$\nn3|841|40000$&$9|81|9|100$&$9|9|81|4|40000$\\
-$U_4$&$16|322624$&$121|4|4|1|9$&$1|9|66049$&$1|588289|9$\\
-$U_3$&$9|4|4|1|16|9|9$&$\nn4|36|4|1|9$&$9|9|8649|9$&$9|9|4|729|1|9|9$\\
-$U_2$&$9|1|3600|9|9$&$9|9|81|4|4|400$&$9|9|4|4|1|9|9$&$9|961|9801|9$\\
-$U_1$&$9|1|4|4|6400$&$9|900|980100$&$9|9|81|10000$&$9|841|784|400$\\
-$U_0$&$60466176$&$20295025$&$9|9|225$&$55696|36|9$\\ \bottomrule
+ & I & II & III & IV\\\midrule
+$U_{10}$&$13689|9$&$\nn2$&$9|64|1024$&$\nn8$\\
+$U_9$&$\nn3|81|4|\nn3$&$\nn7|81|9$&$\nn3|81|36|9|9$&$\nn3|4|\nn7$\\
+$U_8$&$\nn3|8649|1|9$&$\nn7|900$&$9|9|88209|9|9$&$\nn3|36|9|4|\nn4$\\
+$U_7$&$\nn4|1|1|4|9|9$&$\nn7|961$&$\nn3|1|4|1|\nn3$&$\nn3|36|324|\nn3$\\
+$U_6$&$\nn6|28900$&$\nn7|36|10000$&$9|9|4|828100$&$\nn5|256|22500$\\
+$U_5$&$81|9|1|1|9|9$&$567009$&$100|1156|4|9$&$25|1|81|64|9|9$\\
+$U_4$&$9|9|4|9|25|1|9|9$&$\nn4|4|9|1|4|9|1$&$\nn3|37249|9$&$\nn3|7396|1|\nn3$\\
+$U_3$&$9|9|4|4|9|289|9$&$\nn4|4|9|1|4|81$&$9|9|4|1|1|529|9$&$9|9938694249$\\
+$U_2$&$9|9|36|\nn5$&$\nn4|4|3600|4$&$9|961|961|9|9$&$\nn3|154449|9|9$\\
+$U_1$&$9|9|36|10000$&$\nn3|74529|100$&$9|729|4|3600$&$\nn3|64|4|4|250000$\\
+$U_0$&$1|1|3422500$&$800946601$&$259371025$&$1|16|100|625$\\\bottomrule
 \end{tabular}
 \end{center}
-The displayed counts are $43,47,40,50$. In I, merge at most two of
-$4|4|1,\ 16|9$ in $U_3$ and $1|4|4$ in $U_1$, saving $2,1,2$
-respectively. In II, allow one merge, either $9|9|400|9$ in $U_6$
-into $997^2$ or $4|4|1$ in $U_4$ into $441$. In III each $4|4|1$ can
-become $441$ and the final $9|9|225$ can become $315^2$, independently. In IV one may form $49$ in $U_6$ and $7463^2$ in $U_0$ independently. These choices give the sets $I$.
+The displayed counts are $68,69,54,77$. In I the four merges
+$4|9$ in $U_9,U_7,U_4,U_3$ and the merge $36|10000$ in $U_1$
+each save one. Replacing $U_0$ by $10650^2$ saves two.
+In IV merge $4|9$ in $U_9,U_8$, and $324|9$ in $U_7$, saving one
+each, and replace $U_0$ by $10775^2$, saving three.
+These independent choices give the stated intervals.
 
-Increasing $k$ by two prefixes $99$ to each of the six pieces with
-indices $7,6,5,3,2,1$ and appends two zeros to each of $U_5,U_1$.
-The two appended pairs multiply the final blocks by $100$ and preserve
-squareness. Thus the length increases by $16$ and every count increases
-by $12$. The rows cover $38$ through $49$ using $34+12$ from III for $46$.
-Since
-$3L_0-4\min I\le54$ in each row, translation by $(12,16)$ in count and
-length proves the bound at all larger indices.
+The quintic rows supply $61$ through $76$, using $54+16$ from III
+for $70$. Since $4L_0-5\min I\le118$ throughout, translation by
+$(16,20)$ in count and length proves the bound for all $n\ge61$.
 \end{proof}
 
 \section{A finite minimum algorithm}
@@ -142,39 +159,95 @@ $10^{L-r}/(2\cdot10^{(L-1)/2})$, at most $5$ under the stated hypothesis.
 
 \begin{theorem}
 There is an exact algorithm for $a(n)$ using
-$O(n^{O(1)}(343/10)^{n/3})$ bit operations.
+$O(n^{O(1)}\,2.59^n)$ bit operations.
 \end{theorem}
 \begin{proof}
-Try $L$ in increasing order over Theorem~\ref{thm:bound}.
-Generate the first $t=\lceil L/2\rceil$ digits, allowing a cut inside a
-block. Apply Lemma~\ref{lem:interval}, test the full square of each root
-by the marking rule, and keep the least success at the first successful
-length. Every valid partition supplies one of the generated prefixes.
+An initial observation permits a search from either end.
+The minimum has a nonzero units digit. Otherwise its last block,
+itself a square ending in zero, is divisible by $100$. Removing the
+last two zeros gives a smaller square with the same number of blocks.
 
-For the cost, put $\lambda=49/10$, $s=10/7$, so $\lambda s=7$ and
-$\lambda s^2=10$. The total weight of one block satisfies
+Put $\lambda=18/5$, $s=10/3$, so $\lambda s=12$.
+In a proposed split, refine every occurrence of the following blocks:
 \[
- \sum_{d\ge1}\frac{|Q_d|}{\lambda^d s^{d-1}}
- \le \frac{10}{7}\left(\frac37+\frac6{49}+\frac{22}{343}
-       +\frac{(10/49)^2}{1-\sqrt{10}/7}\right)<1,
+ 4|9,\quad 1|4|4,\quad 16|9,\quad 36|1,\quad 4|4|1,\quad
+ 1|225,\quad 1|36|9,\quad 1|4|4|4,\quad 16|81,\quad
+ 1|9|36,\quad 324|9,\quad 4|225,\quad 4|900.
 \]
-using $|Q_d|\le 10^{d/2}$ from $d=4$ on. By induction on $r$ the sum
-of $s^{-E}$ over sequences of whole blocks of total width $r$ and
-variable excess $E$ is at most $\lambda^r$. Indeed, sum over the final
-block, starting with the empty sequence of weight $1$.
+In each expression the entire string is a square and the bars
+give its refinement. This decreases the excess. For the remaining
+block sets $Q'_d$ we have
+\[
+ \sum_{d\ge1}\frac{|Q'_d|}{\lambda^d s^{d-1}}
+ \le\frac1\lambda\left(3+\frac5{12}+\frac{18}{12^2}
+ +\frac{60}{12^3}+\frac{\sqrt{10^5}}{12^4(1-\sqrt{10}/12)}\right)<1,
+\]
+using $|Q_d|\le10^{d/2}$ for $d\ge5$.
+Induction on the last block now bounds the sum of $s^{-E}$
+over all sequences of whole remaining blocks of width $w$ and
+variable excess $E$ by $\lambda^w$. Hence all sequences with
+$E\le E_0$ can be listed for cost $\lambda^w s^{E_0}$, up to
+polynomial factors in $L$. Use the tree of prefixes of whole blocks,
+respecting both budgets at each step, and generate blocks of a given
+width by consecutive squaring.
 
-Take $r<t$ digits of whole blocks and $h=t-r$ initial digits of the next
-block of width $d\ge h$. We require $E+d-1\le e$. Generate this last
-part by listing all $h$-digit strings when $h\le d/2$, and all $d$-digit
-squares otherwise, retaining their first $h$ digits. This costs at most
-a polynomial factor times
-$\min(10^h,10^{d/2})\le\lambda^h s^d$.
-For each $r,d$ the total cost apart from polynomial factors is thus at most
-$\lambda^r s^{e-d+1}\lambda^h s^d=\lambda^t s^{e+1}$.
-The tree of whole blocks can also be generated within this bound by
-restricting every step to total width below $t$ and excess at most $e$.
-Finally $\lambda^t s^{e+1}\ll\lambda^{n/2}10^{e/2}$ and
-$e\le(n+54)/3$. This gives the stated estimate.
+The same cost bound holds for $w$ initial digits, allowing a cut
+inside the final block and charging its full excess. After $w-u$
+whole digits, enumerate all $10^u$ choices for the first $u$ digits
+of a block of width $d\ge u$, using
+$10^u\le s\lambda^u s^{d-1}$. This can generate extra candidates,
+which we test on the full square by the original marking rule.
+
+Try $L$ in increasing order in Theorem~\ref{thm:bound}.
+Cut at $t=\lceil L/2\rceil$, leaving $j=L-t$ digits on the right.
+For each possible refined split guess the width $d$ of the block
+containing position $t$, its parts $u\ge1,v\ge0$ on the two sides,
+and the excesses $E_1,E_2$ of the whole blocks before and after it.
+There are polynomially many tuples with $u+v=d$ and
+$E_1+E_2+d-1\le e=L-n$. Searching from the left costs at most
+\[
+ C_1=\lambda^{t-u}s^{E_1}10^u
+\]
+up to polynomial factors: generate the whole blocks and $u$ arbitrary
+digits, then test the roots in Lemma~\ref{lem:interval}.
+
+From the right the corresponding bound is
+$C_2=10^v\lambda^{j-v}s^{E_2}$. To see this, let $y$ be the
+$j$-digit suffix as an integer, retaining leading zeros.
+For $j>0$ its nonzero units digit means we can choose $p=2$ or $5$
+with $\gcd(y,10/p)=1$. Guess
+$h=\min(j,v_p(y))$, allowing $h=0$. Put $r=\lfloor\log_{10}p^h\rfloor$.
+List just the first $j-r$ digits of the suffix. The cost is at most
+$C_2/\lambda^r$ by the preceding prefix bound if $j-r\ge v$,
+and by $10^{j-r}\le C_2/\lambda^r$ otherwise.
+The remaining interval of width $10^r$ contains at most one
+multiple of $p^h$, which determines $y$.
+
+Check the guessed valuations and solve $x^2\equiv y\bmod 10^j$.
+There are at most $8p^{h/2}$ residue classes. At a prime $l$ with
+valuation $h'<j$, odd $h'$ gives no roots, and for $h'=2b$ division
+by $l^{2b}$ gives a unit equation modulo $l^{j-2b}$ with at most
+two roots for $l=5$ and four for $l=2$. Indeed for two unit roots
+the product of their sum and difference vanishes modulo this power,
+and the gcd of the sum and difference has $l$-valuation at most $v_l(2)$. Each unit root
+has $l^b$ lifts after restoring the factor $l^b$. At $h'=j$
+the roots are the multiples of $l^{\lceil j/2\rceil}$.
+These lists can be generated by lifting the unit roots one digit
+at a time and using the Chinese remainder theorem. Each class gives
+at most four candidate roots below $10^{L/2}$, also when $j=0$,
+where the suffix is empty. Since $\lambda>\sqrt{10}$ we have
+$p^{h/2}\le\lambda^{r+1}$, proving the cost bound.
+
+For each tuple use the cheaper direction. Every sought minimum has a
+refinement covered by some tuple, and the final test requires exactly
+$n$ blocks. The cost per tuple, apart from polynomial factors, is
+bounded by
+\[
+ \sqrt{C_1C_2}\le
+ \left(\lambda^{L-d}s^{e-d+1}10^d\right)^{1/2}
+ \le\sqrt{s}\,\lambda^{n/2}12^{e/2}.
+\]
+Now $e\le(n+118)/4$ and $\sqrt{\lambda}\,12^{1/8}<2.59$.
 \end{proof}
 
 \section{Exact values through 37}\label{sec:values}
