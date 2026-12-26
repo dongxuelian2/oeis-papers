@@ -30,9 +30,13 @@ only finitely many numbers can have four or more. The proof couples the
 spacing of square prefixes with congruences between square suffixes.
 At the limiting configuration the Subspace Theorem applied to
 eight quadratic expressions rules out an infinite family.
-The number of integers up to $X$ with three or more cuts is
-$O_\varepsilon(X^{1/8+\varepsilon})$. Below $10^{36}$ there are
-at most two cuts, and through a million digits there are at most four.
+Up to $X$ there are $O_\varepsilon(X^{1/8+\varepsilon})$
+integers with three or more cuts. For exactly two cuts we give an asymptotic
+formula at each fixed distance between the cuts.
+An elementary construction with varying distances gives more than
+any fixed power of $\log X$ examples. Computation bounds the number
+of cuts by two through 48 digits, three through 100 digits and four
+through a million digits.
 \end{abstract}
 
 \section{Cuts and trailing zeros}
@@ -73,15 +77,30 @@ For every $\varepsilon>0$ and $X\ge2$,
  \log X&k\ge4.
  \end{cases}
 \]
+Let $B(X)$ count the primitive integers up to $X$ with exactly two
+cuts, and $B_g(X)$ those with the two cuts at distance $g$. Then
+\[
+ \log\log B(X)\ge(\log 2-o(1))\frac{\log\log X}{\log\log\log X},
+ \qquad
+ B_g(X)\sim\kappa_g
+ \begin{cases}(\log_{10} X)^2&g\ \text{odd},\\
+ \log_{10} X&g\ \text{even}.\end{cases}
+\]
+The positive constants $\kappa_g$ are explicit. For fixed $g$ only
+finitely many primitive integers have three cuts whose two largest
+widths differ by $g$. For even $g$ the same holds for any two of
+the three widths.
 \end{theorem}
 
 \begin{theorem}[Computer-assisted bounds]\label{thm:finite}
-We have $w(N)\le2$ for $N<10^{36}$ and $w(N)\le4$ for
-$N<10^{1000000}$. In the latter range any four widths $u<m<l<k$
+We have $w(N)\le2$ for $N<10^{48}$, $w(N)\le3$ for $N<10^{100}$
+and $w(N)\le4$ for $N<10^{1000000}$. In the last range any four widths $u<m<l<k$
 have $u\not\equiv m\bmod2$. There are exactly $19804$ integers below
 $10^{23}$ with two cuts.
 \end{theorem}
 
+Among $D$-digit integers only $o(D^3)$ distinct triples of widths
+can occur as square cuts (Proposition~\ref{prop:shapes}).
 For five cuts the three smallest widths must have parities even,
 odd, even (Corollary~\ref{cor:order}). The bounds of Theorems~\ref{thm:main} and \ref{thm:count} are
 independent of the finite searches. The existence of an integer
@@ -89,7 +108,7 @@ with three or more cuts remains open.
 
 \section{Opposing bounds on the width of a cut}
 
-Assume $w(N)\ge4$ and $N$ is primitive. Put
+Let $N$ be primitive. Put
 $n=\ellog N$, $r=\ellog2$ and $s=\ellog5=1-r$.
 We use $0.301<r<0.302$, by comparing $2^{1000}$ with powers of ten.
 For each cut write $X_m=10^{m/2} b_m$ and $Y_m=y_m$, so
@@ -636,6 +655,538 @@ This contradiction proves the proposition after summing over digit
 lengths and restoring trailing pairs of zeros.
 \end{proof}
 
+\subsection{How many triples of widths are possible?}\label{sec:widths}
+
+The previous count concerns the integers themselves. There is also
+a restriction on the three cut positions, independent of how many
+integers realize them.
+
+\begin{proposition}\label{prop:shapes}
+Among the $\binom{D-1}3$ triples $m_1<m_2<m_3$ of possible widths
+in a $D$-digit integer, only $o(D^3)$ occur as square cuts, even
+allowing trailing zeros. For each fixed $\delta>0$, those with
+$D-m_3\ge\delta D$ satisfy one of finitely many equations
+\[
+ A(m_2-m_1)+B(m_3-m_2)+C(D-m_3)=E
+\]
+with integer coefficients and $(A,B,C)\ne(0,0,0)$. Their number is
+$O_\delta(D^2)$.
+\end{proposition}
+\begin{proof}
+Removing trailing pairs of zeros preserves the three arguments
+in the equation and decreases $D$, so consider primitive integers.
+Use the notation $H=\sqrt N$, $X_i=\sqrt{\delta_i}T_i$, $Y_i$ of
+Section~\ref{sec:four}, now for three cuts. Write
+$(a,b,c)=(m_1,m_2,m_3)/\ellog N$ and
+$L(x)=(\ellog p)\min(x,v_p(N)/\ellog N)$.
+For large $D$ we have $1-c\ge\delta/2$.
+
+Take homogeneous forms of degree $d$ in the six variables $T_i,Y_i$
+modulo the two identities equating $\delta_iT_i^2+Y_i^2$.
+A rational basis consists of all monomials with the exponents of
+$Y_2,Y_3$ at most one, by reduction of those two squares.
+Take their integral values as the vector for the Subspace Theorem.
+At infinity use the same monomials after changing the four free
+variables to
+\[
+ X_1,\quad Y_1,\quad X_1-X_2,\quad X_2-X_3 .
+\]
+Relative to $H$ the respective savings in the real exponents are
+at least $0,1-a,2-2b,2-2c$ up to $O(1/\log H)$,
+by \eqref{eq:real}. At $q=2,5$ reduce $T_1^2,T_2^2$ instead,
+and use the four free variables
+\[
+ T_3,\quad Y_3,\quad Y_2-\sigma_q Y_3,\quad
+ Y_1-\tau_q Y_2 .
+\]
+These again give a basis. By \eqref{eq:signs} the signs can be chosen
+so the combined savings at the two primes are at least
+$c,L(c),2b-L(b),2a-L(a)$ up to $O(1/\log H)$.
+The sum over all places is at least
+\[
+ 5+a-c-L(a)-L(b)+L(c)\ge4+\delta/2.
+\]
+Each free variable has average exponent at least $(d-2)/4$ over
+its monomial basis, by symmetry. For fixed $d$ large enough that
+$(d-2)(4+\delta/2)>4d$, the product thus decays as a power of $H$.
+There are finitely many parities and signs. The Subspace Theorem
+places every sufficiently large example on one of finitely many
+nonzero homogeneous relations in the quotient.
+
+Multiply each relation over the eight changes of sign of the $T_i$.
+This gives a nonzero polynomial in $N,Y_1,Y_2,Y_3$ with weights
+$2,1,1,1$. Indeed the three elements $(N-Y_i^2)/\delta_i$ have
+independent square classes over $\Q(N,Y_1,Y_2,Y_3)$, by the three
+distinct prime polynomials $N-Y_i^2$. The quotient embeds in the
+field adjoining their square roots, by reduction to the eight
+monomials with $T_i$ exponents zero or one.
+
+In the resulting relation two distinct terms must be within a fixed
+factor of each other in absolute value. For a monomial with exponents
+$e_0,e_1,e_2,e_3$, twice its decimal logarithm is
+$2e_0D+\sum e_i m_i+O(1)$, with the sum over $i=1,2,3$.
+Subtracting two such expressions gives a bounded integer linear
+combination whose coefficients sum to zero by homogeneity. This
+is the claimed finite list after including the bounded exceptions.
+Each equation allows $O(D^2)$ triples. The remaining range
+$D-m_3<\delta D$ contributes at most $\delta D^3$ choices.
+Letting $\delta$ decrease to zero gives the result.
+\end{proof}
+
+\subsection{Two long suffixes}\label{sec:long}
+
+A pair of cuts near the beginning of the decimal string can exclude
+every other cut. We use the factorization of the two suffixes to
+obtain large powers of different primes in two different expressions.
+
+\begin{proposition}\label{prop:edge}
+For all sufficiently large primitive $N$, two cuts of widths
+$m,m+g$ with
+\[
+ \ellog N-m+7g\le m/45
+\]
+are the only cuts.
+\end{proposition}
+\begin{proof}
+Suppose there is an infinite sequence of exceptions, so $m\to\infty$.
+Use \eqref{eq:two} with $d=m$. Both $U-W$ and $U+W$ are
+$\asymp 10^{(m+g)/2}$ since their product is $10^m L$. If $5\nmid W$,
+one factor is divisible by $5^m$, which is too large. Thus $5\mid W$,
+and $W,U$ are odd by primitivity. The integers $(U\pm W)/2$
+have opposite parities. Write the even one as $P$ and the odd one
+as $Q$. We have
+\[
+ P=2^{m-2}5^f F,\qquad Q=5^h G,\qquad
+ 5\nmid FG,\qquad FG\le L,\qquad PQ=10^m L/4.
+\]
+Take limits on a subsequence, with all logarithms in the proof
+to base ten. Write
+\[
+ t=\lim(\ellog N-m)/m,\quad \gamma=\lim g/m,\quad
+ a=\lim (\ellog F)/m,\quad b=\lim (\ellog G)/m .
+\]
+Then $t+7\gamma\le1/45$, $0\le a+b\le\gamma\le1/360$ and
+\[
+ \phi=\lim sf/m=(1+\gamma)/2-r-a\in(0.196,0.201),
+ \qquad
+ \psi=\lim sh/m=(1+\gamma)/2-b\in(0.498,0.502).
+\]
+In particular $\vp(N)=2f$ since $W=|P-Q|$ and $2f<m$.
+Any third width greater than $m$ would give
+$\ellog N>2m-2sf-0.85$ by \eqref{eq:triple}, which is impossible.
+
+Take a width $i<m$ with suffix root $Y$ and pass to a subsequence
+on which $i/m\to\alpha$. From \eqref{eq:triple},
+$2i<m+g+2sf+0.85$, so $\alpha<0.71$. Set
+$d=\min(f,\lceil i/2\rceil)$. We have $5^d\mid Y$ and
+$Y\equiv\pm Q\bmod 2^{i-1}$ by comparison with $W$.
+Use the coordinates of $(Q/5^d,Y/5^d)$ at infinity and at 5,
+and the first coordinate and the signed difference at 2.
+Their product is at most
+\[
+ 2^{1-i}GY/5^d\le2G\,10^{(1/2-r)i-sd}.
+\]
+Exponential decay would force a fixed ratio by the Subspace
+Theorem, contrary to $0<Y/Q\to0$.
+Since $b+(1/2-r)\alpha<\phi$, we obtain
+$\alpha\le2b/r<0.019$. Thus $i$ is even for large $m$, as odd $i$
+would imply $5^{2f}\mid Y^2$.
+
+Put $X=\sqrt{N-Y^2}\in\Z$. We apply the Subspace Theorem to the
+nine monomials
+\[
+ X^u Y^v Q^{2w},\qquad u+v+2w=4,\quad u,v,w\ge0 .
+\]
+At infinity use the coordinates. At 5 replace $X$ in every monomial
+by $X-\iota Y$, choosing the sign of $\iota^2=-1$ so that
+$\vp(X-\iota Y)=2f-\vp(Y)$. Indeed $\vp(Y)<f$ and
+$(X-\iota Y)(X+\iota Y)=N$. At 2 replace each $X^u$ by
+\[
+ (X^2+Y^2-Q^2)^{\lfloor u/2\rfloor}X^{u\bmod2}.
+\]
+Both changes are triangular with diagonal one. The parenthesis
+equals $10^m C^2+P^2-2PQ$, a multiple of $2^{m-1}$.
+As $(\sum u,\sum v,\sum 2w,\sum\lfloor u/2\rfloor)=(13,13,10,5)$,
+the upper limit of the logarithm of the product divided by $m$ is
+at most
+\begin{align*}
+ 13((1+t+\alpha)/2-2\phi)+10b-5r
+ &\le 21r-6.5+6.5t-13\gamma+26a+(10+13/r)b\\
+ &\le 21r-6.5+6.5t+41\gamma<0 .
+\end{align*}
+Here $\vp(Y)$ cancels between the first two sums. The last
+inequality follows from $0.301<r<0.302$ and $t+7\gamma\le1/45$.
+
+A fixed relation is impossible. Divide it by $Y^4$ and use the
+basis at 5 on a subsequence with fixed sign. Put
+$\lambda=\lim s\vp(Y)/m\le\alpha/2$ after a further extraction.
+The normalized valuations, multiplied by $s$, of
+$(X-\iota Y)/Y$ and $Q/Y$ tend to $2\phi-2\lambda$ and
+$\psi-\lambda$. Their ratio lies strictly between $2/3$ and 1.
+Hence the numbers
+$u(2\phi-2\lambda)+2w(\psi-\lambda)$ are distinct, since
+$0\le u\le4$ and $2w\in\{0,2,4\}$. A unique term has the least
+valuation for large $m$, contradicting the relation.
+\end{proof}
+
+\subsection{What a third cut would require at fixed distance}
+\label{sec:fixedthree}
+
+Fix $g\ge1$. In \eqref{eq:two} take $d=m$ and write
+$n=\ellog N$ as in Section~2. For even $g$ there are only finitely
+many pairs $(A,C)$ by factoring $C^2-10^g A^2=L$, so $n=m+O_g(1)$.
+Proposition~\ref{prop:edge} shows that only finitely many primitive
+integers with these two cuts admit a third cut.
+
+For odd $g$ choose a positive power $\xi$ of $19+6\sqrt{10}$
+congruent to 1 modulo $10^{\lfloor g/2\rfloor}$ in
+$\Z[\sqrt{10}]$, possible since the element is a unit. Define
+\[
+ \mathcal R_{g,L}=\{\rho=u+v\sqrt{10}:\ u,v\in\Z,\ u^2-10v^2=L,\
+  10^{\lfloor g/2\rfloor}\mid v,\ \sqrt L\le\rho<\xi\sqrt L\}.
+\]
+This is a finite set since the conjugate is $L/\rho$. Dividing
+$C+10^{g/2}A$ by powers of $\xi$ reduces it to a unique member
+of this set. Conversely the positive powers from each representative
+give integral solutions, with the initial representative included
+when $v>0$. Thus on each orbit
+\begin{equation}\label{eq:pell}
+ C=cR+\bar c R^{-1},\qquad R=\xi^j,\qquad
+ c=\rho/2,\quad 4c\bar c=L .
+\end{equation}
+
+\begin{proposition}\label{prop:fixedthird}
+Let primitive $N$ tend to infinity through integers with cuts at
+$m,m+g$ and a third width $k$, for fixed odd $g$. Then
+\[
+ m/n\longrightarrow0,\qquad k/n\longrightarrow1 .
+\]
+In particular, for any fixed $g$ only finitely many primitive
+integers have three cuts whose two largest widths differ by $g$.
+\end{proposition}
+\begin{proof}
+Pass to subsequences fixing $L$, the orbit, all parities and the
+limiting width ratios. If $m/n$ has a positive limit, then
+$m\to\infty$ and $\ellog R/m\to\beta$ for some finite $\beta\ge0$.
+The case $\beta=0$ is excluded by Proposition~\ref{prop:edge}.
+Suppose $\beta>0$.
+
+Use $P,Q,f,h,F,G$ from that proof, now with $F,G$ fixed.
+Thus $sf=(1/2-r)m+O_g(1)$, $sh=m/2+O_g(1)$ and $v_5(N)=2f$.
+Write $T=10^{\lfloor m/2\rfloor}$, $10^m=\delta T^2$ and
+$z=P/T$. We have $z\asymp_g1$ and $Q/T=\delta L/(4z)$.
+
+\paragraph{Two elementary consequences of the Subspace Theorem.}
+For any fixed nonzero Laurent polynomial $D$ over $\Q(\sqrt{10})$,
+\begin{equation}\label{eq:noncancel}
+ v_5(D(R))=o(m),\qquad |D(Q/P)|=10^{o(m)} .
+\end{equation}
+Extend $v_5$ to the algebraic closure, with $v_5(5)=1$.
+For the first assertion $R$ is a unit at 5. By factorization,
+a failure would give a fixed algebraic root approached exponentially
+closely at 5. Write $R=a+b\sqrt{10}$ with $a^2-10b^2=1$.
+Then $a$ is a unit at 5 and
+\[
+ b/a=(R-R^{-1})/(\sqrt{10}(R+R^{-1})).
+\]
+Thus $b/a$ would approach an algebraic number $\theta\in\Q_5$
+exponentially closely. Use $a\pm b\sqrt{10}$ at infinity, whose
+product is 1, and $a,b-\theta a$ at 5. The remaining coordinates
+at 2 have absolute values at most one. A fixed ratio is impossible
+since $R$ grows strictly along a subsequence.
+For the second assertion $Q/P$ is in a compact subinterval of
+$(0,\infty)$. An exponentially close real root $\theta$ would give
+the same contradiction with $P,Q-\theta P$ at infinity and the
+coordinates at $2,5$. Indeed the finite factors have product
+$O_g(1/(PQ))$ and $v_5(Q/P)=h-f\to\infty$.
+
+We will use the following independence observation. If $Y$ is a
+positive integer with $Y=10^{o(m)}$, put $u=Y/T$. Then no fixed
+nonzero Laurent polynomial over $\Q(\sqrt{10})$ in $R,z,u$ can
+vanish infinitely often. Group by the powers of $z,u$. Their
+normalized valuations satisfy
+\[
+ v_5(z)/m\to-r/(2s),\qquad v_5(u)/m\to-1/2 .
+\]
+The ratio $r/s$ is irrational. Thus the groups have distinct
+limiting valuations after division by $m$, by \eqref{eq:noncancel}
+for their coefficients. The least valuation is unique.
+
+\paragraph{A shorter suffix.}
+Suppose $k<m$. The two-coordinate argument in
+Proposition~\ref{prop:edge} gives $k=o(m)$, since $G$ is bounded.
+Indeed it used only the suffix factorization and the three widths.
+So $k$ is even, $Y=Y_k=10^{o(m)}$ and $X=\sqrt{N-Y^2}$ is integral.
+We have
+\[
+ X=T\sqrt{\delta(cR+\bar c R^{-1})^2+
+                  (z-\delta L/(4z))^2-u^2}.
+\]
+Factor $R$ out of the radical and expand in $R^{-2}$ through a
+fixed degree $l$ with $(2l+1)\beta>1/2$. The result is a fixed
+algebraic linear combination of $Tz^i u^j R^d$ with $i,d\in\Z$,
+$j\ge0$, and an error $O_g(TR^{-2l-1})$ with constant also depending
+on $l$. This follows from Taylor's formula since the argument after
+normalization tends to $\delta c^2>0$ and $z,z^{-1},u$ are bounded.
+
+For clarity, a pair of monomials $F_0R^{\pm d}$, $d>0$, is represented
+by two rational coordinates $F_0a_d,F_0b_d$ with
+$R^d=a_d+b_d\sqrt{10}$ and $a_d,b_d\in\Z$. Include each pair once,
+using both signs even if just one occurs. At infinity use the
+conjugate forms $F_0R^{\pm d}$, and at $2,5$ use the coordinates.
+For $d=0$ use $F_0$ alone. In the present application $F_0=Tz^i u^j$.
+The product for each pair is at most $10^{o(m)}$, since $R$ has norm
+one, $Y=10^{o(m)}$ and $T,P$ have bounded factors outside $2,5$.
+The same bound holds for singletons. A common denominator supported
+on $2,5$ and a fixed integer clears the coordinates, changing the
+product by a bounded factor. The resulting heights are $10^{O(m)}$.
+
+Adjoin $X$ and at infinity replace it by the Taylor error, which
+decays exponentially. The Subspace Theorem gives a fixed relation.
+By the independence observation it must express $X/T$ as a Laurent
+polynomial in $R,z,u$. Squaring would make the expression under
+the radical a square identically. As a polynomial in $u$ it has
+two simple roots over the algebraic closure of $\Q(\sqrt{10})(R,z)$,
+a contradiction.
+
+\paragraph{A longer suffix.}
+For $k>m$, \eqref{eq:triple} forces $k\ge(1+2r)m-O_g(1)$,
+so $k>m+g$. Put $w=Q/P$ and write
+\[
+ N=P^2\big(1+(4C^2/L-2)w+w^2\big).
+\]
+Here $v_5(w)=h-f\sim (r/s)m$. Expand the square root of the parenthesis
+as a formal power series in $w$ with constant coefficient 1.
+Truncate at a fixed degree $l$ with $(l+1)r/s>\lim k/m$, and
+multiply by $P$ to get $E$. Then $v_5(E)=f$ and $v_5(E^2-N)\ge k$
+for large $m$. Indeed the coefficients through degree $l$ agree upon
+squaring, and the remaining coefficients have bounded denominators
+since $C$ is integral and $L,l$ are fixed. As $Y_k^2\equiv N\bmod 5^k$,
+one sign satisfies $v_5(Y_k\pm E)\ge k-f$.
+
+The coefficients of the truncated series are rational polynomials
+in $C^2$. By \eqref{eq:pell} the terms of $E$ are combinations of
+$Pw^i R^{2d}$, with the two coefficients for opposite exponents
+conjugate. Hence $E$ is a rational linear form in the coordinates
+just described, with $F_0=Pw^i$ and even exponents of $R$.
+Adjoin $Y_k$ and at 5 replace it by $Y_k\pm E$. The product is
+\[
+ \ll_g 10^{k/2}5^{-(k-f)}
+       =10^{-(1/2-r)(k-m)+O_g(1)}
+\]
+with a constant depending also on $l$. It decays exponentially.
+Again a fixed relation must involve $Y_k$, since $w=\delta L/(4z^2)$.
+It gives $Y_k/P=\sum_d D_d(w)R^{2d}$ with fixed polynomials $D_d$.
+By \eqref{eq:noncancel} the largest exponent with $D_d\ne0$ dominates,
+so $\lim\ellog(Y_k/P)/m=2d\beta$. Yet this limit lies in
+$[r,\beta]$, since $k<n=(1+2\beta)m+o(m)$. This is impossible.
+
+\paragraph{The remaining limiting ratios.}
+We have proved $m=o(n)$. Two of the three widths have equal parity,
+so \eqref{eq:prefix} forces $k/n\to\theta\ge1/2$ on our subsequence.
+Now $R=10^{n/2+o(n)}$. Write $X_k=\sqrt{\delta_k}T_k$ as in
+Section~\ref{sec:four}. If $\theta<1$, use the three integer coordinates
+$Ta,Tb,T_k$ with $R=a+b\sqrt{10}$.
+At infinity use $TR,TR^{-1},\sqrt{\delta}TC-X_k$, and at $2,5$
+the coordinates. The last real form has size
+$10^{(\theta-1/2)n+o(n)}$ by \eqref{eq:real}.
+The combined product is at most $10^{(\theta-1)n/2+o(n)}$,
+since the factors $T^2$ cancel and the finite places save
+$10^{k/2+O(1)}$ on $T_k$. The three real forms have distinct
+exponents $1/2,-1/2,\theta-1/2$, so the resulting relation is
+impossible. This proves $\theta=1$ and the proposition.
+\end{proof}
+
+\subsection{An asymptotic formula at each fixed distance}
+
+For $10^{g-1}\le L<10^g$, write $L=2^u5^v K$ with $\gcd(K,10)=1$.
+Set
+\[
+ F_L(y)=\frac{y+\sqrt{y^2+L}}2,\qquad
+ \lambda_L=2\tau(K)\log_5\frac{F_L(1)}{F_L(1/\sqrt{10})}.
+\]
+For even $g$ let $p_{g,L}$ count the positive solutions $(A,C)$
+of $C^2-10^g A^2=L$. For odd $g$ use $\mathcal R_{g,L},\xi$
+from Section~\ref{sec:fixedthree}.
+
+\begin{proposition}\label{prop:fixed}
+Let $\nu_g=1$ for even $g$ and $\nu_g=2$ for odd $g$.
+The number $B_g(X)$ of primitive integers up to $X$ with exactly
+two cuts at distance $g$ satisfies
+\[
+ B_g(X)\sim \kappa_g(\ellog X)^{\nu_g},\qquad
+ \kappa_g=
+ \begin{cases}
+ \sum_L \lambda_L p_{g,L},&g\ \text{even},\\[2pt]
+ \displaystyle\frac{\sum_L\lambda_L\#\mathcal R_{g,L}}{4\ellog \xi},
+      &g\ \text{odd}.
+ \end{cases}
+\]
+Including trailing zeros gives
+$\kappa_g(\ellog X)^{\nu_g+1}/(2(\nu_g+1))$ asymptotically.
+\end{proposition}
+\begin{proof}
+First count pairs of cuts. For each large $m$ the suffix factors
+from Proposition~\ref{prop:edge} are exactly the pairs
+\[
+ P=2^{m+u-2}h5^f,\qquad Q=(K/h)5^{m+v-f},
+ \qquad h\mid K,\qquad 0\le f\le m+v
+\]
+for which $1/\sqrt{10}\le|P-Q|/10^{m/2}<1$.
+Indeed $W=|P-Q|$ and $U=P+Q$ give odd roots with the required
+sizes since $U^2=W^2+L10^m$. For $x=P/10^{m/2}$ the test concerns
+$|x-L/(4x)|$. Its two intervals are the images of
+$[1/\sqrt{10},1)$ under $F_L$ and $L/(4F_L)$. Both intervals have
+the same logarithmic length. For each $h$,
+\[
+ \log_5 x=f+\log_5(2^{u-2}h)+\tfrac12m\log_5(2/5).
+\]
+For large $m$ the size test forces $0<f<m+v$.
+Equidistribution of the multiples of the irrational number
+$\tfrac12\log_5(2/5)$ modulo one \cite[Chapter~1]{KN}
+gives $\lambda_L$ as the mean number of choices per width.
+There are $O_g(1)$ choices at each width.
+
+Put $D=\ellog X$. Since $\ellog N=m+2\ellog C+O(1)$, for even
+$g$ the prefix count is $p_{g,L}$ for all $m\le D-O_g(1)$.
+For odd $g$, by \eqref{eq:pell} the number of prefixes at each
+$m\le D$ and each allowed suffix is
+\[
+ \#\mathcal R_{g,L}\frac{D-m}{2\ellog\xi}+O_g(1).
+\]
+Summing and using partial summation in the odd case gives the stated
+main terms. The constants are positive, since the interval for $C$
+with $A=1$ and $10^{g-1}\le C^2-10^g<10^g$ has length greater than one.
+
+For even $g$ only finitely many pairs have a third cut.
+For odd $g$ and fixed $\epsilon>0$, Proposition~\ref{prop:fixedthird}
+leaves only finitely many such pairs with $m\ge\epsilon D$, since
+$\ellog N\le D$. Smaller $m$ contribute $O_g(\epsilon D^2+D)$
+pairs in total. Letting $\epsilon$ decrease to zero shows that
+the pairs with a third cut contribute $o_g(D^2)$. Each remaining
+integer is counted exactly once. Finally sum $B_g(X/100^j)$ over
+$j\ge0$ to include trailing zeros.
+\end{proof}
+
+For example, at $g=1$ take $\xi=19+6\sqrt{10}$. The bound
+$0\le v<6\sqrt L$ for the representatives gives
+\[
+\begin{array}{c|cccc}
+ L&1&4&6&9\\ \hline
+ (u,v)&(1,0)&(2,0)&(4,1),(16,5)&(3,0),(7,2),(13,4)
+\end{array}
+\]
+with all other sets empty. Thus $\kappa_1=0.7808204951\ldots$.
+
+\subsection{Many integers with two cuts}\label{sec:many}
+
+Allowing the distance between the cuts to vary gives a much larger
+family. Here an elementary construction makes both outer blocks
+equal to 16. We write $\log$ for the natural logarithm.
+
+\begin{proposition}\label{prop:many}
+Let $B(X)=\#\{N\le X:10\nmid N,\ w(N)=2\}$. Then
+\[
+ \log\log B(X)\ \ge\ (\log 2-o(1))
+       \frac{\log\log X}{\log\log\log X}.
+\]
+In particular $B(X)$ grows faster than every fixed power of $\log X$.
+\end{proposition}
+\begin{proof}
+Let $n$ be an odd multiple of 303 and put $T=10^n$.
+Choose divisors $R\mid T-1$ and $S\mid T+1$ satisfying
+\begin{equation}\label{eq:divisors}
+ R\equiv S\equiv1\bmod10,\qquad
+ (R,S)\equiv(111,91)\bmod101^2,\qquad
+ 6/5<R/S<5/4,\qquad RS<10^{n/40}.
+\end{equation}
+Write $\rho=R/S$, $\lambda=2(\rho+\rho^{-1})$ and
+$\mu=2(\rho-\rho^{-1})$. Define
+\[
+ V=\lambda T+\mu,\qquad U=\mu T+\lambda,\qquad
+ N=V^2+16=16T^2+U^2 .
+\]
+Indeed $V+U=4(T+1)R/S$ and $V-U=4(T-1)S/R$.
+Consequently $V,U$ are integers, with $V\equiv0$ and $U\equiv4$
+modulo 10. The bounds $0.7<\mu<0.9$ and $4<\lambda<4.1$
+give $10^{2n-1}<U^2<10^{2n}$. This produces cuts at 2 and $2n$.
+
+To exclude odd widths, note that $10^{404}\equiv1\bmod101^2$
+since $10^2\equiv-1\bmod101$. From \eqref{eq:divisors} one computes
+\[
+\begin{array}{c|rrr}
+ n\bmod404 & T\bmod101^2& V\bmod101^2&N\bmod101^2\\ \hline
+ 101&515&6020&6464\\
+ 303&9686&10140&3737
+\end{array}
+\]
+Hence $101\mid N$ and $101^2\nmid N$. Since $-10$ has order
+four modulo 101, it is a nonsquare. A representation $N=x^2+10y^2$
+would force $101\mid x,y$, a contradiction.
+
+Any further even width $j$ lies strictly between 2 and $2n$.
+By \eqref{eq:prefix}, $j>n$. Since $U$ is a unit at 5,
+$5^j\le U+Y_j<2T$, giving $j<1.45n$. Write
+$X_j=10^{j/2}b_j$. We have
+\[
+ |X_j-\lambda T|\le\mu+|V-X_j|
+ <1+10^{j-n}/4<2\cdot10^{j-n}.
+\]
+On the other hand $RS(X_j-\lambda T)$ is a multiple of $10^{j/2}$.
+It is nonzero since $\lambda=2(R^2+S^2)/(RS)$ has reduced
+denominator $RS>1$ coprime to 10. Here $\gcd(R,S)=1$ follows
+from the divisibilities. Thus $10^{n-j/2}<2RS$, contrary to
+\eqref{eq:divisors}. This excludes every further cut. The choice $(R,S)=(111,91)$
+works for all odd multiples of 303. The accompanying Lean proof
+verifies the entire subfamily $n=303+1212k$ for $k\ge0$.
+
+\paragraph{Independent choices of divisors.}
+Let $D$ be the product of the first $l$ odd primes other than 101,
+$M$ the least positive power of 101 with $M\ge l$, and
+$n=101^2 MD$. For every subset $\mathcal S$ of the divisors of $D$
+take
+\[
+ R=111\prod_{d\in\mathcal S}\Phi_{101Md}(10),\qquad
+ S=91\prod_{d\in\mathcal S}\Phi_{202Md}(10),
+\]
+where $\Phi_j$ is the $j$th cyclotomic polynomial. The initial factors
+are $\Phi_3(10)$ and $\Phi_6(10)$. The indices in the first product
+divide $n/101$, which is odd. The second indices are their doubles.
+Thus $R\mid10^{n/101}-1$, $S\mid10^{n/101}+1$ and
+$RS<10^{2n/101}$. Every factor is 1 modulo 10.
+For $e=d,2d$,
+\[
+ \Phi_{101Me}(10)=\frac{\Phi_e(10^{101M})}{\Phi_e(10^M)}
+ \equiv1\bmod101^2.
+\]
+The arguments agree modulo $101^2$ since $404\mid100M$, and
+the denominator divides $10^{Me}-1$, a unit at 101 as $4\nmid Me$.
+
+Put $Z=10^M$. Each quotient of paired factors is
+$\Phi_{101d}(Z)/\Phi_{101d}(-Z)$.
+By the product formula for cyclotomic polynomials, the absolute
+logarithm of this quotient is at most
+\[
+ \sum_{j\ge1}\log\frac{1+Z^{-j}}{1-Z^{-j}}\le4/Z.
+\]
+As $2^l/Z\to0$, all the ratios $R/S$ tend uniformly to
+$111/91\in(6/5,5/4)$. This proves \eqref{eq:divisors} for large $l$.
+
+The numerators are distinct. For two different subsets the quotient
+of the corresponding $R$ is $\prod_j(1-Z^j)^{c_j}$ with integral
+$|c_j|\le2^l$, by the same product formula. At the largest index
+$101d$ where membership differs, $c_{101d}=\pm1$.
+For the smallest $j$ with $c_j\ne0$ the quotient is
+$1-c_jZ^j\bmod Z^{j+1}$, different from 1 since $2^l<Z$.
+The fractions $R/S$ are reduced and $V$ increases with $\rho>1$,
+so we get $2^{2^l}$ distinct integers below $10^{2n+2}$.
+
+Finally $\log n\sim l\log l$ by the prime number theorem. For
+each large $X$ take the largest $l$ with $10^{2n+2}\le X$.
+The same estimate at $l+1$ gives
+$l\sim\log\log X/\log\log\log X$, proving the bound.
+\end{proof}
+
 \section{Finite certificates}\label{sec:finite}
 
 \subsection{Triples of cuts through 36 digits}
@@ -751,8 +1302,8 @@ The suffix argument of Section~2 requires
 Only $(a,d,x,h)=(7,6,59,4)$ remains, with
 $(l,k,t)=(35,36,22)$ or $(32,36,24)$.
 For $1\le B\le124999$ the right side of \eqref{eq:R} for $Y_m^2$
-never gives a square of $m=26$ digits. This proves
-Theorem~\ref{thm:finite}.
+never gives a square of $m=26$ digits. This proves the assertions
+through a million digits.
 
 \begin{corollary}\label{cor:order}
 If five cuts occur, their three smallest widths are even, odd, even,
@@ -779,6 +1330,189 @@ Then $j>2rm+\lambda-0.85$ and $l>2m-\lambda-0.85$. Applying
 In both cases $n>k>1.67m-2.55$, a contradiction.
 \end{proof}
 
+\subsection{Three cuts from 37 to 48 digits}\label{sec:grid}
+
+Let $D$ be the number of digits. Write $a<b<c$ for the widths,
+$g=b-a$, $h=c-b$ and $t=D-c$. Use
+$z_i=\lceil\sqrt{10^{i-1}}\rceil$ and
+$Z_i=\lfloor\sqrt{10^i-1}\rfloor$ throughout this search.
+Of the $135675$ choices of $(D,a,b,c)$, the $11928$ with $a+t\le8$
+are covered by \texttt{wide.py} applied to the outer cuts. It tests
+$540480$ outer root pairs, giving $10595$ integers. Direct division
+shows that each has exactly two cuts.
+
+For the remaining choices the program \texttt{triples.py} first
+requires $2j\ge D+i$ for every pair $i<j$ of equal parity, by
+\eqref{eq:prefix}. It also requires
+\begin{equation}\label{eq:step}
+ 10^a\le 2p^u(Z_b+Z_c),\qquad p^u\mid Y_c
+\end{equation}
+for some $p\in\{2,5\}$ and $0\le u\le\lceil a/2\rceil$.
+Indeed take the other prime to be a unit in $N$. If $v_p(N)<a$
+take $u=v_p(N)/2$ and otherwise $u=\lceil a/2\rceil$.
+The argument with three signs gives \eqref{eq:step} in either case.
+The spacing test discards $73158$ choices, and \eqref{eq:step}
+with $p^u$ replaced by $5^{\lceil a/2\rceil}$ discards $1029$.
+
+\paragraph{Suffix lattices.}
+Take $p=2$ for $5\nmid N$ and $p=5$ otherwise. Let $q=10/p$,
+$v=v_p(N)$ and put $f=v/2$ for $v<c$, $f=\lceil c/2\rceil$
+otherwise. In the first case $v$ is even by the cut at $c$.
+Writing $G=p^f$, we have $G\mid Y_c$ and $p^{d_m}\mid Y_m$ for
+$d_m=\min(f,\lceil m/2\rceil)$. At odd $m$ also $G\mid Y_m$,
+since the two summands have valuations of opposite parity.
+
+For $j\in\{2,5\}$ define
+\[
+ M(j,m,r)=
+ \begin{cases}
+ j^{\lceil m/2\rceil},&m\le 2r,\\
+ j^{\max(r+1,m-r-\mathbf 1_{j=2})},&m>2r,
+ \end{cases}
+ \qquad P_m=M(p,m,f),\quad R_m=M(q,m,0).
+\]
+For $m<m'$ the roots $Y_m,Y_{m'}$ agree up to sign modulo $P_m$
+and $R_m$ independently. For $m\le 2r$ both roots vanish modulo
+the indicated prime power. Otherwise remove $j^r$ from both roots
+and factor the difference of the two unit squares. At $2$ one factor
+has valuation one and both are even.
+
+For $(m,m')=(a,b),(b,c)$ require
+\[
+ \max(P_m,R_m p^{d_m})\le Z_m+Z_{m'},\qquad P_a R_a\le Z_b+Z_c.
+\]
+The latter inequality uses the argument with three signs. We also test
+that every required divisor of an individual root is at most its
+upper bound. These tests leave no $(p,f)$ for $4756$ choices.
+For each remaining choice the program uses either the suffix or the
+prefix calculation below, according to an estimate of the work.
+
+In the suffix calculation, choose $y$ congruent to $\pm G$ modulo
+$P_b,R_b$ with independent signs, and $x$ congruent to $\pm y$
+modulo $P_a,R_a$ in the same way. The roots $(Y_a,Y_b,Y_c)$
+belong to one of the lattices with row bases
+\[
+ (P_a R_a,0,0),\qquad (0,P_b R_b,0),\qquad(x,y,G),
+\]
+because $P_aR_a\mid P_bR_b$. Intersect with the intervals
+$[z_m,Z_m]$. For each triple form the intervening blocks
+\[
+ L=(Y_b^2-Y_a^2)/10^a,\qquad M=(Y_c^2-Y_b^2)/10^b .
+\]
+These have $g,h$ digits, respectively. For prefix roots $A,B,C$,
+shortest prefix first, we need
+\begin{equation}\label{eq:abc}
+ B^2=10^h A^2+M,\qquad C^2=10^g B^2+L .
+\end{equation}
+This gives a quick test for square residues on up to six final
+digits of each block.
+
+Group the allowed $t$ for each $(a,b,c)$, with maximum $t_0$.
+For $t_0\le3$ try all $A$ directly. Otherwise take $(j,F)=(h,M)$
+if $h\ge t_0$ and $(j,F)=(g+h,10^g M+L)$ in the other case.
+Always $j\ge t_0$, since two widths have the same parity and their
+spacing requires $g+h\ge t$. The root $V$ of $10^j A^2+F$ satisfies
+\[
+ V<10^e,\qquad V^2\equiv F\bmod 10^e,\qquad
+ e=\lceil(j+t_0)/2\rceil\le j.
+\]
+Enumerate these roots by removing common prime powers, lifting units
+at 2 and 5 and combining the classes. Recover $A^2$ by division and
+test both equations \eqref{eq:abc}.
+
+\paragraph{Prefix lattices.}
+Use the lattice $\Z^3$ in $(A,B,C)$, with $z_t\le A\le Z_t$.
+For either step $V^2=10^j U^2+F$ in \eqref{eq:abc}, let $U^2$ have
+$d$ digits and $F$ have $j$ digits. With $Q=10^{60}$ and
+$r_j=\lfloor Q\sqrt{10^j}\rfloor$, use the two bounds
+\begin{equation}\label{eq:frame}
+ \left\lfloor\frac{Q10^{j-1}}{2Z_{d+j}}\right\rfloor
+ \le QV-r_j U\le
+ \left\lfloor\frac{r_j+1}{2z_d}\right\rfloor+Z_d.
+\end{equation}
+They follow from $V-\sqrt{10^j}U=F/(V+\sqrt{10^j}U)$.
+Check \eqref{eq:abc} and the digit lengths for each triple.
+For each allowed $a$, put $F=10^a(C^2-10^{g+h}A^2)$. Then
+$F+10^{a-1}\le Y_c^2<F+10^a$. For $p=2,5$ try all multiples
+of the least power $p^u$ satisfying the inequality in \eqref{eq:step}
+in this root interval. Recover $N=10^c A^2+Y_c^2$ and test the cuts.
+
+\paragraph{Enumeration and totals.}
+In both calculations \texttt{boxes.py} uses lattice reduction to
+propose a change of row basis, then checks its determinant is $\pm1$.
+For a basis whose images in the bounded linear forms are the rows
+of $H$, the coefficient vector of a point with image $y$ is $yH^{-1}$.
+Compute the extrema of each entry over the box by the signs of
+the cofactors, then round inward to integers. These operations are
+exact. The program \texttt{lattice.cpp} scans the resulting intervals.
+The generator checks the coefficient ranges and bounds the integer
+linear combinations for signed 128-bit arithmetic. Squares use up to
+256 bits. A floating point square root serves as a starting value,
+with the result certified by consecutive integer squares.
+The two scans give
+\[
+\begin{array}{l|r|r|r|r}
+ & (D,a,b,c) & \text{nonempty coefficient boxes}
+ &\text{coefficient tuples}&\text{three cuts}\\ \hline
+ \text{prefixes}&25442&2053&48153076803&0\\
+ \text{suffixes}&19362&132424&77059500177&0
+\end{array}
+\]
+
+\subsection{Four cuts from 49 to 100 digits}\label{sec:gridfour}
+
+For widths $a<b<c<k$ retain $D,g,h,t$ as above. Here $t>k-c$
+and the million-digit exclusion gives $g$ odd. We again use
+$2j\ge D+i$ for every pair $i<j$ of equal parity. For $g\le t$
+use the prefix calculation for $a,b,c$ with $Q=10^{120}$. The
+square $A^2$ must itself have a proper square prefix.
+
+For $g>t$ take $p,v$ as above. When
+\begin{equation}\label{eq:late}
+ p^{\min(b,v)}\le10^{b+c-k},
+\end{equation}
+use the suffix lattices for $b,c,k$, with $f$ now defined using
+the largest width $k$. For $p=2$ or odd $a$ we may require
+$G\le2Z_a$, by the valuation argument of Section~2.
+The square $Y_b^2$ must end in $Y_a^2$ for some $a<b-t$ of parity
+opposite to $b$. Test the intervening blocks for square residues
+as in \eqref{eq:abc}. To recover the prefixes take any
+$m\in\{a,b,c\}$ with $k-m\ge D-k$. At least $m=a$ works since
+$k-a>g>t$. The prefix root at $m$ is less than $10^{k-m}$ and
+its square is congruent to $(Y_k^2-Y_m^2)/10^m$ modulo $10^{k-m}$.
+Enumerate all its possible values and check the four cuts.
+
+In the remaining case
+\[
+ p^{\min(b,v)}>10^{b+c-k}\ge10^{b-t+1}\ge10^{a+2}.
+\]
+This forces $p=5$ and $a$ even. Indeed $2^{v-1}\le Y_a^2$ at $p=2$,
+and $5^v\le Y_a^2$ at odd $a$ for $p=5$. Let $V$ be the least
+integer with $5^V>10^{b-t+1}$. Then $V\le\min(b,v)$.
+Put $u=2^{a/2}$ and $Y_a=5^{a/2}x$. We have
+\[
+ u/\sqrt{10}\le x<u,\qquad 5^{V-a}\mid u^2 C^2+x^2 .
+\]
+At least one factor $x\pm\iota uC$ has valuation at most
+$\vp(x)\le\lfloor\log_5(u-1)\rfloor$. Thus
+\[
+ x\equiv\pm\iota u C\pmod{5^{V-a-\lfloor\log_5(u-1)\rfloor}}.
+\]
+The exponent is positive since $5^{V-a}>u^2$. Append the coordinate
+$x$ and this congruence to the prefix calculation, and recover
+$N=10^a C^2+5^a x^2$ directly.
+
+The program \texttt{four.py} uses the same cofactor bounds, intersecting
+the last coefficient interval with the original inequalities once
+the other coefficients are fixed. The prefix calculations use $183182$
+boxes and yield $2411$ lattice points, of which $667$ pass the two
+block tests. The suffix calculation uses $3058528$ boxes and yields
+$59485$ points. Of the $32691$ primitive suffix triples with valid
+block sizes, $113$ pass the residue tests and $15$ choices survive
+the search for $a$. Neither calculation produces four cuts.
+Removing and restoring pairs of trailing zeros completes the proof
+of Theorem~\ref{thm:finite}.
+
 \begin{thebibliography}{9}
 \bibitem{OEIS}
 OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
@@ -792,6 +1526,9 @@ Z.~He, 21 June 2026, and the tables of M.~S.~Branicky and D.~A.~Corneth.
 J.-H. Evertse,
 \href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}{\emph{The $p$-adic Subspace Theorem}},
 Leiden lecture notes, May 2011, Theorem~1.1.
+\bibitem{KN}
+L. Kuipers and H. Niederreiter, \emph{Uniform Distribution of Sequences},
+Wiley, 1974.
 \bibitem{PARI}
 The PARI Group, \emph{User's Guide to PARI/GP},
 \href{https://pari.math.u-bordeaux.fr/dochtml/html/Quadratic_number_fields_and_binary_quadratic_forms.html#qfbsolve}{\texttt{qfbsolve}}

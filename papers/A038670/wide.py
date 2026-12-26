@@ -80,7 +80,15 @@ def wide_pair(job):
         raise RuntimeError(f'Failed at {job}: {exc}') from None
 
 
-def jobs():
+def jobs(outer=False):
+    if outer:
+        # Three cuts from 37 to 48 digits with at most eight digits
+        # in the two outside blocks combined.
+        for length in range(37, 49):
+            for d in range(1, 8):
+                for a in range(1, 9-d):
+                    yield a, length-a-d, d
+        return
     # Two cuts through 23 digits. Three cuts through 36 digits.
     for g in range(13, 35):
         cap = 36 if g >= 26 else 23
@@ -107,13 +115,17 @@ def main():
     parser.add_argument('output', type=Path, nargs='?')
     parser.add_argument('-j', type=int, default=1)
     parser.add_argument('--test', action='store_true')
+    parser.add_argument('--outer', action='store_true',
+                        help='check the outer blocks in the 37–48 digit search')
     args = parser.parse_args()
+    if not __debug__:
+        parser.error('Enable Python assertions for verification.')
     if args.test:
         small_check()
     if args.output is None:
         return
     with get_context('spawn').Pool(args.j, initializer=initialize) as pool:
-        work = sorted(jobs(), key=lambda t: -(t[0]+t[2]))
+        work = sorted(jobs(args.outer), key=lambda t: -(sum(t)+2*(t[0]+t[2])))
         results = []
         for result in pool.imap_unordered(wide_pair, work):
             results.append(result)

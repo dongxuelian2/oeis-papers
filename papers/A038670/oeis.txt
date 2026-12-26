@@ -2,7 +2,15 @@ A192993 and A038670
 
 Proposed COMMENTS
 
-A192993 and A038670 agree for all terms below 10^36. This follows by checking every pair of cuts at distance at most 12, then checking the outer pair whenever both successive distances are at least 13. The number of common terms below 10^23 is 19804. - ~~~~
+A192993 and A038670 agree for all terms below 10^48. The number of common terms below 10^23 is 19804. - ~~~~
+
+The number of terms <= X with nonzero last digit grows faster than any fixed power of log X. One family has exactly two cuts, with both outer blocks equal to 16. - ~~~~
+
+A038670
+
+Proposed COMMENTS
+
+For fixed positive distance g between the two cuts, the number of terms <= X with nonzero final digit and this distance is asymptotic to c(g)*(log_10 X)^b, with b = 2 for odd g and b = 1 for even g. In particular c(1) is approximately 0.7808204951. Allowing final zeros adds one to the exponent and divides the constant by 2*(b+1). - ~~~~
 
 A193095
 
@@ -12,7 +20,9 @@ a(n) <= 5 for every n, with a(n) <= 4 when gcd(n,5) = 1. Only finitely many n wi
 
 The counts of n <= X with a(n) >= 2 and a(n) >= 3 are O(X^(1/4+epsilon)) and O(X^(1/8+epsilon)), respectively, for every epsilon > 0. - ~~~~
 
-By finite verification, a(n) <= 2 for n < 10^36 and a(n) <= 4 for n < 10^1000000. In the latter range, when a(n) = 4, the two shortest suffixes have lengths of opposite parity. - ~~~~
+By finite verification, a(n) <= 2 for n < 10^48, a(n) <= 3 for n < 10^100 and a(n) <= 4 for n < 10^1000000. In the last range, when a(n) = 4, the two shortest suffixes have lengths of opposite parity. - ~~~~
+
+For fixed g >= 1 only finitely many n with nonzero last digit admit three cuts whose two largest suffix lengths differ by g. For even g this holds for any two of the three lengths. - ~~~~
 
 Proposed FORMULA
 

@@ -11,8 +11,9 @@ import Mathlib.Tactic.Ring
 
 Qichao Wang and Daoyu Dong. The analytic estimates in Section 2 of
 the companion paper are replaced here by inequalities between integer
-powers. The final theorem is about the cardinality of the set of suffix
-widths, including the ordinary decimal length condition.
+powers. The cardinality bound concerns ordinary decimal lengths. The
+last section constructs arbitrarily large primitive integers with
+exactly two square cuts.
 -/
 
 namespace SquareCuts
@@ -669,9 +670,226 @@ theorem append_zeros (N : ℕ) : A193095 (100*N) = A193095 N := by
   rw [he]
   exact Finset.card_image_of_injective _ fun _ _ h => Nat.add_right_cancel h
 
+/-! ## An unbounded primitive family with exactly two cuts
+
+In the construction with outer blocks 16 take R = 111 and S = 91.
+We use n = 303 + 1212k, so the same residue modulo 101² works
+throughout the family. -/
+
+private lemma mod101_zero (x y : ℕ) (h : 101 ∣ x^2 + 10*y^2) :
+    101 ∣ x ∧ 101 ∣ y := by
+  have small : ∀ i j : Fin 101,
+      (i.val^2 + 10*j.val^2)%101 = 0 → i.val = 0 ∧ j.val = 0 := by
+    decide +kernel
+  have he := Nat.mod_eq_zero_of_dvd h
+  have hm : (x%101)^2 + 10*(y%101)^2 ≡ x^2 + 10*y^2 [MOD 101] :=
+    ((Nat.mod_modEq x 101).pow 2).add (((Nat.mod_modEq y 101).pow 2).mul_left 10)
+  have hs := small ⟨x%101,Nat.mod_lt _ (by decide)⟩ ⟨y%101,Nat.mod_lt _ (by decide)⟩
+    (Eq.trans hm he)
+  exact ⟨Nat.dvd_of_mod_eq_zero hs.left, Nat.dvd_of_mod_eq_zero hs.right⟩
+
+lemma Cut.even_of_101 (A : Cut N m) (h₁ : 101 ∣ N) (h₂ : ¬10201 ∣ N) :
+    m%2 = 0 := by
+  by_contra hn
+  have he : N = A.y^2+10*(10^(m/2)*A.b)^2 := by
+    conv => lhs; rw [A.split]
+    rw [mul_pow, ← pow_mul, ← mul_assoc, ← pow_succ',
+        show (m/2)*2+1=m by omega, add_comm]
+  rw [he] at h₁
+  obtain ⟨hy,hb⟩ := mod101_zero _ _ h₁
+  apply h₂
+  rw [he]
+  exact dvd_add (pow_dvd_pow_of_dvd hy 2) (dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd hb 2) _)
+
+-- Use the common modulus 10 · 10101 · 101² for the root denominator,
+-- the last digit of V and the valuation test at 101.
+private lemma scale_303 (k : ℕ) :
+    10^(303+1212*k) % 1030403010 = 499899490 := by
+  induction k with
+  | zero => decide +kernel
+  | succ k ih =>
+    rw [show 303+1212*(k+1) = 303+1212*k+1212 by omega, pow_add, Nat.mul_mod, ih]
+    decide +kernel
+
+-- An intermediate even width 2l stays at least five digit pairs
+-- below the larger width by the congruence at 5.
+private lemma room_for_prefix (hn : 32 ≤ n)
+    (hs : 5^(2*l) < 2*10^n) : l+5 ≤ n := by
+  by_contra! he
+  have hp : 2*10^5 ≤ 2^l := by
+    apply le_trans (b := (2:ℕ)^18)
+    · decide
+    · exact Nat.pow_le_pow_right (by decide) (by omega)
+  apply hs.not_ge
+  calc
+    _ ≤ 2*10^(5+l) := Nat.mul_le_mul_left 2
+        (Nat.pow_le_pow_right (by decide) (by omega))
+    _ = 2*10^5*10^l := by rw [pow_add, mul_assoc]
+    _ ≤ 2^l*10^l := Nat.mul_le_mul_right (10^l) hp
+    _ = (2*10)^l := by rw [mul_pow]
+    _ ≤ _ := by rw [pow_mul]; exact Nat.pow_le_pow_left (by decide) _
+
+-- V and X are the prefix roots scaled to the same decimal length.
+-- If V-X is small then its multiple by 10101 lies in the first
+-- residue interval modulo 10^l, where the residue is at most 8080.
+private lemma separated {V X : ℕ} (hl : l+5 ≤ n) (hv : V ≥ 10^n)
+    (he : 10101*V = 41204*10^n+8080) (hx : 10^l ∣ X) (hlt : X < V)
+    (hs : V^2 < X^2+10^(2*l)) : False := by
+  obtain ⟨d,hd⟩ := Nat.exists_eq_add_of_le hlt.le
+  have hdpos : 0 < d := by omega
+  have hdv : V*d < 10^l*10^l := by
+    rw [show 2*l=l+l by omega,pow_add] at hs
+    rw [hd] at hs ⊢
+    nlinarith only [hs,Nat.zero_le (X*d)]
+  have small : 10101*d < 10^l := by
+    have hh : 10101*10^l ≤ V := by
+      apply le_trans _ hv
+      calc
+        _ ≤ 10^5*10^l := Nat.mul_le_mul_right _ (by decide)
+        _ = 10^(5+l) := (pow_add 10 5 l).symm
+        _ ≤ _ := Nat.pow_le_pow_right (by decide) (by omega)
+    apply Nat.lt_of_mul_lt_mul_right (a := 10^l)
+    rw [mul_right_comm]
+    exact lt_of_le_of_lt (Nat.mul_le_mul_right d hh) hdv
+  have h₁ : 10^l ∣ 10101*X := dvd_mul_of_dvd_right hx _
+  have h₂ : 10^l ∣ 41204*10^n :=
+    dvd_mul_of_dvd_right (Nat.pow_dvd_pow _ (by omega)) _
+  rw [hd,mul_add] at he
+  have heq := congrArg (fun t => t % 10^l) he
+  rw [Nat.add_mod, Nat.mod_eq_zero_of_dvd h₁, zero_add, Nat.mod_mod,
+      Nat.mod_eq_of_lt small, Nat.add_mod, Nat.mod_eq_zero_of_dvd h₂, zero_add,
+      Nat.mod_mod] at heq
+  have := Nat.mod_le 8080 (10^l)
+  omega
+
+private lemma exact_pair {V U : ℕ} (hn : 32 ≤ n)
+    (hv : 10 ∣ V) (he : 10101*V = 41204*10^n+8080)
+    (hvlo : 10^n ≤ V) (hulo : 10^(2*n) ≤ 10*U^2) (hu : U^2 < 10^(2*n))
+    (hV : N = V^2 + 16) (hU : N = 10^(2*n)*4^2 + U^2)
+    (h₁ : 101 ∣ N) (h₂ : ¬10201 ∣ N) :
+    widths N = {2,2*n} := by
+  revert he h₁ h₂
+  obtain ⟨b,hb⟩ := hv
+  have bv : 0 < V := lt_of_lt_of_le (by positivity) hvlo
+  have bp : 0 < b := by
+    by_contra! hh
+    rw [Nat.eq_zero_of_le_zero hh, mul_zero] at hb
+    exact bv.ne' hb
+  have hsA : N = 10^2*b^2 + 4^2 := by rw [hV,hb,mul_pow, show (4:ℕ)^2 = 16 by decide]
+  have A : Cut N 2 := ⟨b,4,bp,by decide,by decide,by decide,hsA⟩
+  have B : Cut N (2*n) := ⟨4,U,by decide,by omega,hulo,hu,hU⟩
+  have len : N < 10^(2*n+2) := by
+    rw [hU,pow_add,show (4:ℕ)^2=16 by decide,show (10:ℕ)^2=100 by decide]
+    omega
+  have unit : ¬5 ∣ N := by
+    rw [hV,hb,mul_pow]
+    have h : 5 ∣ (10:ℕ)^2*b^2 := dvd_mul_of_dvd_left (by decide) _
+    rw [Nat.dvd_add_right h]
+    decide
+  intro he h₁ h₂
+  ext m
+  simp only [Finset.mem_insert,Finset.mem_singleton,mem_widths]
+  constructor
+  · rintro ⟨C⟩
+    have hc := C.even_of_101 h₁ h₂
+    clear h₁ h₂
+    have ml := (Nat.pow_lt_pow_iff_right (by decide : (1:ℕ)<10)).mp (C.below.trans len)
+    have hw := C.width
+    by_contra! h
+    revert he
+    have e : 2 < m := by omega
+    have f : m < 2*n := by omega
+    obtain ⟨l,rfl⟩ : ∃ l, m=2*l := ⟨m/2,by omega⟩
+    have sy : 5^(2*l) < 2*10^n := by
+      have sig := unit_five C B f unit
+      have cy := C.increasing B f
+      have bylt : B.y < 10^n := by
+        have h := B.upper
+        rw [show (10:ℕ)^(2*n) = (10^n)^2 by rw [mul_comm 2 n,pow_mul]] at h
+        exact (Nat.pow_lt_pow_iff_left (by decide : (2:ℕ) ≠ 0)).mp h
+      rw [two_mul (10^n)]
+      exact lt_of_le_of_lt (sig.bound cy) (Nat.add_lt_add bylt (cy.trans bylt))
+    clear unit hc hw f ml len h
+    have hy : 16 < C.y^2 := by
+      have h0 := Nat.pow_le_pow_right (n:=10) (by decide) (show 3 ≤ 2*l by omega)
+      have h1 := h0.trans C.lower
+      norm_num at h1
+      omega
+    have split : V^2+16 = (10^l*C.b)^2+C.y^2 := by
+      rw [mul_pow,←pow_mul,mul_comm l 2]
+      exact hV.symm.trans C.split
+    have lt : 10^l*C.b < V :=
+      (Nat.pow_lt_pow_iff_left (by decide : (2:ℕ) ≠ 0)).mp (by omega)
+    have gap : V^2 < (10^l*C.b)^2 + 10^(2*l) := by have := C.upper; omega
+    intro he
+    exact separated (room_for_prefix hn sy) hvlo he (dvd_mul_right _ _) lt gap
+  · rintro (rfl|rfl)
+    · exact ⟨A⟩
+    · exact ⟨B⟩
+
+/-- There is a primitive integer with cuts precisely at 2 and 2n for
+every n in the progression 303, 1515, 2727, ... . -/
+theorem primitive_pair (k : ℕ) :
+    ∃ N : ℕ, 10^(2*(303+1212*k)) < N ∧ ¬10 ∣ N ∧
+      widths N = {2,2*(303+1212*k)} := by
+  let n := 303+1212*k
+  let t := 10^n / 1030403010
+  have ht : 10^n = 499899490+1030403010*t := by
+    have hd := Nat.mod_add_div (10^n) 1030403010
+    rw [show 10^n%1030403010 = 499899490 from scale_303 k] at hd
+    exact hd.symm
+  -- Clear the denominator in V = (41204·10^n + 8080)/10101
+  -- and U = (8080·10^n + 41204)/10101 using the residue above.
+  let V := 2039190040+41204*102010*t
+  let U := 399880004+8080*102010*t
+  let N := V^2+16
+  have hv : 10 ∣ V := by unfold V; omega
+  have he : 10101*V = 41204*10^n+8080 := by rw [ht]; unfold V; ring
+  have hvlo : 10^n ≤ V := by omega
+  have up : U < 10^n := by rw [ht]; unfold U; omega
+  have lo : 10^n ≤ 2*U := by rw [ht]; unfold U; omega
+  have hs : 10^(2*n) = ((10:ℕ)^n)^2 := by rw [mul_comm 2 n, pow_mul]
+  have hu : U^2 < 10^(2*n) := hs.symm ▸ Nat.pow_lt_pow_left up (by decide : (2:ℕ) ≠ 0)
+  have hulo : 10^(2*n) ≤ 10*U^2 := by
+    rw [hs]
+    apply le_trans (Nat.pow_le_pow_left lo 2)
+    rw [mul_pow]
+    norm_num
+    omega
+  have hU : N = 10^(2*n)*4^2+U^2 := by
+    rw [hs,ht]
+    unfold N V U
+    ring
+  have hmod : N % 10201 = 3737 := by
+    unfold N
+    rw [Nat.add_mod,Nat.pow_mod,show V % 10201 = 10140 by unfold V; omega]
+  have hN : ¬10 ∣ N := by
+    have hd : 10 ∣ V^2 := dvd_pow hv (by decide)
+    unfold N
+    rw [Nat.dvd_add_right hd]
+    decide
+  have hn : 32 ≤ n := by unfold n; omega
+  refine ⟨N,?_,hN,exact_pair hn hv he hvlo hulo hu rfl hU ?_ ?_⟩
+  · change 10^(2*n) < N
+    rw [hU,show (4:ℕ)^2=16 by decide]
+    have : 0 < 10^(2*n) := by positivity
+    omega
+  · omega
+  · omega
+
+/-- A038670 contains arbitrarily large terms with a nonzero final digit. -/
+theorem unbounded_two (K : ℕ) : ∃ N : ℕ, K < N ∧ ¬10 ∣ N ∧ A193095 N = 2 := by
+  obtain ⟨N,hN,hn,hw⟩ := primitive_pair K
+  have hk : 2*(303+1212*K) < 10^(2*(303+1212*K)) := Nat.lt_pow_self (by decide)
+  refine ⟨N,by omega,hn,?_⟩
+  have h : 2 ≠ 2*(303+1212*K) := by omega
+  simp [A193095,hw,h]
+
 #print axioms append_zeros
 #print axioms decimal_cut
 #print axioms at_most_four
 #print axioms at_most_five
+#print axioms primitive_pair
+#print axioms unbounded_two
 
 end SquareCuts

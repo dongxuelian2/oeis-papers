@@ -3,6 +3,7 @@
 
 import argparse
 from collections import Counter
+from decimal import Decimal, localcontext
 from math import isqrt
 from pathlib import Path
 
@@ -45,6 +46,50 @@ def brute():
                 counts[left+y*y] += 1
     assert max(counts.values()) == 2
     return sorted(n for n, count in counts.items() if count == 2)
+
+
+def check_constructions():
+    # The two prefix roots of an example at distance one are 136 and 43.
+    n = 136**2 * 10**14 + 5594375**2
+    assert n == 43**2 * 10**15 + 25125625**2 and cuts(n) == [14, 15]
+    # Check both possible residues in the construction with outer blocks 16.
+    for exponent in (303, 909, 1515):
+        T = 10**exponent
+        assert (T+1) % 91 == (T-1) % 111 == 0
+        a, b = (T+1)//91 * 111, (T-1)//111 * 91
+        V, U = 2*(a+b), 2*(a-b)
+        n = V**2+16
+        assert V % 10 == 0 and U % 10 == 4 and n == 16*T**2 + U**2
+        assert n % 101**2 == {101: 6464, 303: 3737}[exponent % 404]
+        assert cuts(n) == [2, 2*exponent]
+    print('Examples at distance 1 and with outer blocks 16 checked up to 3032 digits.')
+
+
+def check_adjacent():
+    """Enumerate Pell representatives and recompute the leading coefficient."""
+    expected = {1: [(1, 0)], 4: [(2, 0)], 6: [(4, 1), (16, 5)],
+                9: [(3, 0), (7, 2), (13, 4)]}
+    with localcontext() as ctx:
+        ctx.prec = 50
+        total = Decimal(0)
+        ten = Decimal(10)
+        for L in range(1, 10):
+            pairs = []
+            for v in range(isqrt(36*L-1)+1):
+                u = isqrt(10*v*v+L)
+                if u*u == 10*v*v+L:
+                    pairs.append((u, v))
+            assert pairs == expected.get(L, [])
+            K = L
+            for p in (2, 5):
+                while K % p == 0:
+                    K //= p
+            tau = sum(K % i == 0 for i in range(1, K+1))
+            ratio = ten.sqrt()*(1+Decimal(1+L).sqrt())/(1+Decimal(1+10*L).sqrt())
+            total += len(pairs)*2*tau*ratio.ln()/Decimal(5).ln()
+        kappa = total*ten.ln()/(4*(19+6*ten.sqrt()).ln())
+        assert int(kappa*10**10) == 7808204951
+        print('Adjacent widths: all seven Pell representatives checked, kappa_1 =', kappa)
 
 
 def audit(narrow, wide):
@@ -92,10 +137,36 @@ def audit(narrow, wide):
     return sorted(full), '\n'.join(report)+'\n'
 
 
+def audit_outer(path):
+    todo = set(jobs(outer=True))
+    counts = Counter()
+    remaining = 0
+    values = set()
+    for line in path.read_text().splitlines():
+        if line.startswith('#'):
+            assert remaining == 0
+            a, gap, tail, tested, remaining = map(int, line[1:].split())
+            todo.remove((a, gap, tail))
+            assert tested == len(roots(a))*sum(w % 10 != 0 for w in roots(tail))
+            counts[a + gap + tail] += tested
+        else:
+            g, d, n = map(int, line.split())
+            assert remaining > 0 and g == gap and d == tail
+            assert len(str(n)) == a+g+d and n % 10 and n not in values
+            assert cuts(n) == [d, d+g], (n, cuts(n))
+            values.add(n)
+            remaining -= 1
+    assert not todo and remaining == 0
+    assert counts == Counter({length: 45040 for length in range(37, 49)})
+    print('Outer blocks:', sum(counts.values()), 'root pairs,',
+          len(values), 'distinct integers, each with exactly two cuts.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--narrow', type=Path, help='output of narrow.cpp')
     parser.add_argument('--wide', type=Path, help='output of wide.py')
+    parser.add_argument('--outer', type=Path, help='output of wide.py --outer')
     parser.add_argument('--write', action='store_true', help='regenerate both data files')
     parser.add_argument('--tables', type=Path, help='directory with original OEIS b-files')
     args = parser.parse_args()
@@ -112,6 +183,10 @@ def main():
             table_path.write_text(table)
             report_path.write_text(counts)
         assert table_path.read_text() == table and report_path.read_text() == counts
+    if args.outer:
+        audit_outer(args.outer)
+    check_constructions()
+    check_adjacent()
     seq = read_table(table_path, 1)
     assert seq == sorted(set(seq)) and all(len(cuts(n)) == 2 for n in seq)
     assert [v for v in seq if v < 10**8] == brute()
