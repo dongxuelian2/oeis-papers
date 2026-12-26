@@ -1,0 +1,31 @@
+A247264
+
+Proposed COMMENTS
+
+a(6) = 5^619*abs(5^935 - 2^2171), with 1084 digits. The lengths of a(7), a(8) and a(9) are 1491, 744 and 10040. - ~~~~
+
+Proposed FORMULA
+
+Put alpha = log(10)/log(25) and delta(n) = arcsinh(10^(-n/2))/log(5). For n >= 1 take the least positive integer s such that delta(n+1) < abs(s*alpha-j) < delta(n) for some integer j. Then a(n) = abs(5^(j+1) - 2^s*5^(s+1-j)). For n = 0 take s = j = 1. - ~~~~
+
+Program correction
+
+The final expression of a(n) in the PARI code should be k to return the root. The current k^2 returns the corresponding square.
+
+A242268
+
+Table correction
+
+The ascending order exchanges each of the entries at indices 52, 58, 64, 69, 74 and 79 with the following entry. The replacement table gives all 704 terms below 10^1000.
+
+A242268, A247261, A247262
+
+Proposed FORMULA
+
+Take n = 0, 1, 2 respectively. For s >= 1 and 0 <= j <= s put v = abs(5^(j+1) - 2^s*5^(s+1-j)). List v^2 in increasing order whenever 10^(s+1-n) <= v^2 < 10^(s+2-n). - ~~~~
+
+A247263, A247312
+
+Proposed FORMULA
+
+Take n = 3, 2 respectively. For s >= 1 and 0 <= j <= s list v = abs(5^(j+1) - 2^s*5^(s+1-j)) in increasing order whenever 10^(s+1-n) <= v^2 < 10^(s+2-n). - ~~~~

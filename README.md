@@ -1,8 +1,8 @@
 # OEIS papers
 
-This index groups 75 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
+This index groups 81 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
 
-The 43 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
+The 44 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
 
 - **[A001040 / A001053](papers/A001040-A001053/)**
   - [A001040](https://oeis.org/A001040) (published): a(n+1) = n*a(n) + a(n-1) with a(0)=0, a(1)=1.
@@ -150,6 +150,15 @@ The 43 groups are ordered by their lowest OEIS number. Each group links to its m
 - **[A237930](papers/A237930/)**
   - [A237930](https://oeis.org/A237930): a(n) = 3^(n+1) + (3^n-1)/2.
   - **Result:** We proved that none of the six residue classes `11,13,23,61,71,73 (mod 84)` can contain a prime divisor of a sequence term, and gave an exact multiplicative-order test for other primes.
+
+- **[A242268 / A247261 / A247262 / A247263 / A247264 / A247312](papers/A247264/)**
+  - [A242268](https://oeis.org/A242268): Squares not ending in 00 that remain squares if prefixed with the digit 1.
+  - [A247261](https://oeis.org/A247261): Positive squares not ending in 00 that remain squares when prefixed with 10.
+  - [A247262](https://oeis.org/A247262): Positive squares not ending in 00 that remain squares when prefixed with 100.
+  - [A247263](https://oeis.org/A247263): Positive numbers not divisible by 10 whose squares remain squares when prefixed with 1000.
+  - [A247264](https://oeis.org/A247264): Smallest positive number not divisible by 10 whose square remains a square when prefixed with 10^n.
+  - [A247312](https://oeis.org/A247312): Positive numbers not divisible by 10 whose squares remain squares when prefixed with 100.
+  - **Result:** We proved a two-candidate continued fraction formula for A247264 and a polynomial-time algorithm in n for its compact representation. We determined the first 1001 terms and the growth rates in terms of an irrationality exponent.
 
 - **[A247885 / A265432 / A272671 / A272672 / A272682 / A272683 / A272684 / A272685 / A273369](papers/A265432/)**
   - [A247885](https://oeis.org/A247885): Smallest square that remains a square when prefixed with n.
