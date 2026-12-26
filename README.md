@@ -1,8 +1,8 @@
 # OEIS papers
 
-This index groups 59 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
+This index groups 65 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
 
-The 40 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
+The 44 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
 
 - **[A001040 / A001053](papers/A001040-A001053/)**
   - [A001040](https://oeis.org/A001040) (published): a(n+1) = n*a(n) + a(n-1) with a(0)=0, a(1)=1.
@@ -36,9 +36,18 @@ The 40 groups are ordered by their lowest OEIS number. Each group links to its m
   - [A006154](https://oeis.org/A006154) (published): Number of labeled ordered partitions of an n-set into odd parts.
   - **Result:** We proved eventual periodicity modulo every positive integer, with a period dividing `2*phi(m)` (or `phi(m)` for odd `m`). The least eventual period modulo 10 is 4.
 
+- **[A006716 / A027675](papers/A006716/)**
+  - [A006716](https://oeis.org/A006716): Squares with digits 1, 4, 9.
+  - [A027675](https://oeis.org/A027675): When squared gives number composed of digits {1,4,9}.
+  - **Result:** We proved that exactly 17 roots have at most 24 nonzero digits and that a root with `r` nonzero digits yields at most `(9r^2+10r)/8` square digits. Using the effective Subspace Theorem, we proved finiteness for any fixed number of periodic pieces of periods at most 376 in the square.
+
 - **[A048702](papers/A048702/)**
   - [A048702](https://oeis.org/A048702) (published): Binary palindromes of even length divided by 3.
   - **Result:** We proved all four previously conjectured or unproved formulas, including exact digit-valuation sums, floor-sum identities and recurrences, uniformly in every base `b>=2`.
+
+- **[A060405](papers/A060405/)**
+  - [A060405](https://oeis.org/A060405): Sum of n-th Lucas number (A000032(n)) and n-th Pell number (A000129(n)).
+  - **Result:** We proved that every square index is odd and that `n = 3` is the unique square index through `10^1000000`. Using the effective Subspace Theorem, we also bounded the distance to the nearest square from below by `exp(n/10)` for `n >= 2^(10^36)`.
 
 - **[A069862](papers/A069862/)**
   - [A069862](https://oeis.org/A069862): Smallest k such that n divides the concatenation of numbers from (n+1) to (n+k), where (n+1) is on the most significant side.
@@ -58,6 +67,10 @@ The 40 groups are ordered by their lowest OEIS number. Each group links to its m
   - [A077183](https://oeis.org/A077183) (published): Least k such that the reverse concatenation k, k-1, ..., 1 is divisible by prime(n); 0 if no such k exists.
   - [A077185](https://oeis.org/A077185): a(n) = A000422(A077183(n))/prime(n).
   - **Result:** We proved the exact zero classification: `A077183(n)>0` precisely when `n` is neither 1 nor 3, and the associated quotient terms are then positive. More generally, a prime `p` divides an appropriate descending concatenation in base `b` if and only if `p` does not divide `b`.
+
+- **[A077187](papers/A077187/)**
+  - [A077187](https://oeis.org/A077187): Smallest k such that the concatenation 123...(k-1) k (k-1)...321 ( a concatenation of natural numbers from 1 to k and back to 1) is a multiple of prime(n), or 0 if no such number exists.
+  - **Result:** We proved divisibility for every prime other than 2 and 5 for which the largest divisor of `ord_p(10)` coprime to 10 is at most 99. Using the near-primitive-root density theorem under the extended Riemann hypothesis, we proved that the nonzero entries have density one.
 
 - **[A079495](papers/A079495/)**
   - [A079495](https://oeis.org/A079495) (published): Numbers k such that the sum of the squares of the digits of k in base 3 is 0 (mod 3).
@@ -88,7 +101,7 @@ The 40 groups are ordered by their lowest OEIS number. Each group links to its m
   - [A087354](https://oeis.org/A087354): Smallest square which is the concatenation of n nonzero squares.
   - [A391022](https://oeis.org/A391022): Minimal square obtained by concatenating n distinct nonzero squares in ascending order.
   - [A391189](https://oeis.org/A391189): a(n) = least integer m such that concatenating n distinct nonzero squares <= m^2 in ascending order yields a perfect square.
-  - **Result:** We proved that for every `n>=1`, a strictly increasing list of `n` positive squares can be concatenated to form another square, establishing existence for all three sequences. The least values are not determined by this construction.
+  - **Result:** We proved that for every `n>=1`, a strictly increasing list of `n` positive squares can be concatenated to form another square, establishing existence for all three sequences. For A087354 we also proved that the length is at most `floor((5n+118)/4)` and determined the [first 45 minima](papers/A087354/minima.pdf).
 
 - **[A088862 / A090335](papers/A088862-A090335/)**
   - [A088862](https://oeis.org/A088862): Smallest number with exactly n prime factors (possibly with repetitions) such that in binary representation the divisors >1 form a prefix code.
@@ -129,6 +142,11 @@ The 40 groups are ordered by their lowest OEIS number. Each group links to its m
 - **[A195608](papers/A195608/)**
   - [A195608](https://oeis.org/A195608) (published): Numbers n such that Sum\_{i=1..n} A(i) = A(n)\*A(n+1)/4, where A(n) = A001969(n).
   - **Result:** We proved an exact binary-parity membership criterion for every index, settling the conjectured gap set `{1,4,6}`, maximal block lengths and the block-start identity.
+
+- **[A231206 / A231207](papers/A231206-A231207/)**
+  - [A231206](https://oeis.org/A231206): List the minimum run lengths of terms whose concatenation yields a prime; always use the smallest (positive) number not occurring earlier.
+  - [A231207](https://oeis.org/A231207): The prime a(n) = concatenate(A231206(S(n-1)+1 .. S(n))) occurring in the construction of A231206, where S(n) = Sum_{1 &lt;= k &lt;= n} A231206(k).
+  - **Result:** We proved that the greedy construction in every base gives a computable permutation with computable inverse. The mean positive forward displacement over the first `R` block ends is at least a constant times `log R / log log R` for large `R`.
 
 - **[A236383](papers/A236383/)**
   - [A236383](https://oeis.org/A236383): Smallest k such that k^2 is a concatenation of two numbers x and y where y = x + n^2 and x and y have the same number of digits.

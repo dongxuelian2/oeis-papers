@@ -1,0 +1,493 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\lcm}{\mathop{\rm lcm}}
+\title{Effective separation from squares for the sum of the Lucas and Pell numbers}
+\author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}\\[0.4em]Daoyu Dong\\{\small University of Electronic Science and Technology of China, Chengdu, China}}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound the distance from $L_n+P_n$ to the nearest square by an
+effective form of the Subspace Theorem. Four coordinates suffice to
+give the lower bound $\exp(n/10)$ for $n\ge 2^{10^{36}}$.
+Seven coordinates give the optimal exponential rate with explicit
+thresholds. An elementary argument excludes every even index. For
+odd indices a congruence calculation forces the offset from one of
+three small indices to be divisible by every integer up to
+$2\,310\,000$. This gives a separate classification up to $10^{1\,000\,000}$.
+\end{abstract}
+
+\section{Results}
+Write $L_0=2,L_1=1$, $P_0=0,P_1=1$ and
+\[
+ L_{n+2}=L_{n+1}+L_n,\qquad P_{n+2}=2P_{n+1}+P_n .
+\]
+Use these recurrences in both directions. Put $a_n=L_n+P_n$
+(OEIS A060405~\cite{oeis}), and set
+\[
+ \Delta_n=\min_{y\in\Z}|a_n-y^2|,\qquad
+ \alpha=\frac{1+\sqrt5}{2},\quad \beta=1+\sqrt2,\quad c=\frac1{2\sqrt2}.
+\]
+The four values $a_3=9$, $a_{-3}=a_{-2}=1$ and $a_{-1}=0$ explain
+the residues in the sieve. We ask whether $3$ is the unique
+nonnegative square index.
+
+\begin{theorem}\label{th:finite}
+Let $D=\lcm(1,\ldots,2\,310\,000)$. For $n\ge0$ with $a_n$
+a square, $n$ is odd and $n\equiv 3,-3$ or $-1\pmod D$.
+In particular $n=3$ is the only such index through $10^{1\,000\,000}$.
+\end{theorem}
+
+\begin{theorem}\label{th:upper}
+Using the effective box theorem in Section~\ref{sec:box}, we obtain
+\begin{align}
+ \Delta_n &> \exp(n/10) &&(n\ge 2^{10^{36}}), \label{eq:four}\\
+ \Delta_n &> \beta^{n/2}\exp(-n/t)
+ &&\bigl(t\in\Z,\ t\ge4,\ n\ge 2^{10^{41}t^4(1+\log_2 t)^3}\bigr).
+ \label{eq:seven}
+\end{align}
+Consequently $\lim_{n\to\infty}n^{-1}\log\Delta_n=\frac12\log\beta$
+with an effective rate of convergence.
+\end{theorem}
+
+The two arguments are independent. The interval
+$D-3\le n<2^{10^{36}}$ in the three indicated classes remains the
+classification problem. Our starting points are the square-root
+expansion, the even-index identity and the congruence sieve
+of~\cite{earlier}. We replace the chain of inert primes at even
+indices by a single triplication argument. The new sieve proceeds
+by prime powers and uses a common list of tests for the three odd
+classes. The main observation for~\eqref{eq:four} is that one can
+afford to use the second term of the expansion at just a quarter of
+the embeddings. In both estimates, the unit coordinates give a lower bound
+for every successive minimum. This lets us apply the height inequality
+directly to exterior powers of the exact dimensions.
+
+\section{Exclusion of even indices}
+Let $F_j$ denote the Fibonacci numbers and write
+$\beta^j=Q_j+\sqrt2 P_j$. Modulo $16$ the state
+$(L_n,L_{n+1},P_n,P_{n+1})$ returns after $48$ steps. For
+$n=r+8j$ with $0\le j<6$, the values of $a_n\bmod16$ are
+\[
+\begin{array}{c|rrrrrr}
+ r=0&2&7&15&10&15&7\\
+ r=2&5&5&4&13&13&12\\
+ r=4&3&6&3&11&14&11
+\end{array}
+\]
+The candidate $n\equiv18\bmod48$ gives $a_n\equiv3\bmod5$,
+again by $48$ steps. Hence an even square index has $n=2m$,
+$m\equiv3\bmod4$.
+
+Suppose $a_n=y^2$ and put $Y=m+1$. Since $m$ is odd,
+$L_{2m}=5F_m^2-2$, and multiplication of the Binet formulas gives
+$P_{2m}-2=2Q_{m+1}P_{m-1}$. Thus
+\begin{equation}\label{eq:even}
+ y^2-5F_m^2=2Q_Y P_{Y-2}.
+\end{equation}
+The right side is positive. For any odd prime $p$ with
+$(5/p)=-1$ the valuation of the left side is even, by dividing
+$y,F_m$ by their common power of $p$ and reducing modulo $p$.
+
+Write $Y=3^a s$ with $3\nmid s$. Then $4\mid s$ and
+$\beta^6\equiv-1\bmod5$. Since $s\equiv4,8\bmod12$,
+$Q_s\equiv2\bmod5$. Also $\beta^4\equiv-1\bmod3$, so
+$3\nmid Q_s$. All $Q_j$ are odd. Quadratic reciprocity gives
+$(5/Q_s)=(Q_s/5)=-1$, yielding a prime $p>5$ with $(5/p)=-1$
+to odd valuation in $Q_s$. For even $j$,
+\[
+ Q_{3j}=Q_j(4Q_j^2-3).
+\]
+Thus $v_p(Q_Y)=v_p(Q_s)$, still odd.
+In a residue field above $p$, divisibility of $Q_Y$ gives
+$\beta^{2Y}=-1$, while $p\mid P_{Y-2}$ would give
+$\beta^{2Y-4}=1$. This would force $\beta^4+1=6\beta^2$
+to vanish, impossible for $p>5$. Now \eqref{eq:even} has
+opposite valuation parities, a contradiction.
+
+\section{A prime-power sieve}\label{sec:sieve}
+Put $M=720720$ and $C_b=\bigl(\begin{smallmatrix}0&1\\1&b\end{smallmatrix}\bigr)$
+for $b=1,2$. A common period $h$ modulo $q$ is certified by
+$C_1^h=C_2^h=I\bmod q$. Direct iteration with the moduli
+\begin{align*}
+ &3,5,7,11,13,17,19,23,29,31,41,43,71,79,83,89,131,181,197,199,\\
+ &281,307,467,521,631,881,911,991,1249,1321,16,2081
+\end{align*}
+returns to the initial state within a divisor of $2M$ in each case.
+Retaining the residues modulo $2M$ for which $a_n$ is a square
+modulo every listed modulus gives
+\[
+ 3,720717,720718,720719,720723,1441437,1441438,1441439.
+\]
+Thus for odd $n$ there is an $r\in\{3,-3,-1\}$ with $M\mid n-r$.
+
+\begin{lemma}\label{lem:lift}
+Let $H=p^e$, $p$ prime, $e\ge1$, and $H/p\mid n-r$.
+Put $m=p$ for odd $p$ and $m=8$ for $p=2$.
+For any $k\mid n-r$ prime to $p$, set
+\[
+ h=(H/p)mk,\qquad q=h+1,\qquad d=(H/p)k(k^{-1}\bmod m).
+\]
+Use the test if $q$ is odd and $h$ is a common period modulo $q$.
+If for each $t\bmod m$ with $p\nmid t$ some such test gives
+$\bigl(\frac{a_{r+dt}}q\bigr)=-1$, then $H\mid n-r$.
+\end{lemma}
+\begin{proof}
+Take $t\equiv(n-r)/(H/p)\bmod m$. Since $k$ divides this
+quotient, the Chinese remainder theorem gives $n-r\equiv dt\bmod h$.
+Every square has Jacobi symbol $0$ or $1$ for any odd $q>1$.
+Thus a surviving $t$ satisfies $p\mid t$.
+\end{proof}
+
+\begin{proof}[Calculation for Theorem~\ref{th:finite}]
+Use $K=65536$. Initially mark every divisor of $M$ up to $K$.
+Process the primes $3,5,7,11,13,2$, then the primes from $17$
+through $K$ in increasing order. At each prime process its
+unmarked powers $H\le K$ in increasing order. For each $H$ run
+Lemma~\ref{lem:lift} on all three anchors, taking the marked $k$
+in increasing order with $p\nmid k$. As a shortcut use only
+$q\equiv\pm1\bmod8$ and $q\equiv\pm1\bmod5$, testing both matrix
+identities directly. Stop at the first $k$ eliminating the last
+pair $(r,t)$. Mark each $Hj\le K$ with $j$ marked and $p\nmid j$,
+since the two coprime divisors multiply.
+
+All integers through $K$ are now marked. Process the remaining
+prime powers $K<H\le2\,310\,000$ in increasing order at each
+prime, using $k\le K$ throughout. The induction hypothesis at
+each prime supplies $H/p\mid n-r$. The full list of $k$ is
+shared across primes, so these calculations can run independently.
+
+For reproducibility, the companion \texttt{verify\_lifts.cpp}
+uses $C_b^2=I+bC_b$ to store each power in two entries. For
+$C_1^{dt}=xI+yC_1$ and $C_2^{dt}=zI+wC_2$, the three tested
+residues in order $3,-3,-1$ are
+\[
+ 4x+7y+5z+12w,\qquad -4x+3y+5z-2w,\qquad -x+2y+z.
+\]
+They follow by applying the powers to the two states at $r$.
+Here $q<2^{40}$, so a product of two reduced matrix entries
+and the short sums in matrix multiplication fit in $128$ bits.
+The cumulative counts below use one test for each $(H,k)$
+passing both period checks before or at the stopping point.
+\[
+\begin{array}{rrrrr}
+\toprule
+\text{cutoff}&\text{primes}&\text{powers lifted}&\text{tests}&\max k\\
+\midrule
+65\,536&6\,542&6\,625&113\,633&6\,160\\
+2\,310\,000&170\,201&170\,513&3\,830\,797&6\,160\\
+\bottomrule
+\end{array}
+\]
+Every step exhausts the pairs. Multiplying the largest powers
+of the sieved primes below or equal to the cutoff gives $D$,
+of bit length $3\,333\,183$ and residue $872023321$ modulo
+$10^9+7$. In particular $D>10^{1\,000\,000}+3$, proving the claim.
+\end{proof}
+\section{The external height estimate}\label{sec:box}
+We use the box inequality underlying the effective Subspace Theorem
+of Alp\"oge and collaborators in Sernau's version~\cite{box}.
+We state the precise input, including its size condition.
+All logarithms except $\log_2$ are natural. Use absolute logarithmic
+height $h$, projective for vectors and affine $h(1:z)$ for scalars,
+with maximum norms and local degree weights divided by the field degree.
+
+Let $F$ have degree $d\le16$ with
+$8(1+\log d)+d^{-1}\log|\operatorname{disc} F|\le100$.
+Write $\langle f\rangle=d^{-1}\sum_{w\mid\infty}d_w f_w$ for
+the mean at infinity, with $d_w=1$ or $2$. In dimension $N\ge2$
+use at most nine invertible matrices over $F$, including the identity,
+with integral entries of house at most $\exp(100)$. Use the identity
+at every finite place and choose a matrix $B_w$ at each infinite
+place. Choose nonnegative log sides $b_{wi}$ at infinity and set
+$V=\langle\sum_i b_{wi}\rangle$. A column $a\in\mathcal O_F^N$
+has log length at most $t$ if for each $w,i$,
+\[
+ |(B_wa)_i|_w\le\exp(b_{wi}+t)
+\]
+using ordinary complex modulus.
+
+\begin{proposition}[Basis and gap inequalities]\label{prop:box}
+There exists a basis of $F^N$ consisting of such integral columns
+with log length bounds $t_j$ satisfying $V+\sum_jt_j\le1100(N+1)^2$.
+For any basis of integral columns with log length bounds $t_j$ put
+\[
+ T(N,X)=2^{\,2^{48}\cdot50 N^2 X^4(1+\lfloor\log_2 X\rfloor)^3}.
+\]
+Let $X\ge17N$ be an integer and $J\ge100 T(N,X)$. Suppose
+$V\le2J$, $|t_j|\le J$ and each scalar entry of the basis has
+height at most $8J$. If for some $j$ and $\gamma\ge0$
+\[
+ t_j+\gamma\le t_i\quad(i\ne j),\qquad
+ (X+1)\left(\gamma-V-\sum_i t_i\right)\ge (2N+1/8)J,
+\]
+then the projective height of column $j$ is at most $J/(16X)$.
+\end{proposition}
+
+\begin{proof}[Specialization of the cited results]
+At finite places take all log sides zero, so the finite constraints
+express integrality. All sides belong to the appropriate logarithmic
+value groups. For $f\le9$ frames and $\Lambda=100$,
+\texttt{AdelicBox.\allowbreak exists\_isMinkowskiBasis} gives the first statement
+with error $(f+2)(N+1)^2\Lambda$.
+For the second use \texttt{ApproximateRootBox.\allowbreak height\_col\_le\_of\_gap}
+with $q=16$, inverse margin $X$ and scale $J$. Take the auxiliary
+polynomial to be the variable itself, the perturbation matrices and
+the approximate roots all zero, as in \texttt{toApproximateRootBox}.
+The bound $q$ covers both $d$ and $f$ times the degree one.
+The threshold \texttt{heightThreshold} uses width $5(f+1)N^2$
+and the binary length of $\max((q+1)N,X)=X$. It is at most
+$T(N,X)$. With these choices the hypotheses above give exactly
+the required volume margin and height conclusion.
+\end{proof}
+
+\section{The two approximations}
+Write $n=2m+e$, $e\in\{0,1\}$ and put
+\[
+ A=\alpha^n,\qquad b=\beta^m,\qquad
+ u=2\sqrt{c\beta^e},\qquad
+ w=ub/2=\sqrt{c\beta^n}.
+\]
+The Binet formulas give
+$a_n=w^2+A+(-1)^n(A^{-1}-c\beta^{-n})$.
+Write $\lambda=\log\alpha$ and $\mu=(\log\beta)/2$.
+We use $0.4812<\lambda<0.4813$ and $0.4406<\mu<0.4407$.
+For example, bound the radicals by squaring decimals with
+six places and use
+$\log z=2\sum_{j\ge0}((z-1)/(z+1))^{2j+1}/(2j+1)$
+through $j=12$ with the geometric tail.
+
+\begin{lemma}\label{lem:approx}
+For $n\ge 10^4$ and $y\in\Z_{\ge0}$,
+\[
+ |2y-ub-2A/(ub)|
+ \le 20\bigl(\exp(-0.359n)+|y^2-a_n|\beta^{-n/2}\bigr).
+\]
+If $|y^2-a_n|\le\beta^{n/2}$, then $|2y-ub|\le\exp(0.042n)$.
+\end{lemma}
+\begin{proof}
+Subtract the square of $w+A/(2w)$ from $y^2$ and divide by
+$y+w+A/(2w)\ge w$. The terms apart from $y^2-a_n$ are
+bounded in modulus by $A^{-1}+c\beta^{-n}+A^2/(4w^2)$.
+Now $2\lambda-3\mu<-0.359$ and
+$0<\lambda-\mu<0.041$. The estimates follow on multiplying
+by $2$ and using $w=\sqrt c\,\exp(\mu n)$.
+\end{proof}
+
+Use $F=\Q(\sqrt5,u)$ for odd $n$ and $F=\Q(\sqrt5,u,i)$
+for even $n$. Here $u^2=2+\sqrt2$ in the first case and
+$u^4=2$ in the second. Both fields contain
+$F_0=\Q(\sqrt2,\sqrt5)$ and are Galois of degree at most $16$.
+For odd $n$, $\sqrt{2-\sqrt2}=\sqrt2/u$ belongs to $F$.
+There is in both cases an automorphism fixing $F_0$ and
+sending $u$ to $-u$. Indeed for even $n$ the real biquadratic
+field $F_0$ cannot contain an element with a nonreal conjugate.
+For odd $n$ the polynomial $Z^4-4Z^2+2$ is Eisenstein at $2$,
+and the automorphism of $\Q(u)$ taking $u$ to $\sqrt2/u$
+has square $u\mapsto-u$. Thus $\Q(u)$ is cyclic quartic,
+distinct from $F_0$. In both cases $u,2/u$ are integral of
+house below $4$. The spanning products
+$u^j\alpha^k i^\ell$ ($0\le j<4$, $0\le k<2$,
+$\ell=0$ for odd $n$ and $0\le\ell<2$ for even $n$)
+have house at most $16$. Selecting a basis and applying
+Hadamard's inequality gives
+$d^{-1}\log|\operatorname{disc} F|\le2\log(16\sqrt d)$.
+In particular the field condition of Proposition~\ref{prop:box} holds.
+
+Consider the two vectors
+\[
+ x_4=(y,b,b^{-1},Ab^{-1}),\qquad
+ x_7=(y,b,b^{-1},Ab^{-1},Ab,A^{-1}b^{-1},A^{-1}b).
+\]
+All coordinates after $y$ are units.
+
+\begin{lemma}\label{lem:separate}
+If $n\ge10^{12}$ and $|y^2-a_n|\le\beta^{n/2}$ with $y\in\Z_{\ge0}$,
+neither vector admits a relation $z\cdot x_r=0$ with
+$z\ne0$ and $h(z)\le n/1000$ over $F$.
+\end{lemma}
+\begin{proof}
+It suffices to treat $x_7$. Normalize one nonzero coefficient
+to $1$, using that of $y$ whenever it is nonzero. Each coefficient
+then has height at most $n/1000$. Apart from the $y$ term,
+the growth rates, in decreasing order, are
+\[
+ \lambda+\mu,\ \mu,\ \lambda-\mu,\ -\lambda+\mu,\
+ -\mu,\ -\lambda-\mu .
+\]
+Each monomial differs from the corresponding exponential by
+a factor between $1/2$ and $2$. Consecutive rates differ by
+more than $0.08$. If $y$ occurs, the automorphism above lets
+us choose a conjugate relation in which the normalized
+coefficient of $b$ differs from $-u/2$. All entries of $x_7$
+are fixed by this automorphism. Replace $y$ by $ub/2$ with
+error at most $\exp(0.042n)$ by Lemma~\ref{lem:approx}.
+The new coefficient of $b$ is nonzero. Every nonzero coefficient,
+including this sum, lies in modulus between $\exp(-0.017n)$
+and $\exp(0.017n)$, by the height sum inequality and
+$|\log |z||\le d h(z)$ for a nonzero scalar.
+The largest remaining rate is at least $\mu$ if the replacement
+was made. In either case the leading term exceeds the sum of the
+other absolute values, including the error when present, since
+$0.08 n>0.034n+\log 100$. This contradicts the relation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:upper}]
+In the range of~\eqref{eq:four} suppose
+$\Delta_n\le\exp(n/10)$ and take $r=4$. In the range
+of~\eqref{eq:seven} suppose $\Delta_n\le\beta^{n/2}\exp(-n/t)$
+and take $r=7$. In either case fix $y\ge0$ with $|y^2-a_n|=\Delta_n$.
+At each infinite place choose an embedding $\sigma$ representing
+it. For $x_7$, the six units are permuted up to signs by every
+embedding, since $\alpha,\beta$ have conjugates $-\alpha^{-1}$
+and $-\beta^{-1}$. Use as the first form the pullback under
+$\sigma$ of $2y-ub-(2/u)Ab^{-1}$, so that the value after
+applying $\sigma$ is exactly this real number. Explicitly, use
+the coordinates whose images are $\pm b,\pm Ab^{-1}$ and pull
+back the signed coefficients by $\sigma^{-1}$. Use the other
+six coordinate projections as the rest of the frame.
+
+For $x_4$ use the same corrected form when $\sigma$ fixes $F_0$.
+At all other places use the pullback of $2y-ub$, choosing $b$
+or $b^{-1}$ with the appropriate sign. The corrected places have
+total weight $1/4$ since $[F_0:\Q]=4$. In either dimension
+the frames are integral, with determinant $2$ and entries of
+house at most $4$. Their row heights are at most $\log 4$.
+There are at most eight infinite places and we add the identity
+for the finite part.
+
+Give each unit projection the target log bound
+$\ell_{wi}=\log|\sigma((x_r)_i)|$. Its mean is zero.
+For the first form use the following target bounds, with
+$\langle\ell_{w1}\rangle=-\delta n$:
+\[
+\begin{array}{c|cc|c|c|c}
+ r&\text{corrected}&\text{other}&\delta&c_r&X\\\hline
+ 4&-0.33n&0.042n&0.051&3/2&4095\\
+ 7&-0.99n/t&\text{all corrected}&0.99/t&2&25000t
+\end{array}
+\]
+These hold for $x_r$ by Lemma~\ref{lem:approx}, since in the second
+case $40\exp(-n/t)\le\exp(-0.99n/t)$.
+All individual targets exceed $-n$. At each place any sum of a
+subset of the targets is at least $-c_r n$. Indeed for $r=4$
+the negative unit logs sum to at least $-(\lambda+2\mu)n$,
+and at a corrected place only $b^{-1}$ has negative log.
+For $r=7$ the negative unit logs sum to $-2\lambda n-m\log\beta$.
+
+Use the first part of Proposition~\ref{prop:box} with log sides
+$n+\ell_{wi}$. Write the log lengths as $-n+\tau_j$.
+Then $\sum_j\tau_j\le\delta n+10^5$ and every $\tau_j\ge0$.
+Indeed a nonzero coordinate after the first has mean log modulus
+at least zero by integrality and is bounded above in mean by
+$\tau_j$. If only the first coordinate is nonzero, apply the same
+argument to twice that coordinate using the first form.
+We may replace a column by $x_r$ keeping a basis, since $x_r\ne0$,
+and give this column $\tau=0$. Sort so it comes first. For the
+resulting matrix $Y$ we have
+\begin{equation}\label{eq:lengths}
+ 0=\tau_1\le\cdots\le\tau_r,\qquad
+ \delta n-\log(r!)\le\sum_j\tau_j\le\delta n+10^5.
+\end{equation}
+For the lower bound expand the determinant of the transformed
+columns at each place. It has modulus $2|\det Y|_w$, and each
+product in the expansion has mean log modulus at most
+$-\delta n+\sum_j\tau_j$ by the common row and column bounds.
+Equivalently the local upper bound is
+$r!\exp(\sum_i\ell_{wi}+\sum_j\tau_j)$. Use integrality of $\det Y$.
+
+For $1\le k<r$ put $N_k=\binom rk$, $J_k=c_r N_k n/2$,
+$\gamma_k=\tau_{k+1}-\tau_k$. We claim there is a $k$ with
+\begin{equation}\label{eq:choose}
+ \gamma_k\ge 10^8+(2N_k+1/8)J_k/(X+1).
+\end{equation}
+Indeed $\sum_k(r-k)\gamma_k=\sum_j\tau_j$, and
+\[
+ \sum_k(r-k)N_k(2N_k+1/8)=
+ \begin{cases}275.5,&r=4,\\24065.125,&r=7.\end{cases}
+\]
+After multiplication by $c_r/(2(X+1))$ these are below $0.0505$
+and $0.963/t$, respectively. Equation~\eqref{eq:lengths} gives
+the claim, since $n$ exceeds $10^{13}$ in the first case and
+$10^{13}t$ in the second.
+
+Use this $k$ and take the $k$th exterior power of the basis and
+of every frame. Write $N=N_k$, $J=J_k$. Rows and columns are
+indexed by $k$-subsets. For row $I$ and column $S$, use
+\[
+ b_{wI}=c_r n+\sum_{i\in I}\ell_{wi},\qquad
+ t_S=-c_r n+\sum_{j\in S}\tau_j+\log(k!).
+\]
+The sides are nonnegative and the length bounds follow by expanding
+the minors, using the exterior power of a product. The frame entries
+have house at most $k!4^k<\exp(100)$. Also $|t_S|\le J$ and every
+entry of the exterior basis has height at most $8J$. In fact the
+original projections and the first form, with coefficient $2$ on
+the first variable, bound every entry in column $j$ of $Y$ by
+$10\exp(n+\tau_j)$ at all embeddings. Thus the integral minors
+have log house at most $k(n+\log10)+\sum_j\tau_j+\log(k!)<7n$.
+Counting the subsets containing each index gives
+\[
+ V=N c_r n-\binom{r-1}{k-1}\delta n\le2J,\qquad
+ V+\sum_S t_S=\binom{r-1}{k-1}\left(\sum_j\tau_j-\delta n\right)
+     +N\log(k!)<10^8.
+\]
+The column for $S=\{1,\ldots,k\}$ has length bound below every
+other one by at least $\gamma_k$. This gives the volume condition
+by~\eqref{eq:choose}.
+
+Finally $X\ge17N$. The two thresholds follow directly from
+\[
+ \begin{aligned}
+ \log_2 T(6,4095)&\le 2^{48}\cdot50\cdot6^2\cdot4095^4\cdot12^3
+ <3\cdot10^{35},\\
+ \log_2 T(35,25000t)&\le 2^{48}\cdot50\cdot35^2\cdot(25000t)^4
+ (16+\log_2 t)^3<4\cdot10^{40}t^4(1+\log_2 t)^3 .
+ \end{aligned}
+\]
+Hence $J\ge100 T(N,X)$. The gap inequality in
+Proposition~\ref{prop:box} bounds the height of the first wedge
+by $J/(16X)<n/1000$. Wedging with one further variable column and
+taking a nonzero coordinate gives a linear form vanishing on
+$x_r$ whose coefficients are signed entries of this wedge or zero.
+Its projective height is at most that of the wedge, contradicting
+Lemma~\ref{lem:separate}.
+
+Rounding $\sqrt{a_n}$ to the nearest integer gives
+$\Delta_n\le\sqrt{a_n}+1/4\le 2\beta^{n/2}$ for $n\ge10^4$.
+Together with~\eqref{eq:seven} this proves the limit.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+OEIS Foundation Inc., \href{https://oeis.org/A060405}{A060405},
+\emph{The On-Line Encyclopedia of Integer Sequences}.
+\bibitem{earlier}
+Q. Wang and D. Dong,
+\href{https://github.com/dongxuelian2/oeis-papers/tree/55e5115bf808018ab1f8da0f121ac2c4c5312264/papers/A060405}{Squares, Perfect Powers, and Norm-Descent Obstructions in $L_n+P_n$},
+research manuscript and companion notes, especially
+\texttt{norm-descent.md}, \texttt{anchor-forcing.md} and
+\texttt{quantitative-square-count.md}, 2026.
+\bibitem{box}
+L. Alp\"oge, Anonymous and Claude, effective Subspace Theorem,
+2026. We use L. Sernau's edition with Claude,
+\href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16}{\texttt{abc-lean}},
+commit \texttt{6b1a33c}. See
+\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Corollaries/Subspace/BoxInequality.lean\#L762-L789}{\texttt{BoxInequality}},
+\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Corollaries/Subspace/HyperplaneOfGap.lean\#L52-L85}{\texttt{HyperplaneOfGap}},
+\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Corollaries/Subspace/AuxiliaryParameters.lean\#L88-L99}{\texttt{AuxiliaryParameters}},
+and \href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/Approximation/AdelicBox.lean}{\texttt{AdelicBox}}.
+\end{thebibliography}
+\end{document}

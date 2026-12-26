@@ -1,0 +1,47 @@
+# A060405 · Squares in the Lucas–Pell sum
+
+[Paper](main.pdf) · [LaTeX](main.tex) · [OEIS A060405](https://oeis.org/A060405) · [Original research](https://github.com/dongxuelian2/oeis-papers/pull/33)
+
+For `L_0=2, L_1=1, P_0=0, P_1=1`, let `a_n=L_n+P_n` and let `Delta_n` be the distance from `a_n` to the nearest integer square.
+
+- An elementary valuation argument excludes every nonnegative even index. Removing the power of three from one auxiliary index supplies an inert prime whose valuation stays odd under triplication.
+- Theorem 1.1 uses the [prime-power sieve](verify_lifts.cpp). With `D=lcm(1,...,2310000)`, every nonnegative square index is congruent to `3`, `-3` or `-1` modulo `D`. The unique square index through `10^1000000` is `n=3`, where `a_3=9`.
+- Theorem 1.2 uses the [effective Subspace Theorem's box inequality](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Corollaries/Subspace/BoxInequality.lean#L762-L789). It gives `Delta_n > exp(n/10)` for `n >= 2^(10^36)` and an effective limit `log(Delta_n)/n -> log(1+sqrt(2))/2`.
+
+The classification problem remains on these three classes in `D-3 <= n < 2^(10^36)`.
+
+## Reproducing Theorem 1.1
+
+Use a C++17 compiler with unsigned 128-bit integers. OpenMP distributes independent prime-power tests across threads. Omitting `-fopenmp` gives a serial run.
+
+```sh
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp verify_lifts.cpp -o /tmp/verify_lifts
+/tmp/verify_lifts 65536
+OMP_NUM_THREADS=4 /tmp/verify_lifts
+```
+
+The short run reaches 6,625 lifts and 113,633 period tests. The default run reaches 170,513 lifts and 3,830,797 tests. Both use a maximum multiplier of 6,160. The full calculation takes several CPU hours. Each test checks the two recurrence periods by matrix powers and excludes lifts by negative Jacobi symbol. This works for composite moduli as well.
+
+The following independent Python check constructs the least common multiple by multiplying maximal prime powers.
+
+```python
+from math import isqrt
+B = 2310000
+prime = bytearray([1]) * (B + 1)
+for p in range(2, isqrt(B) + 1):
+    if prime[p]:
+        prime[p*p::p] = bytes((B - p*p) // p + 1)
+powers = []
+for p in range(2, B + 1):
+    if prime[p]:
+        h = p
+        while h <= B // p:
+            h *= p
+        powers.append(h)
+assert len(powers) == 170201
+while len(powers) > 1:
+    powers = [x*y for x, y in zip(powers[::2], powers[1::2])] + (powers[-1:] if len(powers) % 2 else [])
+D, = powers
+assert D.bit_length() == 3333183 and D % 1000000007 == 872023321
+assert D > 10**1000000 + 3
+```
