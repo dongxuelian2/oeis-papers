@@ -1,0 +1,34 @@
+Author review notes for A272678
+
+Qichao Wang and Daoyu Dong, 26 December 2026
+The First Decimal Prefix Requiring a Given Square Extension
+
+Primary entry   A272678   https://oeis.org/A272678
+Review focus    Chai Wah Wu's correction term and upper bounds, May 2016
+Paper           Theorem 1.1 and Section 3
+Lean            PrefixGaps.lean, namespace PrefixGaps
+                missing, formula, indices, all_minima
+
+Checks for the author
+- Compare the first three values 0, 2, 5 and the gap formula for n >= 3.
+  Verify that the first missing prefix for both shorter parities gives
+  the minimum. Compare the earlier proof of the leading ratio cited
+  in the paper.
+- Check all 1001 rows of Wu's upper bounds against the exact table.
+  Keep b272678.txt next to the Lean source during verification.
+- Distinguish the proved polynomial bound for the correction parameter
+  from its observed maximum 17 through 10^6. A uniform constant bound
+  remains open.
+- Check the first explanatory comment against the definition. The
+  digit difference is measured relative to m.
+
+Optional data
+- b272678.txt covers 0..1000. Retain credit to Chai Wah Wu for
+  a272678.txt, the table of upper bounds dated 23 May 2016.
+
+Editorial guidance
+- Verify the mathematics, data and code independently. Preserve the
+  original question and attribution. Prefer a single proof link with
+  authors, title and year. Write any entry text and replies personally.
+- https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions
+- https://oeis.org/SubmitB.html

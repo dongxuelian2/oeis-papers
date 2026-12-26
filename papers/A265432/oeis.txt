@@ -1,0 +1,36 @@
+Author review notes for A265432
+
+Qichao Wang and Daoyu Dong, 26 December 2026
+Least Common Decimal Suffixes of Two Squares
+
+Primary entry   A265432   https://oeis.org/A265432
+Review focus    Nathan Fox, Brooke Logan and N. J. A. Sloane, 23 May 2016
+Paper           Theorem 1.1, with the proofs in Sections 2 and 3
+Lean            lean/LeastSuffix.lean and lean/Forward.lean
+                LeastSuffix.common_suffix, range_total, unbounded_indices
+                inverse_at, no_minus_one, minus_one_iff
+
+Checks for the author
+- Check the order of the two arguments in decimal concatenation,
+  positivity of the suffix and minimality against every smaller suffix.
+- The range question asks for all of A272684, including values first
+  attained at index 0. Check infinite recurrence separately.
+- For A272685 and A273369 distinguish the two enumerations. A272685
+  always returns an index. A273369 gives -1 precisely at terms of
+  A272671 ending in zero. Both inverse tables start at n = 1.
+
+Optional data
+- b272684.txt, b272685.txt and b273369.txt each cover 1..10000.
+  Retain Nathan Fox's credit for terms 1..62 of A273369.
+- A247885   https://oeis.org/A247885
+  Compare Hiroaki Yamanouchi's 10000-term table with b247885.txt.
+  The list corrections.txt gives roots for all 63 smaller replacements.
+  At index 1494 check 225^2 = 50625 and 12225^2 = 149450625, and
+  compare the former value 75076. Preserve credit for the old table.
+
+Editorial guidance
+- Verify the mathematics, data and code independently. Preserve the
+  original question and attribution. Prefer a single proof link with
+  authors, title and year. Write any entry text and replies personally.
+- https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions
+- https://oeis.org/SubmitB.html

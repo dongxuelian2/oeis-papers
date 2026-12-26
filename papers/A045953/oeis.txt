@@ -1,0 +1,30 @@
+Author review notes for A045953
+
+Haoze Tian and Daoyu Dong, 26 December 2026
+Counting Squares Obtained by Inserting a Block of Digits
+
+Primary entry   A045953   https://oeis.org/A045953
+Review focus    Ivan N. Ianakiev's digit count, 17 August 2021
+Paper           Theorem 1.1, elementary proof in Sections 2 and 3
+Lean            Insertion.lean, namespace Insertion
+                values_iff, distinct, initial_counts, counterexample
+
+Checks for the author
+- Include the two one-digit terms 0 and 1. Both retained pieces must
+  be nonempty at lengths k >= 2. Allow initial zeros in the insertion.
+- Compare 27 with the proposed 28 at k = 14. The complete list runs
+  from indices 183 through 209. Lean checks the first fourteen counts
+  from the insertion condition, removing duplicates across positions.
+- The paper proves the strict deficit for every k >= 14. The elementary
+  counterexample alone answers the question in the entry.
+
+Optional data
+- b045953.txt covers 1..10000. Retain Reinhard Zumkeller's credit
+  for terms 1..100. The separate counts.txt is indexed by digit length.
+
+Editorial guidance
+- Verify the mathematics, data and code independently. Preserve the
+  original question and attribution. Prefer a single proof link with
+  authors, title and year. Write any entry text and replies personally.
+- https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions
+- https://oeis.org/SubmitB.html
