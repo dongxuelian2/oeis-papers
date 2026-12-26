@@ -29,8 +29,9 @@ there are at most five square cuts. Up to appending pairs of zeros,
 only finitely many numbers can have four or more. The proof couples the
 spacing of square prefixes with congruences between square suffixes.
 At the limiting configuration the Subspace Theorem applied to
-eight quadratic expressions rules out an infinite family. We also give
-a counting bound and two finite searches. Below $10^{36}$ there are
+eight quadratic expressions rules out an infinite family.
+The number of integers up to $X$ with three or more cuts is
+$O_\varepsilon(X^{1/8+\varepsilon})$. Below $10^{36}$ there are
 at most two cuts, and through a million digits there are at most four.
 \end{abstract}
 
@@ -63,11 +64,15 @@ integers have four or more cuts.
 \end{theorem}
 
 \begin{theorem}\label{thm:count}
-For fixed $k\ge2$ and any $\varepsilon>0$,
+For every $\varepsilon>0$ and $X\ge2$,
 \[
- \#\{1\le N\le X:w(N)\ge k\}\ll_{k,\varepsilon} X^{1/(2k)+\varepsilon}.
+ \#\{1\le N\le X:w(N)\ge k\}\ll_{\varepsilon}
+ \begin{cases}
+ X^{1/4+\varepsilon}&k=2,\\
+ X^{1/8+\varepsilon}&k=3,\\
+ \log X&k\ge4.
+ \end{cases}
 \]
-For $k\ge4$ the count is $O(\log X)$.
 \end{theorem}
 
 \begin{theorem}[Computer-assisted bounds]\label{thm:finite}
@@ -431,6 +436,7 @@ and $m=2(a+d)$.
 \end{proof}
 
 \section{Counting several cuts}\label{sec:count}
+\subsection{Two complementary counts}
 
 Consider two widths $d$ and $d+g$. The square cut identities are
 equivalent to
@@ -487,16 +493,147 @@ $a^2-10b^2=1$. The interval
 contains at most one generator per ideal.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:count}]
-For $k$ cuts of an $n_0$-digit integer, the $k-1$ intervening
-widths together with the sum of the two outer widths add to $n_0$.
-One of these $k$ quantities is at most $n_0/k$. In the first case
-use Lemma~\ref{lem:narrow}. In the second case the two outer roots
-have at most $10^{n_0/(2k)}$ choices jointly, so use
-Lemma~\ref{lem:wide} on the extreme cuts.
-Summing over the polynomially many choices in $\log X$ gives the
-result. For $k\ge4$ Theorem~\ref{thm:main} leaves finitely many
-primitive integers, each contributing $O(\log X)$ terms.
+For two cuts in a $D$-digit integer, either $g\le D/2$ or the
+two outer blocks have combined length $\le D/2$. In the first case
+apply Lemma~\ref{lem:narrow}. In the second there are at most
+$10^{D/4}$ choices of $A,W$ at fixed widths, so apply
+Lemma~\ref{lem:wide}. Summing over the polynomially many choices in
+$\log X$ and reducing $\varepsilon$ in the lemmas gives
+Theorem~\ref{thm:count} for $k=2$. For $k\ge4$ Theorem~\ref{thm:main}
+leaves finitely many primitive integers, each contributing
+$O(\log X)$ terms.
+
+\subsection{Three cuts}
+
+We can save another power by counting triples of prefixes and triples
+of suffixes separately. The following consequence of the Subspace
+Theorem handles boxes whose shapes depend on the digit lengths.
+
+\begin{lemma}\label{lem:boxes}
+For each $q=\infty,2,5$ fix a basis of linear forms
+$F_{q,1},\ldots,F_{q,h}$ on $h$ variables, real algebraic at infinity
+and integral of determinant $\pm1$ at the finite places.
+For $H\to\infty$ consider the integer points in
+\[
+ |F_{\infty,i}(x)|\le H^{e_{\infty,i}+o(1)},\qquad
+ q^{k_{q,i}}\mid F_{q,i}(x)\quad(q=2,5),
+ \qquad k_{q,i}\in\Z_{\ge0},\quad q^{-k_{q,i}}=H^{e_{q,i}+o(1)}.
+\]
+Write $E=\sum_{q,i}e_{q,i}$. For any $\eta>0$, if there are more
+than $H^{E+\eta}$ points along a sequence, then on an infinite
+subsequence all the points lie in a fixed finite union of proper
+rational subspaces.
+\end{lemma}
+\begin{proof}
+The congruences define a lattice $\Lambda$ of index
+$\prod_{q=2,5}\prod_i q^{k_{q,i}}$, by the Chinese remainder theorem.
+Let $D$ be the real linear map taking the archimedean box to the
+unit cube by dividing the forms by their bounds. The lattice
+$\Gamma=D\Lambda$ has covolume $H^{-E+o(1)}$.
+There is a nonzero element of its dual lattice of norm
+$\le H^{-\eta/(2h)}$ for large $H$. Indeed Poisson summation gives
+\[
+ \sum_{u\in\Gamma}e^{-\pi\|u\|_2^2}=
+ \frac{1}{\operatorname{covol}(\Gamma)}
+ \sum_{v\in\Gamma^*}e^{-\pi\|v\|_2^2}.
+\]
+The left side is at least $e^{-\pi h}H^{E+\eta}$. If the shortest
+dual length exceeds $\rho=H^{-\eta/(2h)}$, packing disjoint balls of
+radius $\rho/2$ gives $O_h((1+R/\rho)^h)$ points of norm at most
+$R$, bounding the last sum by $O_h(H^{\eta/2})$.
+
+Pull the short dual vector back to a rational linear form
+$\lambda\in\Lambda^*$. Write $\lambda=\sum_i z_{q,i} F_{q,i}$ at
+each place. At infinity $|z_{\infty,i}|\le
+H^{-e_{\infty,i}-\eta/(2h)+o(1)}$. At $q=2,5$ one has
+$|z_{q,i}|_q\le H^{-e_{q,i}+o(1)}$ by duality in the unimodular
+coordinates $F_{q,i}$. Indeed multiplying a local basis vector
+by the index at the other prime makes it a vector in $\Lambda$.
+The denominators of $\lambda$ divide the index of $\Lambda$.
+Clearing them therefore leaves the product over the three places
+unchanged and gives integral coefficients of size $H^{O(1)}$.
+
+Choose a rational subspace $W$ of least dimension $j$ containing
+infinitely many of these forms. At each place take $j$ coordinate
+functions $z_{q,i}$ independent on $W$, with index set $I_q$
+maximizing $\sum_{i\in I_q}e_{q,i}$. Put
+$E_W=\sum_q\sum_{i\in I_q}e_{q,i}$. By minimality and the Subspace
+Theorem applied to the cleared vectors,
+$E_W\le-j\eta/(2h)$, since a larger value gives a product decreasing
+as a power of $H$. In dimension one use the product formula.
+
+For each $i\in I_q$ the basis of $W$ dual to the selected coordinates
+has a member $G_{q,i}=F_{q,i}+\sum_{l\notin I_q}c_l F_{q,l}$.
+A nonzero $c_l$ gives $e_{q,l}\le e_{q,i}$, since otherwise replacing
+$i$ by $l$ improves the maximum. Hence
+$|G_{q,i}(x)|_q\le H^{e_{q,i}+o(1)}$ for every point of the box.
+Project $x$ onto the values of a fixed integral basis of forms
+spanning $W$. On the projected coordinates these $G_{q,i}$ give
+a basis of forms at each place and total exponent $E_W<0$.
+The Subspace Theorem thus places all projections in a fixed finite
+union of proper rational subspaces. For $j=1$ they vanish by the
+product formula.
+
+Pulling back this finite union proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:triplecount}
+For every $\varepsilon>0$ we have
+$\#\{N\le X:w(N)\ge3\}\ll_\varepsilon X^{1/8+\varepsilon}$.
+\end{proposition}
+\begin{proof}
+It suffices to count primitive integers of a given digit length $D$.
+Put $H=10^{D/2}$. Suppose that for some $\eta>0$ there are
+$>H^{1/4+2\eta}$ such integers along an unbounded sequence of lengths.
+Fix three widths for each integer and group by the widths, the
+choice of $p$, the valuation $v_p(N)$ and the signs in
+\eqref{eq:signs}. There are polynomially many groups in $D$.
+Choose a group of size $>H^{1/4+\eta}$ for each $D$.
+Use the notation of Section~\ref{sec:four} for three cuts,
+passing to a subsequence with limiting ratios $a,b,c$.
+The change from $\sqrt N$ to $H$ costs a bounded factor.
+Lemma~\ref{lem:narrow} implies $b-a,c-b\ge1/4+\eta$.
+
+Each prefix triple determines $H^{o(1)}$ integers at most, since
+the first two prefixes fix $(Y_2-Y_1)(Y_2+Y_1)$.
+Each suffix triple also gives $H^{o(1)}$ integers at most, since
+it fixes $L$ in \eqref{eq:two}. For even $g$ factor the prefix
+difference of squares. For odd $g$ use ideals of norm $L$ in
+$\Z[\sqrt{10}]$ as in Lemma~\ref{lem:wide}, allowing $O(\log H)$
+unit translates per ideal in the range $1\le C+10^{g/2}A\le 2H$.
+
+Apply Lemma~\ref{lem:boxes} to the suffixes with the three real
+coordinates and the two successive sign differences and $Y_3$
+at each finite place. The positive gaps between $a,b,c$ rule out
+any fixed relation by size. Thus
+\[
+ 1/4+\eta\le E_Y=c-a-b+L(a)+L(b)-L(c).
+\]
+Indeed any strict reverse inequality would absorb the $H^{o(1)}$
+factors and give a fixed relation on a subsequence. For the prefixes use $X_1,X_1-X_2,X_1-X_3$
+at infinity and the divisibility of the $T_i$ at the finite places,
+giving $E_X=b+c-1-a$. If the lemma gives a finite union, one relation holds for a positive
+fraction of the points along a subsequence. A relation among
+$T_1,T_2,T_3$ with zero first coefficient would require a fixed ratio $T_2/T_3$.
+For $c<1$ strict monotonicity and $X_2/X_3\to1$ exclude this.
+For $c=1$ there are $H^{o(1)}$ choices of $T_3$, and two fixed
+prefixes give $H^{o(1)}$ integers by the same divisor argument.
+
+A relation with nonzero first coefficient forces
+$10^{\lfloor m_2/2\rfloor}\mid A T_1$ for a fixed nonzero integer
+$A$. Apply Lemma~\ref{lem:boxes} to $T_1,T_2$ alone with this extra
+divisibility. The total exponent is $1+(2b-1)-2b=0$.
+The resulting fixed ratio is impossible since $b<1$.
+Thus $1/4+\eta\le E_X$ as well.
+
+Finally the outer roots $b_{m_3}$ and $Y_1$ have at most
+$H^{E_O+o(1)}$ choices with $E_O=1-c+a-L(a)$.
+Lemma~\ref{lem:wide} gives $1/4+\eta\le E_O$. But
+\[
+ E_X+E_Y+2E_O=1-L(a)+L(b)-L(c)\le1.
+\]
+This contradiction proves the proposition after summing over digit
+lengths and restoring trailing pairs of zeros.
 \end{proof}
 
 \section{Finite certificates}\label{sec:finite}

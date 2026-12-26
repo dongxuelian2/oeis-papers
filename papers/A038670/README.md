@@ -6,7 +6,7 @@ Qichao Wang and Daoyu Dong
 
 The two cuts $1\mid64$ and $16\mid4$ both split 164 into nonzero squares. Can a number have three cuts? In 2026 Zhuorui He conjectured that [A192993](https://oeis.org/A192993), which requires at least two cuts, equals [A038670](https://oeis.org/A038670), which requires exactly two. [A193095](https://oeis.org/A193095) counts the cuts.
 
-**Theorems.** Every integer has at most five cuts, and one coprime to 5 has at most four. After removal of trailing pairs of zeros, only finitely many integers can have four or more cuts. The number of integers up to $X$ with at least $k\ge2$ cuts is $O_{k,\varepsilon}(X^{1/(2k)+\varepsilon})$. For $k\ge4$ it is $O(\log X)$. The [previous six-cut bound](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a192993.R3.lean) is due to OnyxZeroCool.
+**Theorems.** Every integer has at most five cuts, and one coprime to 5 has at most four. After removal of trailing pairs of zeros, only finitely many integers can have four or more cuts. For any $\varepsilon>0$, the counts up to $X$ with at least two, three and four cuts are respectively $O_\varepsilon(X^{1/4+\varepsilon})$, $O_\varepsilon(X^{1/8+\varepsilon})$ and $O(\log X)$. The [previous six-cut bound](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a192993.R3.lean) is due to OnyxZeroCool.
 
 **Computer-assisted results.** Every positive integer below $10^{36}$ has at most two cuts. Below $10^{1000000}$ there are at most four. If four occur in this range, the two shortest suffixes have lengths of opposite parity. For any integer with five cuts, the three shortest suffixes have even, odd and even lengths in that order. The common table gives all 19,804 terms below $10^{23}$. The global two-cut conjecture remains open.
 
@@ -15,6 +15,8 @@ The two cuts $1\mid64$ and $16\mid4$ both split 164 into nonzero squares. Can a 
 The sizes of square prefixes force cuts of matching parity apart. Three square suffixes agree up to signs at 2 and 5. Keeping track of the power of 5 dividing the whole number gives the opposing bound that excludes six cuts.
 
 For the finiteness theorem, the [product estimate at three places](https://github.com/ddy314/decimal-fraction-concatenation-conjecture/blob/08a0fcbb591822623fa9146c7701ed810dec1fff/proofs/a2-special-denominators.md#a2-g19) from the decimal fraction concatenation project first restricts the limiting ratios of the four suffix lengths to the total length. They must be $0,b,1-b,1$ with $0<b<1/2$. Eight quadratic expressions in the roots then give a strict inequality in the Subspace Theorem. Applying it again on the resulting hyperplane eliminates the last possibility. The theorem gives no numerical cutoff for the last possible exception.
+
+For three cuts we count the triples of prefix roots, the triples of suffix roots and the two outer roots separately. A lattice count using Poisson summation and the Subspace Theorem controls the first two counts. Factoring a difference of squares or solving a quadratic norm equation bounds the number of integers per choice.
 
 For the finite search, two equal-parity widths followed by two wider cuts lead to
 

@@ -10,7 +10,7 @@ Proposed COMMENTS
 
 a(n) <= 5 for every n, with a(n) <= 4 when gcd(n,5) = 1. Only finitely many n with nonzero last digit have a(n) >= 4. Hence the count of n <= X with a(n) >= 4 is O(log X). - ~~~~
 
-The number of n <= X with a(n) >= k is O(X^(1/(2*k)+epsilon)) for any fixed k >= 2 and epsilon > 0. - ~~~~
+The counts of n <= X with a(n) >= 2 and a(n) >= 3 are O(X^(1/4+epsilon)) and O(X^(1/8+epsilon)), respectively, for every epsilon > 0. - ~~~~
 
 By finite verification, a(n) <= 2 for n < 10^36 and a(n) <= 4 for n < 10^1000000. In the latter range, when a(n) = 4, the two shortest suffixes have lengths of opposite parity. - ~~~~
 
