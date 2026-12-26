@@ -1,0 +1,9 @@
+A271914
+
+Proposed COMMENTS
+
+Chai Wah Wu's conjecture for three rows is true. For n >= 5, T(n,3) = n + 2 - (n mod 2). For even n >= 8 there are exactly two maximum sets on the labelled grid: choose one outer row in all interior columns and the other two rows at both ends. For n = 6 there is a third maximum set, consisting of both outer rows in columns 1, 2, 5 and 6 (numbering from 1). See Wang and Dong, Theorem 1.1.
+
+Proposed LINKS
+
+Qichao Wang and Daoyu Dong, <a href="https://github.com/dongxuelian2/oeis-papers/blob/bf899f42d271c9ddcb4f66fb9cc5c36badd901ec/papers/A271914/main.pdf">Avoiding Isosceles Triangles in Three Rows</a> (2026).
