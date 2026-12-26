@@ -28,9 +28,11 @@ multiplicative index, the exceptions to divisibility have density
 zero relative to all primes. The proof prescribes simple valuations
 of the discriminant and of one coefficient of a quadratic at two
 auxiliary primes. This constructs independent splitting fields for
-arbitrarily many digit lengths. With the near-primitive-root density
-theorem we deduce that almost every prime divides mountains for a
-set of $k$ of positive lower density, in every fixed base.
+arbitrarily many digit lengths. Under the extended Riemann hypothesis, the near-primitive-root
+density theorem implies that almost every prime divides mountains for a
+set of $k$ of positive lower density, in every fixed base. For decimal
+mountains we also prove divisibility at individual primes in several
+infinite families using a cyclotomic resultant.
 \end{abstract}
 
 \section{Results}
@@ -59,6 +61,31 @@ holds over all primes. In particular the nonzero entries of
 A077187 have natural density one under this input.
 \end{theorem}
 
+
+\begin{theorem}\label{th:pointwise}
+For $b=10$ and $p\ne2,5$, write $r_p=uv$, where
+$u$ is a product of powers of $2,5$ and $(v,10)=1$.
+Then $\underline d(W_p)>0$ under any of the following conditions:
+\begin{enumerate}
+\item $u\mid20$,
+\item $v\le99$,
+\item $p>(10t)^{32t^2}$ with $t=v/\gcd(v,9)$ and either
+      $v$ is a power of three or $v=3^a s q^e$ with $q\ge7$ its largest
+      prime factor, $a\ge0$, $e\ge1$, $(s,30q)=1$ and
+      \[
+       s=1\quad\text{or}\quad q>8^s\quad\text{or}\quad q^e>(10s)^{12s^2}.
+      \]
+\end{enumerate}
+\end{theorem}
+For each $v$ in the third family, this leaves an explicit finite
+test even though both exponents in $u$ are unrestricted.
+For fixed $s$ the family includes all sufficiently large prime
+powers $q^e$ with $q$ larger than every prime factor of $s$.
+The first case and the block translation formulas are due to~\cite{notes},
+which also treats $v=7$ and $v\mid99$. We give details for the
+extension. The second case uses integer arithmetic in cyclotomic
+fields. The third uses local valuations to prove that two
+polynomials in the same variable have nonzero resultant.
 The bounded-index assertion is independent of the analytic hypothesis.
 Section~\ref{sec:sum} states the precise density formula and identifies
 the external result on Dedekind zeta functions. The pointwise question
@@ -385,6 +412,538 @@ Grouping by $j=ni$ leaves the divisor sum
 $\sum_{n\mid j}\mu(n)$. Hence $\sum_i\delta_i=1$.
 The upper density of exceptions is at most
 $1-\sum_{i\le J}\delta_i$ for every $J$, proving the theorem.
+\end{proof}
+
+
+\section{Decimal divisibility at individual primes}\label{sec:drift}
+We now set $b=10$ and use the block translation of~\cite{notes}.
+For $p=3$, $M_{10}(k)\equiv k^2\bmod3$. For $p\ge7$, set
+\begin{gather*}
+ r=\ord_p(10)=uv,\quad u=2^a5^c,\quad (v,10)=1,\quad
+ \delta_0=(v,9),\quad t=v/\delta_0,\\
+ \ell=\lcm(t,\ord_t(10)),\quad g=(r,\ell),\quad m=r/g,\quad T=m\ell .
+\end{gather*}
+A pair of integers in a divisibility condition denotes a greatest common divisor.
+At $t=1$ use $\ord_1(10)=1$. We use the period $T$ in place of the one in Lemma~\ref{lem:period}.
+
+In the next formulas let $\zeta$ denote either $10^m\bmod p$ or a
+primitive $g$th root of unity in characteristic zero. Put
+\[
+ \rho=(9/\delta_0)u^{-1}\bmod t,\quad
+ E_i=\sum_{k=1}^i k10^{k-1},\qquad P_j=\zeta^{(g/t)\rho E_{j-1}}.
+\]
+Use $P_j=1$ at $t=1$. A bar on an expression in $\zeta$ denotes
+substitution of $\zeta^{-1}$ before evaluation. Define
+\[
+ \mathcal T(z)=\frac{z}{z-1},\quad \mathcal S(z)=\frac{z}{(z-1)^2}\quad(z\ne1),
+ \qquad \mathcal T(1)=\tfrac12,\quad \mathcal S(1)=0 .
+\]
+The following sums run from $1$ to $\ell$, with $T_j=\mathcal T(\zeta^j)$,
+$S_j'=\mathcal S(\zeta^j)$ and $L_*=\sum_{g\mid j}P_j$ over this range:
+\begin{align}
+ U(M)&=\tfrac{99}{200}\overline{L_*}
+ -\tfrac9{10} M \sum_j \bar P_j T_j
+ +M^2\sum_j(\bar P_j-\bar P_{j+1})S_j',\nonumber\\
+ V(M)&=-\tfrac{81}{200} L_*
+ +M\sum_j(P_{j+1}-P_j/10)T_j
+ +M^2\sum_j(P_j-P_{j+1})S_j'. \label{eq:drift}
+\end{align}
+Denote their coefficients by $U_i,V_i$ for $i=0,1,2$.
+
+\begin{lemma}\label{lem:drift}
+The decimal block of $T$ layers starting at $T+1$ acts modulo $p$
+by translation by $(U(m),V(m))$ and its maps repeat with period $T$.
+A nonzero translation gives $\underline d(W_p)>0$.
+The same conclusion holds whenever $u\mid20$, for arbitrary $v$.
+\end{lemma}
+
+\begin{proof}
+For clarity, we derive the formulas of~\cite{notes} here. At a layer
+$d\ge T+1$ we have $u\mid10^{d-1}$ and
+$A=10^{9d10^{d-1}}=\zeta^{(g/t)\rho d10^{d-1}}$ in~\eqref{eq:layer}.
+This expression is periodic with period $\ell$, with cumulative
+multipliers $P_j$ before the $j$th map. Indeed $t\mid E_\ell$ by
+$81 E_\ell=1+(9\ell-1)10^\ell$ away from $3$. At $3$ one may use
+\begin{equation}\label{eq:series}
+ E_{j-1}=\sum_{i\ge0}(i+1)9^i\binom j{i+2}.
+\end{equation}
+This follows by expanding $10^{k-1}=(1+9)^{k-1}$ in the sum for
+$E_{j-1}$. The right side has coefficients integral at $3$ and no
+constant term, since $v_3((i+2)!)\le(i+1)/2$. Thus $E_{\ell-1}$,
+and hence $E_\ell$, is divisible by the $3$-part of $t$.
+The product of the multipliers in $\ell$ steps is $1$. Since
+$r\mid T$, \eqref{eq:layer} repeats after $T$ steps.
+
+For each $j\bmod\ell$, the $m$ corresponding values $z=10^d$ run
+over the roots of $z^m=\zeta^j$, because $(m,\ell/g)=1$.
+At $z\ne1$ the contributions to the final translated pair are
+\[
+ (\bar P_j-\bar P_{j+1})(1+\mathcal S(z))-\tfrac9{10}\bar P_j \mathcal T(z),
+ \qquad (P_{j+1}-P_j/10)\mathcal T(z)+(P_j-P_{j+1})\mathcal S(z).
+\]
+This follows from~\eqref{eq:layer} using the subsequent multipliers
+$\bar P_{j+1},P_{j+1}$. At $z=1$ they are
+$\tfrac9{200}(\bar P_j,P_j)$, and $P_j=P_{j+1}$ since $g\mid j$.
+The constant differences telescope. For $w\ne1$ the sums of $\mathcal T,\mathcal S$
+over $z^m=w$ are $m\mathcal T(w),m^2 \mathcal S(w)$ by logarithmic differentiation.
+For $w=1$ the sum of $\mathcal T$ over $z\ne1$ is $(m-1)/2$.
+These identities give~\eqref{eq:drift}.
+
+At widths $jT+1$ for $j\ge1$ the starting states progress by this
+translation. The normalized mountain residues at offsets $0$ and $1$,
+using the normalization $10^{-D(k-1)}$ in~\eqref{eq:value},
+have slopes $10U(m)+V(m)$ and $100U(m)+V(m)/10$, respectively.
+For $p\ne11$ a nonzero translation gives a nonzero slope since
+$p\nmid990$. Some $j\in[1,p]$ therefore gives zero at one of the two
+offsets. The same offset works in the corresponding layers every
+$pT$ steps, and a full residue class works within each such layer
+by~\eqref{eq:value}. This gives the density assertion as in
+Lemma~\ref{lem:period}.
+
+Finally suppose $u\mid20$, including $p=11$. Then
+$u\mid9d10^{d-1}$ already for $d\ge2$, so only the first layer
+can differ from the corresponding map in the repeating block.
+Indeed $A$ agrees and $q,L$ repeat, which suffices by~\eqref{eq:layer}.
+At the first layer $q=10$, the map for a multiplier $A$ has coordinates
+\[
+ A(C+10/81)-91/81,\qquad A^{-1}(Y+1/81)+80/81 .
+\]
+Write $w=10^{9(10^T-1)}$ for the ratio of the stable multiplier
+to the initial one. The multipliers in the rest of the block undo
+the stable multiplier in each coordinate. After $p$ blocks, the
+$p$ translations cancel and the discrepancy from the initial map
+leaves the state $((w^{-1}-1)10/81,(w-1)/81)$.
+Thus~\eqref{eq:poly} at width $pT+1$ becomes
+$f_{pT+1}(z)=(10z-w)^2/w$. Its root $w/10$ lies in $\langle10\rangle$.
+Lemma~\ref{lem:period} completes the proof.
+\end{proof}
+
+\subsection{An elimination bound}
+We work over $\Q(\zeta)$ for fixed $v,g,\rho$. Since
+$V_2=\overline{U_2}$, define
+\begin{equation}\label{eq:res}
+ R=\begin{cases}
+ (U_2V_0-U_0V_2)^2-(U_2V_1-U_1V_2)(U_1V_0-U_0V_1),
+   &U_2\ne0,\\
+ U_1V_0-U_0V_1,&U_2=0 .
+ \end{cases}
+\end{equation}
+This is a resultant in $M$. If it is nonzero then simultaneous
+vanishing modulo $p$ forces $p$ to divide the absolute norm $N$ of
+the resultant after multiplying both polynomials by $200g$.
+Indeed for $z\ne1$ of order $d\mid g$,
+\begin{equation}\label{eq:TS}
+ d\mathcal T(z)=\sum_{i=1}^{d-1}i z^{i+1},\qquad
+ 2d\mathcal S(z)=\sum_{i=1}^{d-1}i(d-i)z^i .
+\end{equation}
+Multiplication by $z-1$ verifies the identities. Thus $200g$ clears
+denominators and is coprime to $p$. Substitution $\zeta\mapsto10^m$
+defines a map to $\F_p$ since $10^m$ has exact order $g$.
+At every embedding $|T_j|\le g$, $|S_j'|\le g^2$ by~\eqref{eq:TS}.
+Each scaled coefficient is bounded by $400\ell g^3\le400t^8$.
+Since $g\le\ell\le t^2$, we obtain
+\begin{equation}\label{eq:normbound}
+ 1\le N\le\bigl(8(400t^8)^4\bigr)^{\varphi(g)}
+ \le(10t)^{32t^2}.
+\end{equation}
+
+
+\section{Nonvanishing in infinite families}\label{sec:nonzero}
+
+\begin{proposition}\label{prop:nonzero}
+For $t>1$ and $v$ of the form in part 3 of
+Theorem~\ref{th:pointwise}, the resultant~\eqref{eq:res} is
+nonzero in $\Q(\zeta)$.
+\end{proposition}
+
+We use the following finite Fourier sums. For $0\le s<k$,
+\begin{equation}\label{eq:fourier}
+ \begin{array}{c|cc}
+ &\sum_{z^k=c}z^s\mathcal T(z)&\sum_{z^k=c}z^s\mathcal S(z)\\ \hline
+ c=1&k/2-s&-(k^2-1)/12+s(k-s)/2\\
+ c\ne1&k\mathcal T(c)&k^2 \mathcal S(c)+s k \mathcal T(c)
+ \end{array}
+\end{equation}
+At $s=0$ use logarithmic differentiation of $X^k-c$ for $c\ne1$,
+and of $(X^k-1)/(X-1)$ at $1$ for the other row. Subtracting
+successive sums proves the remaining entries, since
+$(z-1)\mathcal T(z)=z$ and $(z-1)\mathcal S(z)=\mathcal T(z)$ away from $1$.
+
+\subsection{A local calculation}
+Suppose $t=3^b s q^e$, where $q\ge7$ is the largest prime divisor,
+$e\ge1$ and $(s,30q)=1$. Here $b$ counts the factors of three
+remaining after the division by $\delta_0$. Write
+\[
+ h=\lcm(3^b s,\ord_s(10),\ord_q(10)),\quad
+ \ell=q^e h,\quad g=q^e h_0.
+\]
+Indeed $\ord_{3^b}(10)\mid3^b$, $\ord_{q^e}(10)\mid q^{e-1}\ord_q(10)$
+and $q\nmid h$. In particular $3^b s\mid h_0\mid h$. Put
+\[
+ f=\ord_s(10^{h_0}),\quad l=\ord_q(10^{h_0}),\quad
+ L=h/h_0=\lcm(f,l),\quad d=\lfloor e/2\rfloor,\quad k=q^{e-d}.
+\]
+Use a valuation $\nu$ above $q$ with $\nu(q)=1$. Write
+$\zeta=\xi\theta$ with $\xi$ of order $q^e$ and $\theta$ of order $h_0$.
+The latter belongs to an unramified extension of $\Q_q$.
+Let $\omega$ be the $(q-1)$st root of unity congruent to $10\bmod q$,
+and put $\lambda=\log(10/\omega)$ using the $q$-adic logarithm. Set
+\[
+ C=(g/t)\rho/81,\qquad D=C(9/10-\lambda),\qquad
+ F=C(9-\lambda),\qquad J=(F^2-D^2)/2 .
+\]
+Here $C,D$ are units and $F\equiv10D\bmod q$.
+For $0\le i<L$ put
+\[
+ w_i=\omega^{h_0 i},\quad
+ \eta_i=\theta^{(g/t)\rho E_{h_0 i}},\quad
+ I_i=\eta_i\xi^{C(1-w_i)},\quad
+ B_a^\pm=\sum_{i=0}^{L-1} w_i^a I_i^{\pm1}
+ \quad(a=0,1,2).
+\]
+Exponents of $\xi$ are read modulo $q^e$, and $E_0=0$.
+
+\begin{lemma}\label{lem:qd}
+We have $L_*=B_0^+$ and the following identities up to errors
+of valuation at least $e-d-1/(q-1)$, or at least $1$ when $e=1$:
+\[
+ U_1\simeq-\tfrac9{10}D B_1^-,\quad
+ V_1\simeq(D/10-F) B_1^+,\quad
+ U_2\simeq J B_2^-,\quad V_2\simeq J B_2^+ .
+\]
+\end{lemma}
+\begin{proof}
+Group $j$ by its residues $a\bmod h$ and $b'\bmod q^d$.
+The value $z=\zeta^j$ runs through the $k$ roots of a fixed $c$.
+In this group the prime-to-$q$ parts of the phases $P_j,P_{j+1}$ are
+constant by~\eqref{eq:series} at $3$ and the formula for $81E_j$ modulo $s$. Their $q$-parts are $\xi$ raised to
+the two exponents
+\[
+ C\{1+\omega^a\exp(\lambda j)(9j/10-1)\},\qquad
+ C\{1+\omega^a\exp(\lambda j)(9j-1)\}.
+\]
+These follow from $81E_i=1+(9i-1)10^i$ and
+$10^j=\omega^a\exp(\lambda j)$. The usual power series for
+$\log(1+x)$ and $\exp(x)$ are inverse on $q\mathbb Z_q$.
+Both exponents are affine modulo $q^e$ on $b'+q^d\mathbb Z_q$.
+Indeed at $j=b'+x$ each coefficient of $x^i$ for $i\ge2$
+is divisible by $q$, using $\nu(\lambda)\ge1$ and
+$v_q(i!)\le i/(q-1)$. Thus the error has valuation $\ge2d+1$.
+Consequently each phase is a constant root of unity times $z^\sigma$
+with $0\le\sigma<k$. For $c\ne1$, $\nu(c-1)\le1/(q-1)$ by the
+cyclotomic formula for a prime-power root of unity, and the
+valuation is zero if its order has a nontrivial prime-to-$q$ part.
+For $e=1$ every $c\ne1$ here has that property.
+Equation~\eqref{eq:fourier} gives the stated error bounds for
+all these groups, including the inverse phases.
+
+The groups with $c=1$ are exactly those with $b'=0$ and $h_0\mid a$.
+Write $a=h_0 i$ with $0\le i<L$. As $3^bs\mid j$, both phases
+have prime-to-$q$ part $\eta_i$. The phases are $I_i z^{Dw_i}$
+and $I_i z^{Fw_i}$ with slopes read modulo $k$.
+This proves the assertion for $L_*$ at $z=1$. The first row
+of~\eqref{eq:fourier} gives the four formulas modulo $k$, as
+the common constant in the two $\mathcal S$ sums cancels.
+\end{proof}
+
+\begin{lemma}\label{lem:weights}
+The sequence $\eta_i$ has period $f$, and its first $f$ values
+are linearly independent over $\Q$. For $w^l=1$ put
+$A_w^\pm=\sum_{i:w_i=w}\eta_i^{\pm1}$ over the above range.
+These are nonzero elements of $\Q(\mu_s)$.
+For $q>f^2$ we can choose the embedding so that
+$\sum_i\eta_i$ and $\sum_i\eta_i^{-1}$ are both units.
+\end{lemma}
+\begin{proof}
+At $3$ the exponent $E_{h_0 i}$ vanishes modulo $3^b$.
+Modulo $s$ it is $(1-10^{h_0 i})/81$.
+Thus up to a common root of unity the values are
+$\alpha^{10^{h_0 i}}$ for a primitive $s$th root $\alpha$.
+For a prime power $p^a\Vert s$, the powers of $10^{h_0}$ modulo
+$p^a$ have the same order as modulo $p$, since $p^a\mid h_0$.
+In particular distinct such powers are distinct modulo $p$.
+For $a=1$ the nonidentity $p$th roots are linearly independent.
+For $a>1$ the indicated powers of a primitive $p^a$th root are
+independent even over $\Q(\mu_{p^{a-1}})$, by the degree $p$
+and distinct exponents modulo $p$. Multiplication across the
+prime powers preserves independence by the product formula for
+the degrees of coprime cyclotomic fields. The first $f$ exponent
+tuples are distinct. This includes $s=1$ with the single value $1$.
+
+Each $A_w^\pm$ uses a nonempty subset of those $f$ indices modulo $f$.
+For a nonzero sum of at most $f$ roots of unity the average of its
+valuations over all embeddings above $q$, counted with multiplicity,
+is at most $\log_q f$ by the absolute norm bound. For $q>f^2$ the
+two sums over one period therefore have combined valuation less than
+one at some embedding. The valuations are integral and $L/f$ is a
+unit. This proves the last assertion.
+\end{proof}
+
+\subsection{Different periods}
+First suppose $q>f^2$ and either $l=1$ or $l\nmid f$.
+This includes $s=1$. Choose the embedding of Lemma~\ref{lem:weights}
+and put $\pi=\xi-1$, $\nu(\pi)=1/\varphi(q^e)$. Thus $L_*$ and
+$\overline{L_*}$ are units. For $l=1$ and $q\ne11$ put $x=DM$.
+After division by the respective sums $\sum_i\eta_i^{\pm1}$
+the polynomials modulo $\pi$ are
+\[
+ 99/200-9x/10+99x^2/2,\qquad
+ -81/200-99x/10+99x^2/2.
+\]
+A common root would have $x=-1/10$, where the first value is
+$27/25$. The leading coefficients are units, proving nonvanishing.
+
+Let $l\nmid f$ and $q\ne11$. Define $a_\pm$ to be the first
+positive $a$ with $\sum_i w_i^a\eta_i^{\pm1}$ a unit.
+We have $2\le a_\pm\le l$: translation by $f$ annihilates the
+first moment, and the $l$th equals the zeroth.
+Measured in powers of $\pi$, $B_2^\pm$ has order $a_\pm-2$
+and $B_1^\pm$ has order $a_\pm-1$.
+Indeed expand $(1+\pi)^{\pm C(1-w_i)}$ by the binomial theorem.
+Through degree $a_\pm-j$ for $B_j^\pm$, only the highest power of
+$w_i$ in the last term survives modulo $q$. Its coefficient
+$(\mp C)^{a_\pm-j}/(a_\pm-j)!$ is a unit.
+All tested degrees are below $\varphi(q^e)$.
+
+As $J$ is a unit, Lemma~\ref{lem:qd} gives orders $a_--2,a_+-2$
+for $U_2,V_2$ and at least $a_--1,a_+-1$ for $U_1,V_1$.
+Write $a=\min(a_-,a_+)$. We can take $U_2 V_0-U_0 V_2$
+to have order $a-2$. This is immediate for unequal orders.
+For equal orders one can also replace $\theta$ by $\theta^{-1}$
+while fixing $\xi$. This interchanges the two zeroth moments and
+interchanges the leading terms of the second moments up to the
+common sign $(-1)^{a-2}$. Cancellation in both choices would give
+$99^2=81^2\bmod q$, impossible. The first square in~\eqref{eq:res}
+has order $2a-4$ and the other product has order at least $3a-4$.
+
+For $q=11$ we have $l=1$ or $2$. In the case $l=2$ treated here
+$f$ is odd, so the preceding moment calculation applies. Thus
+$\nu(U_0)=1$, $\nu(V_0)=0$, $\nu(U_1)=z\le1/10$ and
+$\nu(V_1)>z$, since $F\equiv10D$ and $10-1/10$ is divisible by $11$.
+Also $\nu(J)\ge1$, so the quadratic coefficients have valuation at least
+$9/10$. If they vanish, the linear determinant has valuation $z$.
+Otherwise invert $\zeta$ if needed so that $\nu(U_2)\ge\nu(V_2)=w$.
+This preserves all the preceding bounds. The two terms of the resultant
+have valuations at least $2w$ and exactly $w+2z<2w$, respectively.
+
+\subsection{The remaining large prime powers}
+We now assume $s>1$ and either $q>8^s$ or $q^e>(10s)^{12s^2}$.
+By the preceding case we may suppose $l\le s^2$. Indeed if
+$q>f^2$ we still need only $l\mid f$, and otherwise $l<q\le s^2$.
+
+Put $r_0=F/D$, $H_0=(r_0^2-1)/9$, and set
+\[
+ P(X)=11-2X+H_0 X^2,\qquad
+ Q(X)=-9+(2-20r_0)X/9+H_0 X^2.
+\]
+Substitute $X=10DM$ and multiply $U,V$ by $200/9$.
+With the precision of Lemma~\ref{lem:qd} the resulting pair is
+\begin{equation}\label{eq:pair}
+ \sum_{w^l=1} A_w^- \xi^{C(w-1)} P(wX),\qquad
+ \sum_{z^l=1} A_z^+ \xi^{C(1-z)} Q(zX).
+\end{equation}
+Consider the quadratic resultant, using the first expression
+in~\eqref{eq:res} even in case of degree drop. A nonzero value for
+the exact polynomials proves the proposition, as a degree drop
+would affect both of them.
+
+In the expansion for~\eqref{eq:pair} the frequencies are
+$w_1+w_2-z_1-z_2$, with the corresponding power of $\xi$ obtained
+by multiplying this frequency by $C$. View the $l$th roots also
+in $\mathbb C$ through a fixed identification. Choose a real linear
+functional on the plane with distinct values on these roots.
+Let $w,z$ be the unique maximum and minimum. The coefficient of
+the extreme frequency $2w-2z$ is exactly
+\begin{equation}\label{eq:extreme}
+ (A_w^- A_z^+)^2 w^4 R_0(z/w),\qquad R_0(t)=\operatorname{Res}_X(P(X),Q(tX)).
+\end{equation}
+This follows by homogeneity of degree two in each polynomial. With
+$\theta$ inverted and the opposite functional, the product $A_w^- A_z^+$
+stays the same and the argument of $R_0$ inverts.
+
+At least one of $R_0(t),R_0(t^{-1})$ has valuation at most one for
+$t=z/w$, and at least one is a unit for $q\notin\{11,13,47\}$.
+Indeed substituting $r_0\equiv10\bmod q$ gives the reduction of
+\[
+ R_*(t)=11(1331t^4-484t^3+7466t^2+396t+891).
+\]
+The difference $R_*(t)-t^4R_*(1/t)=4840(t-1)^3(t+1)$
+leaves $t=\pm1$ when $q\ne11$, since the order of $t$ divides $q-1$.
+Here $R_*(1)=105600$, $R_*(-1)=107536$. For $q=11$ we also have
+$t=\pm1$ because $l\mid2$. Direct expansion gives
+\[
+ R_0(1)=1600(r_0-1)^2(r_0+1)(5r_0+4)/729,\qquad
+ R_0(-1)=16(r_0^2-1)(500r_0^2-10r_0-409)/729 .
+\]
+For $q=11,13,47$, respectively, $r_0\bmod q^2$ is $21,166,1890$
+using $\lambda\equiv(10^{q-1}-1)/(q-1)\bmod q^2$.
+The two formulas give the assertion at these primes.
+
+If $q>8^s$, we may take $l\le f\le s$. Distinct frequencies
+remain distinct modulo $q$ since the absolute norm of a nonzero
+difference in $\Q(\mu_l)$ is at most $8^{\varphi(l)}<q$.
+There are at most $l^4<q$ frequencies.
+Choose the embedding of $\theta$ so that the product in
+\eqref{eq:extreme} is a unit, using the norm average in
+Lemma~\ref{lem:weights} and $2\log_q f<1$. Choose the orientation
+giving a unit value of $R_0$.
+The resulting sum is nonzero modulo $\pi^{q-1}$, where $\pi=\xi-1$.
+Indeed over the unramified coefficient ring reduced modulo $q$
+this quotient has basis $1,\pi,\ldots,\pi^{q-2}$ by Eisenstein
+for $\Phi_{q^e}(1+X)$. Powers of $1+\pi$ depend only on the
+exponent modulo $q$, with the sole relation up to scalars being
+the sum of all $q$ powers, since $(X-1)^{q-1}=1+\cdots+X^{q-1}$
+in characteristic $q$. The error in Lemma~\ref{lem:qd} is zero
+in this quotient.
+
+Finally let $q\le8^s$ and $q^e>(10s)^{12s^2}$. Then
+\[
+ q^{e-1}>8^{s^2},\qquad b_0=\lfloor(e-1)/2\rfloor>1+4\log_q s .
+\]
+The same norm bound separates frequencies modulo $q^{e-1}$.
+Distinct powers of $\xi$ with exponents distinct modulo $q^{e-1}$
+are independent over the unramified coefficient ring modulo $q^{b_0}$.
+To see this, use the integral basis of powers below
+$\varphi(q^e)$. Reduction by $\Phi_{q^e}$ replaces a higher power,
+with exponent below $q^e$, by a sum with coefficients $-1$
+and the same residue modulo $q^{e-1}$. Different residues have
+disjoint supports in the basis.
+Choose the embedding so that $\nu(A_w^-A_z^+)\le2\log_q f$
+by averaging, and orient so that $\nu(R_0(z/w))\le1$.
+Then~\eqref{eq:extreme} has valuation at most $1+4\log_q s<b_0$.
+The error has valuation at least $b_0$, so again the exact
+resultant is nonzero.
+
+
+\subsection{Powers of three}
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:nonzero}]
+Suppose $t=3^e$. Then $\ell=g=t$, $\zeta$ has order $t$ and $L_*=1$.
+For $e\ge4$ put $d=\lceil e/2\rceil$ and $k=3^{e-d}$.
+Use~\eqref{eq:series} as an integral $3$-adic power series in $j$.
+Its coefficients tend to zero by the factorial bound. The linear
+coefficient $D$ of $\rho E_{j-1}$ satisfies
+\[
+ D\equiv\rho(-1/2+6)\pmod9.
+\]
+Indeed $\binom j2$ and $18\binom j3$ give these two contributions,
+and every later polynomial has all coefficients divisible by $9$.
+The next phase has exponent $\rho E_j=\rho E_{j-1}+\rho j10^{j-1}$,
+with linear coefficient $F=D+\rho/10$.
+In particular $F-D$ is a unit and
+\[
+ D+\rho/20\equiv\rho(6-9/20)\pmod9 ,
+\]
+so $v_3((F^2-D^2)/2)=1$.
+
+Group $j$ modulo $3^d$. On each class both exponents are affine
+modulo $3^e$, since $2d\ge e$. In the zero class the phases are
+$z^D,z^F$ for $z=\zeta^j$ ranging over $\mu_k$.
+On every other class~\eqref{eq:fourier} gives contributions
+of valuation at least $e-d-1/2\ge3/2$ to the sums before their
+fixed factors in~\eqref{eq:drift}. Here the $k^2 \mathcal S(c)$ term has
+valuation at least $2(e-d)-1$. Thus $U_1$ has valuation at least
+$2$, $V_1$ is a unit since $D/10-F$ is a unit, and $U_2,V_2$ both
+have valuation $1$. As $U_0,V_0$ have valuations $2,4$, respectively,
+the two terms in the quadratic resultant have valuations $6,3$.
+
+For $t=3,9$ we have $10\equiv1\bmod t$, so $P_{1-j}=P_j$
+with cyclic subscripts by~\eqref{eq:series}. Pairing $j$ with $-j$
+gives $U_2=V_2=0$. For these two values and $t=27$ the following
+short calculations complete the proof. Each row gives the residues
+of~\eqref{eq:res} using~\eqref{eq:drift} in $\F_s$ at the indicated
+primitive root, in increasing order of the units $\rho\bmod t$.
+\[
+\begin{array}{rrrl}
+ t&s&\zeta&R\bmod s\\\hline
+ 3&7&2&4,3\\
+ 9&19&4&18,8,12,6,1,14\\
+ 27&109&97&34,91,4,49,25,2,32,2,35,80,79,6,62,40,9,79,90,85
+\end{array}
+\]
+The last row uses the quadratic expression. A nonzero value
+there also certifies that the quadratic coefficients have
+nonzero lifts, because they are conjugate.
+\end{proof}
+
+
+\section{Finite norm tests for unrestricted exponents}\label{sec:cert}
+
+\begin{proof}[Proof of Theorem~\ref{th:pointwise}]
+The first assertion follows from Lemma~\ref{lem:drift}. For $t=1$
+all phases are $1$ and $U(m)+V(m)=9/100$. For the large-prime assertion
+combine Proposition~\ref{prop:nonzero} with~\eqref{eq:normbound}.
+We complete the bounded-$v$ assertion by an exact computation.
+It suffices to treat $v\le99$ coprime to $10$ with $v\nmid9$.
+
+For each of these $v$, the following algorithm exhausts the possible
+$(g,\rho)$. For $l'=2,5$ put $c_{l'}=v_{l'}(\ell)$ and run its exponent
+in $u$ from $0$ through $c_{l'}+\ord_t(l')-1$. Higher exponents repeat
+both their contribution to $g$ and their residue modulo $t$.
+Replace $\rho$ by the least positive representative in the orbit
+$\rho\langle 10^g\rangle\bmod t$. This preserves simultaneous vanishing
+and the norm, since
+\[
+ P_{j+g}(\rho)=P_{1+g}(\rho)P_j(10^g\rho).
+\]
+Indeed the successive phase ratios agree because $t\mid g$.
+Shifting the summation in~\eqref{eq:drift} multiplies the two
+polynomials by reciprocal roots of unity.
+
+Compute the scaled coefficients in $\mathbb Z[X]/(\Phi_g(X))$ by
+\eqref{eq:drift} and~\eqref{eq:TS}, and take the absolute resultant
+of the resulting expression~\eqref{eq:res} with $\Phi_g$ to get $N$.
+To accelerate the sums put
+$D=\lcm(\ord_t(10),3^{v_3(t)})$ and $k=\ell/D$.
+For fixed $j\bmod D$ the points $z=\zeta^j$ run over the $k$ roots
+of $z^k=c$ for a fixed $c$, since $\lcm(D,g)=\ell$.
+Both phases are constant multiples of powers of $z$. Indeed
+$E_{j+D-1}-E_{j-1}$ is unchanged modulo $t$ on adding $D$ to $j$,
+by $10^D\equiv1\bmod t$ and
+$t\mid(10^D-1)/9$ (use $v_3(10^D-1)=2+v_3(D)$).
+The consecutive ratio therefore has order dividing $k$.
+For each phase or inverse phase choose $0\le s<k$ from that ratio,
+then divide its first value by $z^s$ to get the multiplier.
+Now~\eqref{eq:fourier} evaluates the entire group at once.
+
+In all cases $N>0$. Write $\operatorname{strip}(n,d)$ for repeated
+division of $n$ by $\gcd(n,d)$ until the gcd is one.
+Start with $n=\operatorname{strip}(N,10v)$, let $B$ be its binary
+length and take $s=2^B5^{\lceil B/2\rceil}$. Every prime under
+consideration satisfies $p>v$ and $r=vu<p\le n$, so $u\mid s$.
+For $Z=10^s\bmod n$ form
+\[
+ d=\gcd(n,Z^v-1),\qquad
+ d\leftarrow\operatorname{strip}(d,Z^{v/l'}-1)
+ \quad(l'\text{ prime},\ l'\mid v).
+\]
+This retains every candidate prime, since $10^s$ has exact order $v$
+at such a prime. Conversely every prime remaining in $d$ has order
+with prime-to-$10$ part $v$.
+
+For $r=v2^a5^c<d$ with $(r,\ell)=g$, form $w=\gcd(d,10^r-1)$.
+Strip $10^{r/l'}-1$ for $l'=2,5$ dividing $r$, leaving only primes
+of exact order $r$. Evaluate the two scaled polynomials modulo $w$
+at $M=r/g$, $X=10^{r/g}$. The gcd of $w$ and the two results is
+one in every case. This covers the actual order of any candidate
+since $r<p\le d$.
+
+The computation is reproduced by \texttt{verify\_drift.py}.
+The table gives the number of distinct triples $(v,g,\rho)$,
+the largest binary length of $N$, and the sum of $N$ modulo $10^9+7$.
+\[
+\begin{array}{rrrr}
+\toprule
+ v&\text{triples}&\text{maximum bits}&\text{sum}\\
+\midrule
+1\text{--}29&78&11119&885149337\\
+30\text{--}59&144&13338&211542832\\
+60\text{--}89&245&51128&640424202\\
+90\text{--}99&130&180070&404295278\\
+\bottomrule
+\end{array}
+\]
+This proves that the translation is nonzero for the indicated $v$.
+Lemma~\ref{lem:drift} gives the claimed conclusion.
 \end{proof}
 
 \begin{thebibliography}{9}
