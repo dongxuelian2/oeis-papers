@@ -1,0 +1,283 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\D}{\mathcal D}
+\newcommand{\len}{\ell}
+\newcommand{\cat}{\mathbin\Vert}
+\newcommand{\nn}[1]{9^{[#1]}}
+\title{Squares Made of Squares\\A Four-Thirds Digit Bound and the First 37 Minima}
+\author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}\\[0.4em]Daoyu Dong\\{\small University of Electronic Science and Technology of China, Chengdu, China}}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $a(n)$ be the least square whose decimal representation splits into
+$n$ positive square blocks. We construct such squares with at most
+$\lfloor(4n+54)/3\rfloor$ digits for every $n$. Four quartic polynomials
+supply witnesses in all twelve residue classes. A prefix algorithm then
+computes the minimum using $O(n^{O(1)}(343/10)^{n/3})$ bit operations.
+We give an exact integer enumeration through $n=37$ and show that $29$
+is the first index requiring two extra digits.
+\end{abstract}
+
+\section{Four quartic constructions}
+A block is the ordinary decimal expansion of a positive integer square.
+Repetition is allowed, and a zero inside a block is part of its value.
+Write $\len$ for decimal length, $\cat$ for concatenation and $D(n)=\len(a(n))$.
+The sequence is OEIS A087354 \cite{oeis}. A separate construction
+\cite{chains} gives existence even for strictly increasing blocks. Here we
+control total length when the blocks can repeat.
+
+\begin{theorem}\label{thm:bound}
+For every $n\ge1$,
+\[
+ n\le D(n)\le\left\lfloor\frac{4n+54}{3}\right\rfloor .
+\]
+The lower bound is attained exactly at the lengths of squares whose digits
+belong to $\D=\{1,4,9\}$, the sequence A006716 \cite{oeis}.
+\end{theorem}
+\begin{proof}
+Every block contributes a digit, and the one-digit blocks are precisely
+the elements of $\D$. The explicit witnesses in Section~\ref{sec:values}
+give the upper bound through $37$ by squaring and splitting. For larger
+indices put
+\[
+ t=10^k,\qquad X=A t^4-Bt^3-Ct^2-Et+F .
+\]
+For the four rows below take
+$k=k_0+2s$ with any integer $s\ge0$. The columns $L_0$ and $I$ give
+the length of $X^2$ and available block counts at $s=0$.
+\begin{center}
+\begin{tabular}{crrrrrrrl}
+\toprule
+Row&$A$&$B$&$C$&$E$&$F$&$k_0$&$L_0$&$I$\\ \midrule
+I&1000&400&575&550&7776&8&70&$39,\ldots,43$\\
+II&100&90&340&1099&4505&9&76&$44,45,47$\\
+III&3105&30&90&30&315&7&63&$34,36,38,40$\\
+IV&1000&400&330&1060&7463&9&78&$47,\ldots,50$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+We give the expansion and all the required splits. Write $H=A^2-1$,
+and write each of $W_7,\ldots,W_0$ with exactly $k$ digits, padding on
+the left with zeros. Squaring and borrowing in base $t$ gives
+$X^2=H\cat W_7\cat\cdots\cat W_0$ with
+\[
+\begin{array}{ll}
+ W_7=t-2AB-1,& W_3=t-2BF+2CE-1,\\
+ W_6=t-2AC+B^2-1,& W_2=t-2CF+E^2-1,\\
+ W_5=t-2AE+2BC,& W_1=t-2EF,\\
+ W_4=2AF+2BE+C^2-1,& W_0=F^2 .
+\end{array}
+\]
+All eight entries lie in $[0,t)$ already at $k_0$ and hence for every
+allowed $k$. Move the initial zeros of $W_4$ and $W_0$ into the preceding
+pieces $W_5$ and $W_1$, respectively. Denote the resulting pieces by
+$U_i$. Here are splits at $k_0$. The notation $\nn m$ means $m$
+individual blocks equal to $9$. Vertical bars separate blocks.
+\begin{center}
+\begin{tabular}{c@{\quad}llll}
+\toprule
+ &I&II&III&IV\\ \midrule
+$H$&$\nn6$&$\nn4$&$9|64|1024$&$\nn6$\\
+$U_7$&$9|9|1|\nn5$&$\nn4|81|\nn3$&$9|81|36|9|9$&$\nn3|1|\nn5$\\
+$U_6$&$9|900|\nn4$&$\nn4|400|9|9$&$9|4|4|1|9|9|9$&$\nn3|4|\nn5$\\
+$U_5$&$9|9|360000$&$\nn3|841|40000$&$9|81|9|100$&$9|9|81|4|40000$\\
+$U_4$&$16|322624$&$121|4|4|1|9$&$1|9|66049$&$1|588289|9$\\
+$U_3$&$9|4|4|1|16|9|9$&$\nn4|36|4|1|9$&$9|9|8649|9$&$9|9|4|729|1|9|9$\\
+$U_2$&$9|1|3600|9|9$&$9|9|81|4|4|400$&$9|9|4|4|1|9|9$&$9|961|9801|9$\\
+$U_1$&$9|1|4|4|6400$&$9|900|980100$&$9|9|81|10000$&$9|841|784|400$\\
+$U_0$&$60466176$&$20295025$&$9|9|225$&$55696|36|9$\\ \bottomrule
+\end{tabular}
+\end{center}
+The displayed counts are $43,47,40,50$. In I, merge at most two of
+$4|4|1,\ 16|9$ in $U_3$ and $1|4|4$ in $U_1$, saving $2,1,2$
+respectively. In II, allow one merge, either $9|9|400|9$ in $U_6$
+into $997^2$ or $4|4|1$ in $U_4$ into $441$. In III each $4|4|1$ can
+become $441$ and the final $9|9|225$ can become $315^2$, independently. In IV one may form $49$ in $U_6$ and $7463^2$ in $U_0$ independently. These choices give the sets $I$.
+
+Increasing $k$ by two prefixes $99$ to each of the six pieces with
+indices $7,6,5,3,2,1$ and appends two zeros to each of $U_5,U_1$.
+The two appended pairs multiply the final blocks by $100$ and preserve
+squareness. Thus the length increases by $16$ and every count increases
+by $12$. The rows cover $38$ through $49$ using $34+12$ from III for $46$.
+Since
+$3L_0-4\min I\le54$ in each row, translation by $(12,16)$ in count and
+length proves the bound at all larger indices.
+\end{proof}
+
+\section{A finite minimum algorithm}
+For a candidate length $L$ write $e=L-n$. A partition with block widths
+$d_1,\ldots,d_n$ has $\sum(d_i-1)=e$. Let $Q_d$ denote the $d$-digit
+positive squares. Membership in the language of $n$ blocks can be tested
+by marking the pairs $(i,j)$ for which the first $i$ digits split into
+$j$ blocks. Start at $(0,0)$ and append any square substring starting
+with a nonzero digit. Testing substrings by integer square root takes
+polynomial time in $L$.
+
+\begin{lemma}\label{lem:interval}
+Fix a prefix $p$ of $r$ digits, $1\le r\le L$. Its possible roots form
+the integer interval
+\[
+ \left[1+\left\lfloor\sqrt{p10^{L-r}-1}\right\rfloor,\
+       \left\lfloor\sqrt{(p+1)10^{L-r}-1}\right\rfloor\right].
+\]
+For $r\ge\lfloor L/2\rfloor$ the number of roots in it is bounded by an
+absolute constant.
+\end{lemma}
+\begin{proof}
+The squares lie in $[p10^{L-r},(p+1)10^{L-r})$. The difference of the
+square roots of the endpoints is at most
+$10^{L-r}/(2\cdot10^{(L-1)/2})$, at most $5$ under the stated hypothesis.
+\end{proof}
+
+\begin{theorem}
+There is an exact algorithm for $a(n)$ using
+$O(n^{O(1)}(343/10)^{n/3})$ bit operations.
+\end{theorem}
+\begin{proof}
+Try $L$ in increasing order over Theorem~\ref{thm:bound}.
+Generate the first $t=\lceil L/2\rceil$ digits, allowing a cut inside a
+block. Apply Lemma~\ref{lem:interval}, test the full square of each root
+by the marking rule, and keep the least success at the first successful
+length. Every valid partition supplies one of the generated prefixes.
+
+For the cost, put $\lambda=49/10$, $s=10/7$, so $\lambda s=7$ and
+$\lambda s^2=10$. The total weight of one block satisfies
+\[
+ \sum_{d\ge1}\frac{|Q_d|}{\lambda^d s^{d-1}}
+ \le \frac{10}{7}\left(\frac37+\frac6{49}+\frac{22}{343}
+       +\frac{(10/49)^2}{1-\sqrt{10}/7}\right)<1,
+\]
+using $|Q_d|\le 10^{d/2}$ from $d=4$ on. By induction on $r$ the sum
+of $s^{-E}$ over sequences of whole blocks of total width $r$ and
+variable excess $E$ is at most $\lambda^r$. Indeed, sum over the final
+block, starting with the empty sequence of weight $1$.
+
+Take $r<t$ digits of whole blocks and $h=t-r$ initial digits of the next
+block of width $d\ge h$. We require $E+d-1\le e$. Generate this last
+part by listing all $h$-digit strings when $h\le d/2$, and all $d$-digit
+squares otherwise, retaining their first $h$ digits. This costs at most
+a polynomial factor times
+$\min(10^h,10^{d/2})\le\lambda^h s^d$.
+For each $r,d$ the total cost apart from polynomial factors is thus at most
+$\lambda^r s^{e-d+1}\lambda^h s^d=\lambda^t s^{e+1}$.
+The tree of whole blocks can also be generated within this bound by
+restricting every step to total width below $t$ and excess at most $e$.
+Finally $\lambda^t s^{e+1}\ll\lambda^{n/2}10^{e/2}$ and
+$e\le(n+54)/3$. This gives the stated estimate.
+\end{proof}
+
+\section{Exact values through 37}\label{sec:values}
+\begin{theorem}[Computer-assisted minima]\label{thm:values}
+For $1\le n\le37$, $a(n)$ is the square of the root in the table.
+The excess is two at $29$ and $32$, and is at most one elsewhere in
+this range.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{rrc@{\qquad}rrc}
+\toprule
+$n$&$\sqrt{a(n)}$&Starts&$n$&$\sqrt{a(n)}$&Starts\\ \midrule
+1&1&--&20&10541627538&5\\
+2&7&--&21&21081079479&--\\
+3&12&--&22&105827427893&14\\
+4&38&--&23&380722272988&21\\
+5&107&--&24&1054241629893&6\\
+6&1058&5&25&6474178804444&25\\
+7&6012&1&26&10700090712288&10\\
+8&15857&1&27&38665115950944&27\\
+9&31488&--&28&122147449617712&11\\
+10&70107&--&29&1054130680300119&16,29\\
+11&387288&9&30&1054132079539229&13\\
+12&387288&--&31&7065054430923512&21\\
+13&9909143&2&32&33333384079619788&26,30\\
+14&10871729&3&33&33837836802904444&33\\
+15&44622462&6&34&138365248207109143&25\\
+16&95610729&--&35&446252329956382407&33\\
+17&345686556&17&36&648070211589107021&--\\
+18&446653271&--&37&3382516696181918988&27\\
+19&3148717107&--&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+The column \emph{Starts} lists the positions, counted from $1$ at the left
+of the square, where two-digit blocks start. Each remaining uncovered digit
+is one block. This convention gives a witness even when a value has more
+than one partition. For example,
+\[
+ \begin{aligned}
+ a(35)&=446252329956382407^2
+       =199141141991499994991419114419113649,\\
+ a(37)&=3382516696181918988^2
+       =11441419199949444444491941814194944144 .
+ \end{aligned}
+\]
+The table includes the initial nineteen terms of A087354 and the value
+at $21$ recorded by Michael S. Branicky \cite{oeis}.
+
+\begin{proof}
+The starts give all upper bounds by direct multiplication. For the
+exclusions the accompanying \texttt{verify\_minima.cpp} reads the squares
+from \texttt{b087354.txt}. For each row with proposed minimum $M$ it
+tries every $L=n,\ldots,\len(M)$, initializing the exclusive bound to
+$\min(10^L,M+1)$. Each block spends its width less one from the budget
+$e=L-n\le2$. The available blocks are exactly
+\[
+ Q_1=\{1,4,9\},\qquad Q_2=\{16,25,36,49,64,81\},\qquad
+ Q_3=\{j^2:10\le j\le31\}.
+\]
+Append whole blocks to a prefix, subject to the remaining width and
+budget, until its positive width $r$ reaches or crosses $\lfloor L/2\rfloor$.
+Prune a prefix if its lower endpoint reaches the current bound or if the
+remaining width is positive and at most the remaining excess. An empty
+suffix requires zero remaining excess.
+
+Enumerate every root in Lemma~\ref{lem:interval} below the square bound.
+For each square, test the suffix of width $L-r$ by removing possible
+final blocks from $Q_1,Q_2,Q_3$, spending their excesses. Retain the
+width after each division so that an initial zero of a prospective block
+forces rejection. On success replace the bound by the square. Every valid
+partition has a first whole-block cut at the prescribed width, and every
+pruning step either excludes an impossible continuation or retains a
+smaller witness. Hence the least success over these lengths is the minimum.
+
+All products fit in unsigned $128$-bit arithmetic since $L\le38$.
+The suffix has at most $19$ digits. The square-root estimate is corrected
+by integer products until $r^2\le x<(r+1)^2$ for the argument $x$.
+The following counts of tested roots include repeated visits from
+different prefix splits. A dash means the witness at a shorter length
+has already settled the row.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$&$L=n$&$L=n+1$&$L=n+2$\\\midrule
+29&12928052&128936078&10517024\\
+32&36788841&1300896487&15788016\\
+35&349031363&1905667129&--\\
+36&201638360&--&--\\
+37&1047111779&1060471502&--\\\bottomrule
+\end{tabular}
+\end{center}
+In particular, lengths $29$ and $30$ both fail at index $29$, while
+the two blocks $16$ at starts $16$ and $29$ give a length-$31$ witness.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of
+Integer Sequences}, \href{https://oeis.org/A087354}{A087354} and
+\href{https://oeis.org/A006716}{A006716}.
+\bibitem{chains} Q. Wang and D. Dong, \emph{Arbitrarily Long Increasing
+Chains of Squares Whose Concatenation Remains a Square},
+\href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A087354/main.pdf}{companion manuscript}, 2026.
+\end{thebibliography}
+\end{document}
