@@ -1,8 +1,8 @@
 # OEIS papers
 
-This index groups 66 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
+This index groups 75 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
 
-The 42 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
+The 43 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
 
 - **[A001040 / A001053](papers/A001040-A001053/)**
   - [A001040](https://oeis.org/A001040) (published): a(n+1) = n*a(n) + a(n-1) with a(0)=0, a(1)=1.
@@ -150,6 +150,18 @@ The 42 groups are ordered by their lowest OEIS number. Each group links to its m
 - **[A237930](papers/A237930/)**
   - [A237930](https://oeis.org/A237930): a(n) = 3^(n+1) + (3^n-1)/2.
   - **Result:** We proved that none of the six residue classes `11,13,23,61,71,73 (mod 84)` can contain a prime divisor of a sequence term, and gave an exact multiplicative-order test for other primes.
+
+- **[A247885 / A265432 / A272671 / A272672 / A272682 / A272683 / A272684 / A272685 / A273369](papers/A265432/)**
+  - [A247885](https://oeis.org/A247885): Smallest square that remains a square when prefixed with n.
+  - [A265432](https://oeis.org/A265432): a(n) = smallest k with concat(1,k) and concat(n,k) both square numbers.
+  - [A272671](https://oeis.org/A272671): Numbers k such that the decimal number 1k is a square.
+  - [A272672](https://oeis.org/A272672): Numbers n such that the decimal concatenations 1n and 2n are both squares.
+  - [A272682](https://oeis.org/A272682): Square root of concatenation of n and A265432(n).
+  - [A272683](https://oeis.org/A272683): Square root of concatenation of 1 and A265432(n).
+  - [A272684](https://oeis.org/A272684): Terms of A272671 which are not a power of 100 times an earlier term of A272671.
+  - [A272685](https://oeis.org/A272685): a(n) = smallest m such that A265432(m) = A272684(n), or -1 if no such m exists.
+  - [A273369](https://oeis.org/A273369): a(n) is the smallest m such that A265432(m) = A272671(n), or -1 if no such m exists.
+  - **Result:** We proved that A265432 takes every value in A272684 infinitely often, and determined the limiting distribution of the first index by digit length. A factorization of common square suffixes gives 63 corrected minima in A247885.
 
 - **[A248520 / A248521](papers/A248520-A248521/)**
   - [A248520](https://oeis.org/A248520) (published): Numbers k such that floor(cot(Pi/(2k+2))) = floor(cot(Pi/(2k))).

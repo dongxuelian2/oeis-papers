@@ -1,0 +1,531 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={Least Common Decimal Suffixes of Two Squares},pdfauthor={Qichao Wang and Daoyu Dong}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=7000\widowpenalty=7000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\oeis}[1]{\href{https://oeis.org/A#1}{A#1}}
+\title{Least Common Decimal Suffixes of Two Squares}
+\author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}\\[0.4em]Daoyu Dong\\{\small University of Electronic Science and Technology of China, Chengdu, China}}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed $a\ge0$, let $F_a(m)$ be the least positive integer $k$
+such that prefixing $k$ by $a$ or by $m$ gives a square in both cases.
+We prove that $F_a$ is everywhere defined and takes exactly those
+admissible values for $a$ whose last digit is nonzero. Each such value
+occurs infinitely often. This proves the conjecture of Fox, Logan and
+Sloane on OEIS A265432. For a $d$-digit value the first occurrence in
+A265432 is below $1156\cdot10^d$, and the order of this bound is sharp.
+We determine the limiting distribution of the first index divided by
+$10^d$. Its mean is $37/3472$.
+\end{abstract}
+
+\section{The least suffix matters}
+
+For $k\ge1$ write $B=10^{\ell(k)}$, where $\ell$ is decimal length, and
+$a\Vert k=aB+k$ for $a\ge0$. Thus $0\Vert k=k$. Let
+\[
+ \mathcal E_a=\{k\ge1:a\Vert k\text{ is a square}\},\qquad
+ F_a(m)=\min(\mathcal E_a\cap\mathcal E_m).
+\]
+Call $k\in\mathcal E_a$ \emph{primitive} if $10\nmid k$. The function
+$F_1$ is Wilson and Wilson's \oeis{265432}, and $F_0(m)$ for $m\ge1$
+is Orr's \oeis{247885}. Fox, Logan and Sloane asked whether every
+primitive member of $\mathcal E_1$ occurs as a minimum \cite{OEIS}.
+
+\begin{theorem}\label{thm:range}
+For all $a,m\ge0$ the minimum $F_a(m)$ exists. Its range as $m$ varies
+is precisely the primitive part of $\mathcal E_a$.
+More explicitly, if $v^2=aB+k$ and $10\nmid k$, put
+\[
+ m_t=a+2vt+Bt^2 .
+\]
+For every integer $t\ge10v$, at least one of $F_a(m_t),F_a(m_{2t})$
+equals $k$. In particular $k$ occurs at arbitrarily large indices.
+\end{theorem}
+
+For $a=1$, the sets $\mathcal E_1$ and its primitive part are
+\oeis{272671} and \oeis{272684}. Hence \oeis{272685} never takes the
+value $-1$, and \oeis{273369} takes it precisely at the indices
+where \oeis{272671} ends in zero. The roots in \oeis{272682} and
+\oeis{272683} exist at every index.
+
+The equality $(v+tB)^2=m_t B+k$ alone gives admissibility.
+For example, $k=96$, $v=14$, $t=1$ gives $12996=114^2$,
+yet $F_1(129)=6$ because $16=4^2$ and $1296=36^2$.
+Our proof compares competing suffixes at a common digit length, then
+cancels the variable part of two roots, in the spirit of the two-scale
+calculation in \cite{Lift}. The companion Lean proof for $a=1$ includes the universal lower
+bound on competing suffixes in the definition of a minimum.
+
+\begin{theorem}\label{thm:linear}
+In Theorem~\ref{thm:range} with $a\ge1$, every 33 consecutive positive
+integers $t$ include one with $F_a(m_t)=k$. For $a=0$, 65 suffice.
+Consequently for $a=1$ the first index $I(k)$ satisfies
+\[
+ I(k)<1156\,B.
+\]
+For every sufficiently large $d$ there are primitive $d$-digit values
+with $I(k)\ge (1/16-o(1))10^d$.
+\end{theorem}
+
+The last assertion follows from a distribution law proved in
+Section~\ref{sec:law}. The mean first index for a primitive $d$-digit
+value is asymptotic to $(37/3472)10^d$.
+
+\section{Two fixed prefixes}
+
+Fix $0\le a<c$. Write $\Delta=c-a=2^\alpha5^\beta H$ with
+$\gcd(H,10)=1$, let $\tau(H)$ count its positive divisors, and put
+\[
+ f(y)=\frac{y+\sqrt{y^2+\Delta}}2,\qquad
+ \lambda=2\tau(H)\log_5
+ \frac{f(\sqrt{a+1})}{f(\sqrt{a+1/10})}.
+\]
+
+\begin{theorem}\label{thm:forward}
+Among the common suffixes for $a,c$ of at most $D$ digits there are
+$\lambda D+o(D)$ primitive ones and $\lambda D^2/4+o(D^2)$ in total.
+\end{theorem}
+\begin{proof}
+Let $d=\ell(k)$ and $B=10^d$. If $10\mid k$, then $d\ge2$ and
+$10\mid v^2=aB+k$, whence $10\mid v$ and $100\mid k$.
+Dividing both squares by 100 removes two zeros and leaves a common
+suffix. Conversely both squares may be multiplied by 100. Thus every
+suffix has a unique expression $100^j k_0$ with $k_0$ primitive.
+
+For $v^2=aB+k$ and $w^2=cB+k$, the roots have the same parity.
+Set $u=(w+v)/2$, $u'=(w-v)/2$. Up to exchanging factors we have
+\begin{equation}\label{eq:factors}
+ uu'=\Delta B/4,\quad v=|u-u'|,\quad w=u+u',\quad
+ \sqrt{a+1/10}\le\frac{|u-u'|}{\sqrt B}<\sqrt{a+1}.
+\end{equation}
+These conditions on positive integers are also sufficient.
+For large $d$ both factors are $O_{a,c}(\sqrt B)$, so neither can
+contain the full factor $5^{d+\beta}$. Thus $5\mid v$ and primitivity
+requires $v$ odd. Exactly one factor is odd. Designate it by $u$ and
+write $u=h5^i$, $h\mid H$, $0\le i\le d+\beta$.
+
+For $x=u/\sqrt B$ the last test in \eqref{eq:factors} concerns
+$|x-\Delta/(4x)|$. The two allowed intervals are the images of
+$[\sqrt{a+1/10},\sqrt{a+1})$ under $f$ and $\Delta/(4f)$. On the
+$\log_5$ scale they have the same length. As
+\[
+ \log_5 x=i+\log_5 h-\tfrac12d\log_5 10,
+\]
+the bounds on $i$ hold automatically for large $d$ within these
+intervals. The irrationality of $\tfrac12\log_5 10$ follows from
+unique factorization. Equidistribution of irrational rotations
+\cite[Chapter~1]{KN}, applied to the number of integers in each
+translated interval, gives the stated mean $\lambda$ upon summing
+over $h$. Each primitive suffix determines its odd factor uniquely.
+If $N(D)$ is the primitive count, the total is
+$\sum_{0\le j<D/2}N(D-2j)$, giving the second assertion.
+\end{proof}
+
+Since $\lambda>0$, distinct prefixes have a common suffix. When $a=c$,
+the root interval $[\sqrt{(a+1/10)B},\sqrt{(a+1)B})$ eventually has
+length greater than 1. This proves existence in Theorem~\ref{thm:range}.
+For $a=1,c=2$, the factorization noted by Corneth in \oeis{272672}
+gives $\lambda=0.28674213\ldots$ and 285 primitive suffixes below
+$10^{1000}$, agreeing with Wu's table \cite{OEIS}.
+
+\paragraph{A correction to the table of \oeis{247885}.}
+At each width one can simply enumerate the factor pairs in
+\eqref{eq:factors} and take the least qualifying $v^2-aB$.
+For $a=0$ this gives 63 smaller minima in Yamanouchi's table for
+$1\le c\le10000$ \cite{Table}. The first is
+\[
+ F_0(1494)=50625=225^2,\qquad 1494\Vert50625=12225^2.
+\]
+The listed $75076=274^2$ gives $12226^2$ after prefixing.
+For a short check of minimality, for $1\le d\le5$ test
+$1\le v\le225$ with $10^{d-1}\le v^2<10^d$ for squareness of
+$1494\cdot10^d+v^2$. The sole hit is $v=225$.
+The accompanying files give the complete replacement table, both
+roots at all changed indices and a second enumeration using all
+divisors of $cB$ in the interval for $w-v$.
+
+\section{Two indices and the frequency of a minimum}
+
+\begin{proof}[Proof of the range and construction in Theorem~\ref{thm:range}]
+Removing two zeros excludes every imprimitive minimum.
+Fix a primitive $k$ as in the theorem, let $d=\ell(k)$, and take
+$t\ge1$. Write $W_t=v+tB$. If $F_a(m_t)<k$ there is a competing
+suffix $j<k$ of length $e\le d$, with $z^2=m_t10^e+j$.
+Then
+\begin{equation}\label{eq:alignment}
+ |W_t^2-10^{d-e}z^2|=|k-10^{d-e}j|<B.
+\end{equation}
+If $d-e$ is even, the two squares must coincide since $W_t\ge B$.
+This would give $j=k$ or $10\mid k$. For $d-e$ odd, take
+$Z_t=10^{(d-e-1)/2}z$ to obtain
+\[
+ |W_t-\sqrt{10}Z_t|<1/t.
+\]
+If both $t$ and $2t$ fail, set $z_0=2Z_t-Z_{2t}$. Using
+$2W_t-W_{2t}=v$ gives
+$|v-\sqrt{10}z_0|<3/t$. For $t\ge10v$ it follows that
+$|v+\sqrt{10}z_0|\le3v$, hence $|v^2-10z_0^2|<1$.
+This integer is nonzero modulo 10, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:frequency}
+For fixed $a$ and primitive $k\in\mathcal E_a$, put
+$R_B(k)=\#\{w\bmod B:w^2\equiv k\bmod B\}$. There is an effectively
+computable $c_{a,k}\ge0$ such that
+\[
+ \#\{0\le m\le X:F_a(m)=k\}
+ =R_B(k)\sqrt{X/B}-c_{a,k}\log X+O_{a,k}(1).
+\]
+\end{theorem}
+\begin{proof}
+Admissibility amounts to counting positive $W\le\sqrt{XB+k}$ with
+$W^2\equiv k\bmod B$, giving the leading term with bounded error.
+For $W\ge B$, \eqref{eq:alignment} again excludes competitors with
+even length difference. When $d=1$ this finishes the count.
+
+For $d\ge2$ put $D=B/10$. Every competitor of odd length difference
+can be extended by pairs of zeros to width $d-1$. Thus its presence
+is equivalent to solvability, for some $j\in\mathcal E_a$ of length
+$d-1$, of
+\begin{equation}\label{eq:norm}
+ W^2-10Z^2=k-10j,\qquad W^2\equiv k\pmod B .
+\end{equation}
+Indeed $Z^2=mD+j$. Different $j$ give disjoint sets of sufficiently
+large $W$, since squares in an interval of length $D$ are eventually
+unique.
+
+Choose a positive power $\eta$ of $19+6\sqrt{10}$ congruent to 1
+modulo $B$ in $\Z[\sqrt{10}]$, possible by its unit norm. For
+$N=k-10j\ne0$ count the pairs in \eqref{eq:norm} with
+$\sqrt{|N|}\le W+Z\sqrt{10}<\eta\sqrt{|N|}$, calling the count $r_j$.
+Both coordinates are bounded by using the conjugate $N/(W+Z\sqrt{10})$.
+Every solution with nonnegative coordinates comes uniquely from a
+representative by multiplication by $\eta^i$, $i\ge0$, since the
+interval is a fundamental domain on this half of the orbit.
+Along each orbit $W\asymp_{a,k}\eta^i$ for large $i$. The bound
+$W\le\sqrt{XB+k}$ therefore removes
+$(\log X)/(2\log\eta)+O_{a,k}(1)$ indices per orbit from the admissible
+count. This gives $c_{a,k}=\sum_j r_j/(2\log\eta)$.
+\end{proof}
+
+\section{A linear bound for the first index}
+
+We first separate two factors whose product is an odd power of ten.
+Only the quantitative bound uses a theorem on linear forms in logarithms.
+
+\begin{lemma}\label{lem:gap}
+If $B=10^d$, $d\ge2$, and positive integers $U<V$ satisfy
+$UV=B^2/10$, then $V-U\ge3\sqrt B/4$.
+\end{lemma}
+\begin{proof}
+For $2\le d\le15$ enumerate $U=2^i5^j$, $0\le i,j\le2d-1$,
+with $U^2<B^2/10$. The minimum gaps are $15,150$ at $d=2,3$
+and $75\cdot10^{d-4}$ for $4\le d\le15$. At $d=4$ the closest
+pair is $3125,3200$.
+
+Suppose $d\ge16$ and the asserted bound fails. Then
+\[
+ 0<\Gamma=\log(V/U)
+ =2\operatorname{arsinh}\frac{V-U}{2\sqrt{UV}}<3/\sqrt B.
+\]
+The exponents of 2 and 5 in $V/U$ are nonzero odd integers of
+absolute value at most $2d-1$. Their signs must differ, so
+$\Gamma=|u\log 2-w\log 5|$ with $1\le u,w<2d$.
+For $d\ge10^5$ the two-logarithm bound of Laurent, Mignotte and
+Nesterenko \cite[Theorem~3]{LMN}, with degree 1, logarithmic parameters
+1 and 2 and $b'=u/2+w<3d$, gives
+\[
+ \log\Gamma>-48.68\max(\log(3d)+0.14,21)^2
+             >-200(\log d)^2>-d/2.
+\]
+Here 2 and 5 are multiplicatively independent and $d/(\log d)^2$
+is increasing in this range. The upper bound gives $\log\Gamma<-d$.
+
+For $16\le d<10^5$ use the coprime pair $p=97879$, $q=227268$ with
+\[
+ \left|\frac{\log2}{\log5}-\frac pq\right|<\frac{1}{10q^2}.
+\]
+For a rational check substitute $x=(m-1)/(m+1)$ for $m=2,5$ in
+\[
+ 0<\log m-2\sum_{i=0}^{59}\frac{x^{2i+1}}{2i+1}
+ \le\frac{2x^{121}}{121(1-x^2)}.
+\]
+Since $u<q$, the integer $up-wq$ is nonzero. Hence
+$\Gamma>0.9/q>3/\sqrt B$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{thm:linear}]
+Suppose that $N$ consecutive positive integers $t$ all fail, where
+$N=33$ for $a\ge1$ and $N=65$ for $a=0$. Necessarily $d\ge2$.
+As in \eqref{eq:norm}, write $D=B/10$ and choose $j_t$ of width
+$d-1$ with
+\[
+ Z_t^2=m_tD+j_t,\qquad Y_t^2=aD+j_t
+\]
+for positive roots $Z_t,Y_t$. Since $|k-10j_t|<B$ and $W_t\ge tB$,
+$|Z_t-W_t/\sqrt{10}|<1/(t\sqrt{10})$. Second differences of $Z_t$
+are integers, bounded in absolute value by
+$(1+2/2+1/3)/\sqrt{10}<1$. Thus for integers $b,s$ we have
+\begin{equation}\label{eq:quadratic}
+ Z_t=b+st,\qquad Y_t^2=P(t)=(b+st)^2-D(2vt+Bt^2).
+\end{equation}
+Here $s>0$ by the approximation to $W_t/\sqrt{10}$.
+
+We show that $P$ is a square polynomial. Set
+$R=10^{\lceil(d-1)/2\rceil}\ge\sqrt D$. Since
+$D\mid(Z_t-Y_t)(Z_t+Y_t)$, at each of $p=2,5$ we can choose a sign
+such that $Y_t\equiv\pm Z_t\bmod p^{\lceil(d-1)/2\rceil}$.
+In each of the four sign classes, $Y_t$ is therefore a fixed affine
+function of $t$ modulo $R$. Also
+\[
+ \sqrt{a+1/10}\sqrt D\le Y_t<\sqrt{a+1}\sqrt D.
+\]
+For $a\ge1$ this interval has length $<R/2$. Some class has at least
+9 indices, giving $\binom92=36$ positive differences of indices
+among 32 possibilities. For each difference $h$, the corresponding
+differences $Y_{t+h}-Y_t$ agree modulo $R$ and hence agree exactly.
+For $a=0$ the interval length is $<R$, so each $h$ allows at most
+two different values. One class has at least 17 indices and
+$\binom{17}2>2\cdot64$. In either case there are $r<r'$ and $h>0$
+with
+\[
+ Y_{r+h}+Y_{r'}=Y_r+Y_{r'+h}=S>0.
+\]
+Put $l=r+r'+h$. At each of these at least three distinct indices
+we have $2S Y_t=S^2+P(t)-P(l-t)$, an affine function of $t$.
+Squaring shows that $P$ agrees identically with the square of a
+rational affine function.
+
+Write $Y_t=|u+ct|$. Then $c^2=s^2-BD$ is integral, so $c$ is integral
+and nonzero, since $BD=10^{2d-1}$ is nonsquare. The positive integers
+$s-|c|$ and $s+|c|$ have product $BD$. Lemma~\ref{lem:gap} gives
+$|c|\ge3\sqrt B/8$. Among any three indices two have $u+ct$ of the
+same sign, so their $Y_t$ differ by at least $|c|$. This contradicts
+the interval above, of length at most $(1-1/\sqrt{10})\sqrt D$.
+For $a=1$, taking $1\le t\le33$ and using $v<B$ yields
+$m_t\le1+66v+1089B<1156B$.
+\end{proof}
+
+\section{How early does a typical value occur?}\label{sec:law}
+
+For fixed $a\ge0$ write $I_a(k)$ for the first index of $k$ in $F_a$,
+and let $\mathcal P_d$ be the primitive $d$-digit values. Put
+$\mathcal G=\{1\}\cup\{2^j,5^j:j\ge1\}$. In this section $B=10^d$.
+
+\begin{theorem}\label{thm:law}
+Uniformly for $x\ge0$, as $d\to\infty$,
+\[
+ \frac{\#\{k\in\mathcal P_d:I_a(k)\le xB\}}{\#\mathcal P_d}
+ =\frac49\sum_{g\in\mathcal G}\frac{\min(1,4g\sqrt x)}g
+    +O_a(B^{-1/30}\log B).
+\]
+In particular the mean of $I_a(k)/B$ tends to $37/3472$.
+\end{theorem}
+
+The two issues are the first available root and the possibility of a
+smaller suffix at its index. The Chinese remainder theorem gives the
+law of the root. To bound the exceptions we use the $5$-part of a
+difference of squares and a simultaneous real and $2$-adic estimate.
+
+Write $L=\sqrt B$, $A=2^d$, $C=5^d$, $H=B^{1/30}$, and put
+\[
+ J=[L\sqrt{a+1/10},L\sqrt{a+1}),\qquad
+ \mathcal P_d=\{v^2-aB:v\in J\cap\Z,\ 10\nmid v\}.
+\]
+Thus $\#\mathcal P_d=9|J|/10+O(1)$. Write $v=gu$ with
+$g=2^r5^s\in\mathcal G$ and $\gcd(u,10)=1$. The roots with $g>H$
+contribute $O_a(L/H)$ by summing over powers of 2 and 5. For $g\le H$
+set
+\[
+ P=2^{d-2r-2},\qquad Q=5^{d-2s},\qquad B/g^2=4PQ.
+\]
+All estimates below are for sufficiently large $d$.
+We use $B^{0.30}<A<B^{0.302}$ and $C=B/A$.
+
+\begin{lemma}\label{lem:mixed}
+For $g\le H$ let $W$ be the smallest positive root of
+$W^2\equiv v^2\bmod B$ other than $v$. If $zQ\equiv1\bmod P$, then
+\[
+ \frac WB=\frac1{2g}
+ \left\|\frac{zu}{P}-\frac{2u}{4PQ}\right\|,
+\]
+where $\|\cdot\|$ denotes distance to the nearest integer. At fixed
+$g\le H$ and uniformly for $y\ge0$, the number of $v$ with $W/B\le y$
+is
+\begin{equation}\label{eq:rootlaw}
+ \frac{2|J|}{5g}\min(1,4gy)+O_a\left(P+\frac{L}{gP}+1\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A root has the same valuations at 2 and 5 as $v$, since $2r,2s<d$.
+After division by $g$ the two congruences for a root $w$ are
+$w\equiv\pm u\bmod 2P$ and $w\equiv\pm u\bmod Q$.
+Indeed exactly one of $w\pm u$ is divisible by 4 and at most one
+is divisible by 5. These sign tests are also sufficient.
+The equal signs give $\pm u\bmod 2PQ$. The mixed signs give
+$\pm(2zQ-1)u\bmod 2PQ$. The smallest positive mixed root, rescaled
+by $g$, is at most $B/(4g)$, while the equal signs give $v$ and then
+$B/(2g)-v>B/(4g)$. This proves the formula.
+
+Over each full period of length $5P$ in $u$, the integers coprime
+to 10 visit every odd residue modulo $P$ four times. Multiplication
+by $z$ permutes these residues. In testing the distance, the shift
+$2u/(4PQ)$ is $O_a(g/L)$. Truncating the last period costs $O(P)$,
+the grid error costs $O_a(L/(gP))$, and the shift costs $O_a(1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:almost}
+With $O_a(LH^{-1}\log B)$ exceptions among the $v$ with $g\le H$,
+we have
+\[
+ I_a(k)=(W^2-k)/B,\qquad k=v^2-aB.
+\]
+\end{lemma}
+\begin{proof}
+For large $d$ the root $v$ itself gives the fixed index $a$, whose
+minimum $F_a(a)$ has fewer than $d$ digits. By \eqref{eq:rootlaw}
+we may discard $W<B/H$ at a cost $O_a(LH^{-1}\log B)$, summing
+over $O(\log B)$ choices of $g$. The integer $m=(W^2-k)/B$ is
+nonnegative since $k<B$. We count cases where a smaller suffix
+exists at $m$. Let $T=5^b$ be the first power of 5 at least $H^2$.
+
+\paragraph{Even length difference.}
+Scale a competitor up to width $d$ as in \eqref{eq:alignment}.
+Its two roots have the form $W+h,Y$, with $0<|h|<H$ and
+$Y^2-v^2=2Wh+h^2$. For a sign $\sigma$ we have
+$W\equiv\sigma v\bmod 5^{d-s}$, so
+\[
+ Y^2\equiv(v+\sigma h)^2\pmod{5^{d-s}} .
+\]
+If $T\nmid v+\sigma h$, factoring the difference of squares gives
+$Y\equiv\pm(v+\sigma h)\bmod 5^{d-s-b}$, since the common
+$5$-valuation of the two factors is at most $b$.
+The modulus is at least $C/(HT)$, which exceeds any fixed multiple
+of $L$ for large $d$. Equality of the squares follows, forcing
+$W=\sigma v$. Thus $T\mid v+\sigma h$. Over all $h$ this accounts
+for $O_a(H(L/T+1))=O_a(L/H)$ roots.
+
+\paragraph{Odd length difference.}
+After scaling to width $d-1$ the roots $Z,Y$ satisfy
+\begin{equation}\label{eq:oddclose}
+ |W-\sqrt{10}Z|<H,\qquad Z^2\equiv Y^2\pmod{5^{d-1}},
+ \qquad Y=O_a(L).
+\end{equation}
+The mixed signs give
+\[
+ W=gQ l+\sigma v,\qquad Ql+2\sigma u\equiv0\pmod{2P},
+ \qquad |l|\ll_a P.
+\]
+For fixed $g,l,\sigma$ this leaves at most one residue of $u\bmod P$.
+The full progression in $J/g$ has length $N\asymp_a L/(gP)$.
+
+If $T\nmid Y$, the congruence in \eqref{eq:oddclose} implies
+$Z\equiv\pm Y\bmod 5^{d-1-b}$, and hence
+\[
+ \left\|\frac{5T\,2^r}{5^s\sqrt{10}}\,l\right\|
+       \ll_a LT/C .
+\]
+The points on the left before taking distances, viewed modulo 1,
+have spacing $\gg_a 1/(TgP)$. Indeed for a nonzero difference $h$
+of indices, rationalize the difference between
+$5T2^r h/(5^s\sqrt{10})$ and its nearest integer $j$ using
+$|(5T2^r h)^2-10(5^sj)^2|\ge1$. Thus at most
+$O_a(1+PT^2gL/C)$ integers $l$ qualify. Multiplying by $O_a(N)$ gives
+\[
+ O_a\left(\frac{L}{gP}+T^2 A\right)=O_a(L/H)
+\]
+for each $g$, using $P\ge A/(4H^2)$ and $T<5H^2$.
+
+Suppose instead $T\mid Y$. Then $T\mid Z$, so
+$\|W/(T\sqrt{10})\|\le1/H$. For each fixed $g,l,\sigma$ the phase
+along the progression of $u$ has step $\pm\theta$ with
+$\theta=gP/(T\sqrt{10})$. We claim that uniformly for integers
+$1\le j\le H$,
+\begin{equation}\label{eq:frequency}
+ \|j\theta\|>H^{-2}
+\end{equation}
+for sufficiently large $d$. Otherwise take $q=jgP$ and
+$p=T\lfloor j\theta+1/2\rfloor$. On $(q,p)$ take the forms
+$X,X/\sqrt{10}-Y$ at infinity and the coordinates at 2 and 5.
+Their product is bounded by
+\[
+ q\,T H^{-2}/(gPT)=jH^{-2}\le B^{-1/30}.
+\]
+The height is at most $B$ for large $d$. The $p$-adic Subspace
+Theorem \cite[Theorem~1.1]{ST} puts such pairs on finitely many
+rational lines, whereas $p/q\to1/\sqrt{10}$. This proves
+\eqref{eq:frequency}.
+
+For clarity, let $J_0=\lfloor H/4\rfloor$ and $e(x)=\exp(2\pi i x)$.
+The kernel $J_0^{-1}|\sum_{j=0}^{J_0-1}e(jx)|^2$ is $\gg J_0$
+when $\|x\|\le1/H$. Its constant Fourier coefficient is 1 and all
+coefficients have absolute value at most 1. Summing on the progression
+and using the geometric sum bound $\ll1/\|j\theta\|$ at each nonzero
+frequency, the number of hits is $O(N/H+H^2)=O_a(N/H)$, since
+$N\gg_a L/(HA)\gg H^3$. Summing over $l,\sigma$ costs
+$O_a(L/(gH))$. Together these cases prove the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:law} and the lower bound in
+Theorem~\ref{thm:linear}]
+For the indices in Lemma~\ref{lem:almost} the distance between
+$I_a(k)/B$ and $(W/B)^2$ is less than $1/B$. Thus \eqref{eq:rootlaw}
+at $y=\sqrt x$ gives the count up to the stated errors, since changing
+the cutoff by $1/L$ costs $O_a(1)$ in its main term for each $g$.
+The errors in \eqref{eq:rootlaw} sum to $O_a((A+LH/A)\log B)$,
+and $\sum_{g>H,\,g\in\mathcal G}1/g=O(1/H)$. Dividing by
+$\#\mathcal P_d$ gives the formula.
+
+The limiting law is a mixture with weights $4/(9g)$ of the squares
+of uniform variables on $[0,1/(4g)]$. In particular it gives positive
+mass arbitrarily close to $1/16$, proving the lower bound.
+The upper bounds in Theorem~\ref{thm:linear} keep $I_a(k)/B$ bounded
+for fixed $a$. Hence the mean tends to
+\[
+ \sum_{g\in\mathcal G}\frac4{9g}\frac1{48g^2}
+ =\frac1{108}\left(1+\frac17+\frac1{124}\right)=\frac{37}{3472}.
+ \qedhere
+\]
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+\oeis{265432} (question by N. Fox, B. Logan and N.~J.~A. Sloane,
+23 May 2016), \oeis{272671}, \oeis{272672}, \oeis{272682},
+\oeis{272683}, \oeis{272684}, \oeis{272685} and \oeis{273369}.
+\bibitem{Table}
+H. Yamanouchi, \href{https://oeis.org/A247885/b247885.txt}{Table of
+terms 1 through 10000} for \oeis{247885}, accessed 26 December 2026.
+\bibitem{KN}
+L. Kuipers and H. Niederreiter, \emph{Uniform Distribution of Sequences},
+Wiley, 1974.
+\bibitem{LMN}
+M. Ddamulira and F. Luca,
+\href{https://pure.mpg.de/rest/items/item_3181483_3/component/file_3181485/content#page=8}{On the $x$-coordinates of Pell equations which are $k$-generalized
+Fibonacci numbers}, \emph{J. Number Theory} \textbf{207} (2020),
+156--195, Theorem~3 (Laurent, Mignotte and Nesterenko).
+\bibitem{ST}
+J.-H. Evertse,
+\href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}{\emph{The $p$-adic Subspace Theorem}},
+Leiden lecture notes, May 2011, Theorem~1.1.
+\bibitem{Lift}
+\emph{Three-Block Decimal Concatenation Exact Lift},
+\href{https://github.com/ddy314/decimal-fraction-concatenation-conjecture/blob/08a0fcbb591822623fa9146c7701ed810dec1fff/proofs/a2-ray24-angle-approx.md}{cancellation at two different scales}
+and \href{https://github.com/ddy314/decimal-fraction-concatenation-conjecture/blob/08a0fcbb591822623fa9146c7701ed810dec1fff/proofs/a2-ray24-rotated-gram.md}{bounds for two logarithms}.
+\end{thebibliography}
+\end{document}
