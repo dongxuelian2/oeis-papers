@@ -1,8 +1,8 @@
 # OEIS papers
 
-This index groups 88 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
+This index groups 89 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
 
-The 46 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
+The 47 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
 
 - **[A001040 / A001053](papers/A001040-A001053/)**
   - [A001040](https://oeis.org/A001040) (published): a(n+1) = n*a(n) + a(n-1) with a(0)=0, a(1)=1.
@@ -193,6 +193,10 @@ The 46 groups are ordered by their lowest OEIS number. Each group links to its m
 - **[A260056](papers/A260056/)**
   - [A260056](https://oeis.org/A260056): Irregular triangle read by rows: coefficients T(n, k) of certain polynomials p(n, x) with exponents in increasing order, n >= 0 and 0 <= k <= 2\*n.
   - **Result:** We proved the column binomial-sum formula and the precise finite-difference order, and identified the alternating antidiagonal generating function.
+
+- **[A271914](papers/A271914/)**
+  - [A271914](https://oeis.org/A271914): Symmetric array read by antidiagonals: T(n,k) (n>=1, k>=1) = maximum number of points that can be chosen in an n X k rectangular grid such that no three distinct points form an isosceles triangle.
+  - **Result:** We proved [Wu’s three-row conjecture](papers/A271914/main.pdf) for every `n >= 5`. The maximum is `n+1` for odd `n` and `n+2` for even `n`. We classified all sets of size `n+2`, including the exceptional configuration at `n = 6`.
 
 - **[A308090](papers/A308090/)**
   - [A308090](https://oeis.org/A308090) (published): a(n) = gcd(2^n + n!, 3^n + n!, n+1).

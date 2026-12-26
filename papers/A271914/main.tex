@@ -1,0 +1,197 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={Avoiding Isosceles Triangles in Three Rows},
+  pdfauthor={Qichao Wang and Daoyu Dong}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\gridpoints}[1]{%
+  \foreach \x in {0,...,#1} \draw[gray!32,thin] (\x,0) -- (\x,2);
+  \foreach \y in {0,1,2} \draw[gray!32,thin] (0,\y) -- (#1,\y);
+  \foreach \x in {0,...,#1} \foreach \y in {0,1,2}
+    \fill[gray!60] (\x,\y) circle (1.15pt);}
+\newcommand{\pt}[2]{\fill[blue!55!black] (#1,#2) circle (2.45pt);}
+\title{Avoiding Isosceles Triangles in Three Rows}
+\author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}\\[0.4em]Daoyu Dong\\{\small University of Electronic Science and Technology of China, Chengdu, China}}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A set of points in a three-row grid with $n\ge5$ columns that avoids nondegenerate
+isosceles triangles has at most $n+1$ points for odd $n$ and $n+2$ for even $n$.
+Both bounds are sharp, proving Chai Wah Wu's three-row conjecture.
+We classify all sets of size $n+2$ by matching interior columns containing two points to empty columns.
+\end{abstract}
+
+\section{The extremal sets}
+Let $T(n,k)$ be the largest size of a subset of an $n$ by $k$ grid of lattice points
+containing no isosceles triangle of positive area. Collinear triples are allowed.
+In 2016 Wu recorded lower bounds for three rows in OEIS A271914 \cite{oeis}
+and conjectured equality. Write $L=n-1$ and index the columns by $0,\ldots,L$.
+Denote the rows $y=0,1,2$ by $A,B,C$, respectively. A word of column sets
+specifies a configuration, so that $BC$ in parentheses denotes a single column
+containing the two indicated points.
+
+\begin{theorem}\label{th:main}
+For $n\ge5$,
+\[
+ T(n,3)=\begin{cases}n+1& n\ \text{odd},\\ n+2& n\ \text{even}.\end{cases}
+\]
+For even $n$, every maximum configuration is $(BC)A^{n-2}(BC)$ or its reflection
+in row $B$, with one additional configuration at $n=6$, namely
+$(AC)^2\,\varnothing^2\,(AC)^2$.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=0.43cm,y=0.43cm,font=\small]
+\gridpoints{6}
+\foreach \x in {1,...,6} {\pt{\x}{0}}
+\pt{0}{1}\pt{0}{2}
+\node at (3,-0.95) {Odd width, $n=7$};
+\begin{scope}[shift={(10,0)}]
+\gridpoints{7}
+\foreach \x in {1,...,6} {\pt{\x}{0}}
+\foreach \x in {0,7} {\pt{\x}{1}\pt{\x}{2}}
+\node at (3.5,-0.95) {Even width, $n=8$};
+\end{scope}
+\begin{scope}[shift={(21,0)}]
+\gridpoints{5}
+\foreach \x in {0,1,4,5} {\pt{\x}{0}\pt{\x}{2}}
+\node at (2.5,-0.95) {Extra set, $n=6$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Constructions}
+Use $(BC)A^{n-1}$ for odd $n$ and $(BC)A^{n-2}(BC)$ for even $n$.
+For two points on $A$ and a third at an end in row $B$ or $C$, the two distances
+to the third point differ. Neither equals the horizontal distance, since factoring $u^2-v^2=(u-v)(u+v)$ rules out differences $1$ and $4$ between positive integer squares.
+For one point on $A$ and two at the same end, the vertical segment is strictly
+shortest and the other lengths differ. For points at opposite ends at heights $b,c$,
+the segment between them is strictly longest since $(L-1)^2+4<L^2$ for $L\ge5$.
+Equality of the remaining distances would give $L(2x-L)=c^2-b^2$ for the column $x$
+of the point on $A$. Here $L$ is odd and at least $5$, whereas $|c^2-b^2|\le3$.
+The four end points themselves form a nonsquare rectangle.
+
+The extra set at $n=6$ uses rows $A,C$ over $\{0,1,4,5\}$. These columns contain
+neither a three-term arithmetic progression nor a pair at distance two. The former
+excludes equal legs from one row to a pair in the other. The latter excludes a horizontal
+leg equal to a cross-row leg, since $u^2-v^2=4$ with $u,v\ge0$ integral forces $(u,v)=(2,0)$.
+
+\subsection{Columns containing both outer points}
+Call a column with exactly two points a \emph{double} and an empty column a \emph{hole}.
+An $AC$ pair excludes every point of $B$ in another column by perpendicular bisection.
+Thus a full column leaves at most one point in every other column and forces its
+immediate neighbors empty by unit right triangles. This gives at most $n+1$ points.
+
+If an $AC$ pair occurs and all columns have size at most two, only $A,C$ occur.
+Split the columns by parity. In either resulting chain a double forces its neighbors
+empty by right triangles of leg two. Thus doubles outnumber holes by at most one.
+A surplus of one requires strict alternation starting and ending with a double.
+Three successive doubles in this alternating list would give an isosceles triangle
+with base on $A$ and apex on $C$ in the middle double. Each chain has length at least two,
+so a surplus of one requires length three. Both chains must have this surplus to reach
+$n+2$, giving precisely the extra set at $n=6$.
+
+\section{Doubles in adjacent rows}
+It remains to treat columns of types $\varnothing,A,B,C,AB,BC$. Write $D$ for either
+double. We use two elementary obstructions throughout. If a row occurs at columns
+$i-r$ and $i+r$ with $r>0$, every other row is forbidden at $i$ by perpendicular bisection.
+Also the following two triples, and their reflections, are forbidden:
+\begin{equation}\label{eq:five}
+ \{(i-1,0),(i,2),(i+2,1)\},\qquad
+ \{(i,1),(i+2,0),(i+3,2)\}.
+\end{equation}
+Both have successive squared distances $5,5$ and squared base length $10$.
+The first triple forces a hole next to two doubles sharing a hole. The second
+will rule out an early change of row.
+
+\begin{lemma}\label{lem:match}
+There are at most $n+2$ points. Equality forces both end columns to be doubles,
+each interior double to have exactly one neighboring hole, and each hole to be
+adjacent to exactly one double, which is interior.
+\end{lemma}
+\begin{proof}
+By unit right triangles a neighbor of $BC$ is either empty or $A$, and the
+reflected statement holds for $AB$. Two occupied neighbors of a double would
+therefore violate perpendicular bisection. Every interior double has a neighboring hole.
+
+A hole shared by two doubles gives a block $D\,\varnothing\,D$. Each exterior
+neighbor of this block, when present, must be a hole. Indeed, if the left double
+is $BC$, an occupied left neighbor would be $A$ and the right double contains $B$,
+contradicting the first triple of \eqref{eq:five}. Reflections give the other cases.
+Three doubles at $i,i+2,i+4$ are impossible by bisection using row $B$ at the extremes.
+Hence these blocks are disjoint and their exterior holes are private to the respective
+doubles. Each block accounts for one more hole than the number of its interior doubles,
+even at a boundary.
+
+All remaining interior doubles have distinct private holes. If there are $d$ interior
+doubles, $b$ such blocks, $h$ holes and $e$ end doubles, then $h\ge d+b$ and
+\[
+ |S|=n+d+e-h\le n+e-b\le n+2
+\]
+for the selected set $S$.
+Equality uses both ends as doubles, excludes shared holes, and uses every hole
+exactly once for an interior double.
+\end{proof}
+
+\begin{lemma}\label{lem:run}
+Under equality in Lemma~\ref{lem:match}, a configuration starting with $BC$
+has the form $(BC)A^{n-2}(BC)$ with $n$ even.
+\end{lemma}
+\begin{proof}
+The next column must be $A$ by Lemma~\ref{lem:match}. Let $j\ge2$ be the first
+column thereafter that differs from $A$. It exists because the last column is a double.
+Bisection with the initial $BC$ and the intervening run of $A$ gives
+\begin{equation}\label{eq:even}
+ \text{each even column }s\text{ with }2\le s\le\min(2j-2,L)
+ \text{ is empty or }A.
+\end{equation}
+Indeed a point of $B$ or $C$ there would have its counterpart at zero and an apex at $s/2$.
+Since the last column is a double, whenever this restriction applies to a column
+it also guarantees a following column.
+
+For $j=2$ the forced hole requires a double at $3$, giving the forbidden
+triple $(0,2),(1,0),(3,1)$ with squared legs $5$.
+For $j=3$, the triples $(0,2),(1,0),(3,1)$ and $(0,1),(2,0),(3,2)$ forbid $B,C$
+at $3$, and a hole would require a double at $4$, contrary to \eqref{eq:even}.
+
+\smallskip\noindent\textit{Even $j\ge4$.}
+By \eqref{eq:even}, column $j$ is a hole. It forces an interior double at $j+1$. Column $j+2$ must be
+occupied by Lemma~\ref{lem:match}, hence is $A$ by \eqref{eq:even}. The double is
+therefore $BC$. The resulting block is
+\[
+\begin{array}{c|cccccc}
+\text{column} & j-1 & j & j+1 & j+2 & j+3 & j+4\\ \hline
+\text{rows} & A & \varnothing & BC & A & \varnothing & D
+\end{array}
+\]
+To see why the last two columns are forced, apply bisection twice. Column $j+3$ cannot contain $A$
+by bisection about $j+1$ with $j-1$, or $B,C$ by bisection about $j+2$ with $j+1$. Its forced hole requires $B$ in a
+double at $j+4$, giving the forbidden triple $(j+1,2),(j+2,0),(j+4,1)$ with squared legs $5$.
+
+\smallskip\noindent\textit{Odd $j\ge5$.}
+If $j=L$, the preceding $A$ forces $BC$ and the conclusion follows.
+Otherwise $j$ cannot be a hole, since $j+1$ is covered by \eqref{eq:even}.
+Thus $j$ contains $B$ or $C$. By bisection about $j$ with the preceding run,
+none of $j+1,j+2,j+3$ can contain $A$ whenever present. In particular $j+1$
+is empty by \eqref{eq:even}. Column $j+2$ exists and cannot be the last column,
+since an end double cannot neighbor a hole. Then $j+3$ is empty as well by \eqref{eq:even}.
+
+The two holes rule out a double at $j+2$ by Lemma~\ref{lem:match}. The first hole must therefore be matched
+to $j$, forcing $BC$ there. At $j+2$, row $B$ is forbidden by the first triple
+of \eqref{eq:five} with $i=j$, and a hole would have two empty neighbors.
+This leaves $C$. The hole at $j+3$ now requires a double at $j+4$, so the two
+$B$ points at $j,j+4$ contradict the $C$ point at their midpoint column.
+\end{proof}
+
+Together with reflection and the constructions of Section~1, the two lemmas prove Theorem~\ref{th:main}.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} R. Pratt and N. J. A. Sloane, \href{https://oeis.org/A271914}{OEIS A271914},
+\emph{The On-Line Encyclopedia of Integer Sequences}, 2016. See the formulas of
+C. W. Wu dated November 30, 2016 and the examples for three rows.
+\end{thebibliography}
+\end{document}
