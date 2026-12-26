@@ -1,0 +1,407 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cat}{\mathbin{\Vert}}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lcm}{lcm}
+\title{Prime divisors of mountain concatenations in a fixed base}
+\author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Concatenate the positive integers from $1$ to $k$ and back to $1$
+in base $b$. We prove that, among primes for which $b$ has bounded
+multiplicative index, the exceptions to divisibility have density
+zero relative to all primes. The proof prescribes simple valuations
+of the discriminant and of one coefficient of a quadratic at two
+auxiliary primes. This constructs independent splitting fields for
+arbitrarily many digit lengths. With the near-primitive-root density
+theorem we deduce that almost every prime divides mountains for a
+set of $k$ of positive lower density, in every fixed base.
+\end{abstract}
+
+\section{Results}
+Fix an integer $b\ge2$. Write $\cat$ for concatenation of base-$b$
+expansions and put
+\[
+ M_b(k)=1\cat2\cat\cdots\cat k\cat(k-1)\cat\cdots\cat1 .
+\]
+The entry of OEIS A077187~\cite{oeis} at the $n$th prime is the least
+$k$ with $p_n\mid M_{10}(k)$, or zero if the set is empty.
+The last digit excludes every prime dividing the base.
+For a prime $p\nmid b$ let
+\[
+ r_p=\ord_p(b),\qquad i_p=(p-1)/r_p,\qquad
+ W_p=\{k\ge1:p\mid M_b(k)\}.
+\]
+We measure prime density relative to $\pi(x)$. Write
+$\underline d(W)=\liminf_{x\to\infty}|W\cap[1,x]|/x$.
+
+\begin{theorem}\label{th:mount}
+For each fixed $J$, the primes with $i_p\le J$ and
+$\underline d(W_p)=0$ have density zero.
+Using the near-primitive-root density theorem under the extended
+Riemann hypothesis for Dedekind zeta functions, the same conclusion
+holds over all primes. In particular the nonzero entries of
+A077187 have natural density one under this input.
+\end{theorem}
+
+The bounded-index assertion is independent of the analytic hypothesis.
+Section~\ref{sec:sum} states the precise density formula and identifies
+the external result on Dedekind zeta functions. The pointwise question
+for $b=10$ asks whether $W_p$ is nonempty for \emph{every} $p\ne2,5$.
+
+The affine recurrence for decimal concatenations in~\cite{notes}
+reduces the problem for a given prime to a family of quadratic
+equations in multiplicative subgroups. Our approach selects the
+equations over $\Q$ before reducing modulo the prime under study.
+Two other primes regulate the splitting field of each equation.
+We arrange that the new field has the largest possible degree even
+after adjoining all previous fields.
+
+\section{The quadratic for a digit length}\label{sec:quad}
+Let $C(k)=1\cat\cdots\cat k$, let $D(k)$ denote its digit count,
+and set $Y(k)=b^{-D(k)}(k\cat\cdots\cat1)$, with all three quantities
+zero at $k=0$. Inside a layer of $d$-digit integers write
+\[
+ q=b^d,\quad L=q/b,\quad N=q-L,\quad \delta=q-1,\qquad
+ C=C(L-1),\quad Y=Y(L-1).
+\]
+The pair at the end of the layer is denoted by $S_d$,
+so $(C,Y)=S_{d-1}$. Define
+\begin{align}
+ X_d&=1+L\delta+C\delta^2,&
+ Z_d&=q-L\delta+Y\delta^2,\nonumber\\
+ f_d(z)&=q X_d z^2-2qz+Z_d,&
+ B_d&=\frac{q(q-X_d Z_d)}{\delta^2}.\label{eq:poly}
+\end{align}
+The discriminant of $f_d$ is $4\delta^2 B_d$. Expanding gives
+\begin{equation}\label{eq:disc}
+ B_d=-q\bigl(L-L^2+qC+Y+L\delta(Y-C)+\delta^2 CY\bigr).
+\end{equation}
+In particular all three quantities $X_d,Z_d,B_d$ belong to
+$\mathbb Z[1/b]$, even at primes dividing $\delta$.
+
+Appending $k$ sends $(C(k-1),Y(k-1))$ to
+$(qC(k-1)+k,(Y(k-1)+k)/q)$. For $k=L+t$, $0\le t<N$, put
+$z=q^t$. Direct induction gives
+\[
+ \delta^2 C(k-1)=z X_d-k\delta-1,\qquad
+ \delta^2 Y(k-1)=z^{-1}Z_d+k\delta-q .
+\]
+As $b^{-D(k-1)}M_b(k)=q C(k-1)+k+Y(k-1)$, we obtain
+\begin{equation}\label{eq:value}
+ z\delta^2 b^{-D(k-1)}M_b(k)=f_d(z).
+\end{equation}
+
+\begin{lemma}[Repetition]\label{lem:period}
+Suppose $p>3$, $p\nmid b$. Write $r_p=uv$, with all prime
+factors of $u$ dividing $b$ and $(v,b)=1$.
+If $u\mid b^{d-1}$, $b^d\ne1\bmod p$ and $f_d$ has a root in
+$\langle b^d\rangle\subset\F_p^\times$, then
+$\underline d(W_p)>0$.
+\end{lemma}
+\begin{proof}
+A complete layer acts on the pair by
+\begin{equation}\label{eq:layer}
+ (C,Y)\longmapsto
+ \bigl(A C+(q-1)G-H,\ A^{-1}(Y+LG+H)\bigr),
+ \qquad A=q^N,\quad G=\sum_{j=0}^{N-1}q^j,\quad
+ H=\sum_{j=0}^{N-1}j q^j .
+\end{equation}
+Set $T=\lcm(r_p,\ord_{(b-1)v}(b))$, with $\ord_1(b)=1$.
+From layer $d$ on, the maps repeat modulo $p$ after $T$ layers.
+Indeed $q,L,N$ recur modulo $p$, and $N$ recurs modulo $r_p$
+by the two divisibility conditions on $u,v$. Hence $A$ recurs.
+For $q\ne1\bmod p$, the identities
+\[
+ (q-1)G=A-1,\qquad (q-1)H=NA-qG
+\]
+give the assertion. For $q=1\bmod p$ use $G=N$ and
+$H=N(N-1)/2$ in the residue field.
+
+The product of the multipliers $A$ over $T$ layers is $1$.
+Its exponent to base $b$ is the difference of
+$D(b^j-1)=j b^j-(b^j-1)/(b-1)$ at $j=d+T-1,d-1$.
+The term $j b^j$ repeats modulo $r_p$, and the difference
+of the fractions is divisible by both $u$ and $v$, since
+$(u,b-1)=1$ and $(b-1)v\mid b^T-1$.
+Thus $T$ consecutive maps act by a translation, killed by $p$.
+The polynomial and $q\bmod p$ recur at each length $d+jpT$.
+
+For each such length one residue class of offsets modulo
+$\ord_p(q)$ works by~\eqref{eq:value}. Every sufficiently long
+complete layer in this progression therefore contributes at least
+a proportion $1/(2\ord_p(q))$ of its integers. For large $x$,
+the last complete such layer below $x$ has size at least
+$(b-1)x/b^{pT+1}$, proving positive lower density.
+\end{proof}
+
+\section{Two local prescriptions}\label{sec:local}
+Fix once and for all a prime $\ell\mid b$. There are arbitrarily
+large primes $P$ of order $R=\ell^a$ for $b$. In fact any prime
+factor of $\sum_{j=0}^{\ell-1} b^{j\ell^{a-1}}$ works. Such a
+prime is coprime to $b$, and order dividing $\ell^{a-1}$ would
+make it divide $\ell$. We take $P>3$.
+
+\begin{lemma}[A lift by one power of the auxiliary prime]\label{lem:lift}
+For all sufficiently large $d$,
+\[
+ S_{d+R}\equiv S_d+(U,V)\pmod P,\qquad
+ S_{d+PR}\equiv S_d+P(U,V)\pmod{P^2},
+\]
+where
+\[
+ U=\frac{b-1}{2b^2}(b+1-bR),\qquad
+ V=\frac{b-1}{2b^2}(1-b+bR).
+\]
+\end{lemma}
+\begin{proof}
+At these lengths $R\mid N$, so $A=1\bmod P$.
+For $q\ne1\bmod P$ the translation in~\eqref{eq:layer} is
+$(-N/(q-1),N/(q-1))$. For $q=1\bmod P$ both components
+are $(b-1)/(2b^2)$. Pairing inverse elements gives
+$\sum_{q\in\langle b\rangle,\ q\ne1}q/(q-1)=(R-1)/2$.
+This proves the first congruence.
+
+For the second, compare any layer in a block of length $R$ with
+the corresponding one $j$ blocks later. Since
+$b^R=1+P\lambda$ for an integer $\lambda$, the parameters
+$q,L,N$ are affine in $j\bmod P^2$, with slopes divisible by $P$.
+The same holds for $A=(b^R)^{dN/R}$, as $(d+jR)N_{d+jR}/R$
+is affine modulo $P$, where $N_d=(b-1)b^{d-1}$.
+For a nonsingular layer use the identities for $G,H$ in the
+preceding proof. For a singular layer expand modulo $P^2$ as
+\[
+ G=N+\delta N(N-1)/2,\qquad
+ H=N(N-1)/2+\delta N(N-1)(2N-1)/6.
+\]
+Inversion of a unit and multiplication preserve this affine
+dependence modulo $P^2$. Thus block $j$ sends a vector $s$ to
+\[
+ s+w+P\bigl((D_0+jD_1)s+c_0+jc_1\bigr)\pmod{P^2},
+ \qquad w=(U,V)
+\]
+for fixed matrices and columns. In the correction term we may
+replace $s$ by $S_d+jw$. Summing over $0\le j<P$ annihilates
+this correction, because the sums of $1,j,j^2$ vanish modulo
+$P$. This gives the claimed lift.
+\end{proof}
+
+\begin{lemma}\label{lem:fresh}
+Given a finite set of primes and a bound $B$, one can choose
+distinct primes $P,Q>B$ outside the set and arbitrarily large
+digit lengths $d$ satisfying
+\begin{equation}\label{eq:fresh}
+ v_P(B_d)=1,\qquad v_Q(X_d)=1,\qquad v_Q(Z_d)=0.
+\end{equation}
+Moreover every prime factor of $d$ other than $\ell$ exceeds
+$B$, and there are at most three such factors.
+\end{lemma}
+\begin{proof}
+Choose $P$ as above with order $R$, and choose $Q$ with order
+$S$ a larger power of $\ell$, with $S/R>3(R+1)$.
+Take both primes sufficiently large to satisfy the prescribed
+exclusions. Impose $d\equiv0\bmod R$.
+Then $q=1\bmod P$ and~\eqref{eq:disc} reads
+\[
+ B_d\equiv-C-Y-(b-1)/b^2\pmod P.
+\]
+A shift of $d$ by $R$ changes this by $-(U+V)=-(b-1)/b^2$,
+a unit. After reaching zero modulo $P$, shifting by $PR$
+changes $B_d$ by $-P(U+V)\bmod P^2$, by Lemma~\ref{lem:lift}
+and $b^{PR}\equiv1\bmod P^2$. Thus for all sufficiently large
+$d$ in a suitable class modulo $P^2R$ we have $v_P(B_d)=1$.
+Indeed $P$ such shifts preserve $B_d\bmod P^2$.
+
+We next work modulo $Q$, writing $U,V$ for the translations
+with order $S$. We have $U\ne V$ since $1<S<Q$. Also $U\ne0$
+for large $Q$. Otherwise $Q\mid bS-b-1$ and $Q=1+jS$ would
+give $1\le j<b$ and $Q\mid b+j(b+1)$, which bounds $Q$.
+
+At $q\ne1\bmod Q$ put
+\[
+ x=C+c(q)=X_d/\delta^2,\quad y=Y+e(q)=Z_d/\delta^2,\qquad
+ c(q)=\frac{q/b}{q-1}+\frac1{(q-1)^2},\quad
+ e(q)=-\frac{q/b}{q-1}+\frac q{(q-1)^2}.
+\]
+We claim that $Vx-Uy\ne0$ at some sufficiently late multiple
+of $R$. To see this, take $q=b^d$ in the subgroup
+$\langle b^R\rangle$ of size $S/R$, avoiding
+$b^j q=1$ for $0\le j\le R$. The changes of $x,y$ from $d$ to
+$d+R$ are
+\[
+ -G_0(q)+c(b^R q)-c(q),\qquad
+  G_0(q)+e(b^R q)-e(q),\qquad
+ G_0(q)=\frac{b-1}{b}\sum_{j=0}^{R-1}\frac{b^j q}{b^j q-1}.
+\]
+Consequently the change of $Vx-Uy$ has double-pole coefficient
+$U-V$ at $q=1$. Multiplying by
+$\prod_{j=0}^{R}(b^j q-1)^2$ gives a nonzero polynomial of
+degree at most $2(R+1)$. More than this many choices remain in
+the subgroup. For a nonzero change, one of the two lengths
+has the desired property.
+
+Shifting that length by $S$ adds $(U,V)$ to $(x,y)$. We can
+therefore arrange $x=0$ and $y\ne0\bmod Q$. A further shift by
+$QS$ adds $QU$ to $x\bmod Q^2$ and preserves $\delta\bmod Q^2$.
+This gives $v_Q(X_d)=1$, $v_Q(Z_d)=0$ on a class modulo $Q^2S$
+whose members are multiples of $R$.
+
+As $P,Q$ are distinct and prime to $S$, the two classes agree
+modulo their common divisor $R$. Combine them as $d\equiv d_0\bmod
+M$, with $M=P^2Q^2 S$. For $g=\gcd(d_0,M)$, Dirichlet's theorem
+gives arbitrarily large primes $l\equiv d_0/g\bmod M/g$.
+The lengths $d=gl$ satisfy all conditions.
+\end{proof}
+
+\begin{remark}
+For example, take $b=10$, $\ell=2$, $R=2$, $S=32$, $P=11$, $Q=353$.
+For $d=1078=2\cdot11\cdot7^2$ the recurrence \eqref{eq:layer} from
+$S_0=(0,0)$ through $d-1$ gives
+\[
+ (X_d,Z_d,B_d)\equiv
+ \begin{cases}
+ (1,1,55)&\pmod{121},\\
+ (60363,11327,21377)&\pmod{353^2}.
+ \end{cases}
+\]
+Here $55=5P$, $60363=171Q$, and $11327\equiv31\bmod Q$.
+This illustrates the two valuations in~\eqref{eq:fresh}.
+\end{remark}
+
+\section{Independent splitting fields}
+Fix $m\ge1$ and let $K=\Q(\zeta_m)$. Write $E_d$ for the
+splitting field over $K$ of $f_d(z^m)$. Each $E_d$ is Galois over $\Q$,
+being the compositum of $K$ and the splitting field over $\Q$.
+
+\begin{lemma}\label{lem:fields}
+For any finite Galois extension $L/\Q$ containing $K$, one can
+choose arbitrarily large $d$ as in Lemma~\ref{lem:fresh}, for any
+given bound $B$, with
+\[
+ [L E_d:L]=2m^2.
+\]
+\end{lemma}
+\begin{proof}
+Exclude all primes dividing $2bm$ or ramifying in $L$ when choosing
+$P,Q$. The quadratic field $\Q(\sqrt{B_d})$ ramifies at $P$,
+so $F=L(\sqrt{B_d})$ has degree $2$ over $L$. Let $z_1,z_2$
+be the roots of $f_d$. At $Q$ its middle and constant
+coefficients are units and its leading coefficient has valuation
+one. Its discriminant is a nonzero square modulo $Q$. Hence $Q$
+splits in the quadratic field, and the two roots have valuations
+$-1,0$ in some order, by Hensel's lemma and their product.
+The two places exchange these valuations. Since $L$ is unramified
+at $Q$, they give the same pairs of normalized integral valuations
+at places of $F$ above them.
+
+At the first place take $v(z_1)=-1$. Eisenstein applied to
+$X^m-z_1^{-1}$ gives degree $m$ on adjoining $z_1^{1/m}$.
+At the second place this extension is unramified, since $z_1$ and
+$m$ are units there and $X^m-z_1$ has unit discriminant.
+Thus $z_2$ still has valuation $-1$ at a place above the second.
+The same argument gives another factor $m$. With the $m$th roots
+of unity already in $L$, the field obtained is exactly $LE_d$.
+\end{proof}
+
+\begin{proposition}\label{prop:fixed}
+Fix $i,u\ge1$, with $u$ supported on the primes dividing $b$.
+Among primes with $i_p=i$ for which $u$ is the largest divisor of
+$r_p$ supported on primes dividing $b$, the subset satisfying
+$\underline d(W_p)=0$ has upper density zero.
+\end{proposition}
+\begin{proof}
+Put $m=iu$. The primes under consideration satisfy $p\equiv1\bmod
+m$. Fix $N$ and $B>2$. Choose $d_1,\ldots,d_N$ successively by
+Lemma~\ref{lem:fields}, starting with $L=K$ and adjoining each
+splitting field to $L$ before the next choice. Take
+$u\mid b^{d_j-1}$ throughout. Each $E_{d_j}/K$ has degree at most
+$2m^2$ by the quadratic formula and extraction of two $m$th roots.
+Equality over every preceding compositum therefore gives the full
+product of degrees over $K$, also for every subcollection.
+By the complete splitting case of Chebotarev's theorem and
+inclusion-exclusion, the primes splitting completely in $K$ and in
+none of the $N$ individual fields have density
+\begin{equation}\label{eq:failure}
+ \frac1{\varphi(m)}\left(1-\frac1{2m^2}\right)^N .
+\end{equation}
+
+Discard the finitely many bad reduction primes for these polynomials,
+the prime divisors of $2bm$ and the primes dividing any $b^{d_j}-1$.
+For each prime factor $l\ne\ell$ of a selected $d_j$ also discard
+$p\equiv1\bmod l$. These progressions have total upper density at
+most $3N/(B-1)$. For every remaining prime in the prescribed
+class, $\gcd(d_j,r_p)\mid u$. Thus
+\[
+ [\F_p^\times:\langle b^{d_j}\rangle]
+ =i\gcd(d_j,r_p)\mid m.
+\]
+If $p$ splits completely in one $E_{d_j}$, reduction gives a
+nonzero root of $f_{d_j}$ that is an $m$th power in $\F_p$.
+Such a root belongs to $\langle b^{d_j}\rangle$, and
+Lemma~\ref{lem:period} applies. The upper density in the
+proposition is at most~\eqref{eq:failure} plus $3N/(B-1)$.
+First let $B\to\infty$, then $N\to\infty$.
+\end{proof}
+
+\section{Summing the indices}\label{sec:sum}
+\begin{proof}[Proof of Theorem~\ref{th:mount}]
+For $i_p\le J$ restrict first to $v_l(r_p)<a$ for each prime
+$l\mid b$. This leaves finitely many pairs $(i,u)$ in
+Proposition~\ref{prop:fixed}. The omitted primes lie in
+$p\equiv1\bmod l^a$ for some $l\mid b$, of total upper density
+at most $\sum_{l\mid b,\ l\ {\rm prime}}1/\varphi(l^a)$.
+Letting $a\to\infty$ proves the first assertion.
+
+For the last step we use Wagstaff's formula as stated in
+Moree~\cite[Theorem~2]{moree} under the extended Riemann
+hypothesis. The analytic input is the assertion for Dedekind
+zeta functions in~\cite{erh}. Write $b=b_0^h$ with $h$ maximal,
+and let $M_0$ be the least common multiple of $2^{1+v_2(h)}$
+and the discriminant of $\Q(\sqrt{b_0})$. The natural density
+of primes with $i_p=i$ is
+\[
+ \delta_i=\sum_{n\ge1}\frac{\mu(n)\gcd(ni,h)}{ni\,\varphi(ni)}
+ \left(1+\mathbf1_{M_0\mid ni}\right).
+\]
+The double series is absolutely convergent, since it is bounded
+in absolute sum by $2h\sum_{j\ge1}\tau(j)/(j\varphi(j))$,
+whose Euler factors are $1+O(l^{-2})$ at primes $l$.
+Grouping by $j=ni$ leaves the divisor sum
+$\sum_{n\mid j}\mu(n)$. Hence $\sum_i\delta_i=1$.
+The upper density of exceptions is at most
+$1-\sum_{i\le J}\delta_i$ for every $J$, proving the theorem.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+OEIS Foundation Inc., \href{https://oeis.org/A077187}{A077187},
+\emph{The On-Line Encyclopedia of Integer Sequences}.
+\bibitem{notes}
+Q. Wang,
+\href{https://github.com/dongxuelian2/oeis-papers/tree/7789c60436a2f3f8a22bdc0e64f0c4f3e8a1bb9b/papers/A077187/research}{Affine Dynamics and Spectral Compression of Decimal Mountain Concatenations}
+and companion notes on digit layers, 2026.
+\bibitem{moree}
+P. Moree, \href{https://arxiv.org/abs/1112.5090}{Near-primitive roots},
+Theorem~2, 2011.
+\bibitem{erh}
+L. Alp\"oge, Anonymous and Claude, extended Riemann hypothesis,
+2026, in L. Sernau's edition with Claude,
+\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Theorems/Riemann.lean}{\texttt{abc-lean}, Theorems.Riemann},
+commit \texttt{6b1a33c}, \texttt{extendedRiemannHypothesis}.
+\end{thebibliography}
+\end{document}
