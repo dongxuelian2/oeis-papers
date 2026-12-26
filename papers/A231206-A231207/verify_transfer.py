@@ -91,12 +91,12 @@ def audit_recovery(a,C):
 
 def audit_congruences():
     # Compare the polynomial at the true exponent with positional evaluation.
-    checks = 0
+    checks = singular = 0
     for p in (3, 5, 7, 11, 13, 17, 19, 23, 29, 31):
         for base in (2, 3, 5, 7, 10, 16):
             for width in (2, 5, 29):
                 q = pow(base, width, p)
-                if q in (0, 1):
+                if q == 0:
                     continue
                 delta = q - 1
                 for length in range(1, 2*p+1):
@@ -111,12 +111,17 @@ def audit_congruences():
                             a = 1 + delta*(shift + pow(q, -e, p))
                             for f in range(7):
                                 value = (acc*q + m+length+f) % p
+                                if q == 1:
+                                    u = length*m + length*(length+1)//2 - e + f
+                                    assert (value - u) % p == 0
+                                    singular += 1
+                                    continue
                                 b = q + delta*shift - delta**2*f
                                 poly = (delta*(z-1)*length**2
                                         - delta*(z+1)*length + 2*(a*z-b))
                                 assert (2*delta**2*value - poly) % p == 0
                                 checks += 1
-    print(f'{checks} block polynomial identities checked')
+    print(f'{checks} block polynomial identities and {singular} q=1 sums checked')
 
 
 if __name__ == '__main__':

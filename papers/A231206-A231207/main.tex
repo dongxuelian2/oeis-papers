@@ -26,11 +26,11 @@ Partition a sequence into consecutive blocks whose lengths are the terms
 of the sequence itself. Require each block to concatenate to a prime
 and choose the lexicographically least sequence of distinct positive
 integers. In every integer base this defines a computable permutation
-with computable inverse. For every $\epsilon>0$ the mean
-positive forward displacement over the first $R$ block ends is
-$\gg_{b,\epsilon}(\log R)^{1-\epsilon}$, as is the record displacement
-through position $R$. We sieve several adjacent blocks together using
-multiplicative orders and quadratic character sums. We also give a
+with computable inverse. The mean positive
+forward displacement over the first $R$ block ends is
+$\gg_b \log R/\log\log R$, as is the record displacement through
+position $R$. We sieve a growing number of adjacent blocks
+using divisors of shifted primes and quadratic character sums. We also give a
 modular distribution theorem, a criterion for quadratic growth of the
 boundaries and a second-order law in terms of endpoint ratios.
 A bound for the total size of earlier choices gives a conditional
@@ -121,7 +121,6 @@ The inverse bound places the preimages of $[1,N]$ within
 $[1,N+O(\sqrt N)]$, so at most $O(\sqrt N)$ of them are exceptional as well.
 On ordinary positions and their images the relative errors tend to zero.
 \end{proof}
-
 
 \section{Runs, missing values and modular distribution}
 The next results apply to any target satisfying \eqref{eq:extension}.
@@ -349,19 +348,21 @@ gives $\Delta(N)=O(N^{3/2-\gamma/2}+N)$ by the direct bound on $A(N)$.
 
 \section{Mean and record forward jumps for prime runs}\label{sec:record}
 For primes define $d_j=(v_j-S_j)_+$ and $J(N)=\max(\{0\}\cup
-\{d_j:S_j\le N\})$. We use natural logarithms.
+\{d_j:S_j\le N\})$. Put $D(X)=\log X/\log\log X$ for $X>e$.
+All logarithms are natural.
 \begin{theorem}\label{thm:record}
-In every fixed base, for each $0<\epsilon<1$,
+In every fixed base,
 \[
- \frac1R\sum_{j\le R} d_j\gg_{b,\epsilon}(\log R)^{1-\epsilon},
- \qquad A(N)\gg_{b,\epsilon}\sqrt N(\log N)^{1-\epsilon},
- \qquad J(N)\gg_{b,\epsilon}(\log N)^{1-\epsilon}.
+ \frac1R\sum_{j\le R} d_j\gg_b D(R),
+ \qquad A(N)\gg_b\sqrt N D(N),
+ \qquad J(N)\gg_b D(N).
 \]
 \end{theorem}
-We prove that small jumps are unlikely to persist through several
-consecutive blocks with increasing lengths. A sieve on the length
-uses one quadratic per block. Its local estimates require control of
-the common divisors of the periods at different primes.
+We sieve $h=\lceil\log\log R\rceil$ consecutive prime blocks.
+Small primes restrict the possible endpoint values, and larger primes
+restrict the starting length once the values relative to the endpoints
+are given. We group the latter primes by size so the loss from common
+periods can be charged to the groups where it arises.
 
 \subsection{The block formula}
 Suppose a block of length $L$ follows position $m=T_{L-1}+C$.
@@ -382,37 +383,74 @@ Summing the progressions gives $\delta^2P=F_{e,f}(L,q^L)$, where
 \end{align}
 
 \begin{lemma}\label{lem:prime-sieve}
-Fix $h\ge1$ and $0<\eta<1$. Let $X$ tend to infinity, with integers
-$X\le q=b^k\le X^3$, $0\le C\le X^3$ and
-$0\le e_0,\ldots,e_h\le\log X$. For an interval $\mathcal I$ of
-consecutive positive integers of length at least $X^{1/4}$, the
-proportion of $x\in\mathcal I$ for which all $h$ numbers
+Let $X$ be large, $h=\lceil\log\log X\rceil$, $z_0=(\log X)^{1/4}$,
+and
 \[
- F_{e_i,e_{i+1}}(x+i,q^{x+i})/\delta^2,\qquad 0\le i<h,
+ L_0=\lcm\{p(p-1):p\le z_0,\ p\ \text{prime},\ p\nmid2b\}.
 \]
-are primes exceeding $X$ is $O_{b,h,\eta}((\log X)^{-h+\eta})$,
-uniformly in the given data.
+Fix integers $X\le q=b^k\le X^3$, $0\le C\le X^3$ and
+$0\le e_0,\ldots,e_h\le\log X$.
+Let $\mathcal I$ be any interval of at least $X^{1/4}$ consecutive positive
+integers. Among the $x\in\mathcal I$ in any fixed residue class modulo
+$L_0$, the proportion for which all $h$ numbers
+\[
+ F_{e_j,e_{j+1}}(x+j,q^{x+j})/\delta^2,\qquad 0\le j<h,
+\]
+are primes exceeding $X$ is at most $(K_b h^2/\log X)^h$.
 \end{lemma}
-\begin{proof}
-Put $W=\log\log X$, $\alpha=\eta/(4h)$, $s=2\lceil 10h W\rceil$,
-$Y=\exp((\log X)^\alpha)$ and $Z=X^{1/(20s)}$.
-By Pappalardi's order theorem~\cite{pappalardi} for the group generated
-by $b$, there is a fixed $\tau>0$ such that, outside a set of primes
-of density zero,
+
+\subsection{The primes for the length sieve}
+Choose a sufficiently large constant $A_0$ and then $B_0$ sufficiently
+large in terms of $A_0$. Put
 \[
- \ord_p(b)\ge\sqrt p\exp((\log p)^\tau).
+ s=20h,\qquad Y_i=\exp(B_0 h\,2^i),\qquad U_i=A_0 h(i+1)^2.
 \]
-Use these primes in $(Y,Z]$, omitting divisors of $2q\delta$.
-As $k\ll_b\log X$, at every retained prime
+Take $Z=Y_m$ maximal with $Z\le X^{1/(100s)}$.
+Thus $Z>X^{1/(200s)}$ and $m=O(h)$.
+In each group $(Y_i,Y_{i+1}]$, $0\le i<m$, we select primes
+$\mathcal P_i$ satisfying
 \begin{equation}\label{eq:largeperiod}
- r_p=\ord_p(q)\ge\ord_p(b)/k\ge\sqrt p\exp(W^5)
+ r_p=\ord_p(q),\qquad
+ r_p/\gcd(r_p,L_0)\ge\sqrt p\exp(2U_i).
 \end{equation}
-for large $X$.
+We show that the total reciprocal mass omitted is $O_b(1)$.
+
+First omit primes with $\ord_p(b)<\sqrt p\exp(4U_i)$.
+For a dyadic interval $T/2<p\le T$ meeting this group, primes of order below
+$\sqrt T\exp(-4U_i)$ divide
+$\prod_{j\le\sqrt T\exp(-4U_i)}(b^j-1)$, giving
+$O_b(T\exp(-8U_i)/\log T)$ possibilities.
+For the other omitted primes, $p-1$ has a divisor in
+$(\sqrt T\exp(-5U_i),\sqrt T\exp(5U_i)]$.
+Ford's estimates for divisors of shifted primes
+\cite[Theorems 1(v) and 6]{ford} bound their number by
+\[
+ \ll\frac T{\log T}\left(\frac{U_i}{\log T}\right)^\gamma
+\]
+for an absolute $\gamma>0$. Indeed the two ends $y,w$ of the divisor
+interval satisfy $y\le\sqrt T$ and $2y\le w\le y^2$, since
+$U_i/\log T\le A_0(i+1)^2/(B_0\,2^i)$. Summing reciprocal weights over
+dyadic intervals in this group costs
+$O_b(\exp(-8U_i)+(U_i/\log Y_i)^\gamma)$, summable over $i$.
+
+Write $\varphi$ for Euler's totient. By Brun--Titchmarsh
+\cite[Theorem 2]{mv} and partial summation,
+\begin{equation}\label{eq:groupbt}
+ \sum_{\substack{Y_i<p\le Y_{i+1}\\ d\mid p-1}}\frac1p
+ \ll \frac1{\varphi(d)}\qquad(d\le\sqrt{Y_i}).
+\end{equation}
+Every prime power dividing $L_0$ is at most $z_0$.
+Weighting \eqref{eq:groupbt} for prime powers $l^a\le z_0$ by $\log l$
+and using $\sum_{l\le z_0,\ l\ {\rm prime}}(\log l)/l\ll\log z_0$
+gives $\sum \log\gcd(p-1,L_0)/p\ll h$ in the group.
+Omit primes with $\log\gcd(p-1,L_0)>U_i$, at total cost
+$\ll\sum_i h/U_i\ll1$. As $\log k\le U_i$, the remaining primes
+satisfy \eqref{eq:largeperiod}.
 
 We make a further omission for each form in~\eqref{eq:primepoly}.
 Its discriminant in $x$, scaled by $4/\delta^2$, is
 \[
- D(z)=(z+1)^2-8(z-1)(Az-B)/\delta .
+ \mathcal D(z)=(z+1)^2-8(z-1)(Az-B)/\delta .
 \]
 This quadratic has nonzero constant and leading coefficients and
 distinct roots over $\overline{\mathbb Q}$ for large $X$.
@@ -423,16 +461,56 @@ For $C=0$ this is positive when $f=0$, and for $f\ge1$ we have
 $-B=\delta^2 f-q>\delta$, so $B^2+\delta B>0$.
 Increasing $C$ preserves $A-B$ and increases $A+B$.
 Omit prime divisors of the numerators of these three nonzero
-quantities. Their logarithmic sizes are $O_h((\log X)^2)$ on
-clearing denominators, so the reciprocal mass lost to these and
-the preceding divisibility exclusions is $o(1)$.
-Thus for the resulting set $\mathcal P$, Mertens' theorem and
-partial summation give
+quantities. Their logarithmic sizes are $O((\log X)^2)$ on
+clearing denominators, so the reciprocal mass lost to these and divisors of $2q\delta$ is $o(1)$.
+Thus by Mertens' theorem
 \begin{equation}\label{eq:sievemass}
- H=\sum_{p\in\mathcal P}1/p=(1-\alpha+o(1))W .
+ H_i=\sum_{p\in\mathcal P_i}1/p\le1,\qquad
+ H=\sum_i H_i\ge\log\log X-2\log h-O_b(1).
 \end{equation}
 
-\emph{One prime.}
+\subsection{Common periods}
+For a finite set $S$ of selected primes put
+$L(S)=\prod_{l\in S}l(l-1)$.
+We need a bound averaged over sets preceding a prime $p$.
+For $i<m$ put
+\[
+ K_i(d)=\sum_{\substack{Y_0<p\le Y_{i+1}\\d\mid p-1}}1/p
+ \ll(i+1)d^{-7/8}.
+\]
+Indeed for $d\le\sqrt{Y_0}$ use~\eqref{eq:groupbt} on each group.
+For larger $d$, Brun--Titchmarsh and partial summation from $2d$
+give $O((1+\log\log Y_{i+1})/\varphi(d))$, including the possible
+prime $d+1$. Here $\log\log Y_{i+1}\ll i+1+\log\log(3d)$.
+The displayed estimate follows from $\varphi(d)\gg_\epsilon d^{1-\epsilon}$.
+
+\begin{lemma}\label{lem:badperiod}
+For every $i$ the following sum over finite subsets $S$ of selected
+primes strictly below $p$ satisfies, for an absolute constant $c$,
+\[
+ \sum_{p\in\mathcal P_i}\frac{2h}p
+ \sum_{S:\,\gcd(p-1,L(S))>\exp(U_i)}
+ \prod_{l\in S}\frac{2h}l\ \le\ \exp(ch(i+1)-U_i/4).
+\]
+\end{lemma}
+\begin{proof}
+Majorize the indicator by $\exp(-U_i/4)\gcd(p-1,L(S))^{1/4}$.
+For fixed $S$ the gcd is a product of divisors $d_l\mid l(l-1)$
+with $\prod d_l\mid p-1$, by distributing its prime powers.
+Sum over all such choices. The sum over $p$ with weight $1/p$
+is bounded by $K_i(\prod d_l)$, so after the factor $(\prod d_l)^{1/4}$
+the cost is $\ll(i+1)\prod d_l^{-5/8}$. Moreover,
+\[
+ \sum_{Y_0<l\le Y_{i+1},\ l\ {\rm prime}}
+   \frac1l\sum_{d\mid l(l-1)}d^{-5/8}
+ \le2\sum_{d\ge1}d^{-5/8} K_i(d)\ll i+1 .
+\]
+Expanding the product over all possible $l$ and using $1+x\le e^x$
+proves the bound.
+\end{proof}
+
+\subsection{The grouped sieve}
+\begin{proof}[Proof of Lemma~\ref{lem:prime-sieve}]
 Let $\mathcal B_p$ be the event that at least one of the $h$
 forms vanishes modulo $p$. It has period $p r_p$.
 For a fixed $z=q^x$ count its roots in $x\bmod p$, regarding
@@ -440,7 +518,9 @@ the forms as polynomials in an independent variable $u$:
 \[
  F_{e_i,e_{i+1}}(u+i,q^i z),\qquad 0\le i<h .
 \]
-Each contributes $1+\chi_p(D_i(q^i z))$ roots unless $q^iz=1$,
+Let $\mathcal \mathcal D_i$ be the corresponding scaled discriminant and
+$\chi_p$ the quadratic character, extended by zero.
+Each form contributes $1+\chi_p(\mathcal D_i(q^i z))$ roots unless $q^iz=1$,
 when it is linear with one root. Two different forms have a common
 root at only $O(1)$ possible $z$ in $\mathbb F_p^\times$.
 Indeed each is irreducible over $\mathbb F_p(z)$ by the two simple
@@ -450,59 +530,82 @@ of $u$ is $2i-(q^i z+1)/(q^i z-1)$, with distinct poles by
 polynomial in $z$ of degree at most four.
 
 For any coset of a subgroup of $\mathbb F_p^\times$ of size $M$ the
-absolute sum of $\chi_p(D_i(q^i z))$ over the coset is $O(\sqrt p)$.
+absolute sum of $\chi_p(\mathcal D_i(q^i z))$ over the coset is $O(\sqrt p)$.
 Indeed substitute $z=a t^d$, $d=(p-1)/M$, and divide the sum over
 $t\ne0$ by $d$. The polynomial has $2d$ simple roots since both roots
-of $D_i$ are nonzero. The quadratic character bound of Weil~\cite{weil}
-gives the estimate. Including the bounded number of coincidences, the
+of $\mathcal D_i$ are nonzero. The quadratic character bound of Weil~\cite{weil}
+gives the estimate. Including $O(h^2)$ possible pairwise coincidences, the
 average number of roots in the union over such a coset is
-$h+O_h(\sqrt p/M)$. The number at any one $z$ is at most $2h$.
+$h+O(h\sqrt p/M+h^2/M)$. The number at any one $z$ is at most $2h$.
 
-\emph{Several primes.}
-For a set of at most $s$ primes in increasing order, work first
-over a full common period. Given a residue class of $x$ modulo the
-least common multiple $L$ of preceding periods, the next $x\bmod p$
-is uniform and independent of $q^x$ since $p\nmid Lr_p$.
-The latter is uniform on a coset of size $r_p/(r_p,L)$.
-Consequently the conditional probability of $\mathcal B_p$ is
-at most $2h/p$. Call a set good if for every two members $p'<p$
+Fix the prescribed residue modulo $L_0$ and compute probabilities
+over full common periods within this progression. Let $P(S)$ be the
+probability of $\bigcap_{l\in S}\mathcal B_l$, with $P(\varnothing)=1$.
+If $p\in\mathcal P_i$ exceeds all primes of $S$, condition on $x$
+modulo $\lcm(L_0,(l r_l)_{l\in S})=L$. Since $p\nmid Lr_p$,
+$x\bmod p$ is uniform and independent of $q^x$, which is uniform
+on a coset of size $M=r_p/\gcd(r_p,L)$. It follows that
 \[
- p'\nmid p-1,\qquad (p'-1,p-1)\le T=\exp(W^2).
+ P(S)\le\prod_{l\in S}\frac{2h}l,\qquad
+ \left|P(S\cup\{p\})-\frac hp P(S)\right|
+ \ \le\ \frac{2h}p P(S)
+ \begin{cases}
+ O(\exp(-U_i)),&\gcd(p-1,L(S))\le\exp(U_i),\\
+ 1,&\text{otherwise}.
+ \end{cases}
 \]
-For such sets $(r_p,L)\le T^s$, so by~\eqref{eq:largeperiod}
-the conditional probability is $(h+O_h(\exp(-W^4)))/p$.
-Successive conditioning gives the corresponding product bounds.
-For an actual interval $\mathcal I$ the absolute error for each
-intersection is at most $Z^{2s}/|\mathcal I|$. Summed over all sets
-of size at most $s$ this is $O(Z^{3s}/|\mathcal I|)=O(X^{-1/10})$.
+In the first case $M\ge\sqrt p\exp(U_i)$ by~\eqref{eq:largeperiod}.
 
-The sum of $1/(pp')$ over offending pairs is bounded by
+In each group separately use the alternating inclusion-exclusion
+sum through order $s$. This even truncation is nonnegative and
+majorizes the indicator of avoiding the group. Multiply these
+majorants. In the model of independent events of probabilities
+$h/p$, the mean of the product is $\prod_i Q_i$, where
 \[
- \sum_{p'>Y}\frac1{p'}\sum_{1\le j\le Z/p'}\frac1{1+jp'}
- +\sum_{d>T}\left(\sum_{1\le j\le Z/d}\frac1{1+jd}\right)^2
- \ll \frac{\log Z}{Y}+\frac{(\log Z)^2}{T}.
+ B_i=\prod_{p\in\mathcal P_i}(1-h/p),\qquad
+ e^{-2h}\le B_i\le Q_i\le B_i+\frac{h^{s+1}}{(s+1)!}
+                    \le B_i(1+e^{-20h}).
 \]
-Multiplying by $(2h)^2\exp(2hH)$ accounts for both the actual and
-model product bounds over all sets containing such a pair, up to
-an absolute factor. This error is $o((\log X)^{-2h})$. On good
-sets the total error from replacing the probabilities by the products
-of $h/p$ is $O_h(s\exp(-W^4+2hH))$.
+Here the odd truncation gives the error bound using $H_i\le1$.
 
-Finally use the even Bonferroni truncation through $s$.
-The corresponding truncated sum for independent events of probabilities
-$h/p$ exceeds their avoidance probability by at most
-$(hH)^{s+1}/(s+1)!$, by the odd truncation. This is
-$o((\log X)^{-2h})$ by the choice of $s$.
-The full product is at most $\exp(-hH)\ll(\log X)^{-h+\eta}$
-by~\eqref{eq:sievemass}. Primes exceeding $X$ avoid every
-$\mathcal B_p$, proving the lemma.
+We detail the comparison of the two means. In a term indexed by a
+set of primes start with its intersection probability and replace
+the primes by their model factors $h/p$ in decreasing order.
+For the replacement at $p\in\mathcal P_i$ write $S$ for the selected
+smaller primes in the term. Its error up to sign is
+\[
+ \left(P(S\cup\{p\})-\frac hp P(S)\right)
+ \prod_{\substack{l>p\\ l\text{ in the term}}}h/l.
+\]
+When summing these errors, all groups $j>i$ factor out exactly as
+$\prod_{j>i}Q_j$, since their truncations are separate.
+The remaining larger primes in group $i$ cost at most $e^h$ in
+absolute sum. For $p,S$ in the first case above the absolute sum
+costs at most $O(2h\exp(2h(i+1)-U_i))$ by~\eqref{eq:sievemass}.
+The second case costs at most $\exp(ch(i+1)-U_i/4)$ by
+Lemma~\ref{lem:badperiod}. Relative to $\prod_j Q_j$, restoring
+the omitted groups in the denominator costs at most $e^{2h(i+1)}$.
+Thus the total relative error tends to zero by taking the constant
+in $U_i$ sufficiently large. The resulting upper bound over full
+periods is $\ll e^{-hH}$.
+
+Finally $\log L_0=O(z_0\log z_0)=o(\log X)$.
+The progression has at least $X^{1/5}$ terms in the interval.
+Each intersection has period in the progression at most
+$\prod_{i<m}Y_{i+1}^{2s}\le Z^{4s}$. There are at most
+$\prod_{i<m}(1+Y_{i+1})^s\le Z^{2s}\exp(O(h^2))$ terms.
+Thus restricting the expanded product to the actual interval costs
+$O(X^{-1/10})$. The claim follows from~\eqref{eq:sievemass}, since
+the simultaneous prime values avoid every event.
 \end{proof}
 
+\subsection{Small primes and the endpoints}
 \begin{proof}[Proof of Theorem~\ref{thm:record}]
-Take $h=\lceil2/\epsilon\rceil$, $D=\lfloor(\log R)^{1-\epsilon}\rfloor$.
-Suppose that for arbitrarily large $R$,
+Let $h=\lceil\log\log R\rceil$ and $D=\lfloor c_b\log R/h\rfloor$,
+where $0<c_b<1/4$ will be fixed sufficiently small. Suppose for
+arbitrarily large $R$ that
 \begin{equation}\label{eq:smallmean}
- \sum_{j\le R}d_j\le RD/(20(h+1)).
+ \sum_{j\le R}d_j\le RD/40.
 \end{equation}
 Then $S_R\le T_R+A(R)+O(R)\le R^2$ for large $R$ by
 Lemma~\ref{lem:excess}. In $R/2\le j\le R$, therefore,
@@ -521,7 +624,7 @@ Cut the index interval into runs of consecutive increasing lengths
 as in Lemma~\ref{lem:runs}, removing exceptional indices (endpoints
 and the seed) so that $C_i$ is nonnegative throughout each run.
 This gives $O(\sqrt R)$ intervals. Further subdivide according to
-the digit length of $S_i$ and remove positions with $S_i+D$ of
+the digit length of $S_i$ and remove positions with $S_i+hD$ of
 greater length. This costs $O_b(1)$ cuts and removals by the
 range and spacing of $S_i$. Discard pieces of length at most
 $2R^{1/4}$, losing $O_b(R^{3/4})$ indices, and the first and last
@@ -529,23 +632,45 @@ $h$ positions in every other piece.
 
 For $\gg R$ remaining starts $j$, the $h+1$ endpoints indexed by
 $j-1,\ldots,j+h-1$ all have the property just proved and satisfy
-$d_i\le D$. Indeed a failure spoils at most $h+1$ starts and
-\eqref{eq:smallmean} excludes at most $R/20$ starts on account of
-the latter bound. For each such start the $h$ block lengths are
-$x,x+1,\ldots,x+h-1$, where $x=a(j)$.
-Their preceding endpoints equal $T_{x+i-1}+C$ for the same
-$C=C_{j-1}\in[0,R^2]$. Each block is as in~\eqref{eq:primepoly},
-with $e_i=d_{j-1+i}$ and a common $q$ between $R$ and $R^3$.
-The block primes exceed $R$.
+$\sum_{l=j-1}^{j+h-1}d_l\le hD$. Indeed each failure affects at most
+$h+1$ starts, and the sum of all these window sums is at most
+$(h+1)RD/40$. For each such start the $h$ block lengths are
+$x,x+1,\ldots,x+h-1$ with $x=a(j)$. Their preceding endpoints
+equal $T_{x+i-1}+C$ for $0\le i<h$ with the same
+$C=C_{j-1}\in[0,R^2]$. Thus \eqref{eq:primepoly} applies with
+$e_i=d_{j-1+i}$, $0\le i\le h$, and a common $q$ between $R$ and
+$R^3$. Each block prime exceeds $R$.
 
-On each piece $x$ runs through an interval. Apply
-Lemma~\ref{lem:prime-sieve} on that interval with $X=R$,
-$\eta=1/2$, for every vector $(e_0,\ldots,e_h)$.
-Summing over pieces bounds the number of such starts by
+On a given piece $x$ runs through an interval. Fix a residue of $x$
+modulo $L_0$ from Lemma~\ref{lem:prime-sieve} with $X=R$.
+Once $e_i$ is known, each prime $p\le z_0$ with $p\nmid2b$ excludes
+one class of $e_{i+1}$, independently of the choice of $x$ in
+this progression. Indeed the coefficient of $e_{i+1}$ in the block
+value is $1$, and~\eqref{eq:primepoly} determines the remaining
+residue when $q\ne1\bmod p$. If $q=1\bmod p$, the value is
+$L m+T_L-e_i+e_{i+1}$ modulo $p$ with $L=x+i$ and $m=T_{L-1}+C$.
+
+In any interval of $D$ integers there are $O_b(D/\log D)$ values of
+$e_{i+1}$ passing these tests. This is the large sieve
+\cite[Corollary 1]{mv} with parameter $z_0\le\sqrt D$, since
+$\sum_{d\le z_0,\,(d,2b)=1}\mu^2(d)/\varphi(d)\gg_b\log z_0\gg\log D$
+by the positive density of squarefree integers coprime to $2b$.
+The vectors $(\lfloor e_i/D\rfloor)_{1\le i\le h}$ of sum at most $h$
+number $\binom{2h}h\le4^h$. Thus there are at most
 \[
- O_{b,h}\bigl(R(D+1)^{h+1}(\log R)^{-h+1/2}\bigr)=o(R)
+ (1+hD)(K'_bD/\log D)^h
 \]
-since $(h+1)\epsilon>3/2$. This contradicts the lower count.
+possible vectors $(e_0,\ldots,e_h)$ in this progression, counting
+$e_0$ freely and choosing the rest successively.
+
+Lemma~\ref{lem:prime-sieve} now bounds the proportion of such starts
+by
+\[
+ (1+hD)\left(\frac{K_b K'_b D h^2}{(\log D)\log R}\right)^h
+ \le (1+\log R)(2K_b K'_b c_b)^h=o(1)
+\]
+on taking $2K_b K'_b c_b<e^{-2}$. The estimate is uniform, so summing
+over the progressions and pieces contradicts the lower count.
 
 Finally put $R=\lfloor\sqrt N\rfloor$. If $S_R\le N$ then
 $A(N)\ge\sum_{j\le R}d_j$. Otherwise
@@ -554,9 +679,9 @@ Divide by $E(N)\le\sqrt{2N}$ to obtain the record bound.
 \end{proof}
 
 \section{From prime gaps to boundary growth}
-Return to primes. Let $n=S_j$, $L=a(j)$, and let $P$ be the prefix of
-block $j$ before its final term. Eventually $L\ge2$ and $L\to\infty$,
-since $a$ is a permutation. All logarithms are natural.
+Write $p_j$ for the prime at block $j$, $n=S_j$, $L=a(j)$, and $P$
+for the prefix of the block before its final term. Eventually $L\ge2$ and $L\to\infty$,
+since $a$ is a permutation.
 
 \begin{proposition}\label{prop:prime}
 Suppose $[x,x+C x^\theta]$ contains a prime for every sufficiently large
@@ -588,7 +713,12 @@ through $n-1$ is at least the average over $[1,n-1]$, namely
 $\log n-O(1)$. Thus digit lengths give
 $\log P=(L-1)\log n+O_b(L)\sim L\log n$.
 Since $\log p_j=\log P+\log v_j+O_b(1)$ the remaining conclusions
-follow, taking $\theta=21/40$ in the cited theorem.
+follow, applying the cited theorem at the upper end of the interval with
+$\theta=21/40$. More generally the exponent $13/25+\epsilon$
+for every small $\epsilon>0$ in Li's preprint~\cite[Theorem~2]{li}
+gives $\limsup\log v_j/\log P\le13/12$ and
+$\limsup\log p_j/(a(j)\log S_j)\le25/12$ by letting $\epsilon$
+decrease to zero.
 \end{proof}
 
 In particular $\log v_j\ll_b L\log n$. For all but $O(\sqrt R)$
@@ -695,11 +825,12 @@ Integer Sequences}, \href{https://oeis.org/A231206}{A231206},
 \href{https://oeis.org/A231207}{A231207} and their tables
 \href{https://oeis.org/A231206/b231206.txt}{b231206} and
 \href{https://oeis.org/A231207/b231207.txt}{b231207}.
-\bibitem{pappalardi} F. Pappalardi,
-\emph{On the order of finitely generated subgroups of $\mathbb Q^*$
-$(\bmod\,p)$ and divisors of $p-1$},
-J. Number Theory \textbf{57} (1996), 207--222.
-\href{https://doi.org/10.1006/jnth.1996.0044}{doi:10.1006/jnth.1996.0044}.
+\bibitem{ford} K. Ford,
+\href{https://annals.math.princeton.edu/2008/168-2/p01}{\emph{The distribution of integers with a divisor in a given interval}},
+Ann. of Math. (2) \textbf{168} (2008), 367--433.
+\bibitem{mv} H. L. Montgomery and R. C. Vaughan,
+\href{https://doi.org/10.1112/S0025579300004708}{\emph{The large sieve}},
+Mathematika \textbf{20} (1973), 119--134.
 \bibitem{weil} A. Weil, \emph{On some exponential sums},
 Proc. Natl. Acad. Sci. USA \textbf{34} (1948), 204--207.
 \href{https://doi.org/10.1073/pnas.34.5.204}{doi:10.1073/pnas.34.5.204}.
@@ -707,6 +838,9 @@ Proc. Natl. Acad. Sci. USA \textbf{34} (1948), 204--207.
 \emph{The difference between consecutive primes, II},
 Proc. London Math. Soc. (3) \textbf{83} (2001), 532--562.
 \href{https://doi.org/10.1112/plms/83.3.532}{doi:10.1112/plms/83.3.532}.
+\bibitem{li} R. Li,
+\href{https://runbolicarey.com/assets/downloads/The_number_of_primes_in_short_intervals_and_numerical_calculations_for_Harman_s_sieve.pdf}{\emph{The number of primes in short intervals and numerical calculations for Harman's sieve}},
+preprint, 2025.
 \bibitem{pari} The PARI Group,
 \href{https://pari.math.u-bordeaux.fr/dochtml/html-stable/Basic_number_theory.html}{\emph{PARI/GP}, basic number theory, function \texttt{isprime}}.
 \end{thebibliography}
