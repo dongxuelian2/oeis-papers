@@ -1,6 +1,6 @@
 Author review notes for A045953
 
-Qichao Wang and Daoyu Dong, 26 December 2026
+Haoze Tian and Daoyu Dong, 26 December 2026
 Counting Squares Obtained by Inserting a Block of Digits
 
 Primary entry   A045953   https://oeis.org/A045953

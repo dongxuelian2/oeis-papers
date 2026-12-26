@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Counting the first fourteen digit lengths of OEIS A045953
 
-Qichao Wang and Daoyu Dong. The search starts from a definition allowing
+Haoze Tian and Daoyu Dong. The search starts from a definition allowing
 every positive insertion width. The proof bounds the prefix, lifts all
 possible residues one digit at a time and removes duplicates across cuts.
 -/

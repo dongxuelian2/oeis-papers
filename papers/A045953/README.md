@@ -1,6 +1,6 @@
 # Counting squares obtained by inserting a block of digits
 
-Qichao Wang and Daoyu Dong
+Haoze Tian and Daoyu Dong
 
 [Paper](main.pdf) · [LaTeX](main.tex) · [OEIS A045953](https://oeis.org/A045953) · [Lean proof](Insertion.lean) · [OEIS review notes](oeis.txt) · [Exact checks](verify.py)
 
