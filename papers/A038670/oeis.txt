@@ -1,0 +1,17 @@
+A192993 and A038670
+
+Proposed COMMENTS
+
+A192993 and A038670 agree for all terms below 10^36. This follows by checking every pair of cuts at distance at most 12, then checking the outer pair whenever both successive distances are at least 13. The number of common terms below 10^23 is 19804. - ~~~~
+
+A193095
+
+Proposed COMMENTS
+
+a(n) <= 5 for every n, with a(n) <= 4 when gcd(n,5) = 1. There are only finitely many n with a(n) = 5 and nonzero last digit. The number of n <= X with a(n) >= k is O(X^(1/(2*k)+epsilon)) for any fixed k >= 2 and epsilon > 0. - ~~~~
+
+By finite verification, a(n) <= 2 for n < 10^36 and a(n) <= 4 for n < 10^1000000. In the latter range, when a(n) = 4, the two shortest suffixes have lengths of opposite parity. - ~~~~
+
+Proposed FORMULA
+
+a(100*n) = a(n). - ~~~~

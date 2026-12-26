@@ -1,8 +1,8 @@
 # OEIS papers
 
-This index groups 85 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
+This index groups 88 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
 
-The 45 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
+The 46 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
 
 - **[A001040 / A001053](papers/A001040-A001053/)**
   - [A001040](https://oeis.org/A001040) (published): a(n+1) = n*a(n) + a(n-1) with a(0)=0, a(1)=1.
@@ -42,6 +42,12 @@ The 45 groups are ordered by their lowest OEIS number. Each group links to its m
   - [A272677](https://oeis.org/A272677): Number of digits in A018796 - number of digits in n.
   - [A272678](https://oeis.org/A272678): Smallest number m such that A272677(m) = n.
   - **Result:** We proved an exact formula for the first prefix requiring n extra digits to reach a square, bounded its correction parameter by $O(n^6(\log n)^3)$ and confirmed all 1001 upper bounds in Wu’s table.
+
+- **[A038670 / A192993 / A193095](papers/A038670/)**
+  - [A038670](https://oeis.org/A038670): Concatenations of two squares in exactly two ways.
+  - [A192993](https://oeis.org/A192993): Numbers that are in more than one way the concatenation of the decimal representation of two nonzero squares.
+  - [A193095](https://oeis.org/A193095): Number of times n can be written as concatenation of exactly two nonzero squares in decimal representation.
+  - **Result:** We proved that a decimal integer has at most five cuts into two nonzero squares. Up to trailing pairs of zeros only finitely many can have five. The bounds are two through 36 digits and four through a million digits.
 
 - **[A045953](papers/A045953/)**
   - [A045953](https://oeis.org/A045953): Numbers m such that m^2 can be obtained from m by inserting an internal block of (contiguous) digits.
