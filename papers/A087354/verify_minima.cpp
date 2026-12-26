@@ -107,7 +107,7 @@ int main(int argc, char** argv) {
     if (argc != 1) return 2;
     int n, rows = 0;
     std::string s;
-    while (std::cin >> n) {
+    while (rows < 37 && std::cin >> n) {
         if (!(std::cin >> s) || s.size() > 38 || s[0] == '0' || n != ++rows)
             return 2;
         Wide target = 0;
@@ -122,5 +122,5 @@ int main(int argc, char** argv) {
             if (result != (length < last ? 0 : target)) return 1;
         }
     }
-    return std::cin.eof() && rows == 37 ? 0 : 2;
+    return rows == 37 ? 0 : 2;
 }

@@ -14,7 +14,7 @@
 \newcommand{\len}{\ell}
 \newcommand{\cat}{\mathbin\Vert}
 \newcommand{\nn}[1]{9^{[#1]}}
-\title{Squares Made of Squares\\A Five-Fourths Digit Bound and the First 37 Minima}
+\title{Squares Made of Squares\\A Five-Fourths Digit Bound and the First 45 Minima}
 \author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}\\[0.4em]Daoyu Dong\\{\small University of Electronic Science and Technology of China, Chengdu, China}}
 \date{December 26, 2026}
 \begin{document}
@@ -26,7 +26,7 @@ $\lfloor(5n+118)/4\rfloor$ digits for every $n$. Four quintic polynomials
 supply witnesses in all sixteen residue classes for $n\ge61$.
 An algorithm using both ends of the square then
 computes the minimum using $O(n^{O(1)}\,2.59^n)$ bit operations.
-We give an exact integer enumeration through $n=37$ and show that $29$
+We give an exact integer enumeration through $n=45$ and show that $29$
 is the first index requiring two extra digits.
 \end{abstract}
 
@@ -250,9 +250,9 @@ bounded by
 Now $e\le(n+118)/4$ and $\sqrt{\lambda}\,12^{1/8}<2.59$.
 \end{proof}
 
-\section{Exact values through 37}\label{sec:values}
+\section{Exact values through 45}\label{sec:values}
 \begin{theorem}[Computer-assisted minima]\label{thm:values}
-For $1\le n\le37$, $a(n)$ is the square of the root in the table.
+For $1\le n\le45$, $a(n)$ is the square of the root in the table.
 The excess is two at $29$ and $32$, and is at most one elsewhere in
 this range.
 \end{theorem}
@@ -261,25 +261,29 @@ this range.
 \begin{tabular}{rrc@{\qquad}rrc}
 \toprule
 $n$&$\sqrt{a(n)}$&Starts&$n$&$\sqrt{a(n)}$&Starts\\ \midrule
-1&1&--&20&10541627538&5\\
-2&7&--&21&21081079479&--\\
-3&12&--&22&105827427893&14\\
-4&38&--&23&380722272988&21\\
-5&107&--&24&1054241629893&6\\
-6&1058&5&25&6474178804444&25\\
-7&6012&1&26&10700090712288&10\\
-8&15857&1&27&38665115950944&27\\
-9&31488&--&28&122147449617712&11\\
-10&70107&--&29&1054130680300119&16,29\\
-11&387288&9&30&1054132079539229&13\\
-12&387288&--&31&7065054430923512&21\\
-13&9909143&2&32&33333384079619788&26,30\\
-14&10871729&3&33&33837836802904444&33\\
-15&44622462&6&34&138365248207109143&25\\
-16&95610729&--&35&446252329956382407&33\\
-17&345686556&17&36&648070211589107021&--\\
-18&446653271&--&37&3382516696181918988&27\\
-19&3148717107&--&&&\\
+1&1&--&24&1054241629893&6\\
+2&7&--&25&6474178804444&25\\
+3&12&--&26&10700090712288&10\\
+4&38&--&27&38665115950944&27\\
+5&107&--&28&122147449617712&11\\
+6&1058&5&29&1054130680300119&16,29\\
+7&6012&1&30&1054132079539229&13\\
+8&15857&1&31&7065054430923512&21\\
+9&31488&--&32&33333384079619788&26,30\\
+10&70107&--&33&33837836802904444&33\\
+11&387288&9&34&138365248207109143&25\\
+12&387288&--&35&446252329956382407&33\\
+13&9909143&2&36&648070211589107021&--\\
+14&10871729&3&37&3382516696181918988&27\\
+15&44622462&6&38&22340801667557705212&35\\
+16&95610729&--&39&33792671534224609143&8\\
+17&345686556&17&40&118953768801009913271&13\\
+18&446653271&--&41&437163012400980596729&35\\
+19&3148717107&--&42&1092754089079144610729&29\\
+20&10541627538&5&43&3389903378290005473038&22\\
+21&21081079479&--&44&10544866008841431039229&38\\
+22&105827427893&14&45&33378802322731625311713&44\\
+23&380722272988&21&&&\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -299,8 +303,10 @@ The table includes the initial nineteen terms of A087354 and the value
 at $21$ recorded by Michael S. Branicky \cite{oeis}.
 
 \begin{proof}
-The starts give all upper bounds by direct multiplication. For the
-exclusions the accompanying \texttt{verify\_minima.cpp} reads the squares
+The starts give all upper bounds by direct multiplication.
+
+\paragraph{First 37 indices.}
+For the exclusions through $n=37$ the accompanying \texttt{verify\_minima.cpp} reads the squares
 from \texttt{b087354.txt}. For each row with proposed minimum $M$ it
 tries every $L=n,\ldots,\len(M)$, initializing the exclusive bound to
 $\min(10^L,M+1)$. Each block spends its width less one from the budget
@@ -343,6 +349,80 @@ $n$&$L=n$&$L=n+1$&$L=n+2$\\\midrule
 \end{center}
 In particular, lengths $29$ and $30$ both fail at index $29$, while
 the two blocks $16$ at starts $16$ and $29$ give a length-$31$ witness.
+
+\paragraph{Lengths above 38.}
+For $38\le n\le 45$ we use Theorem~2.3 of \cite{sparse}.
+Every square with at most $48$ digits has a root of at most $24$ digits.
+The largest square in the classification with digits in $\D$ has
+$36$ digits. Thus length $n$ is impossible, and we need only search
+at $L=n+1$. Exactly one block belongs to $Q_2$. Put
+\[
+ s=\lfloor(L-1)/2\rfloor,\qquad t=\lfloor L/2\rfloor,\qquad j=L-s.
+\]
+Since $s+t=L-1$, this two-digit block cannot meet both the first
+$s$ digits and the last $t$ digits. At least one of these two ends
+consists of single blocks, and the complementary part has exactly
+one two-digit block. We test the latter condition by stripping single
+digits from the right, trying a pair in $Q_2$ at each step and
+requiring all preceding digits to be single on success.
+
+The companion \texttt{verify\_extra.cpp} searches from both ends, with
+an exclusive upper bound one above the proposed root. Each success
+lowers that bound to the root just found.
+\begin{enumerate}
+\item For a left end in $\D^s$ use Lemma~\ref{lem:interval}. To share
+one integer square root among $3^5$ intervals, write the prefix as
+$10^5 p+a$. Put $H=p10^{j+5}$, $r=\lceil\sqrt H\rceil$, $E=r^2-H$.
+For this $a$ list all offsets $v\ge0$ below the root bound $r+v<\mathrm{best}$ with
+\[
+ a10^j\le E+v(2r+v)<(a+1)10^j.
+\]
+An estimate for the initial $v$ obtained by division is adjusted
+in both directions using these inequalities. Subtracting $a10^j$
+gives the complementary $j$ digits.
+\item For a right end in $\D^t$ lift the roots of the suffix in pairs
+of digits. At width $k=2+(t\bmod 2)$ enumerate all $0\le x<10^k$
+with the required last $k$ digits of $x^2$. Keep $h=\lfloor x^2/10^k\rfloor$.
+For $0\le u<100$ the lift $x'=x+u10^k$ gives
+\[
+ h'=\left\lfloor\frac{h+u(x+x')}{100}\right\rfloor .
+\]
+The two new digits are $(h+2ux)\bmod100$, since $k\ge2$.
+Keep exactly the lifts for which both are in $\D$. At width $t$,
+try every $x+u10^t$ within the root bounds, testing
+$h+u(2x+u10^t)$ as the complementary $L-t$ digits.
+\end{enumerate}
+Both tests first screen the last five digits of the complement.
+They allow five singles, one internal pair, or the final digit of
+a pair followed by four singles. Thus this screen retains every
+successful split, including ones crossing the five-digit cut.
+
+The program stores a square in two parts at $10^{18}$. For
+$x=a10^{18}+b$ with $0\le b<10^{18}$ its high part is
+$a(a10^{18}+2b)+\lfloor b^2/10^{18}\rfloor$. Integer Newton division
+appends two groups of nine zeros to the high part of each exact
+endpoint $H$. For $L\le48$ the roots are at most $10^{24}$, $j\le25$,
+$E<2r$ and the offsets are below $2\cdot10^6$ by $2r\ge2\cdot 10^{(L-1)/2}$.
+All intermediate products are below $10^{37}<2^{128}$.
+
+For a check on the right search, let $N_t$ count its residues $x$
+at width $t$, before the root bound. Each $y\in\D^t$ has two roots
+modulo $5^t$ by lifting from $5$. Thus $N_t$ is twice the sum of
+the numbers of roots modulo $2^t$ for these $y$. The latter count
+is $2^{\lfloor t/2\rfloor}$ for $2^t\mid y$. Otherwise it is zero
+unless $v_2(y)=2b<t$ and $y/2^{2b}\equiv1\bmod 2^z$,
+$z=\min(t-2b,3)$, when it is $2^{b+z-1}$. Indeed each odd square is
+$1\bmod8$, and starting at modulus $8$ the four roots of a unit
+square pair off by adding half the modulus. Exactly one in each pair
+lifts twice at the next step. For this sum one need only retain
+the rightmost $\min(t,2b+3)$ digits and multiply by the number of
+free prefixes.
+\[
+\begin{array}{c|*{5}{r}}
+ t&19&20&21&22&23\\
+ N_t&1051816848&3155423920&9466396688&28398825520&85196664976
+\end{array}
+\]
 \end{proof}
 
 \begin{thebibliography}{9}
@@ -352,5 +432,8 @@ Integer Sequences}, \href{https://oeis.org/A087354}{A087354} and
 \bibitem{chains} Q. Wang and D. Dong, \emph{Arbitrarily Long Increasing
 Chains of Squares Whose Concatenation Remains a Square},
 \href{https://github.com/dongxuelian2/oeis-papers/blob/main/papers/A087354/main.pdf}{companion manuscript}, 2026.
+\bibitem{sparse} Q. Wang and D. Dong, \emph{Decimal Squares with Digits
+$1,4,9$: Sparse Roots and Local Square Tests},
+\href{https://github.com/dongxuelian2/oeis-papers/blob/0384356e61c17917485d06ca2dae552c68ec3e3a/papers/A006716/main.pdf}{companion manuscript}, 2026.
 \end{thebibliography}
 \end{document}
