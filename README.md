@@ -191,7 +191,7 @@ The 46 groups are ordered by their lowest OEIS number. Each group links to its m
   - **Result:** We proved both conjectured asymptotic formulas with bounded additive errors, and derived exact counting and nth-term formulas for both cotangent-floor sequences.
 
 - **[A260056](papers/A260056/)**
-  - [A260056](https://oeis.org/A260056): Irregular triangle read by rows: coefficients T(n, k) of certain polynomials p(n, x) with exponents in increasing order, n >= 0 and 0 <= k <= 2\*n.
+  - [A260056](https://oeis.org/A260056) (published): Irregular triangle read by rows: coefficients T(n, k) of certain polynomials p(n, x) with exponents in increasing order, n >= 0 and 0 <= k <= 2\*n.
   - **Result:** We proved the column binomial-sum formula and the precise finite-difference order, and identified the alternating antidiagonal generating function.
 
 - **[A308090](papers/A308090/)**
