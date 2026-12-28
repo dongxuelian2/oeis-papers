@@ -2,6 +2,32 @@
 
 [Paper](main.pdf) · [LaTeX](main.tex) · [A006716](https://oeis.org/A006716) · [A027675](https://oeis.org/A027675)
 
+The [supplement](weight.pdf) ([LaTeX](weight.tex)) bounds the length by `min(67r^2/63+25r/12, 999r^2/1000+6r)`. Its Theorem 5.1 classifies roots through weight 27, hence all squares through 54 digits. The list still consists of the 17 roots in A027675. Theorem 4.1 bounds the length linearly in the sum of the periods for a fixed number of pieces under a condition on base-ten Wieferich primes. The verified list contains 606 periods, including 1 through 376 and 230 further periods up to 896.
+
+## Supplement checks
+
+Use Python 3 with [python-flint](https://pypi.org/project/python-flint/) for the last calculation. The first three use the standard library.
+
+```sh
+python3 checks/ledger.py
+python3 checks/carry_fourier.py
+python3 checks/rotation.py
+python3 checks/periods.py
+```
+
+[The recorded searches](records/) cover weights 24, 26 and 27. The ledger check compares all six branches to the roots, histogram totals and the original weight-24 counts. To repeat the weight-27 enumeration with a C++17 compiler supporting unsigned 128-bit integers and OpenMP, use
+
+```sh
+work=$(mktemp -d)
+g++ -std=c++17 -O3 -march=native -fopenmp -DLO=18 -DSHARD checks/sparse.cpp -o "$work/sparse"
+OMP_NUM_THREADS=6 "$work/sparse" 398217 > "$work/sparse27.txt" 2> "$work/sparse27.progress"
+python3 checks/ledger.py "$work/sparse27.txt"
+```
+
+The run needs several GB of memory. For 64-bit MinGW GCC the tested extra flags are `-mprefer-vector-width=128 -mstackrealign -mincoming-stack-boundary=4`. For weight 26 use `-DLO=17` and the corresponding output names. For weight 24 use `-DHI=8 -DLO=16 -DOVERLAP=4`. The original weight-26 patch targets the separate verifier below.
+
+## Main paper
+
 If a square uses only the digits 1, 4 and 9, and its positive root has $r$ nonzero digits, then the square has at most $(9r^2+10r)/8$ digits. The carrying argument also bounds the length of every root prefix of weight $j$ by $(9j^2+10j)/8+1$.
 
 Theorem 2.3 classifies all such roots of weight at most 24, allowing zeros in arbitrary positions. The 17 roots are exactly the ones listed in A027675. This covers all squares of up to 48 decimal digits. Finiteness at unrestricted weight remains open. The related [square-block paper](../A087354/minima.pdf) identifies these lengths with the indices where A087354 attains the smallest possible digit count.

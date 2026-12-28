@@ -8,20 +8,11 @@ Start from the branch `research/consolidated-paper-proofs` or its merged revisio
 
 [Source snapshot](https://github.com/dongxuelian2/oeis-papers/tree/30058a50933411e8fa2906b13f64b60d6c84ab9f/papers/A006716) · [Paper](papers/A006716/main.pdf) · [Checks](papers/A006716/README.md)
 
-**Open question.** Are there only finitely many squares with digits in `{1,4,9}`? Theorem 2.3 settles all roots with at most 24 nonzero digits, including the proposed weight 18. All six units digits give the same 17 roots in total as A027675. The carry bound controls each fixed weight. Theorem 5.1 covers a bounded number of periodic pieces with periods at most 376. A general argument still has to handle unbounded weight and unrestricted digit patterns. For larger periods the cyclotomic squarefreeness condition in Section 5 is the first check.
+**Open question.** Are there only finitely many squares with digits in `{1,4,9}`? The [supplement](papers/A006716/weight.pdf) classifies all roots with at most 27 nonzero digits and all squares of up to 54 digits. Each of the six units classes gives exactly the corresponding roots in the 17-element list. Theorem 1.1 improves the weight bound by using the semicircle restriction on digit positions. Theorem 4.1 bounds the length linearly in the sum of the periods for a fixed number of pieces with admissible periods.
 
-**Next finite search.** The optional [patch](papers/A006716/weight26.patch) changes the split from 8 + 16 to 9 + 17 and the overlap from four digits to five. It leaves the default weight-24 certificate intact. From `papers/A006716` in a POSIX shell with Boost headers, GNU patch and an OpenMP compiler, run
+**Next steps.** To treat new periods, look for a prime outside `{3,487,56598313}` with `ord_p(10) | d` and `10^(p-1) = 1 (mod p^2)`. Theorem 3.1 forces such a prime in any rational square obstruction. Finiteness for words of unbounded weight and arbitrary digit patterns remains open.
 
-```sh
-work=$(mktemp -d)
-tr -d '\r' < verify_sparse.cpp > "$work/base.cpp"
-tr -d '\r' < weight26.patch | patch -o "$work/weight26.cpp" "$work/base.cpp"
-g++ -O3 -std=c++17 -Wall -Wextra -fopenmp "$work/weight26.cpp" -o "$work/weight26"
-"$work/weight26" 0
-OMP_NUM_THREADS=3 "$work/weight26" 781293 > "$work/weight26.log"
-```
-
-The leading search reached 983,920 prefixes and 215,314,570 overlap pairs. The ninth gap has maximum 9. The interrupted join produced zero completed units rows, so restart all six. Reserve several GB of memory. A single digit argument runs one branch. Save each completed branch's `cuts`, `matches`, `checked` and `roots`, and compare the roots with Theorem 2.3. A mismatch signals a new candidate or a verification error. Check every candidate by direct squaring. Extend the theorem only after all six branches agree with the proposed list and the coverage proof reflects the new split.
+**Search.** The [recorded branches](papers/A006716/records/) and [build instructions](papers/A006716/README.md) cover weights 24, 26 and 27. For a larger search, change the low cutoff to 19 with nine leading nonzero digits and five digits of overlap. Check all six units classes and compare the roots by direct squaring. The completed weight-27 search used 983,920 leading prefixes and 215,314,570 pairs.
 
 ### A087354 · Least squares formed from square blocks
 

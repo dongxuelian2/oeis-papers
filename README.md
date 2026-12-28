@@ -39,7 +39,7 @@ The 50 groups are ordered by their lowest OEIS number. Each group links to its m
 - **[A006716 / A027675](papers/A006716/)**
   - [A006716](https://oeis.org/A006716): Squares with digits 1, 4, 9.
   - [A027675](https://oeis.org/A027675): When squared gives number composed of digits {1,4,9}.
-  - **Result:** We proved that exactly 17 roots have at most 24 nonzero digits and that a root with `r` nonzero digits yields at most `(9r^2+10r)/8` square digits. Using the effective Subspace Theorem, we proved finiteness for any fixed number of periodic pieces of periods at most 376 in the square.
+  - **Result:** We proved that exactly 17 roots of weight at most 27 give squares over `{1,4,9}` and that the square length is at most `min(67r^2/63+25r/12, 999r^2/1000+6r)` for root weight `r`. For a fixed number of periodic pieces we proved a linear bound in their total period under a condition verified for [606 periods](papers/A006716/weight.pdf).
 
 - **[A018796 / A018851 / A272677 / A272678](papers/A272678/)**
   - [A018796](https://oeis.org/A018796): Smallest square that begins with n.
