@@ -14,9 +14,9 @@
 \newcommand{\len}{\ell}
 \newcommand{\cat}{\mathbin\Vert}
 \newcommand{\nn}[1]{9^{[#1]}}
-\title{Squares Made of Squares\\A Five-Fourths Digit Bound and the First 45 Minima}
+\title{Squares Made of Squares\\A Five-Fourths Digit Bound and the First 46 Minima}
 \author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}\\[0.4em]Daoyu Dong\\{\small University of Electronic Science and Technology of China, Chengdu, China}}
-\date{December 26, 2026}
+\date{December 28, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -26,8 +26,9 @@ $\lfloor(5n+118)/4\rfloor$ digits for every $n$. Four quintic polynomials
 supply witnesses in all sixteen residue classes for $n\ge61$.
 An algorithm using both ends of the square then
 computes the minimum using $O(n^{O(1)}\,2.59^n)$ bit operations.
-We give an exact integer enumeration through $n=45$ and show that $29$
-is the first index requiring two extra digits.
+We give an exact integer enumeration through $n=46$ and show that $29$
+is the first index requiring two extra digits. We also construct a common
+split prefix for finitely many prescribed unit square suffixes.
 \end{abstract}
 
 \section{Splitting the values of squared polynomials}
@@ -250,9 +251,9 @@ bounded by
 Now $e\le(n+118)/4$ and $\sqrt{\lambda}\,12^{1/8}<2.59$.
 \end{proof}
 
-\section{Exact values through 45}\label{sec:values}
+\section{Exact values through 46}\label{sec:values}
 \begin{theorem}[Computer-assisted minima]\label{thm:values}
-For $1\le n\le45$, $a(n)$ is the square of the root in the table.
+For $1\le n\le46$, $a(n)$ is the square of the root in the table.
 The excess is two at $29$ and $32$, and is at most one elsewhere in
 this range.
 \end{theorem}
@@ -283,7 +284,7 @@ $n$&$\sqrt{a(n)}$&Starts&$n$&$\sqrt{a(n)}$&Starts\\ \midrule
 20&10541627538&5&43&3389903378290005473038&22\\
 21&21081079479&--&44&10544866008841431039229&38\\
 22&105827427893&14&45&33378802322731625311713&44\\
-23&380722272988&21&&&\\
+23&380722272988&21&46&118803198376198481079479&15\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -350,8 +351,8 @@ $n$&$L=n$&$L=n+1$&$L=n+2$\\\midrule
 In particular, lengths $29$ and $30$ both fail at index $29$, while
 the two blocks $16$ at starts $16$ and $29$ give a length-$31$ witness.
 
-\paragraph{Lengths above 38.}
-For $38\le n\le 45$ we use Theorem~2.3 of \cite{sparse}.
+\paragraph{Lengths from 38 onward.}
+For $38\le n\le 46$ we use Theorem~2.3 of \cite{sparse}.
 Every square with at most $48$ digits has a root of at most $24$ digits.
 The largest square in the classification with digits in $\D$ has
 $36$ digits. Thus length $n$ is impossible, and we need only search
@@ -423,6 +424,107 @@ free prefixes.
  N_t&1051816848&3155423920&9466396688&28398825520&85196664976
 \end{array}
 \]
+For the last row the inclusive search up to
+$118803198376198481079479$ visited $10\,974\,460\,041$ prefix
+intervals and $50\,911\,361\,584$ root candidates there. The
+$85\,196\,664\,976$ suffix residues gave $16\,019\,670\,254$
+in-range candidates. The least root returned is the stated bound,
+whose square has the block $36$ in positions $15,16$.
+\end{proof}
+
+\section{A common prefix for prescribed suffixes}\label{sec:prefix}
+
+Call a decimal word \emph{split} if it is a concatenation of positive
+square blocks. In this section a suffix has a prescribed width and may
+start with zeros. We first complete one suffix to a single square while
+keeping the new prefix split.
+
+\begin{lemma}\label{lem:completion}
+Suppose $d\ge3$, $0<T<10^d$, $T\equiv1\bmod8$, and
+$T\equiv\pm1\bmod5$. There are arbitrarily large split integers $H$
+such that $10^dH+T$ is a square. Two blocks suffice for $H$ when
+$d$ is even, and three suffice when $d$ is odd.
+\end{lemma}
+\begin{proof}
+For odd $d$ first prepend the block $1$, replacing $(d,T)$ by
+$(d+1,10^d+T)$. Now write $d=2l$ and $A=10^l$. We seek positive
+integers $s,w$ satisfying
+\[
+ s^2\equiv T\pmod{2A},\qquad (s,10)=1,\qquad
+ w\equiv0\pmod{2A},\qquad 10w^2\equiv-T\pmod s .
+\]
+For $T$ a square, take $s=\sqrt T$ and any multiple of $2As$ for $w$.
+Otherwise the hypotheses give a unit square root of $T$ modulo
+$\operatorname{lcm}(2A,8)$ by the square tests at $2$ and $5$.
+Fix this class for $s$. For each prime $p\mid T$ fix a nonzero class
+of $s\bmod p$. At least one such $p$ occurs to an odd power. By
+quadratic reciprocity, varying the quadratic character at that $p$
+lets us prescribe $(-10T/s)=1$ for primes $s$ in the resulting class,
+since the factors at $-1,2,5$ are already fixed. Dirichlet's theorem
+gives a prime $s$ in this class. The two conditions on $w$ now admit
+an arithmetic progression by the Chinese remainder theorem.
+
+Set
+\[
+ z=\frac{s+(T+10w^2)/s}{2},\qquad
+ v=\frac{z-s}{A}=\frac{T+10w^2-s^2}{2As}.
+\]
+The congruences give integers $v,z$, with $z$ prime to $10$, and
+\[
+                     z^2-10w^2=T+10^dv^2 .
+\]
+Choose $w$ large enough that $v>0$ and $\len(v^2)$ is odd. Indeed
+$v^2$ tends to infinity with successive ratios tending to $1$ along
+the progression, so it attains every sufficiently large digit length.
+
+Write $\epsilon=19+6\sqrt{10}$, of norm $1$, and
+\[
+ (z+w\sqrt{10})\epsilon^i=z_i+w_i\sqrt{10},\qquad
+ \epsilon^h=a_h+b_h\sqrt{10}.
+\]
+For any $m\ge1$ we can choose arbitrarily large $i$ with
+$10^m\mid w_i$. To see this, the doubling identity
+$b_{2h}=2a_h b_h$ and the fifth-power expansion give
+\[
+ \nu_2(b_{2^j})=j+1,\qquad \nu_5(b_{5^j})=j\qquad(j\ge0).
+\]
+Here $a_h$ is a unit at both primes, and in the fifth power
+$b_{5h}/b_h=5a_h^4+100a_h^2b_h^2+100b_h^4$.
+The same unit property holds for $z_i$ by the norm identity.
+Starting with $w_0$ even, lift an exponent with $2^j\mid w_i$
+to one with $2^{j+1}\mid w_i$ by adding either $0$ or $2^{j-1}$
+for $j\ge1$, using $w_{i+h}=a_hw_i+b_hz_i$.
+At $5$, starting at $j=0$, add $t5^j$ with $0\le t<5$.
+After division by $a_{5^j}^t$ the new coefficient modulo $5^{j+1}$
+is $w_i+t z_i b_{5^j}/a_{5^j}$, so exactly one $t$ works.
+The final conditions persist modulo $2^{m-1}$ and $5^m$ in the
+exponent, respectively. Combine them by the Chinese remainder theorem.
+
+Choose $m$ with $2m+1>d+\len(v^2)$ and write $w_i=10^m u$.
+The norm identity becomes
+\[
+ z_i^2=10^d\bigl(10^{2m+1-d}u^2+v^2\bigr)+T.
+\]
+The expression in parentheses concatenates $u^2$ followed by
+$2m+1-d-\len(v^2)$ zeros and then $v^2$. The number of zeros is
+even, so the first block including the zeros is a square. Letting
+$i$ grow gives the assertion.
+\end{proof}
+
+\begin{theorem}
+For any finite nonempty set of suffixes of the same width satisfying
+Lemma~\ref{lem:completion}, a common split prefix makes all the
+resulting words split. In particular, for any $h\ge3$ the split
+integers contain arbitrarily long arithmetic progressions of
+difference $10^h$.
+\end{theorem}
+\begin{proof}
+Process the suffixes in any order. At each step apply the lemma to
+the entire current word at that index, then prepend the resulting
+prefix to every word. The processed words stay split, and the last
+three digits preserve both congruences. For a progression of length
+$b$ use $1+j10^h$ for $0\le j<b$, padded on the left to a common
+width of at least three. The common prefix preserves all differences.
 \end{proof}
 
 \begin{thebibliography}{9}

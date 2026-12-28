@@ -27,19 +27,18 @@ The leading search reached 983,920 prefixes and 215,314,570 overlap pairs. The n
 
 [Paper](papers/A087354/minima.pdf) · [Checks](papers/A087354/README.md) · [Certified rows](papers/A087354/b087354.txt)
 
-The length bound is `floor((5n+118)/4)` for all positive indices. The table ends at 45. A search found the following **candidate** for row 46. Its square has 47 digits and the two-digit block `36` starts at position 15 from the left. Length 46 is excluded by A006716. Minimality within length 47 remains to be checked.
+The length bound is `floor((5n+118)/4)` for all positive indices. The table ends at 46. The two-sided search with inclusive root bound `118803198376198481079479` gives the minimum at row 46, with block `36` starting at position 15. Section 4 constructs a common prefix for a finite family of square suffixes coprime to 10 and gives arbitrarily long arithmetic progressions of words split into square blocks.
 
-From `papers/A087354`, run
+From `papers/A087354` run
 
 ```sh
 work=$(mktemp -d)
 g++ -O3 -std=c++17 -Wall -Wextra verify_extra.cpp -o "$work/extra"
-cp b087354.txt "$work/row46.txt"
-printf '%s\n' '46 14114199944414369411494491914191119149114911441' >> "$work/row46.txt"
-"$work/extra" --check 46 < "$work/row46.txt"
+"$work/extra" --check 46 < b087354.txt
+"$work/extra" --find 48
 ```
 
-The candidate root is `118803198376198481079479`. The check searches both ends up to and including that root. If a smaller value is reported, replace the trial row and confirm it. Next, `"$work/extra" --find 48` tests length 48 for row 47. A zero result would require a search with more than one extra digit. For lengths above 48 extend the arithmetic bounds and the independent exclusion of length `n` before extending the table.
+The last command tests length 48 for row 47. Length 47 is excluded by A006716. A zero result calls for a search with at least two extra digits. For lengths above 48 extend the arithmetic bounds in the verifier.
 
 ## [33](https://github.com/dongxuelian2/oeis-papers/pull/33) · Lucas–Pell square indices
 

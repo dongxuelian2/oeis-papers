@@ -127,7 +127,7 @@ The 50 groups are ordered by their lowest OEIS number. Each group links to its m
   - [A087354](https://oeis.org/A087354): Smallest square which is the concatenation of n nonzero squares.
   - [A391022](https://oeis.org/A391022): Minimal square obtained by concatenating n distinct nonzero squares in ascending order.
   - [A391189](https://oeis.org/A391189): a(n) = least integer m such that concatenating n distinct nonzero squares <= m^2 in ascending order yields a perfect square.
-  - **Result:** We proved that for every `n>=1`, a strictly increasing list of `n` positive squares can be concatenated to form another square, establishing existence for all three sequences. For A087354 we also proved that the length is at most `floor((5n+118)/4)` and determined the [first 45 minima](papers/A087354/minima.pdf).
+  - **Result:** We proved that for every `n>=1`, a strictly increasing list of `n` positive squares can be concatenated to form another square, establishing existence for all three sequences. For A087354 we also proved that the length is at most `floor((5n+118)/4)` and determined the [first 46 minima](papers/A087354/minima.pdf).
 
 - **[A088862 / A090335](papers/A088862-A090335/)**
   - [A088862](https://oeis.org/A088862): Smallest number with exactly n prime factors (possibly with repetitions) such that in binary representation the divisors >1 form a prefix code.
