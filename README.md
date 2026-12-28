@@ -199,7 +199,7 @@ The 46 groups are ordered by their lowest OEIS number. Each group links to its m
   - **Result:** We proved the complete formula `a(n)=n+1` when `n+1` is a prime at least 5, and `a(n)=1` otherwise.
 
 - **[A308620](papers/A308620/)**
-  - [A308620](https://oeis.org/A308620): Number of states in the evolutionary spatial prisoner's dilemma with n players.
+  - [A308620](https://oeis.org/A308620) (published): Number of states in the evolutionary spatial prisoner's dilemma with n players.
   - **Result:** We derived the conjectured rational generating function and order-10 recurrence from the exact state-count formula. The recurrence applies from `n=12`, with an exceptional value at `n=11`.
 
 - **[A334595](papers/A334595/)**
