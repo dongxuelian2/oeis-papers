@@ -172,7 +172,7 @@ The 50 groups are ordered by their lowest OEIS number. Each group links to its m
 - **[A231206 / A231207](papers/A231206-A231207/)**
   - [A231206](https://oeis.org/A231206): List the minimum run lengths of terms whose concatenation yields a prime; always use the smallest (positive) number not occurring earlier.
   - [A231207](https://oeis.org/A231207): The prime a(n) = concatenate(A231206(S(n-1)+1 .. S(n))) occurring in the construction of A231206, where S(n) = Sum_{1 &lt;= k &lt;= n} A231206(k).
-  - **Result:** We proved that the greedy construction in every base gives a computable permutation with computable inverse. The mean positive forward displacement over the first `R` block ends is at least a constant times `log R / log log R` for large `R`.
+  - **Result:** We proved that the greedy construction in every base gives a computable permutation with computable inverse. We proved a lower bound of order `log R / log log R` for the mean positive displacement over the first `R` block ends, and the law `S_N ~ N^2/2` under [short-interval prime counts](papers/A231206-A231207/boundaries.pdf).
 
 - **[A236383](papers/A236383/)**
   - [A236383](https://oeis.org/A236383): Smallest k such that k^2 is a concatenation of two numbers x and y where y = x + n^2 and x and y have the same number of digits.

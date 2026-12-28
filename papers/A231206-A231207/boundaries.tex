@@ -1,0 +1,629 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,booktabs,longtable,array,enumitem}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\setlist{itemsep=1pt,topsep=2pt}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}\newcommand{\cE}{\mathcal E}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cnt}{\mathcal P}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\good}{\mathcal G}
+
+\title{Self-Describing Prime Runs\\Block Boundaries and Short Prime Intervals}
+\author{Supplement for A231206 and A231207\\{\small Companion to the paper by Qichao Wang and Daoyu Dong}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Write $S_N$ for the sum of the first $N$ run lengths and $H(x)=\log x/\log\log x$. We
+reduce the law $S_N\sim N^2/2$ to finitely many orbits under a hypothesis on prime
+counts in intervals of length $D\log^2 x$ and longer. In base ten a single prime in
+each sufficiently late interval of length $33H(x)^2/25$ gives $a(n)=o(n^2)$ and
+$S_n=O(n^2)$. With a second count at width $\varepsilon H(x)^3$ it gives the quadratic
+asymptotic.
+\end{abstract}
+
+Fix an integer base $b\ge2$. Start with $a(1)=2$. Write $S_j=\sum_{i\le j}a(i)$ and
+$S_0=0$. Block $j$ occupies positions $S_{j-1}+1,\ldots,S_j$ and has length
+$L_j=a(j)$. At an ordinary position take the least unused positive integer. At the end
+of a block take the least unused positive integer $v_j=a(S_j)$ making the
+concatenation of the block prime. All logarithms are natural.
+
+\section{Results}
+Put $\HH(x)=\log x/\log\log x$ and let $\cnt(x,y)$ count the primes in the real
+interval $[x,x+y)$. The conjecture is
+\begin{equation}\label{eq:law}
+                         S_N\sim N^2/2 .
+\end{equation}
+We give conditional results. In the strongest decimal result,
+Theorem~\ref{th:decimal}, the hypothesis on the shortest intervals asks for just one
+prime. The short-interval estimates are assumptions throughout.
+
+\begin{thm}\label{th:const}
+Suppose there is a constant
+\[
+                   0<c<\frac{2(b-1)}{2b-1}
+\]
+such that $\cnt(x,c\HH(x)^2)\to\infty$ as $x\to\infty$. Then \eqref{eq:law} holds. In
+base ten the upper endpoint for the constant is $18/19$.
+\end{thm}
+
+The uniform prime gap condition of \cite{pr}, namely gaps of size $o(\HH(x)^2)$,
+implies the counting hypothesis of Theorem~\ref{th:const}. The latter allows gaps
+comparable to $\HH(x)^2$ in part of the tested interval. We first use longer intervals
+to isolate the orbits which can contribute to the main term.
+
+\medskip
+\noindent\textbf{Hypothesis W.}
+For every $K\ge1$ there exist $D=D_K\ge1$ and $x_K$ such that
+\begin{equation}\label{eq:wide}
+ x\ge x_K,\qquad D\log^2 x\le y\le x
+ \quad\Longrightarrow\quad
+               \cnt(x,y)\ge K y/\HH(x)^2.
+\end{equation}
+We allow arbitrary growth of $D_K$ with $K$. This condition concerns widths at least a
+constant multiple of $\log^2 x$.
+
+Call $i_0,i_1,\ldots$ an orbit if $i_0$ is a positive integer and $i_{r+1}=S_{i_r}$.
+The map $i\mapsto S_i$ is strictly increasing with $S_i>i$. Thus the positive integers
+partition into disjoint orbits, each beginning at a point without a predecessor.
+
+\begin{thm}\label{th:orbit}
+Assume W. There are finitely many pairwise disjoint orbits
+$\mathcal C_1,\ldots,\mathcal C_q$ such that, writing $t_\nu(N)$ for the last point of
+each orbit at most $N$, we have
+\begin{equation}\label{eq:finite}
+               S_N=\frac{N^2}{2}+\sum_{\nu=1}^q a(t_\nu(N))+o(N^2).
+\end{equation}
+Here $N$ is sufficiently large, and we allow $q=0$. Thus \eqref{eq:law} is equivalent
+to the condition $a(i_r)/i_r^2\to0$ on every fixed orbit. If \eqref{eq:law} fails,
+some fixed orbit and some constant $\eta>0$ satisfy, at all sufficiently late points,
+\[
+                        a(i_r)>\eta i_r^2/\log^2 i_r.
+\]
+\end{thm}
+
+\section{An unconditional truncation estimate}
+Put $T_N=N(N+1)/2$ and $E(N)=\#\{j:S_j\le N\}$. Distinctness gives $S_j\ge T_j$ and
+$E(N)\le\sqrt{2N}$. At position $i$ the value is at least $i-1-E(i-1)$ since each
+earlier ordinary position advances the least unused integer by at least one. Ordinary
+values are at most their indices. Hence in the first $N$ positions every value greater
+than $N$ comes from a block end for $N\ge2$. Such values correspond in number to the
+omissions from $[1,N]$, at most $E(N)$. Thus
+\begin{equation}\label{eq:untr}
+                S_N=T_N+\sum_{S_j\le N}v_j+O(N^{3/2}).
+\end{equation}
+See also \cite{pr}. This argument uses just greediness and distinctness. Every
+nonempty prefix can be completed. For fixed integer $P>0$ the number of primes in
+$[(P+1/b)b^k,(P+1)b^k)$ grows without bound with $k$ by the prime number theorem. With
+an empty prefix take an unused prime. After each block the length of the next is
+already determined.
+
+Fix $K,D$, independently of W. Let $N$ be sufficiently large, take $b^2N<T\le N^2$,
+and put
+\[
+ w_j=\min(v_j,T),\qquad W_T(N)=\sum_{S_j\le N}w_j,\qquad
+ h_j=\begin{cases}
+ L_j\log N,&L_j<N^{1/4},\\
+ L_j,&L_j\ge N^{1/4}.
+ \end{cases}
+\]
+For $S_j\le N$ with $w_j>b^2 N$ let $B$ be the largest power of $b$ at most $w_j$.
+Write $P_j$ for the concatenation of this block without its last entry, assigning
+value zero to the empty word. Put
+\begin{equation}\label{eq:box}
+                 x=P_j B+B/b,\qquad y=(1-1/b)B.
+\end{equation}
+We can omit the finitely many blocks of length $1$. Otherwise $P_j\ge1$, so $y\le x$.
+Call this term deficient if
+\[
+y\ge D\log^2 x\quad\text{and}\quad \cnt(x,y)<K y/\HH(x)^2.
+\]
+Write $Z_T(N)$ for the sum of $w_j$ over these terms. Deficiency concerns just the
+single interval given in \eqref{eq:box}.
+
+\begin{lem}\label{lem:tr}
+There is a constant $b$ depending only on $C$ such that
+\begin{equation}\label{eq:tr}
+ \frac{W_T(N)}{N^2}
+ \le C\left(\frac1{\sqrt N}+\frac{\sqrt{DT}\log N}{N}
+                    +\frac1K+\frac{Z_T(N)}{N^2}\right).
+\end{equation}
+Moreover each nondeficient term with $w_j>b^2N$ satisfies at least one of
+\begin{equation}\label{eq:alt}
+ w_j\le C D L_j^2\log^2 N,\qquad
+ w_j\le\frac C{\sqrt K}\,h_j\sqrt{W_T(N)}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Each prime in \eqref{eq:box} corresponds to a suffix $t\in[B/b,B)$ completing the
+block. Here $t>w_j/b^2>N$ and $t<v_j$, so this suffix has occurred at an earlier block
+end. Every such $t$ is at most $T$ and contributes its full value to $W_T(N)$.
+Consequently
+\begin{equation}\label{eq:charge}
+                         W_T(N)\ge b^{-2}w_j\cnt(x,y).
+\end{equation}
+Since $B\le N^2$ and all prefix entries are ordinary outside the first block,
+$\log x\ll_b L_j\log N$. If $L_j\ge N^{1/4}$, the prefix contains at least $L_j-1$
+digits, so $\log\log x\gg_b\log N$. Thus in all cases $\HH(x)\ll_b h_j$. Use
+$y\gg_b w_j$ and nondeficiency in \eqref{eq:charge} to obtain \eqref{eq:alt}.
+
+In the first case we may also use $w_j\le T$ to get $w_j\ll_b\sqrt{DT}\,L_j\log N$.
+Observe that
+\[
+ \sum_{S_j\le N} L_j=S_{E(N)}\le N,\qquad
+ \sum_{S_j\le N}h_j\le N+O(N^{3/4}\log N).
+\]
+Sum the two cases separately and add the terms with $w_j\le b^2 N$ and the deficient
+terms to obtain
+\[
+ W_T(N)\ll_b N^{3/2}+\sqrt{DT}\,N\log N
+                 +\frac N{\sqrt K}\sqrt{W_T(N)}+Z_T(N).
+\]
+Absorb the square root term into the left side by the arithmetic--geometric mean
+inequality.
+\end{proof}
+
+\section{Reduction to finitely many orbits}
+Assume W. For each fixed $K$ choose the constant in \eqref{eq:wide}, denoted by $D_K$.
+Since $x>N$, for sufficiently large $N$ all the required intervals have $Z_T(N)=0$.
+The proof also works if we impose W just on the intervals in \eqref{eq:box}, with the
+count of \eqref{eq:wide}.
+
+\begin{lem}\label{lem:persist}
+Depending only on $b$ there are $K_*$ and $\gamma>0$ such that for fixed $K\ge K_*$,
+$D=D_K$ and $0<\eta\le\gamma/D$ and all sufficiently large $j$,
+\begin{equation}\label{eq:ind}
+ a(j)\le g_\eta(j)\quad\Longrightarrow\quad a(S_j)\le g_\eta(S_j),
+ \qquad g_\eta(z)=\frac{\eta z^2}{\log^2 z}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Take $N=S_j,\ T=g_\eta(N)$. For sufficiently large $N$ we have $b^2 N<T\le N^2$, so
+\eqref{eq:tr} gives
+\begin{equation}\label{eq:cut}
+ \frac{W_T(N)}{N^2}\le C\left(N^{-1/2}+\sqrt{D\eta}+1/K\right).
+\end{equation}
+Since $j\le\sqrt{2N}$ and $g_\eta$ is eventually increasing, the premise of
+\eqref{eq:ind} gives
+\[
+ L_j\le9\eta N/\log^2 N,\qquad h_j\le 9\eta N/\log^2 N
+\]
+for large $N$. The second estimate when $L_j<N^{1/4}$ follows from
+$N^{1/4}\log N=o(N/\log^2 N)$.
+
+If $v_j>T$ then $w_j=T$. Substitution in \eqref{eq:alt} implies at least one of
+\[
+ 1\le81C D\eta,\qquad
+ 1\le\frac{9C}{\sqrt K}
+             \sqrt{C\left(N^{-1/2}+\sqrt{D\eta}+1/K\right)} .
+\]
+First take $0<\gamma\le1$ with $81C\gamma<1$ and then $K_*$ with $9C\sqrt{3C/K_*}<1$.
+These choices exclude both alternatives.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:orbit}]
+Fix parameters as in Lemma~\ref{lem:persist}, say $K_0,D_0,\eta_0$. Call a position
+$i$ beyond a fixed threshold exceptional when $a(i)>g_{\eta_0}(i)$. All sufficiently
+large ordinary positions satisfy $a(i)\le i\le g_{\eta_0}(i)$, so exceptions are block
+ends. By the contrapositive of Lemma~\ref{lem:persist} each sufficiently large
+exception has an exceptional predecessor. Tracing back reaches a fixed finite initial
+interval, so all exceptions lie on finitely many orbits. Once $a(i)\le g_{\eta_0}(i)$
+at a sufficiently large point of an orbit, the same bound persists thereafter. Discard
+the orbits with finitely many exceptions, retaining
+$\mathcal C_1,\ldots,\mathcal C_q$.
+
+We show that the remaining end values sum to $o(N^2)$. Fix $K\ge K_*$ and take
+$0<\eta\le\min(\eta_0,\gamma/D_K)$. All sufficiently large violations $a(i)>g_\eta(i)$
+again lie on finitely many orbits, whose number may depend on $K,\eta$. Except at the
+last point up to $N$ on each orbit, we have $a(i)\le S_i\le N$. End values at most $N$
+contribute $O(N^{3/2})$ in total. Among the new orbits, the last point of each orbit
+outside $\mathcal C_1,\ldots,\mathcal C_q$ contributes at most $g_{\eta_0}(N)=o(N^2)$
+since it eventually avoids the old exceptions. All other ends can be truncated at
+$T=g_\eta(N)$ without loss apart from a fixed initial segment. Thus after removing the
+last points in the theorem, the limsup of the remaining sum divided by $N^2$ is at
+most
+\[
+                          C(\sqrt{D_K\eta}+1/K).
+\]
+Let $\eta\downarrow0$ and then $K\to\infty$. Substitution in \eqref{eq:untr} gives
+\eqref{eq:finite}.
+
+If \eqref{eq:law} holds, positivity and \eqref{eq:untr} show that each end value is of
+smaller order than the square of its position. The converse follows from
+\eqref{eq:finite} and $t_\nu(N)\le N$. If the asymptotic fails, the limsup of
+$a(i_r)/i_r^2$ is positive on at least one retained orbit.
+\end{proof}
+
+\section{The critical constant}
+\begin{proof}[Proof of Theorem~\ref{th:const}]
+The counting hypothesis implies W. Indeed for $x\le z\le2x$ we have
+$\HH(z)/\HH(x)\to1$ uniformly. Divide the interval into pieces of length $2c\HH(x)^2$
+covering $[x,x+y)$ except for the final remainder. For $y\ge\log^2 x$ there are at
+least $y/(4c\HH(x)^2)$ whole pieces, each containing a number of primes tending
+uniformly to infinity. We may thus apply Theorem~\ref{th:orbit}.
+
+Suppose \eqref{eq:law} fails. On an orbit of Theorem~\ref{th:orbit} put
+$d_r=a(i_r)/i_r^2$ and take a subsequence with $d_{r+1}\to d=\limsup d_r>0$. Write
+$j=i_r,\ n=S_j=i_{r+1},\ L=L_j,\ v=v_j$. Distinctness of the first $j-1$ terms implies
+\[
+                n\ge j(j-1)/2+L .
+\]
+For $d<\infty$ we have $L/n\le d/(1/2+d)+o(1)$, so
+\[
+               \liminf\frac{v}{L^2}\ge \frac{(d+1/2)^2}{d}
+                          =2+\frac{(d-1/2)^2}{d}\ge2 .
+\]
+For $d=\infty$ use $L\le n$ to get $v/L^2\to\infty$. Replacing $v$ by $U=\min(v,3n^2)$
+gives in both cases
+\begin{equation}\label{eq:critical}
+          U\ge\alpha n^2,\qquad U\ge(2-o(1))L^2
+\end{equation}
+for some fixed $\alpha>0$. Let $B$ be the largest power of $b$ at most $U$. Of the two
+suffix intervals $[B/b,B)$ and $[B,U)$ the larger width is at least
+\[
+           \max((1-1/b)B,\ U-B)\ \ge\ \frac{b-1}{2b-1}U .
+\]
+Suffixes have fixed digit length within each interval. Every suffix in the wider
+interval is below $v$ and at least $U/b^2\ge(\alpha/b^2)n^2$. A suffix giving a prime
+must already have appeared at an earlier end. By the proof of Theorem~\ref{th:orbit},
+apart from the $q$ last orbit points, the sum of all end values up to $n$ is $o(n^2)$.
+Thus at most $q$ primes arise in this interval.
+
+On the other hand the concatenations form a full integer interval. Its left endpoint
+$x$ satisfies $x=P_j B+B/b$ or $x=P_j bB+B$, whence
+\[
+           \log x\le L\log n+O_b(L+\log n).
+\]
+On this orbit $L>\eta_0 j^2/\log^2 j$, and $n$ may be much larger than $j^2$. We split
+according to size to handle all growth rates of $n$. If $L<n/\log^2 n$, then
+$\HH(x)=o(n)$. If $L\ge n/\log^2 n$, the prefix has at least $L-1$ digits, giving
+$\log\log x\ge(1-o(1))\log n$ and hence $\HH(x)\le(1+o(1))L$. By \eqref{eq:critical}
+and $c<2(b-1)/(2b-1)$ the width in either case is at least $c\HH(x)^2$. The number of
+primes must then tend to infinity, a contradiction.
+\end{proof}
+
+\begin{cor}
+Failure of the quadratic asymptotic forces at least one of two obstructions. First,
+among intervals of \eqref{eq:box} there may be a fixed $K$ such that for every $D$
+deficient terms occur at arbitrarily large scales. Second, on one fixed orbit there
+may be an infinite sequence of intervals constructed above with uniformly bounded
+prime counts, whose widths for every $c<2(b-1)/(2b-1)$ are eventually at least
+$c\HH(x)^2$.
+\end{cor}
+\begin{proof}
+In the absence of the first obstruction all the counts used in the proof of
+Theorem~\ref{th:orbit} hold. Repeat the preceding contradiction argument up to the
+final appeal to the count at the critical width.
+\end{proof}
+
+\section{A single prime at the critical scale in base ten}
+Fix $b=10$. The preceding section used two neighboring suffix intervals once each.
+When an end value supplies a later length, its digit count is determined as well.
+Carrying this restriction through repeated iterations raises $18/19$ to $33/25$ and
+requires just one prime at this scale.
+
+\begin{thm}\label{th:decimal}
+Consider two prime distribution hypotheses.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For sufficiently large $x$, $\cnt(x,\tfrac{33}{25}\HH(x)^2)\ge1$.
+\item For every fixed $\varepsilon>0$, $\cnt(x,\varepsilon\HH(x)^3)/\HH(x)\to\infty$.
+\end{enumerate}
+Under \textup{(i)} alone, $a(n)=o(n^2)$ and $S_n=O(n^2)$. In this case \eqref{eq:law}
+is equivalent to
+\begin{equation}\label{eq:plain}
+\sum_{\substack{S_j\le N\\ j\ \text{ordinary}}}v_j=o(N^2).
+\end{equation}
+Under the additional hypothesis \textup{(ii)}, \eqref{eq:law} holds.
+\end{thm}
+Here ordinary refers to the index $j$ determining the block length. Hypothesis W
+implies \textup{(ii)} since $\HH(x)^3/\log^2x\to\infty$. The assumption of
+Theorem~\ref{th:const} implies both \textup{(i)} and \textup{(ii)}.
+
+\subsection{Ranking lengths and end values separately}
+Assume just \textup{(i)} and write $c=33/25$, $J=E(N)$. Put
+\[
+             W(N)=\sum_{S_j\le N}v_j,\qquad T=10^4N^2.
+\]
+Continue to use $w_j=\min(v_j,T)$. For $w>0$ let $B\le w$ be the largest integral
+power of ten in this range and put
+\[
+ F(w)=\max(9B/10,w-B).
+\]
+This function is continuous and nondecreasing, with $F(10w)=10F(w)$ and
+$F(w)\ge 9w/19$. The longer of $[B/10,B)$ and $[B,w)$ has length $F(w)$ and left
+endpoint at least $w/19$. Its integers all have the same digit count whenever we use
+it below.
+
+For $j\le J$ put
+\[
+ u_j=L_j\log(10N)+\log(10^6 N^2),\qquad H_j=u_j/\log u_j .
+\]
+Appending suffixes between $N$ and $T$ of fixed digit length gives concatenations and
+a right endpoint at most $\exp(u_j)$, since ordinary prefix values are at most $N$.
+Hence $\HH$ is bounded by $H_j$ there. Every subinterval of width $cH_j^2$ in such a
+suffix interval therefore contains a suffix giving a prime. We use only suffixes $>N$
+strictly smaller than the end value under consideration. Every suffix giving a prime
+must then have been used at an earlier block end. At most one block has length one,
+and for large $N$ its end value is below $N$.
+
+We have
+\begin{equation}\label{eq:Hmoments}
+ \sum_{j\le J}H_j\le(2+o(1))N,\qquad
+ H_j\le
+ \begin{cases}
+ (3/2+o(1))L_j & (L_j\ge N^{2/3}),\\
+(1+o(1))L_j & (L_j\ge\delta N,\ \delta>0\text{ fixed}).
+ \end{cases}
+\end{equation}
+Indeed, for $L_j<\sqrt N/\log^2 N$ there are at most $\sqrt{2N}$ terms and their $H_j$
+sum to $o(N)$. Otherwise $H_j\le(2+o(1))L_j$, and we use $\sum L_j\le N$. The other
+two estimates follow from the corresponding lower bounds on $\log u_j$.
+
+When $w=w_j>100N$ divide the longer interval into whole pieces of length $cH_j^2$ and
+a remainder. The successful suffixes are earlier end values. Counting block $j$ itself
+as well gives
+\[
+ W_T(N)\ge\left(1+\floor{F(w)/(cH_j^2)}\right)w/19,
+ \qquad w_j\le8H_j\sqrt{W_T(N)}.
+\]
+Summing gives $W_T(N)\le O(N^{3/2})+(16+o(1))N\sqrt{W_T(N)}$. Thus $W_T(N)<300N^2$ and
+truncation never occurs. Consequently
+\begin{equation}\label{eq:Wtop}
+                       W(N)\le 300N^2 .
+\end{equation}
+
+\smallskip
+\noindent\textbf{Two rank inequalities.}
+Arrange $v_1,\ldots,v_J$ in decreasing order $x_1,\ldots,x_J$. Separately arrange the
+$L_j$ in decreasing order $l_1,\ldots,l_J$, writing the quantity associated with $l_i$
+among the values $H_j$ as $h_i$. Since $H_j$ increases with $L_j$, the $h_i$ are
+decreasing as well. The two orderings may differ. For $0\le k\le J$ write
+\[
+                     W_k(N;b)=\sum_{\substack{i>k\\x_i\ge b}}x_i .
+\]
+For $k\ge J$ or $i>J$ set the corresponding tail sum or $x_i$ to zero. When $x_i>100N$
+we have
+\begin{align}
+ x_i&\le8 h_i\sqrt{W_{i-1}(N;x_i/19)}, \label{eq:rank1}\\
+ x_i&\le b+\sqrt{2c}\,h_i\sqrt{W_i(N;b)+4x_i}
+          \qquad (2N\le b\le x_i). \label{eq:rank2}
+\end{align}
+Among the blocks giving $x_1,\ldots,x_i$ take the one with smallest $H_j$. Since there
+are $i$ such blocks, this minimum $H_j$ satisfies $H_j\le h_i$ and the output is at
+least $x_i$. Divide the longer interval associated with $x_i$ into pieces of width
+$c h_i^2$. A successful suffix in any complete piece must be among
+$x_{i+1},\ldots,x_J$. Counting $x_i$ as well gives \eqref{eq:rank1}.
+
+Next cut $[b,x_i)$ at powers of ten. In each piece $[s,u)$, working from right to
+left, take $k'=\floor{(u-s)/z}$ intervals of length $z=c h_i^2$. The sum of successful
+suffixes is at least $\sum_{a=1}^{k'}(u-az)$. The unused part at the bottom has length
+below $z$, so
+\[
+             \int_s^u t\,dt\le z\sum_{a=1}^{k'}(u-az)+2zu .
+\]
+The sum of the right endpoints is at most $x_i+10x_i/9$. In fact the term $2zu$ in the
+preceding bound can be replaced by $zu$. Write $u-s=k'z+\theta,\ 0\le\theta<z$. The
+error divided by $z$ equals $k'z/2+\theta s/z+\theta^2/(2z)\le(u+s)/2$. Thus the total
+error is at most $4zx_i$. This gives $(x_i^2-b^2)/2\le z(W_i(N;b)+4x_i)$ and hence
+\eqref{eq:rank2}.
+
+\subsection{The number of large values at the same scale}
+From any sequence $N\to\infty$ extract a diagonal subsequence such that for each fixed
+$i$,
+\[
+ x_i/N^2\to X_i,\qquad l_i/N\to Y_i,\qquad J^2/N\to\theta.
+\]
+By \eqref{eq:Hmoments} and the definitions, $h_i/N\to Y_i$. Indeed for $Y_i>0$, the
+corresponding $u_j$ is $(Y_i+o(1))N\log N$. For $Y_i=0$ use the separate estimates for
+$l_i\le\sqrt N$ and $l_i>\sqrt N$. Take limits in each finite partial sum and increase
+the number of terms to obtain $\sum X_i\le300,\ \sum Y_i\le1$. Put
+\[
+       d_k=\sup\sum_{i>k}X_i,\qquad k=0,1,2,\ldots ,
+\]
+The supremum runs over all such subsequences. We use finite partial sums before
+passage to the limit.
+
+On a single subsequence we always have
+\begin{equation}\label{eq:mass}
+                \sum_{i>k}Y_i\le\frac{d_k}{1/2+d_k}.
+\end{equation}
+Indeed take $s>k$ with $Y_s>0$. Since $J\le\sqrt{2N}$, for large $N$ the largest $s$
+lengths are end values at positions $1,\ldots,J$. Pass to a further subsequence of the
+sequence of $J$ and form the analogous limit sequence $X'_i$. Then $Y_i=\theta X'_i$
+for $1\le i\le s$, so $\sum_{k<i\le s}Y_i\le\theta d_k$. Also, removing these $s$
+lengths leaves $J-s$ distinct values, so $\sum_{i\le s}Y_i\le 1-\theta/2$. Taking the
+smaller bound and varying $s$ gives \eqref{eq:mass}.
+
+Write $R_i=\sum_{a>i}X_a$. For $X_i>0$, inequalities \eqref{eq:rank1} and
+\eqref{eq:rank2} respectively yield
+\begin{equation}\label{eq:limitrank}
+ X_i\le8Y_i\sqrt{R_{i-1}},\qquad X_i\le\sqrt{2c}\,Y_i\sqrt{R_i+4X_i}.
+\end{equation}
+In the first, the threshold $x_i/19$ is at least $X_iN^2/38$. Thus the sum involves at
+most $300\cdot38/X_i$ fixed ranks. In the second, first take $b=\varepsilon N^2$ with
+$0<\varepsilon<X_i$. At most $300/\varepsilon$ fixed ranks occur. Then let
+$\varepsilon\downarrow0$. For $X_i=0$ both inequalities are automatic. Sum the first
+over $i>k$ and take the supremum to obtain
+\begin{equation}\label{eq:dichot}
+              d_k\le8\sqrt{d_k}\,\frac{d_k}{1/2+d_k}.
+\end{equation}
+In particular every positive $d_k$ is at least $1/256$.
+
+We next prove $d_k\to0$. For fixed $\eta>0$ take $k\ge1200/\eta$, so that for $i>k$ we
+have $4X_i\le1200/i\le\eta$. The second inequality of \eqref{eq:limitrank} gives
+\[
+ \sqrt{R_{i-1}+\eta}-\sqrt{R_i+\eta}
+       \le \frac{X_i}{2\sqrt{R_i+\eta}}\le\sqrt{c/2}\,Y_i .
+\]
+First sum along one subsequence, on which $R_i\to0$. Use \eqref{eq:mass} and take
+suprema to obtain
+\[
+          \sqrt{d_k+\eta}-\sqrt\eta\le\sqrt{c/2}\frac{d_k}{1/2+d_k}.
+\]
+Let $k\to\infty$ and then $\eta\downarrow0$. Since $\sqrt{x}/(1/2+x)\le1/\sqrt2$ and
+$c<4$, the limit must be zero. By \eqref{eq:dichot} some finite $k$ satisfies $d_k=0$.
+
+\subsection{The last possible rank}
+Suppose $d_0>0$. Take the least $k\ge1$ with $d_k=0$. Then $x_{k+1}(N)=o(N^2)$ and
+$d=\limsup x_k(N)/N^2=d_{k-1}>0$, displaying explicitly the cutoff $N$ in each
+ranking. On any subsequence with $x_k(N)\ge\alpha N^2$ for a fixed $\alpha>0$, none of
+the first $k$ end values can have an earlier used suffix in $[x_k/19,x_k)$ for large
+$N$. Thus for each of the $k$ blocks we have $F(x_k)\le c H_j^2$, implying
+$L_j\gg_\alpha N$. Let $l$ be the shortest of these $k$ lengths. Then
+\begin{equation}\label{eq:mantissa}
+ F(x_k(N))\le(c+o(1))l^2,\quad x_k(J)\ge l,\quad
+ N\ge k l + J^2/2-O_k(J).
+\end{equation}
+The second inequality holds because these $k$ lengths themselves are end values at
+positions at most $J$. The third uses distinctness of the other $J-k$ terms. On a
+subsequence attaining the limsup $d$ we have $l\le(d+o(1))J^2$, whence
+\[
+     d\le\frac{19c}{9}\left(\frac{d}{1/2+kd}\right)^2,\qquad
+            2k\le \frac{(1/2+kd)^2}{d}\le19c/9<4.
+\]
+Thus $k=1$ and $d\ge9/(76c)>1/12$. We rule out this possibility by exploiting decimal
+digit lengths.
+
+\subsection{An integer iteration}
+For real $u>0$ define $B_0(u)=0$ and iterate
+\begin{equation}\label{eq:envelope}
+ B_{r+1}(u)=\min\left\{13u,\
+\min_{\epsilon=0,1}10^{-\epsilon}\left(z_\epsilon+B_r(z_\epsilon)/2\right)^2\right\},
+ \qquad z_\epsilon=\sqrt{25\cdot10^\epsilon F(u)/33}.
+\end{equation}
+Each $B_r$ is continuous and nondecreasing, and $B_r(10u)=10B_r(u)$. The last identity
+follows inductively by interchanging the two parities.
+
+We claim that along any sequence of integer pairs $(n,k)$ with
+$x_1(n)\ge u10^k,\ k\to\infty$ we have
+\begin{equation}\label{eq:lowerenvelope}
+                    \liminf n^2/10^k\ge B_r(u).
+\end{equation}
+The case $r=0$ is immediate. If $x_1(n)\le n^2/13$ the bound $13u$ already holds.
+Otherwise set $j=E(n)$ and write $k=2m+\epsilon$. Treat each parity subsequence
+separately. Here we use \eqref{eq:mantissa} at rank one and now $k$ denotes a decimal
+exponent. By monotonicity and \eqref{eq:mantissa} we have
+$x_1(j)\ge(z_\epsilon-o(1))10^m$. Apply the induction hypothesis at fixed real numbers
+tending to the argument $z_\epsilon$ from below, then use continuity to get
+$\liminf j^2/10^m\ge B_r(z_\epsilon)$. Again by \eqref{eq:mantissa},
+$n\ge l+j^2/2-O(j)$ and $l\ge(z_\epsilon-o(1))10^m$. Thus \eqref{eq:envelope} gives
+\eqref{eq:lowerenvelope}.
+
+The following finite rational calculation is reproducible by hand or program. Take
+$D=500,\ W_0=10^5,\ u_i=1+i/D$ for $0\le i\le9D$. Use integers $b_i$ to bound
+$B_r(u_i)$ below by $b_i/W_0$. Start with zeros. For each $i$ and $\epsilon$ start
+from
+\[
+         k=\epsilon,\qquad a=25\cdot10^\epsilon\max(9D/10,i),\qquad b=33D
+\]
+For $a<b$ replace $a$ by $100a$ and increase $k$ by two. Now $1\le a/b<100$ and
+$k\in\{0,1,2\}$. Take $j=\floor{\sqrt{\floor{aD^2/b}}}$. This gives
+$z_\epsilon=10^{(\epsilon-k)/2}\sqrt{a/b}\ge 10^{(\epsilon-k)/2}j/D$. By monotonicity
+and scaling by ten, update all entries $b_i$ simultaneously by
+\[
+ \min\left(13(i+D)W_0/D,\
+       \min_{\epsilon=0,1}\floor{\frac{(2jW_0/D+b_{j-D})^2}{4W_0\,10^k}}\right).
+\]
+Use the preceding row throughout the right side. Here are checkpoints.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$r$ & $b_0$ & $b_{500}$ & $b_{4500}$ & $\sum_i b_i$\\\midrule
+  1 &   68121 &   75724 &   681210 & 1548243422\\
+ 50 &  252499 &  286023 &  2524992 & 5195689437\\
+100 &  267179 &  302458 &  2671799 & 5471772004\\
+150 &  282608 &  319709 &  2826086 & 5759847490\\
+200 &  431415 &  497681 &  4314157 & 8634670787\\
+210 & 1300000 & 2600000 & 13000000 & 32182150000\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final sum is $\sum_i13W_0u_i$. Since each term is bounded by its cap, every cap is
+attained at iteration $210$. See \texttt{checks/mantissa.py}. For each $n$ choose the
+cell by $u_i\le x_1(n)/10^k<u_{i+1}$. By \eqref{eq:lowerenvelope} and finiteness of
+the grid, $d\le(1+1/D)/13<1/12$. This contradicts $d>1/12$. Thus $d_0=0$, so
+$x_1(n)=o(n^2)$ and hence $a(n)=o(n^2)$.
+
+\subsection{Lengths determined by ordinary positions}
+We have proved $a(n)=o(n^2)$, so $\max_{i\le N}a(i)=o(N^2)$. Assuming
+\eqref{eq:plain}, we first show
+\begin{equation}\label{eq:shortmass}
+                  \sum_{j\le J,\ L_j\le N^{2/3}}v_j=o(N^2).
+\end{equation}
+Those terms with ordinary $j$ already satisfy this estimate. For the rest $j=S_r\le J$
+and $L_j=v_r$. If $r$ is ordinary, these $L_j$ sum by \eqref{eq:plain} applied at $J$
+to $o(J^2)=o(N)$. If $r$ is a block end then $r\le\sqrt{2J}$, giving
+$O(J^{1/4})=O(N^{1/8})$ terms. Subject to $L_j\le N^{2/3}$ their $L_j$ still sum to
+$o(N)$. By the proof of \eqref{eq:Hmoments} the corresponding $H_j$ sum to $o(N)$.
+Using the individual bound $v_j\le100N+8H_j\sqrt{W(N)}$ obtained before removing
+truncation proves \eqref{eq:shortmass}.
+
+Put $w=\limsup W(N)/N^2$. For blocks with $L_j>N^{2/3}$, the index $j$ is a block end,
+and deleting these blocks leaves distinct lengths. Thus
+\[
+ \sum_{j\le J,\ L_j>N^{2/3}} L_j
+       \le \min\big(W(J),\, N-J^2/2+o(N)\big).
+\]
+There are at most $N^{1/3}$ deletions, so the error is at most $O(N^{5/6})$.
+Consequently the sum of $H_j$ here is at most $(\tfrac32 w/(1/2+w)+o(1))N$.
+
+Put $V_j=\sum_{a\le j}v_a$. Fix $\eta>0$. Eventually all $4v_j\le\eta N^2$. Repeat the
+interval integration for block $j$ as in \eqref{eq:rank2}, preserving the original
+order. Every successful suffix occurs among the first $j-1$ blocks. Hence for
+$v_j>100N$ we have
+\[
+         v_j\le 2N+\sqrt{2c}\,H_j\sqrt{V_{j-1}+\eta N^2}.
+\]
+For these terms with $L_j>N^{2/3}$ we get $\sqrt{V_j+\eta N^2}-\sqrt{V_{j-1}+\eta N^2}
+\le 1/\sqrt\eta+\sqrt{c/2}H_j$. The remaining $v_j$ sum to $o(N^2)$, contributing a total square root increment at most $o(N^2)/(2\sqrt\eta N)=o(N)$. Sum, divide by $N$, take upper limits and let $\eta\downarrow0$ to get
+\[
+             \sqrt w\le\tfrac32\sqrt{c/2}\,\frac{w}{1/2+w}.
+\]
+For $w>0$ the ratio of the right side to the left is at most $3\sqrt c/4<1$. Thus
+$w=0$, and \eqref{eq:untr} gives \eqref{eq:law}. The converse follows from the same
+identity.
+
+Finally consider an ordinary position $j$. By \eqref{eq:Wtop} and \eqref{eq:untr} we
+have $S_j\asymp j^2$. Since $L_j\le j$, at $N=S_j$ we have $H_j=O(j)$. If $v_j>100N$,
+dividing the longer suffix interval into complete pieces of length $cH_j^2$ gives at
+most $j-1$ pieces, as each needs an earlier end value. Thus $v_j=O(j^3)$. Consequently
+\eqref{eq:plain} is also equivalent to the following statement for each
+$\varepsilon>0$,
+\begin{equation}\label{eq:dense}
+\#\{j\le R:\ j\text{ ordinary},\ v_j\ge\varepsilon j^3\}=o(R).
+\end{equation}
+Indeed at $N=S_R$ the ordinary sum must be $o(R^4)$. Bound it above and below on
+$[\delta R,R]$ and then let $\delta\downarrow0$.
+
+Assuming \textup{(ii)} we actually get $v_j=o(j^3)$ at ordinary positions. Otherwise
+pass to an infinite subsequence with $v_j\ge\varepsilon j^3$. The wider interval has
+width at least $9\varepsilon j^3/19$. At the left endpoint $x$ of the corresponding
+concatenation interval, $\HH(x)\asymp j$. We have proved the upper bound. For the
+lower bound, $L_j=j+O(\sqrt j)$ and ordinary entries of the block occur at positions
+at least $S_{j-1}+1\gg j^2$, so the entries themselves are $\gg j^2$. Hence
+\textup{(ii)} gives more than $j$ primes, a contradiction. This proves
+Theorem~\ref{th:decimal}.
+\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{pr}
+Qichao Wang and Daoyu Dong, \href{https://github.com/dongxuelian2/oeis-papers/blob/cdc2e15768ce9a2ab99e75709275bf254fd2c722/papers/A231206-A231207/main.tex}{Self-Describing Prime Runs. Greedy Permutations, Forward Jumps and Block Boundaries},
+\emph{OEIS Papers}, revision cdc2e15, 2026.
+\end{thebibliography}
+\end{document}
