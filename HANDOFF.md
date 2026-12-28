@@ -1,6 +1,6 @@
 # Research handoff
 
-The four source pull requests below each have an open mathematical question. Keep each one open until every conjecture in its scope has a proof. The five PDF manuscripts here give paper proofs, including the stated finite calculations and named external theorems. The root [sequence index](README.md) records their proved ranges.
+The four source pull requests below each have an open mathematical question. Keep each one open until every conjecture in its scope has a proof. The five paper groups include supplements, finite calculations and references to external theorems. The [sequence index](README.md) records the proved ranges. The proposed classification of A060405 is listed separately for review.
 
 Start from the branch `research/consolidated-paper-proofs` or its merged revision. Each numbered heading links to the source discussion and each snapshot points to the exact draft used here. Check subsequent changes on those discussions before continuing. Run the commands in each paper's README from its own directory. Rebuild changed sources twice with `pdflatex -halt-on-error`, inspect the PDFs, and update the corresponding result lines and data together.
 
@@ -37,7 +37,9 @@ The last command tests length 48 for row 47. Length 47 is excluded by A006716. A
 
 **Open question.** Is 3 the unique nonnegative index with `L_n + P_n` square? With `D=lcm(1,...,3200000)`, the remaining indices have `n = r + kD` for `r = 3, -3, -1`, `k >= 1` and `n < 2^(10^36)`. The lower exclusion uses Theorem 1.1. The upper exclusion uses the explicit box inequality specified in Proposition 4.1. The first place to audit the upper bound is the passage from the successive minima to a separated exterior power in Section 5.
 
-For a global argument, begin with the [variable-prime tests](https://github.com/dongxuelian2/oeis-papers/blob/55e5115bf808018ab1f8da0f121ac2c4c5312264/papers/A060405/variable-primes.md) and the [limits of fixed local tests](https://github.com/dongxuelian2/oeis-papers/blob/55e5115bf808018ab1f8da0f121ac2c4c5312264/papers/A060405/shifted-dyadic-descent.md). A finite list of periods leaves translates of the anchors. One precise target is to produce a Jacobi obstruction for every surviving nonzero lift in Lemma 3.1 uniformly in the next prime power. Increasing the numerical cutoff alone improves the lower bound.
+**Proof proposal.** The [three-level Witt argument](papers/A060405/square-index.pdf) ([source](papers/A060405/square-index.tex)) proposes `n < 2^3280000`, which would overlap even the original sieve through 2,310,000. Section 5 reduces the upper bound to Proposition 5.1. Check the hypotheses of the interpolation and height estimates in Sections 6–7, the lower bound for a common corner in Section 8 and the two cuts in Section 9. The [arithmetic check](papers/A060405/checks/lucas.py) evaluates the constants. The full argument awaits independent review.
+
+The [variable-prime tests](https://github.com/dongxuelian2/oeis-papers/blob/55e5115bf808018ab1f8da0f121ac2c4c5312264/papers/A060405/variable-primes.md) and [limits of fixed local tests](https://github.com/dongxuelian2/oeis-papers/blob/55e5115bf808018ab1f8da0f121ac2c4c5312264/papers/A060405/shifted-dyadic-descent.md) describe a separate local approach. A finite list of periods leaves translates of the anchors.
 
 ## [12](https://github.com/dongxuelian2/oeis-papers/pull/12) · Mountain concatenations
 

@@ -10,6 +10,14 @@ For `L_0=2, L_1=1, P_0=0, P_1=1`, let `a_n=L_n+P_n` and let `Delta_n` be the dis
 
 Together the results of the main paper reduce the problem to these three classes in `D-3 <= n < 2^(10^36)`.
 
+## Proposed proof for all indices
+
+The [Witt vector argument](square-index.pdf) ([LaTeX](square-index.tex)) proposes the upper bound `n < 2^3280000` for odd square indices. The sieve in [revision cdc2e15](https://github.com/dongxuelian2/oeis-papers/blob/cdc2e15768ce9a2ab99e75709275bf254fd2c722/papers/A060405/main.tex) already gives `n = 3` or `n >= lcm(1,...,2310000) - 3 > 2^3280000`. This uses the original sieve range alone.
+
+The new upper bound awaits independent review. Section 5 gives the two degree comparisons in terms of Proposition 5.1. Sections 6–9 supply the proposed arithmetic argument. Two points to check are the sum of norms and the joint defect estimate on a pencil in Section 7, and the common choice of a corner in the local duality argument of Section 8.
+
+Run `python3 checks/lucas.py` to check the rational and integer bounds on the last page and the two sieve moduli. The option `--logs` checks the recorded counts as well. The numerical checks cover the constants used in the argument. The [index](../../README.md) retains the independent results of the main paper.
+
 ## Reproducing Theorem 1.1
 
 Use a C++17 compiler with unsigned 128-bit integers. OpenMP distributes independent prime-power tests across threads. Omitting `-fopenmp` gives a serial run.
