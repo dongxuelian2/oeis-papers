@@ -73,7 +73,7 @@ The 50 groups are ordered by their lowest OEIS number. Each group links to its m
 
 - **[A060405](papers/A060405/)**
   - [A060405](https://oeis.org/A060405): Sum of n-th Lucas number (A000032(n)) and n-th Pell number (A000129(n)).
-  - **Result:** We proved that every square index is odd and that `n = 3` is the unique square index through `10^1000000`. Using the effective Subspace Theorem, we also bounded the distance to the nearest square from below by `exp(n/10)` for `n >= 2^(10^36)`.
+  - **Result:** We proved that every square index is odd and that `n = 3` is the unique square index through `10^1380000`. Using the effective Subspace Theorem, we also bounded the distance to the nearest square from below by `exp(n/10)` for `n >= 2^(10^36)`.
 
 - **[A069862](papers/A069862/)**
   - [A069862](https://oeis.org/A069862): Smallest k such that n divides the concatenation of numbers from (n+1) to (n+k), where (n+1) is on the most significant side.

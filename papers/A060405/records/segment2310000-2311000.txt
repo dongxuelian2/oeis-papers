@@ -1,0 +1,1 @@
+segment 2310000 to 2311000 primes=70 powers=70 tests=1691 max_k=3634 symbols=970448258 checksum=1940935458 seconds=7.06696

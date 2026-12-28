@@ -15,7 +15,7 @@
 \newcommand{\lcm}{\mathop{\rm lcm}}
 \title{Effective separation from squares for the sum of the Lucas and Pell numbers}
 \author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}\\[0.4em]Daoyu Dong\\{\small University of Electronic Science and Technology of China, Chengdu, China}}
-\date{December 26, 2026}
+\date{December 28, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -26,7 +26,7 @@ Seven coordinates give the optimal exponential rate with explicit
 thresholds. An elementary argument excludes every even index. For
 odd indices a congruence calculation forces the offset from one of
 three small indices to be divisible by every integer up to
-$2\,310\,000$. This gives a separate classification up to $10^{1\,000\,000}$.
+$3\,200\,000$. This gives a separate classification up to $10^{1\,380\,000}$.
 \end{abstract}
 
 \section{Results}
@@ -45,9 +45,9 @@ the residues in the sieve. We ask whether $3$ is the unique
 nonnegative square index.
 
 \begin{theorem}\label{th:finite}
-Let $D=\lcm(1,\ldots,2\,310\,000)$. For $n\ge0$ with $a_n$
+Let $D=\lcm(1,\ldots,3\,200\,000)$. For $n\ge0$ with $a_n$
 a square, $n$ is odd and $n\equiv 3,-3$ or $-1\pmod D$.
-In particular $n=3$ is the only such index through $10^{1\,000\,000}$.
+In particular $n=3$ is the only such index through $10^{1\,380\,000}$.
 \end{theorem}
 
 \begin{theorem}\label{th:upper}
@@ -62,9 +62,8 @@ Consequently $\lim_{n\to\infty}n^{-1}\log\Delta_n=\frac12\log\beta$
 with an effective rate of convergence.
 \end{theorem}
 
-The two arguments are independent. The interval
-$D-3\le n<2^{10^{36}}$ in the three indicated classes remains the
-classification problem. Our starting points are the square-root
+The two arguments are independent. Together they reduce the classification to the
+three indicated classes in $D-3\le n<2^{10^{36}}$. Our starting points are the square-root
 expansion, the even-index identity and the congruence sieve
 of~\cite{earlier}. We replace the chain of inert primes at even
 indices by a single triplication argument. The new sieve proceeds
@@ -151,7 +150,7 @@ Every square has Jacobi symbol $0$ or $1$ for any odd $q>1$.
 Thus a surviving $t$ satisfies $p\mid t$.
 \end{proof}
 
-\begin{proof}[Calculation for Theorem~\ref{th:finite}]
+\begin{proof}[Initial calculation for Theorem~\ref{th:finite}]
 Use $K=65536$. Initially mark every divisor of $M$ up to $K$.
 Process the primes $3,5,7,11,13,2$, then the primes from $17$
 through $K$ in increasing order. At each prime process its
@@ -192,10 +191,67 @@ passing both period checks before or at the stopping point.
 \end{array}
 \]
 Every step exhausts the pairs. Multiplying the largest powers
-of the sieved primes below or equal to the cutoff gives $D$,
+of the sieved primes below or equal to the cutoff gives $D_0=\lcm(1,\ldots,2\,310\,000)$,
 of bit length $3\,333\,183$ and residue $872023321$ modulo
-$10^9+7$. In particular $D>10^{1\,000\,000}+3$, proving the claim.
+$10^9+7$. In particular $D_0>10^{1\,000\,000}+3$.
 \end{proof}
+
+\subsection{Extending the sieve}
+
+The calculation above
+proves the assertion modulo $D_0$. For
+$2\,310\,000<H\le3\,200\,000$ apply Lemma~\ref{lem:lift}
+in increasing order of $H$. The largest possible base of a
+proper power here is below $1800$, so for a proper power use the
+same Jacobi tests. If $p>K$ we have $H=p$, $q=kp+1$.
+In this case also require
+\[
+              p^2>q,\qquad 2^{q-1}\equiv1\bmod q,
+              \qquad\gcd(2^k-1,q)=1 .
+\]
+These extra tests restrict the witnesses we try. For each prime
+divisor of $q$ the order of two is divisible by $p$, so this divisor
+exceeds $p$. The first inequality now proves primality of $q$.
+Hence Euler's criterion and the Jacobi test agree. We continue to
+check both period identities. Every candidate list empties.
+
+For the two successive intervals the additional counts are
+\[
+\begin{array}{rrrrrr}
+\toprule
+\text{right endpoint}&\text{primes}&\text{powers}&\text{tests}&
+ \max k&\text{symbols}\\\midrule
+2\,311\,000&70&70&1691&3634&970448258\\
+3\,200\,000&59938&59979&1458159&4334&990542602866\\
+\bottomrule
+\end{array}
+\]
+One symbol is one test of an individual surviving $(r,t)$
+for a chosen $(H,k)$. Including the original range gives
+$230\,562$ lifts and $5\,290\,647$ period tests. The product of the
+maximal prime powers through $3\,200\,000$ has bit length
+$4\,616\,975$ and residue $51161728$ modulo $10^9+7$. Thus
+$D-3>10^{1\,380\,000}$, as asserted in Theorem~\ref{th:finite}.
+
+The program \texttt{checks/lift\_extend.cpp} tabulates the powers
+at the two parts of $t=2048i+j$, $0\le j<2048$. Multiplication
+in the two-entry representation above reduces the final residue
+to a four-term dot product. Scalar execution uses quadratic
+reciprocity. For the optional vectorized Euler tests, take
+$R=2^{52}$ and $q<2^{41}$. For a product or dot product
+$0\le s<4q^2$, take $u=s q^{-1}\bmod R$ and return
+\[
+ \lfloor s/R\rfloor+q-\lfloor uq/R\rfloor
+       =q+(s-uq)/R\in(0,2q).
+\]
+This represents $s/R$ modulo $q$ since the two low parts agree.
+Reading the reduced dot product in Montgomery representation
+therefore amounts to testing $s/R^2$, in the square class of $s$.
+Binary exponentiation to $(q-1)/2$ gives a negative symbol exactly
+when the result represents $-1$. Subsequent products of representatives
+below $2q$ satisfy the same bound. In a four-term sum the carry of
+the low $52$ bits is added to the high part. All products and sums
+fit in two $64$-bit words.
 \section{The external height estimate}\label{sec:box}
 We use the box inequality underlying the effective Subspace Theorem
 of Alp\"oge and collaborators in Sernau's version~\cite{box}.
