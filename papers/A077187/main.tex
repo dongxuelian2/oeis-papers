@@ -17,7 +17,7 @@
 \DeclareMathOperator{\lcm}{lcm}
 \title{Prime divisors of mountain concatenations in a fixed base}
 \author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}}
-\date{December 26, 2026}
+\date{December 28, 2026}
 \begin{document}
 \maketitle
 
@@ -68,7 +68,7 @@ $u$ is a product of powers of $2,5$ and $(v,10)=1$.
 Then $\underline d(W_p)>0$ under any of the following conditions.
 \begin{enumerate}
 \item $u\mid20$.
-\item $v\le99$.
+\item $v\le149$.
 \item $p>(10t)^{32t^2}$ with $t=v/\gcd(v,9)$, and $v$ belongs
 to the following family. Include all powers of three. Otherwise
 write $v=3^a s q^e$ with $q\ge7$ its largest prime factor,
@@ -1204,7 +1204,7 @@ The first assertion follows from Lemma~\ref{lem:drift}. For $t=1$
 all phases are $1$ and $U(m)+V(m)=9/100$. For the large-prime assertion
 combine Proposition~\ref{prop:nonzero} with~\eqref{eq:normbound}.
 We complete the bounded-$v$ assertion by an exact computation.
-It suffices to treat $v\le99$ coprime to $10$ with $v\nmid9$.
+It suffices to treat $v\le149$ coprime to $10$ with $v\nmid9$.
 
 For each of these $v$, the following algorithm exhausts the possible
 $(g,\rho)$. For $l'=2,5$ put $c_{l'}=v_{l'}(\ell)$ and run its exponent
@@ -1270,9 +1270,14 @@ the largest binary length of $N$, and the sum of $N$ modulo $10^9+7$.
 30\text{--}59&144&13338&211542832\\
 60\text{--}89&245&51128&640424202\\
 90\text{--}99&130&180070&404295278\\
+100\text{--}119&279&101612&935790302\\
+120\text{--}139&486&57919&87035720\\
+140\text{--}149&132&31094&69028892\\
 \bottomrule
 \end{array}
 \]
+The seven rows account for $1494$ norms. The last three rows are also
+listed by individual $v$ in \texttt{records/drift101-149.txt}.
 This proves that the translation is nonzero for the indicated $v$.
 Lemma~\ref{lem:drift} gives the claimed conclusion.
 \end{proof}

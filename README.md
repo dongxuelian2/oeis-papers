@@ -96,7 +96,7 @@ The 50 groups are ordered by their lowest OEIS number. Each group links to its m
 
 - **[A077187](papers/A077187/)**
   - [A077187](https://oeis.org/A077187): Smallest k such that the concatenation 123...(k-1) k (k-1)...321 ( a concatenation of natural numbers from 1 to k and back to 1) is a multiple of prime(n), or 0 if no such number exists.
-  - **Result:** We proved divisibility for every prime other than 2 and 5 for which the largest divisor of `ord_p(10)` coprime to 10 is at most 99. Using the near-primitive-root density theorem under the extended Riemann hypothesis, we proved that the nonzero entries have density one.
+  - **Result:** We proved divisibility for every prime other than 2 and 5 for which the largest divisor of `ord_p(10)` coprime to 10 is at most 149. Using the near-primitive-root density theorem under the extended Riemann hypothesis, we proved that the nonzero entries have density one.
 
 - **[A079495](papers/A079495/)**
   - [A079495](https://oeis.org/A079495) (published): Numbers k such that the sum of the squares of the digits of k in base 3 is 0 (mod 3).

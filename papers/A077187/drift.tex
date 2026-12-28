@@ -1,0 +1,1280 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,booktabs,longtable,array,enumitem}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\setlist{itemsep=1pt,topsep=2pt}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}\newcommand{\cE}{\mathcal E}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+\newcommand{\ordp}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ts}{\mathcal T}
+\newcommand{\ssm}{\mathcal S}
+\newcommand{\Op}[1]{O_{#1}}
+\newcommand{\diff}{\mathcal D}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\am}{\mathfrak a}
+\newcommand{\bm}{\mathfrak b}
+
+\title{Decimal Mountains\\Local Nonvanishing and Complete Cycles}
+\author{Supplement for A077187\\{\small Companion to the paper by Qichao Wang}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For prime divisors of decimal mountains, two quadratic polynomials govern the
+translation over a full period of digit lengths. We prove nonvanishing criteria for
+their resultant by removing common powers separately in the two columns, counting
+multiplicities across embeddings and using an approximate derivative in mixed
+characteristic. In a family with a complete cycle modulo an auxiliary prime, direct
+evaluation at the target prime gives an absolute exceptional count of order at most
+$X^{1/3}/(\log X)^{2/3}$ up to $X$.
+\end{abstract}
+
+Write $M(k)=1\Vert2\Vert\cdots\Vert k\Vert(k-1)\Vert\cdots\Vert1$, with double bars
+denoting decimal concatenation. The conjecture asks whether each prime $p\ne2,5$
+divides some $M(k)$. We give sufficient conditions for individual primes. A
+characteristic-zero nonvanishing theorem for a resultant and a separate reduction
+modulo the target prime $p$ leave an explicit finite exceptional range for fixed order
+data. Theorem~\ref{th:conj} counts zeros arising from different embeddings on the same
+polynomial. Section~\ref{sec:direct} bypasses the large cyclotomic norm. In a
+subfamily with prime $t$ and powers of $10$ covering the nonzero residues, two
+rational functions give the translation directly, bounding the number of possible
+exceptions up to $X$ by $O(X^{1/3}/(\log X)^{2/3})$.
+
+\section{Main results}
+For $p\ge7$ put
+\[
+ r=\ord_p(10)=uv,\quad u=2^a5^c,\quad (v,10)=1,\quad
+ \delta=(v,9),\quad t=v/\delta .
+\]
+Take $\ord_1(10)=1$. Here $\rad(s)$ is the product of the distinct prime divisors of
+$s$, with $\rad(1)=1$. Set
+\[
+ \ell=\lcm(t,\ord_t(10)),\quad g=(r,\ell),\quad m=r/g,
+ \qquad \rho=(9/\delta)u^{-1}\pmod t .
+\]
+We reserve $q$ for an auxiliary prime distinct from the target $p$.
+
+\begin{thm}\label{th:loc}
+The characteristic-zero quadratic resultant in Section~\ref{sec:drift} is nonzero in
+either of the following cases.
+\begin{enumerate}
+\item $t=3^e s$, $(s,30)=1$, $e\ge4$ and $3^{\lfloor e/2\rfloor-1}>\rad(s)$.
+\item $t=3^b s q^e$ with $q>103$ prime, $(s,30q)=1$ and $q\nmid\ord_s(10)$. Put
+\[
+ l=\ord_q(10^{g/q^e}),\quad f=\ord_s(10^{g/q^e}),\quad
+ d_*=(f,l),\qquad J_s=\frac{s f}{\varphi(s)} .
+\]
+Any of the following three rows suffices.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Exponent & Period & Size condition\\
+\midrule
+$e=1$ & $q>10l$ & $J_s<q\sqrt{d_*}$\\
+$e\ge2$ & $l<q-1$ & $J_s<q^{\lceil e/2\rceil}d_*$\\
+$e\ge3$ & $l=q-1$ & $J_s<q^{\lceil e/2\rceil-1}d_*$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{enumerate}
+In particular, any such condition together with
+\begin{equation}\label{eq:point}
+                         p>(10t)^{32t^2}
+\end{equation}
+gives positive lower density for $\{k:p\mid M(k)\}$. In part two the restriction on
+the order modulo $s$ holds automatically when $q$ is the largest prime divisor of $t$.
+For even $u$ we have $l<q-1$.
+\end{thm}
+
+Since $f\mid \varphi(\rad(s))$ we have $J_s\le\rad(s)$. The conditions also use the
+common divisor of the periods. For instance take $t=7\cdot17\cdot107^3$ with even $u$.
+Then $107<119<107^2$. The size criterion from \cite{pr}, Section~7, for large prime
+powers would require $107^3>64^{119}$. We divide out the common prime factors of the
+two columns separately, allowing the sum in either column to vanish modulo $q$. If
+both vanish the local differential equation can have poles. We reduce that case to a
+divisibility condition and three low-degree resultants.
+
+\section{From concatenation to a quadratic resultant}\label{sec:drift}
+We recall the reduction in \cite{pr}, Section~6, to specify phases and signs. For a
+primitive $g$th root $\zeta$ in characteristic zero, or for $\zeta=10^m\bmod p$, put
+\[
+ E_i=\sum_{k=1}^i k10^{k-1},\quad
+ P_j=\zeta^{(g/t)\rho E_{j-1}},\quad
+ L_*=\sum_{\substack{1\le j\le\ell\\g\mid j}}P_j.
+\]
+A bar replaces $\zeta$ by $\zeta^{-1}$. For $z\ne1$ put
+$\ts(z)=z/(z-1),\ \ssm(z)=z/(z-1)^2$ and use $\ts(1)=1/2,\ \ssm(1)=0$. With
+$T_j=\ts(\zeta^j),\,S_j=\ssm(\zeta^j)$ all sums below run over $1\le j\le\ell$. Write
+\begin{align}
+ U(M)&=\tfrac{99}{200}\overline{L_*}
+  -\tfrac9{10}M\sum_j\bar P_j T_j
+  +M^2\sum_j(\bar P_j-\bar P_{j+1})S_j,\nonumber\\
+ V(M)&=-\tfrac{81}{200}L_*+M\sum_j(P_{j+1}-P_j/10)T_j
+  +M^2\sum_j(P_j-P_{j+1})S_j .\label{eq:uv}
+\end{align}
+Denote the coefficients by $U_i,V_i$. The homogeneous quadratic resultant is
+\begin{equation}\label{eq:res}
+ \mathcal R=(U_2 V_0-U_0 V_2)^2
+               -(U_2 V_1-U_1 V_2)(U_1 V_0-U_0 V_1).
+\end{equation}
+
+\begin{lem}\label{lem:bridge}
+If $p\ne11$ and $(U(m),V(m))\ne(0,0)\bmod p$, then $p$ divides a positive lower
+density of mountains. This criterion holds when $\mathcal R\ne0$ and \eqref{eq:point}
+hold.
+\end{lem}
+\begin{proof}
+Let $C$ be the forward concatenation of $1,\ldots,k$ and $Y$ the reverse concatenation
+divided by ten to the power of the total digit length. On appending a $d$-digit
+integer $k$, put $z=10^d$. The update is $(C,Y)\mapsto(zC+k,(Y+k)/z)$. For a whole
+layer from $L=z/10$ to $z-1$ write
+$N=9L,\ A=z^N,\ G=\sum_{i<N} z^i,\ H=\sum_{i<N}i z^i$ with $i$ starting at zero.
+Composition gives
+\[
+ (C,Y)\mapsto(AC+(z-1)G-H,\ A^{-1}(Y+LG+H)).
+\]
+From layer $m\ell+1$ onwards the maps modulo $p$ have period $m\ell$, possibly
+imprimitive. Indeed $u\mid10^{d-1}$ and $A=P_{d+1}/P_d$, with $P_{d+\ell}=P_d$. For
+the last identity use $81E_i=1+(9i-1)10^i$ on the part coprime to $3$. At $3$ use
+\begin{equation}\label{eq:three}
+ E_{j-1}=\sum_{i\ge0}(i+1)9^i\binom j{i+2}.
+\end{equation}
+The right side is a convergent integral $3$-adic power series with zero constant term,
+by binomial expansion. The sums $G,H$ for $z\ne1$ follow from $(z-1)G=A-1$ and
+$(z-1)H=NA-zG$. At $z=1$ sum directly.
+
+The linear part over a period is the identity. Multiplying the constant term of each
+layer by all subsequent multipliers gives for $z\ne1$
+\[
+ \begin{aligned}
+ &(\bar P_j-\bar P_{j+1})(1+\ssm(z))-\tfrac9{10}\bar P_j\ts(z),\\
+ &(P_{j+1}-P_j/10)\ts(z)+(P_j-P_{j+1})\ssm(z).
+ \end{aligned}
+\] For $z=1$ the term is $9(\bar P_j,P_j)/200$. At fixed $j\bmod\ell$ the values $z$
+run exactly through the roots of $z^m=\zeta^j$. The summation table in the next
+section and telescoping of the constant differences give translation vector
+$(U(m),V(m))$. For the first two positions in layer $im\ell+1$ the mountains, divided
+by the power of ten for the preceding forward string, are affine functions of $i$ with
+slopes $10U+V,100U+V/10$, respectively. Since $p\nmid990$ one slope is nonzero. Thus
+some $i$ gives zero, repeated every $pm\ell$ layers. Within such a layer, at offset
+$h$ the value $10C+k+Y$ depends only on $10^h$ since the linear terms in $k$ cancel in
+the recurrence. Each such layer therefore contains an entire residue class of offsets.
+The last complete such layer below $x$ has length at least $9x/10^{pm\ell+1}$, giving
+positive lower density.
+
+For $z$ of order $d>1$, the identities $d\ts(z)=\sum_{i=1}^{d-1} i z^{i+1}$ and
+$2d\ssm(z)=\sum_{i=1}^{d-1}i(d-i)z^i$ follow by multiplying by $z-1$. Thus $200g$
+clears the denominators in \eqref{eq:uv}. In each complex embedding the scaled
+coefficients have modulus at most $400\ell g^3\le400t^8$. Simultaneous vanishing
+forces $p$ to divide the absolute norm of the scaled resultant. When nonzero this norm
+is at most $(8(400t^8)^4)^{\varphi(g)}\le(10t)^{32t^2}$, contradicting
+\eqref{eq:point}.
+\end{proof}
+
+\section{Local sums and the prime three}
+Throughout, $\nu$ denotes the valuation at the chosen auxiliary prime, normalized by
+$\nu(q)=1$. We give two calculations used repeatedly below. For $0\le a<k$ we have
+\begin{equation}\label{eq:sum}
+\begin{array}{c|cc}
+ &\sum_{z^k=c}z^a\ts(z)&\sum_{z^k=c}z^a\ssm(z)\\\hline
+ c=1&k/2-a&-(k^2-1)/12+a(k-a)/2\\
+ c\ne1&k\ts(c)&k^2\ssm(c)+ak\ts(c).
+\end{array}
+\end{equation}
+At $a=0$ take the logarithmic derivative of $X^k-c$ or $(X^k-1)/(X-1)$ and
+differentiate once more. Then use $(z-1)\ts(z)=z,\ (z-1)\ssm(z)=\ts(z)$ at $z\ne1$
+recursively.
+
+\begin{lem}\label{lem:avg}
+Let $s$ be coprime to the auxiliary prime $q$. Let $h_0$ be a multiple of $s$ and
+$\alpha$ a primitive $s$th root of unity. Write $f$ for the order of $10^{h_0}$ modulo
+$s$, assuming $s$ coprime to $10$. For any nonempty subset of indices $i\bmod f$,
+denoted by $I$, the sum $Z=\sum_{i\in I}\alpha^{10^{h_0 i}}$ is nonzero, and over all
+embeddings
+\[
+                    \operatorname{avg}\nu(Z)\le\tfrac12\log_q\rad(s).
+\]
+The same bound holds for negative exponents, for multiplication by a root of unity or
+for multiplication by an integer prime to $q$.
+\end{lem}
+\begin{proof}
+For $p^a\Vert s$ the order of $10^{h_0}$ modulo $p^a$ equals its order modulo $p$. For
+$a=1$ the nontrivial $p$th roots of unity are linearly independent over $\Q$. For
+$a>1$ the distinct powers occurring have distinct exponents modulo $p$ and are
+independent over $\Q(\mu_{p^{a-1}})$. Cyclotomic degrees multiply for coprime
+conductors, so the products indexed by the distinct indices are independent. The case
+$s=1$ is immediate. Summing over all $s$th roots gives a sum of squared moduli equal
+to $s|I|$ by orthogonality. The mean square over primitive roots is at most
+$s|I|/\varphi(s)\le\rad(s)$ since $|I|\le f\le\varphi(\rad(s))$. Apply the
+arithmetic--geometric mean inequality to the absolute norm and take the $q$-adic
+valuation.
+\end{proof}
+
+\subsection{High powers of three}
+We prove part one of Theorem~\ref{th:loc}. Put $q=3$,
+$c_0=\nu_3(\ord_s(10))\le\log_3\rad(s)$ and $d=\lceil e/2\rceil,\ k=3^{e-d}$. By
+hypothesis $c_0\le d$, so write $\ell=3^e h,\ g=3^e h_0$ with
+$3\nmid h,\ s\mid h_0\mid h$. Factor $\zeta=\xi\theta$ with respective orders
+$3^e,h_0$. Group indices $j$ modulo $h$ and modulo $3^d$. In each group $z=\zeta^j$
+runs over the solutions of $z^k=c$ and the parts of $P_j,P_{j+1}$ of order coprime to
+$3$ are fixed. By \eqref{eq:three} the exponents in the two components of $3$-power
+order are affine within the group modulo $3^e$ since $2d\ge e$. Thus each phase is a
+constant times a power $z^a$.
+
+For $c\ne1$ we have $\nu(c-1)\le1/2$, so the contributions from \eqref{eq:sum} before
+fixed multipliers have valuation at least $e-d-1/2$. For $c=1$ we have
+$3^d\mid j,\ h_0\mid j$. Put $\rho'=(g/t)\rho$. The phases are a common constant
+$\eta_i$ times $z^D,z^F$ respectively, with exponents read modulo $k$. Here $D,F$ are
+the linear coefficients of $\rho' E_{j-1},\rho' E_j$. By \eqref{eq:three} the first
+two terms are $\binom j2+18\binom j3$ and subsequent linear coefficients are divisible
+by $9$. Thus
+\[
+ D\equiv\rho'(-1/2+6)\pmod 9,\qquad F=D+\rho'/10,\qquad
+                     \nu(J)=1,\quad J=(F^2-D^2)/2 .
+\]
+In the groups with $c=1$ take $j\equiv 3^d h_0 i\bmod h$, $0\le i<h/h_0$. Modulo $s$
+we have $81E_{j-1}\equiv1-10^j$ and $E_j\equiv E_{j-1}$. Hence up to a common root of
+unity $\eta_i$ equals $\alpha^{10^{3^d h_0 i}}$ with $\alpha$ a primitive $s$th root.
+The period divides $h/h_0$ and the multiplicity is prime to $3$. Put
+$A=\sum_i\eta_i^{-1},\,B=\sum_i\eta_i$. By Lemma~\ref{lem:avg} choose an embedding
+with $\nu(A)+\nu(B)\le\log_3\rad(s)$. Both valuations are nonnegative integers.
+
+Summing by the first row of \eqref{eq:sum}, up to errors of valuation at least
+$e-d-1/2$, gives
+\[
+ \begin{aligned}
+ (U_0,U_1,U_2)&\simeq A(99/200,-9D/10,J),\\
+ (V_0,V_1,V_2)&\simeq B(-81/200,D/10-F,J).
+ \end{aligned}
+\] The constant terms here are exact, and the error in $U_1$ has an additional factor
+$9$. Since $\lfloor e/2\rfloor-1>\log_3\rad(s)$, dividing the rows by $A,B$
+respectively gives coefficient valuations $(2,\ge2,1)$ and $(4,0,1)$. The two
+quantities subtracted in \eqref{eq:res} have normalized valuations $6,3$,
+respectively, so the resultant is nonzero.
+
+\section{Large auxiliary primes and local precision}\label{sec:large}
+Henceforth assume the hypotheses of part two of Theorem~\ref{th:loc}. Write
+\[
+ h=\lcm(3^b s,\ord_s(10),\ord_q(10)),\quad
+ \ell=q^e h,\quad g=q^e h_0,\qquad L=h/h_0 .
+\]
+From $q\nmid\ord_s(10)$ we get $q\nmid h$, $3^b s\mid h_0$ and
+$L=\lcm(\ord_s(10^{h_0}),l)$ since $\ord_{q^e}(10)\mid q^{e-1}\ord_q(10)$ and
+$\ord_{3^b}(10)\mid3^b$. Take $\zeta=\xi\theta$ with orders $q^e,h_0$ respectively.
+Write $\omega$ for the root of unity congruent modulo $q$ to $10$ of order dividing
+$q-1$, hence a $(q-1)$th root. Put $\lambda=\log(10/\omega)$, the $q$-adic logarithm,
+so $\nu(\lambda)\ge1$. Set
+\[
+ C=\frac{(g/t)\rho}{81},\quad D=C(9/10-\lambda),\quad F=C(9-\lambda),
+ \quad H=\frac{(F/D)^2-1}{9},\quad \kappa=\frac{20F/D-2}{9}.
+\]
+Here $C,D,F$ are units and $H\equiv11,\ \kappa\equiv22\bmod q$. Put $\tau=\xi^C$. All
+$q$-adic exponents of roots of unity are read modulo their orders. For $0\le i<L$
+define
+\[
+ w_i=\omega^{h_0 i},\qquad \eta_i=\theta^{(g/t)\rho E_{h_0 i}},\qquad
+ A_w^-=\sum_{w_i=w}\eta_i^{-1},\quad A_w^+=\sum_{w_i=w}\eta_i .
+\]
+The variable $w$ runs over the $l$th roots of unity. By \eqref{eq:three} and the
+formula for $81E_j$, up to a common root of unity $\eta_i$ equals
+$\alpha^{10^{h_0 i}}$ with $\alpha$ a primitive $s$th root. For fixed $w$ the indices
+are distinct modulo $\ord_s(10^{h_0})$, so Lemma~\ref{lem:avg} applies.
+
+\subsection{Removing common factors separately}
+Fix $w$. Each $A_w^\pm$ has $f/d_*$ terms. The proof of Lemma~\ref{lem:avg} gives
+\[
+ \operatorname{avg}\nu(A_w^\pm)\le\tfrac12\log_q(J_s/d_*),\qquad
+ \operatorname{avg}\nu\bigg(\sum_w A_w^-\bigg)\le\tfrac12\log_q J_s .
+\]
+In the latter sum each term repeats $l/d_*$ times, a number prime to $q$, preserving
+the valuation. For $e=1$ choose an embedding where $\sum_w A_w^-$ and $A_w^+$ are both
+units, since their mean valuations sum to less than $1$ and take nonnegative integral
+values. For $e\ge2$ choose an embedding with
+$\nu(A_w^-)+\nu(A_w^+)\le\log_q(J_s/d_*)$. Put
+\[
+ d_-=\min_w\nu(A_w^-),\quad d_+=\min_w\nu(A_w^+),\quad
+ a_w=q^{-d_-}A_w^-,\qquad b_w=q^{-d_+}A_w^+ .
+\]
+The coefficients are integers of an unramified extension with at least one unit per
+column. Put $\sigma=1$ if $l=q-1$ and $\sigma=0$ otherwise. Thus
+\begin{equation}\label{eq:mins}
+              0\le d_-,d_+\le \lceil e/2\rceil-\sigma-1 .
+\end{equation}
+Define moments for all integers $j\ge0$ by
+\[
+     A_j=\sum_w a_w\, w^j\tau^w,\qquad
+     B_j=\sum_w b_w\,(-w)^j\tau^{-w}.
+\]
+In particular $A_{j+l}=A_j,\ B_{j+l}=(-1)^l B_j$. Use $\pi=\tau-1$ and rescale the
+valuation to
+\[
+ n_0=\varphi(q^e),\quad \val(x)=n_0\nu(x),\quad
+ M_0=(1+\sigma-1/(q-1))n_0 .
+\]
+Write $\Op{n}$ for a quantity of $\val$ at least $n$. Note $\val(\pi)=1$. In the
+expansion of $(1+\pi)^{\pm w}$ the matrix of the first $l$ coefficients modulo $q$
+differs from an invertible Vandermonde matrix by an invertible triangular
+transformation. Thus
+\begin{equation}\label{eq:mom}
+             0\le\val(A_j),\val(B_j)\le l-1\qquad(j\ge0).
+\end{equation}
+Here we use distinctness of the $w$ in the residue field, $l<q$ and the lower bound
+$n_0$ for positive valuations of unramified coefficients.
+
+\begin{lem}\label{lem:resloc}
+If $\mathcal R=0$ then each pair of quadratics below has resultant of valuation at
+least $M_0$.
+\begin{align}
+ &11 A_0 X^2-2 A_1 X+H A_2,\qquad -9 B_0 X^2+\kappa B_1 X+H B_2,\nonumber\\
+ &-9 A_0 Y^2-\kappa A_1 Y+H A_2,\qquad 11 B_0 Y^2+2 B_1 Y+H B_2 .
+ \label{eq:recips}
+\end{align}
+\end{lem}
+
+\begin{proof}
+We detail the local sum from \cite{pr}, Section~7, retaining $H,\kappa$. Put
+$d=\lfloor e/2\rfloor,\ k=q^{e-d}$ and group $j$ modulo $h$ and modulo $q^d$. Within
+each group the parts of the phases of order prime to $q$ are fixed and $\zeta^j$ runs
+over the roots of $z^k=c$. For $j\equiv a\bmod h$ the $P_j,P_{j+1}$-parts of $q$ are
+powers of $\xi$ with respective exponents
+\[
+       C(1+\omega^a\exp(\lambda j)(9j/10-1)),\qquad
+       C(1+\omega^a\exp(\lambda j)(9j-1)).
+\]
+For $j=j_0+x,\ q^d\mid x$ the coefficient of $x^i$ for $i\ge2$ is divisible by $q$
+since $\nu(\lambda)\ge1,\ \nu_q(i!)\le i/(q-1)$. By $2d+1\ge e$ both exponents are
+affine modulo $q^e$. For $c\ne1$ we have $\nu(c-1)\le1/(q-1)$, and the error from
+\eqref{eq:sum} has valuation $\nu$ at least $e-d-1/(q-1)$.
+
+For $c=1$ we have $q^d\mid j,\ j\equiv h_0 i\bmod h$. The phases are
+$\eta_i\tau^{1-w_i}$ times $z^{Dw_i}, z^{Fw_i}$ respectively with exponents read
+modulo $k$. Write $I_j^\pm=\sum_i w_i^j(\eta_i\tau^{1-w_i})^{\pm1}$. Substitute the
+table \eqref{eq:sum}, ignoring the indicated error, and put $J=(F^2-D^2)/2$ to get
+\[
+ \begin{aligned}
+ (U_0,U_1,U_2)&\simeq(99 I_0^-/200,-9D I_1^-/10,J I_2^-),\\
+ (V_0,V_1,V_2)&\simeq(-81 I_0^+/200,(D/10-F)I_1^+,J I_2^+).
+ \end{aligned}
+\] Multiply both expressions by $200/9$, substitute $M=1/(10DX)$ for the original
+variable, multiply by $X^2$, and divide respectively by $q^{d_-}\tau^{-1}$ and
+$q^{d_+}\tau$. By \eqref{eq:mins} the resulting errors have $\val$ at least $M_0$,
+giving the first row of \eqref{eq:recips}. Replacing $\zeta$ by its inverse changes
+signs in the odd moments and gives the second row. These are invertible variable
+changes and nonzero scalings of homogeneous resultants, valid also when the affine
+degree drops.
+\end{proof}
+
+\section{Allowing vanishing constant terms over the residue field}\label{sec:zero}
+This section proves the two rows with $l<q-1$. Thus $l\le(q-1)/2$. Read the
+calculation of Lemma~\ref{lem:resloc} in a truncated power series ring, at precision
+\[
+        m_0=q-1\ (e=1),\qquad m_0=q(q-2)\ (e\ge2).
+\]
+In the first case $e=1$ forces every group with $c\ne1$ to have a nontrivial component
+prime to $q$, so the error valuation actually reaches $1$. The second case uses
+$m_0\le M_0$. In both cases $m_0\le n_0$ and $\Phi_{q^e}(1+Z)\bmod q=Z^{n_0}$. Thus we
+can replace $\pi$ by $Z$ and the coefficients by their residues, working over the
+algebraic closure $k$ of the residue field modulo $Z^{m_0}$.
+
+With $\partial=(1+Z)d/dZ$ set
+\[
+ {\cal A}=\sum_w a_w(1+Z)^w,\qquad {\cal B}=\sum_w b_w(1+Z)^{-w}.
+\]
+Use integral representatives for $w\bmod q^e$ and opposite representatives for
+opposite roots. Subscript $j$ means $\partial^j$, giving precisely the residues of the
+moments. Then $\mathcal A_l=\mathcal A,\ \mathcal B_l=(-1)^l\mathcal B$. For each $j$
+the $j$th entries of both columns have orders in $[0,l-1]$ as in \eqref{eq:mom}. Write
+$\alpha=\ord_Z\mathcal A$ and $\beta=\ord_Z\mathcal B$. When $e=1$ we have ensured
+$\alpha=0$.
+
+For $l=1$ cancel nonzero factors to compare $11X^2-2X+11$ and $-9X^2-22X+11$.
+Subtraction gives $X=0$ or $-1$, neither a common root. Henceforth take $l\ge2$. We
+include the case of two nonzero constant terms to make the normalization argument
+self-contained.
+
+\subsection{From quadratics to a differential equation}
+Abbreviate
+\[
+ a={\cal A}_1/{\cal A},\quad b={\cal B}_1/{\cal B},\quad
+ c={\cal A}_2/{\cal A},\quad d={\cal B}_2/{\cal B}.
+\]
+We use $b,d$ in these senses locally. Suppose $\mathcal R=0$. By \eqref{eq:recips} we
+get two pairs of quadratics
+\begin{equation}\label{eq:reduced}
+\begin{array}{rlrl}
+ 11x^2-2ax+11c&=0,& -9x^2+22bx+11d&=0,\\
+ -9y^2-22ay+11c&=0,&11y^2+2by+11d&=0.
+\end{array}
+\end{equation}
+with resultant of order at least $M=m_0-2\alpha-2\beta$ in each row. In $k((Z^{1/2}))$
+evaluate one quadratic at the two roots of the other. The product equals the resultant
+up to a nonzero constant factor. We can therefore choose $x,y$ so the errors in the
+four equations have orders at least $N=M/2$. Here and below $O_j$ denotes order at
+least $j$. If $\alpha=0$ the first column forces both roots integral. If also
+$\beta\ge2$ then $d$ has a double pole, impossible in column two. The same reasoning
+applies with columns exchanged.
+
+Put $v=\min(\ord_Z x,\ord_Z y)$. Then $-1\le v\le l$ since $a,b$ have at worst simple
+poles, while $c,d$ have at most double poles and orders below $l$. By using opposite
+phases from the start to interchange columns and rows if necessary, arrange that
+$r=y/x$ is integral. In the following functions primes denote ordinary derivatives in
+$z$.
+\begin{align*}
+ A&=\frac{11+9z^2}{2-22z},& B&=\frac{9+11z^2}{22-2z},\\
+ C&=-1+2A/11-A^2,& E&=9/11-2B-B^2,\\
+ \Delta&=AB'-BA',& h&=297z^4-22z^3+850z^2-22z+297,\\
+ P&=(CB'-EA')/\Delta,& Q&=(AE-BC)/\Delta .
+\end{align*}
+Eliminating $c,d$ from \eqref{eq:reduced} gives
+\begin{equation}\label{eq:fracs}
+ (2-22r)a=x(11+9r^2)+O_{N-v},\qquad
+ (22-2r)b=x(9+11r^2)+O_{N-v}.
+\end{equation}
+If both denominators are units and $v=-1$ then $a=xA(r)+O_{N+1}$ and
+$b=xB(r)+O_{N+1}$. Thus $\partial a=c-a^2,\ \partial b=d-b^2$ gives
+$\partial a=x^2 C(r)+O_N,\ \partial b=x^2 E(r)+O_N$. Differentiate the first two
+expressions and solve the system in $\partial x,x\partial r$ to obtain
+\[
+ h(r)\partial x=x^2(hP)(r)+O_N,\qquad
+ h(r)\partial r=x(hQ)(r)+O_{N+1}.
+\]
+On the right $hP,hQ$ are polynomials, as checked in Section~\ref{sec:small}. We also
+use the recursion
+\begin{equation}\label{eq:iter}
+ R_1=A,\quad R_2=-1+2A/11,\qquad
+ R_{j+1}=(A+jP)R_j+Q R_j'\quad(j\ge2).
+\end{equation}
+
+\begin{lem}\label{lem:degree}
+Multiplying $G=R_{l+1}-A R_l$ by $(11z-1)^2 h^{2l-3}$ gives a nonzero polynomial of
+degree at most $9l-9$.
+\end{lem}
+\begin{proof}
+At $z=1/11$ the identity $AP+A'Q=C$ shows that the value of $Q$ equals the residue of
+$A$. Hence if $R_j$ has at most a simple pole the double poles in the recursion
+cancel. At the roots of $h$ the pole order of $R_j$ is at most $2j-5$ for $j\ge3$. At
+infinity the quadratic leading coefficient of $P$ is opposite to the cubic leading
+coefficient of $Q$, giving $R_j=O(z^j)$ by induction. This gives the degree bound. By
+Section~\ref{sec:small}, $h$ has a simple root where $R_3,Q$ both have simple poles,
+distinct from $1/11$. At this point if $R_j$ has pole order exactly $2j-5$ then
+$Q R_j'$ increases the order by two, while the other terms increase it by at most one.
+For $3\le j\le l$ we have $2j-5<q$. Thus the pole order always reaches the bound and
+$G$ is nonzero.
+\end{proof}
+
+\subsection{Two roots of nonnegative order}
+First suppose $\alpha=\beta=0$, so $x,y$ are integral. If $v>0$ and $a$ has positive
+order $j$ then $1\le j\le l-1<q$, so $c=\partial a+a^2$ has order $j-1$. By
+\eqref{eq:reduced} we have $j-1\ge\min(2v,j+v,N)$, whence $j>2v$. The same holds for
+$b$. Write $r_0=r(0)$. By \eqref{eq:fracs}, if $a$ is a unit then $r_0=1/11$,
+otherwise $11+9r_0^2=0$. If $b$ is a unit then $r_0=11$, otherwise $9+11r_0^2=0$. All
+four combinations are impossible, giving $v=0$. Both denominators must be units since
+each numerator is nonzero wherever its denominator vanishes.
+
+Thus $a=xA(r)+O_N,\ b=xB(r)+O_N$ and the same differentiation gives
+\begin{equation}\label{eq:intflow}
+ h(r)\partial x=x^2(hP)(r)+O_{N-1},\qquad
+ h(r)\partial r=x(hQ)(r)+O_{N-1}.
+\end{equation}
+To recover the full precision of the resultant, we record a useful observation.
+Eliminate the square in each row. The linear coefficients are respectively
+$121b-9a,\ 121a-9b$ up to nonzero constants. After substituting $xA,xB$ and cancelling
+$x$ the numerators are nonzero polynomials modulo $q$ of degree at most three by
+Section~\ref{sec:small}. If $\lambda_0=\ord_Z(r-r_0)$ satisfies $0<\lambda_0\le l$
+then both linear coefficients have order at most $3\lambda_0$, as the denominators are
+units. Solve the linear equations in $k((Z))$. The resulting $x,y$ differ from the
+original pair by $O_{N-3\lambda_0}$. Substituting in the original quadratics gives
+errors of order at least $M-6\lambda_0$ since each value is the resultant times a
+leading coefficient divided by the square of the linear coefficient, up to sign.
+
+If $h(r_0)=0$ then the root is simple and $(hQ)(r_0)\ne0$. The second equation of
+\eqref{eq:intflow} gives $\lambda_0=1/2$. But the linear equations supply a ratio in
+$k((Z))$ differing from the original ratio by a term of order greater than $1/2$,
+impossible. Thus $h(r_0)\ne0$. All $R_j$ are now regular at $r_0$ and the recursion
+gives
+\[
+                    \mathcal A_j/\mathcal A=x^j R_j(r)+O_{N-j+1}
+                    \qquad(1\le j\le l+1).
+\]
+Apply $\partial$ to the preceding formula and add $a$ times that formula, losing at
+most one order per step. If $Q(r_0)=0$ then $\partial r$ has zero constant term.
+Differentiate $x^lR_l(r)=1+O_{N-l+1}$. Since $q\nmid l$ we see that $\partial x$ has
+zero constant term too. Hence $P(r_0)=0$, forcing $C(r_0)=E(r_0)=0$ in contradiction
+to Section~\ref{sec:small}. Thus $Q(r_0)\ne0$ and \eqref{eq:intflow} gives
+$\lambda_0=1$. Use the linear elimination above to improve $N$ to $m_0-6$ and repeat
+the recursion. Since $\mathcal A_l=\mathcal A,\ \mathcal A_{l+1}=\mathcal A_1$ we
+obtain $\ord_Z G(r)\ge m_0-6-l>9l-9$, contradicting Lemma~\ref{lem:degree}.
+
+Now suppose exactly one column has vanishing constant term. Interchanging rows and
+columns, take $\alpha=0,\ \beta=1$. Keep the quadratics on the right before dividing
+by $\mathcal B$. In each the linear coefficient is a unit and the quadratic
+coefficient has order one, giving an integral root and a root of order $-1$. The
+latter gives order $-2$ on substitution in the left column, exactly cancelling the
+squared leading coefficient from the right in the resultant. Thus taking the two
+integral roots as $x,y$ gives precision $\mathcal B$ for all four equations before
+division by $m_0$, with the right column exact after division.
+
+Subtract the right column of \eqref{eq:reduced} to obtain $2b(11x-y)=9x^2+11y^2$. As
+$b$ has a simple pole the roots have equal order and $r_0=11$. If $v>0$, then $A(11)$
+is a unit and \eqref{eq:fracs} gives $\ord_Z a=v$. This contradicts the preceding
+deduction that positive order for $a$ implies $j>2v$. Both roots are therefore units,
+and the difference equation on the right gives $\ord_Z(r-11)=1$. Now
+\[
+ a=xA(r)+O_{m_0},\quad b=xB(r),\quad
+ \partial a=x^2 C(r)+O_{m_0},\quad \partial b=x^2 E(r).
+\]
+Since $B$ has a simple pole at $11$, $B'$ has at most a double pole, and $\Delta$ has
+a double pole at $11$, the inverse matrix of the derivative system has integral
+entries. Thus \eqref{eq:intflow} holds with $N=m_0$. We have $h(11)\ne0$ and $R_j$ is
+regular there. The previous recursion gives $\ord_Z G(r)\ge m_0-l>9l-9$, again
+impossible.
+
+If $\alpha=\beta=1$, both $a,b$ have principal part $Z^{-1}$ and $c,d$ have at most
+simple poles. A negative order for $x$ would be $-1$ and the two equations require
+respective leading coefficients $2/11$ and $22/9$, impossible. Likewise for $y$. But
+for integral $x,y$ the relations \eqref{eq:fracs} require $r_0$ to equal both $1/11$
+and $11$. This exhausts the integral cases.
+
+\subsection{Poles, divisibility and three resultants}
+It remains to treat $\alpha,\beta\ge1$ with at least one greater than one, so $e\ge2$.
+Then $x,y$ both have simple poles because in one column the second derivative divided
+by the function has a double pole. By \eqref{eq:fracs}, $r_0$ is nonzero and both
+denominators and both numerators are nonzero at $r_0$. In the differential equations
+above for $v=-1$, the order of $\partial r$ exceeds $-1$. Thus $(hQ)(r_0)=0$ and
+consequently $h(r_0)\ne0$. Comparing leading terms of $\partial x$ gives $P(r_0)\ne0$
+and
+\begin{equation}\label{eq:residues}
+x=-\frac{Z^{-1}}{P(r_0)}+\text{terms of order greater than $-1$},\qquad
+ \alpha=-\frac{A(r_0)}{P(r_0)},\qquad
+ \beta=-\frac{B(r_0)}{P(r_0)}
+\end{equation}
+(the last two identities in $k$).
+
+We have $\partial x=x^2P(r)+O_N$ and $\partial r=xQ(r)+O_{N+1}$. The same recursion
+now gives
+\[
+ \mathcal A_j/\mathcal A=x^jR_j(r)+O_{N+2-j}\quad (1\le j\le l+1).
+\]
+Indeed $R_j,R_j'$ are regular at $r_0$, and $x^j$ has order $-j$. The two derivative
+errors therefore contribute terms of order at least $N+1-j$, sufficient for induction.
+At $j=l$ we get $\ord_Z R_l(r)=l$. Thus $r$ is nonconstant. If $R_l$ has a zero at
+$r_0$ of multiplicity $b_0$ then
+\[
+                         b_0\lambda_0=l,\qquad
+              \lambda_0=\ord_Z(r-r_0)\le l .
+\]
+As above, both linear coefficients have order at most $3\lambda_0$. Solving puts $x,y$
+in $k((Z))$ and changes $r$ by a term of order greater than $l$. Thus $\lambda_0$ is a
+positive integer and $\lambda_0\mid l$. Repeat the differential recursion with $N$
+equal to $M-6\lambda_0$. Since $\mathcal A_{l+1}/\mathcal A=a$, take the formula at
+$j=l+1$ and subtract the one at $j=l$ times $xA(r)$ to obtain
+$\ord_Z G(r)\ge M-6\lambda_0$. Lemma~\ref{lem:degree} requires
+\begin{equation}\label{eq:budget}
+ m_0-4l-6\lambda_0\ \le\ (9l-9)\lambda_0 .
+\end{equation}
+If $\lambda_0\le(q-1)/5$, substitute $l\le(q-1)/2$. The left side is at least
+$q(q-2)-16(q-1)/5$, exceeding the upper bound $9(q-1)^2/10$ for the right. Hence
+\[
+                  b_1=(q-1)/\lambda_0\in\{2,3,4\}.
+\]
+Comparing the coefficients of $Z^{\lambda_0-1}$ in $\partial r=xQ(r)+O_{N+1}$ gives
+$\lambda_0=-Q'(r_0)/P(r_0)$, whence $P(r_0)=b_1Q'(r_0)$.
+
+Write $p_*=110hP,\ q_*=110hQ$. Compute the resultant of $q_*$ and $p_*-b_1 q_*'$,
+retaining prime factors greater than $103$ and in the last column just those
+satisfying $q\equiv1\bmod b_1$.
+\begin{center}\small
+\begin{tabular}{cll}\toprule
+$b_1$ & Prime factors & Passing the congruence\\\midrule
+2 & $17477,425473$ & $17477,425473$\\
+3 & $263,2549,2797$ & $2797$\\
+4 & $127,3593,9403$ & $3593$\\
+\bottomrule\end{tabular}
+\end{center}
+At $q=2797$ we have $\ord_q10=699$. At $q=425473$ we have $\ord_q10=141824$.
+Each order is below its corresponding value $\lambda_0=932,212736$ and hence
+indivisible by $\lambda_0$.
+At $q=3593$ the common factor is $z+1$, and \eqref{eq:residues} gives
+$\alpha\equiv2582\bmod q$ whereas $\alpha<l\le1796$.
+At $q=17477$ the common factor is again $z+1$, and $\lambda_0=l=8738$.
+Since $A(-1)=B(-1)$, we have $a-b=O_{l-1}$ and $\alpha=\beta$.
+Differentiating $\mathcal A/\mathcal B$ shows that it is constant modulo $Z^l$,
+since $l<q$. The two columns have identical frequency sets ($l$ even). Hence the
+Vandermonde matrix for the first $l$ terms
+shows that the columns are proportional. Now $a=b$ gives $A(r)-B(r)=O_{N+2}$,
+impossible because the difference has nonzero numerator of degree at most three and
+order at most $3l$ after substitution.
+This completes the proof for $l<q-1$.
+
+\section{Combining multiplicities across embeddings}\label{sec:orbits}
+This section gives further cases independent of the size of $s$. Retain the hypotheses
+of part two of Theorem~\ref{th:loc} on
+$t=3^b s q^e$ with $q>103$ and $q\nmid\ord_s(10)$, and keep $h_0,l,f,d_*$.
+Put $\upsilon=10^{h_0}$. Since $s\mid h_0$, for each $p^a\Vert s$,
+the order of $\upsilon$ modulo $p^a$ equals its order modulo $p$. Keep the prime
+powers with order greater than one and
+let $S$ be their product. Set
+\[
+       \Gamma=\langle \upsilon\bmod S\rangle,\qquad
+       I=[(\Z/S\Z)^\times:\Gamma]=\varphi(S)/f,\quad B_*=(q-1)/l .
+\]
+For $S=1$ take the trivial group. Viewing both columns in \eqref{eq:recips} as
+functions of the embedding permits several distinct zeros of high multiplicity to be
+counted on the same polynomial of degree at most $9l-9$.
+
+\begin{thm}\label{th:conj}
+Under these hypotheses each of the following conditions implies $\mathcal R\ne0$.
+Together with \eqref{eq:point} this gives the divisibility conclusion for mountains.
+\begin{enumerate}
+\item $l\nmid f$ and at least one of the three conditions below holds.
+\[
+ \frac f{d_*}\le2,\qquad
+     -1\in\langle\upsilon,q\rangle\bmod S,\qquad J_s<q\sqrt{d_*}.
+\]
+\item $f=l$ and $-1\in\Gamma$.
+\item $f=l,\ e=1$, with one column of the following table satisfied.
+\[
+\begin{array}{c|cccc}
+ B_* & 2 &3&4,\ 5&\ge6\\\hline
+\text{Lower bound for } I&16&8&4&1
+\end{array}
+\]
+\end{enumerate}
+\end{thm}
+For example, take $u=2^j,\ v=41^a53^c131$ with $j\ge3,\ a,c\ge1$. The orders of $10$
+modulo $41,53,131$ are $5,13,130$, respectively. Thus $h_0=2\cdot41^a53^c,\ f=l=65$,
+$B_*=2$ and $I=32\cdot41^{a-1}53^{c-1}$. In part three there will be at least $10$
+distinct zeros of multiplicity at least $59$ in a polynomial of degree at most $576$,
+giving a contradiction.
+
+In part two use the trivial group convention when $l=1$. Part one covers in particular
+every case where $f$ is a proper divisor of $l$.
+
+\subsection{Choosing embeddings}
+In the algebraic closure of the residue field at $q$ take a primitive $S$th root
+$\gamma$. The discarded prime powers contribute a common constant to all $\eta_i$.
+Varying $\theta$ over its conjugates, we may take $\eta_i^{-1}$ up to a common factor
+to equal $\gamma^{b' \upsilon^i}$, with $b'$ running over units modulo $S$. These
+choices are compatible with any fixed $\xi$. Put
+\[
+       Z(b')=\sum_{i=0}^{f-1}\gamma^{b'\upsilon^i}.
+\]
+At least one $Z(b')\ne0$. Indeed the linear independence in Lemma~\ref{lem:avg}
+survives reduction of the cyclotomic integer ring modulo $q$ in the product ring of
+all embeddings. For $p\Vert S$, since $1+X+\cdots+X^{p-1}$ has constant term one,
+$X,\ldots,X^{p-1}$ form a basis. For $p^a\Vert S,\ a>1$, over the subalgebra generated
+by $X^p$ take the basis $1,X,\ldots,X^{p-1}$. The different exponents occurring are
+distinct modulo $p$ and the coefficients are units. Tensor the bases by the Chinese
+remainder theorem. Since $q\nmid S$, the cyclotomic polynomial modulo $q$ is
+separable, proving the assertion.
+
+In part one choose an embedding where $\sum_w A_w^-$ is a unit and at least one
+$A_w^+$ is a unit. Here $w$ indexes the roots of Section~\ref{sec:large}. The first
+condition is $Z(b')\ne0$ since the multiplicity $l/d_*$ is prime to $q$. If
+$f/d_*\le2$ then each $A_w^+$ is a root of unity or a sum of two roots of odd order,
+nonzero modulo $q$. If $-1\in\langle\upsilon,q\rangle$ then $Z(-b')$ is a Frobenius
+conjugate of $Z(b')$. The last alternative follows by the mean estimate in
+Section~\ref{sec:large}.
+
+Both columns in the expansion of Lemma~\ref{lem:resloc} then need zero powers of $q$
+removed. For $e=1$ the errors have $\val$ at least $q-1$ and for $e\ge2$ at least
+$q(q-2)$. Suppose $\mathcal R=0$. Use the \emph{actual} homogeneous equations after
+the substitution and division. The common root annihilates both exactly. Since the
+first quadratic has a unit leading coefficient the common root $X$ is finite and
+integral. Shifting indices by $f$ multiplies $w_i$ by a nontrivial constant while
+preserving $\eta_i$. Both first moments therefore have zero constant term. If
+$Z(-b')=0$, let $j$ index the earliest moment of column two with nonzero constant
+term. Then $2\le j\le l-1$ and existence follows from the Vandermonde determinant.
+Expand $(1+\pi)^{-w}$. The moments $B_0,B_1,B_2$ have $\val$ exactly $j,j-1,j-2$
+respectively, since the first surviving term is the moment of degree $j$ divided by
+the corresponding factorial. Thus the constant term strictly dominates in the second
+actual equation, a contradiction.
+
+For $Z(-b')\ne0$ both zeroth moments are units. Let the first positive indices with
+nonzero constant terms be $i,j$. Then $2\le i,j\le l$. As above $A_2,B_2$ have
+valuations $i-2,j-2$, and the first moments have valuations $i-1,j-1$. The base of the
+first square in the resultant can be made to have valuation exactly $\min(i,j)-2$. We
+need check only $i=j$. Invert $\theta$ while keeping $\xi$ fixed. Up to units for each
+column this interchanges the zeroth moments, and interchanges the leading terms of the
+second moments with common sign $(-1)^{i-2}$. Cancellation both times would give
+$11^2=9^2\bmod q$, impossible. The other product in the resultant has valuation at
+least $3\min(i,j)-4$, exceeding that of the first square. This proves part one,
+following the different-period argument of \cite{pr}, Section~7.
+
+\subsection{Equal periods}
+Now $f=l$, and every $A_w^\pm$ contains just one term, hence is a unit. If $l=1$ then
+all $\eta_i$ coincide, and the two constant quadratics above suffice. Suppose $l>1$.
+In part two choose $Z(b')\ne0$. Then $l$ is even and $\upsilon^{l/2}=-1\bmod S$. The
+frequencies at $q$ also change sign under the shift $l/2$. Thus
+$\mathcal A,\mathcal B$ are proportional with unit constant terms. For every $e$ we
+use just the expansion modulo $Z^{q-1}$. The expansion works also when $l=q-1$, since
+the frequencies are distinct and the error bounds of part one persist.
+
+To check precision put $a=\mathcal A_1/\mathcal A,\ c=\mathcal A_2/\mathcal A$. Set
+\eqref{eq:reduced} in the first row of
+$a=\mathcal A_1/\mathcal A,\ c=\mathcal A_2/\mathcal A$. The resultant gives
+\[
+                     c(275c+336a^2)=O_{q-1}.
+\]
+up to a nonzero constant. If $a$ has positive order, both first moments have vanishing
+constant term. The last paragraph of the preceding subsection starting with the first
+positive moment of nonzero constant term gives a contradiction. It uses just this
+vanishing and the two unit zeroth moments. If $a$ is a unit then $c$ is a unit too,
+since otherwise the left side has order $\ord_Z c\le l-2$. Thus
+$\partial a=-611a^2/275+O_{q-1}$. Recursion gives
+\[
+ \mathcal A_j(0)/\mathcal A(0)
+     =a(0)^j\prod_{i=0}^{j-1}(1-611i/275)\quad(1\le j\le l+1).
+\]
+The final two values must be $1,a(0)$, respectively, whereas $q\nmid611l$. For the
+recursion through $l+1$ we need $\partial a$ just through degree $l-1$, since starting
+at $\mathcal A_2$ we differentiate $l-1$ times.
+
+\subsection{Counting the cosets}
+We prove part three. Suppose $B_*\ge2$ so $l\le(q-1)/2$. Call $b'\Gamma$ usable when
+at least one of $Z(b')$ and $Z(-b')$ is nonzero. Continue to suppose $\mathcal R=0$.
+Denote the polynomial of Lemma~\ref{lem:degree} by $F_l$, homogenized to degree
+$9l-9$. Each usable coset supplies a root on $\PP^1$ of multiplicity at least
+$(q-1)-6-l$, and different cosets give distinct roots.
+
+We first check the argument of Section~\ref{sec:zero} at the endpoint $q-1=2l$. For
+$Z(b')Z(-b')\ne0$ the initial precision is $N=(q-1)/2\ge l$. This $N$ suffices for
+$\min(\ord_Z x,\ord_Z y)=0$. Indeed the order of $c$ is below $l$, so first $v<N$. If
+either logarithmic derivative has positive order then $2v<l-1$, and the errors in
+\eqref{eq:fracs} leave the comparison intact. If both are units, $v<N$ suffices. The
+half-integral order contradiction at $h(r_0)=0$ persists since $N\ge53$. For
+$h(r_0)\ne0$ start the recursion with the second derivative, obtaining for
+$2\le j\le l+1$
+\[
+              \mathcal A_j/\mathcal A=x^jR_j(r)+O_{N-j+2}.
+\]
+The second derivative itself has precision $N$. Using \eqref{eq:intflow} costs one
+order only from the first differentiation onwards. Thus constant terms are available
+at $j=l,l+1$. If $Q(r_0)=0$ then $x(0)^lR_l(r_0)=1$ and the next step of
+\eqref{eq:iter} give $lP(r_0)=0$, again contradicting the absence of common zeros of
+$C,E$. Hence $r-r_0$ has order one. Linear elimination gives precision $q-1-6$,
+yielding the stated multiplicity. If only $Z(b')\ne0$, the first surviving moment
+index of the other column must be one, since an index at least two gives strict
+dominance of the constant term in the second equation as above. Then
+Section~\ref{sec:zero} at $r_0=11$ gives the same multiplicity bound.
+
+The point is $[x(0):y(0)]$ with affine coordinate $r_0=y(0)/x(0)$. If only
+$Z(-b')\ne0$, or if $x$ is a nonunit, interchange the two roots and simultaneously
+make the change $(a,b,c,d)\mapsto(-b,-a,d,c)$ with argument $(1+Z)^{-1}-1$. This
+replaces $b'$ by $-b'$ and sends the affine coordinate to $1/r$. We must check
+vanishing of $F_l$ after returning to the original coordinates. Define
+$S_1=B,\ S_2=9/11-2B$ and in the recursion \eqref{eq:iter} replace $A$ by $B$. Direct
+substitution gives
+\[
+ z^3Q(1/z)=Q(z),\qquad P(z)+Q(z)/z=-zP(1/z),\qquad
+ S_j(z)=(-z)^j R_j(1/z).
+\]
+The last identity also follows by induction. Thus the second-column recursion gives a
+zero of $z^{9l-9}F_l(1/z)$. At $z=11$ the function $B$ has a simple pole, so we keep
+track of orders in the recursion. Precisely, $b=xB(r)$ and
+$\mathcal B_2/\mathcal B=x^2S_2(r)$. The functions $S_j$ have at most a simple pole at
+$11$ and $S_j'$ have at most a double pole. Using \eqref{eq:intflow} with $N=q-1$, the
+first differentiation has error of order at least $q-1-3$. Each further step loses at
+most one order. This gives
+\[
+     \mathcal B_j/\mathcal B=x^j S_j(r)+O_{q-1-j}\quad(2\le j\le l+1).
+\]
+Thus $S_{l+1}(r)-B(r)S_l(r)$ has order at least $q-1-l-1$ and multiplying by
+$(r-11)^2 h(r)^{2l-3}$ increases it further. At other regular points the second-column
+recursion works directly. Thus either orientation gives the claimed multiplicity in
+both homogeneous coordinate systems.
+
+To prove distinctness suppose two cosets give the same point. Take a common
+orientation in which $x$ is a unit and the first column has nonzero zeroth moment.
+Indeed $[0:1]$ needs just an interchange, $1/11,11$ correspond respectively to a
+vanishing first or second zeroth moment, and elsewhere both are nonzero. At the
+constant terms the recursion gives
+\[
+ \frac{\mathcal A_j(0)}{\mathcal A(0)}=x(0)^j R_j(r_0)
+           \quad(0\le j\le l),\qquad x(0)^lR_l(r_0)=1 ,
+\]
+where $R_0=1$. The ratio of the two values of $x(0)$ is an $l$th root of unity. The
+Vandermonde matrix for the first $l$ moments is invertible. Thus the coefficient
+tables differ by a common factor and a cyclic shift. Recovering the phases gives some
+$k$ with
+\[
+        \gamma^{b'\upsilon^i}=c_*\gamma^{b''\upsilon^{i+k}}\qquad(0\le i<l).
+\]
+Divide the identities for $i=0,1$. Since $(\upsilon-1,S)=1$, this gives
+$b'\equiv b''\upsilon^k\bmod S$, so the cosets coincide. A common change of
+orientation negates both representatives and preserves the conclusion.
+
+\subsection{Keeping six prime factors}
+It remains to count usable cosets. If $-1\in\Gamma$, part two applies. Otherwise the
+usable cosets pair up, so their number is even and at least two. Let $D$ be the
+product of the full prime powers at any set of at most six distinct primes dividing
+$S$. Put $f_D=\ord_D(\upsilon),\ I_D=\varphi(D)/f_D$. Consider the cyclotomic integer
+$\sum_{i<f_D}\gamma_D^{\upsilon^i}$ for $\gamma_D$ a primitive $D$th root. By the
+proof of Lemma~\ref{lem:avg} the mean valuation over embeddings is at most
+\[
+              \frac12\log_q \frac{D f_D}{\varphi(D)}<\frac12,
+\]
+since $f_D\mid l,\ 2l<q$ and
+\[
+ \frac D{\varphi(D)}
+ \le \frac76\frac{11}{10}\frac{13}{12}\frac{17}{16}
+                    \frac{19}{18}\frac{23}{22}<2.
+\]
+Thus strictly more than $I_D/2$ cosets modulo $D$ give nonzero sums. Each lifts to a
+usable coset modulo $S$. Indeed fix its representative and vary the embeddings at the
+remaining prime powers. If all results vanish, apply on the remaining components a
+linear functional taking every distinct phase associated with $\upsilon^i$ to $1$. The
+sum modulo $D$ times $f/f_D$ would vanish, a contradiction. Such a functional exists
+by the independence across all embeddings proved at the beginning of this section.
+Distinct cosets remain distinct after lifting.
+
+For $S$ with at most six distinct prime factors use $D=S$. Otherwise take any six. In
+the latter case the local orders divide the respective $p-1$, whose least common
+multiple is at most the product of these even numbers divided by $2^5$. Thus
+$I_D\ge32$. The four columns therefore have at least $10,6,4,2$ usable cosets,
+respectively. The case $l=1$ was handled directly. For $l\ge2$ multiplying each bound
+by $(q-1)-6-l$ gives strictly more than $9l-9$. For instance the first column at index
+two has $l\ge53$, giving $10(l-6)>9l-9$. This contradicts Lemma~\ref{lem:degree} and
+proves Theorem~\ref{th:conj}.
+
+\section{Mixed characteristic at the longest period}
+Now take $l=q-1$, hence $\sigma=1$ and $e\ge3$.
+\subsection{Approximate differentiation}
+Over an unramified field $K$ containing all $a_w,b_w$ take $K(\tau)$. Represent each
+element uniquely as $f(\tau)$ with $\deg f<n_0$ and define
+$\diff f(\tau)=\tau f'(\tau)$ by differentiating this representative. We use this
+$K$-linear operator with the following error bounds.
+\begin{align}
+ \val(\diff z)&\ge\val(z)-1,\nonumber\\
+ \diff(uv)&=u\diff v+v\diff u+\Op{M_0+\val(u)+\val(v)},\label{eq:der}\\
+ \diff A_j&= A_{j+1}+\Op{M_0},\qquad \diff B_j=B_{j+1}+\Op{M_0}.\nonumber
+\end{align}
+For the first bound use the basis $1,\pi,\ldots,\pi^{n_0-1}$. The nonzero terms have
+distinct valuations modulo $n_0$ and differentiation lowers valuation by at most one.
+For the second give $\pi$ weight $1$ and a monomial the $\val$ of its coefficient plus
+its degree. For two representatives of degree below $n_0$ the minimum weight of the
+product is at least $\val(u)+\val(v)$. In long division by $\Phi_{q^e}(1+X)$
+cancelling a leading term creates no smaller weight because the divisor is Eisenstein
+of degree $n_0$. Hence the quotient evaluated at $\pi$ has valuation at least
+$\val(u)+\val(v)-n_0$. The differentiation error equals this value times
+$-\tau\Phi'_{q^e}(\tau)$, and
+\[
+ \val(\tau\Phi'_{q^e}(\tau))=e n_0-q^{e-1}.
+\]
+Since $(e-1-1/(q-1))n_0\ge M_0$ the claim follows. This works also with nonintegral
+coefficients. For the last line apply the same calculation to nonnegative integer
+exponent representatives of $\tau^{\pm w}$. The exponents differ from $\pm w$ by
+multiples of $q^e$.
+
+Repeated use of the product rule gives, for $\val(z)\ge0$, $F,G\in\mathcal O_K[T]$ and
+$\val(G(z))=d_0<\infty$,
+\begin{equation}\label{eq:chain}
+ \diff\big((F/G)(z)\big)=(F/G)'(z)\diff z+\Op{M_0-2d_0}.
+\end{equation}
+Indeed for polynomials the error has valuation at least $M_0$. For the product
+$(F/G)(z)G(z)$ apply \eqref{eq:der}. We will also use a substitution criterion.
+Suppose $z$ is integral, $\alpha$ is an unramified integer with the same residue,
+$0<\lambda_0=\val(z-\alpha)<\infty$, and at least one unramified integral coefficient
+of $F$ is a unit. Then
+\begin{equation}\label{eq:eval}
+ \deg(F)\lambda_0<n_0\quad\Longrightarrow\quad
+                 \val(F(z))\le \deg(F)\lambda_0 .
+\end{equation}
+Expand $F$ at $\alpha$. The term with the first unit coefficient has uniquely minimal
+valuation. We may enlarge $K$ by any finite unramified extension in comparing
+valuations.
+
+\subsection{Excluding local common roots}\label{sec:contradiction}
+Suppose $\mathcal R=0$. Put
+\[
+ a=A_1/A_0,\quad b'=B_1/B_0,\qquad c'=A_2/A_0,\quad d'=B_2/B_0.
+\]
+By \eqref{eq:mom} and \eqref{eq:der} the valuations of $a,b'$ are at least $-1$ and
+those of $c',d'$ at least $-2$, all at most $l-1$. Abbreviate $b',c',d'$ to $b,c,d$
+locally. Direct application of \eqref{eq:der} gives
+\begin{equation}\label{eq:log}
+ \diff a=c-a^2+\Op{M_0-3l},\qquad
+ \diff b=d-b^2+\Op{M_0-3l}.
+\end{equation}
+More generally for $a_j=A_j/A_0$ we have $\diff a_j=a_{j+1}-aa_j+\Op{M_0-3l}$, and
+likewise in the second column.
+
+For the precision estimates note $l=q-1\ge106$ and, by $e\ge3$,
+\begin{equation}\label{eq:room}
+ n_0>106l^2,\qquad M_0-n_0>105l^2 .
+\end{equation}
+
+\subsection{Separation of the root ratio from unramified constants}
+Divide the equations of Lemma~\ref{lem:resloc} by $A_0$ or $B_0$. Each resultant has
+valuation at least $M_0-4l$. Writing it up to a unit as the product of the values of
+the second polynomial at the two roots of the first, choose $x,y$ in an algebraic
+closure so the four equations below hold to precision $N=(M_0-4l)/2$.
+\begin{equation}\label{eq:xy}
+\begin{array}{rlrl}
+ 11x^2-2ax+Hc&=0,& -9x^2+\kappa bx+Hd&=0,\\
+ -9y^2-\kappa ay+Hc&=0,& 11y^2+2by+Hd&=0 .
+\end{array}
+\end{equation}
+The first column gives $-1\le\val(x),\val(y)\le l$, since otherwise the leading or
+constant term has strictly smallest valuation. Inverting all phases if necessary
+replaces $(a,b,c,d)$ by $(-b,-a,d,c)$ and interchanges both rows and columns. We can
+thus assume $r=y/x$ integral. Locally $r$ denotes just this ratio.
+
+Define rational functions in $z$ by
+\[
+ A=\frac{11+9z^2}{2-\kappa z},\quad B=\frac{9+11z^2}{\kappa-2z},
+ \quad C=\frac{-11+2A}{H}-A^2,\quad E=\frac{9-\kappa B}{H}-B^2 .
+\]
+Set $D_A=2-\kappa z,\,D_B=\kappa-2z$. Eliminate $c,d$ to obtain
+\[
+           D_A(r)a=x(11+9r^2)+\Op{N-l},\quad
+           D_B(r)b=x(9+11r^2)+\Op{N-l}.
+\]
+Each numerator is coprime to its denominator modulo $q$, so their valuations at $r$
+are all at most $2l$. Thus $a=xA(r)+\Op{N-3l},\ b=xB(r)+\Op{N-3l}$.
+
+\begin{lem}\label{lem:distance}
+For every unramified integral lift $\alpha$ of the residue of $r$ we have
+$0<\val(r-\alpha)<3l$.
+\end{lem}
+\begin{proof}
+If $\val(r-\alpha)\ge3l$ then both numerator-denominator pairs are units at $\alpha$
+since their valuations are below $n_0$ and multiples of $n_0$. Thus
+$a=xA(\alpha)+\Op{3l-1},\ b=xB(\alpha)+\Op{3l-1}$. By \eqref{eq:xy} and \eqref{eq:log}
+we have
+\[
+ \diff a=\mu a^2+\Op{3l-2},\qquad
+ \diff b=\mu' b^2+\Op{3l-2},\qquad
+ \mu=C(\alpha)/A(\alpha)^2,\quad \mu'=E(\alpha)/B(\alpha)^2 .
+\]
+These coefficients are unramified integers. For $1\le j\le l+1$, induction using
+\eqref{eq:der} and the recursion for $a_j$ gives
+\[
+              a_j=a^j\prod_{i=0}^{j-1}(1+i\mu)+\Op{2l-j}.
+\]
+Differentiation or multiplication by $a$ lowers precision by at most one. Substitution
+of $\diff a$ has error of valuation at least $3l-2-(j-1)$, as needed for induction.
+The second column is similar. Since $a_l=1$, the product coefficient has valuation a
+multiple of $n_0$, and $-l\le\val(a^l)\le l(l-1)<n_0$, necessarily $\val(a)=0$. Now
+$a_{l+1}=a$ gives $l\mu\equiv0\bmod q$. Similarly the second column with
+$(-1)^l,(-1)^l b$ gives $l\mu'\equiv0\bmod q$. Thus the numerators of $C,E$ have a
+common root modulo $q$, contradicting Section~\ref{sec:small}.
+\end{proof}
+
+\subsection{Recovering precision and differentiating}
+Eliminate the quadratic terms in each row of \eqref{eq:xy}. The two linear
+coefficients can be taken as $11\kappa b-18a,\ 18b-11\kappa a$. Substituting
+$a=xA(r)+\Op{N-3l}$ and its companion gives, apart from the factor $x$, rational
+functions with numerator degrees at most $3$, each having a unit coefficient by
+Section~\ref{sec:small}. By Lemma~\ref{lem:distance} and \eqref{eq:eval} the linear
+coefficients have valuations at most $10l$. Replacing $x,y$ by the unique solutions of
+the linear equations changes them by $\Op{N-10l}$ and hence changes $r$ by
+$\Op{N-13l}$. Lemma~\ref{lem:distance} still applies. Now $x,y,r$ belong to $K(\tau)$,
+allowing the use of $\diff$.
+
+Substitution of the linear solutions in the original quadratics gives the resultant
+divided by the square of the linear coefficient times a leading coefficient, up to
+sign. Thus \eqref{eq:xy} holds to precision $M_0-24l$. Repeating the elimination gives
+\[
+ \begin{aligned}
+ a&=xA(r)+\Op{M_0-30l},& b&=xB(r)+\Op{M_0-30l},\\
+ \diff a&=x^2 C(r)+\Op{M_0-35l},&
+ \diff b&=x^2 E(r)+\Op{M_0-35l}.
+ \end{aligned}
+\] The last two formulas use \eqref{eq:log} and $\val(a),\val(b)\ge-1$.
+
+Primes below denote ordinary derivatives in $z$. Set
+\[
+ \Delta=A B'-B A',\quad h=D_A^2D_B^2\Delta,\qquad
+ P=\frac{C B'-E A'}{\Delta},\quad Q=\frac{A E-B C}{\Delta}.
+\]
+Here $h$ again denotes a polynomial. Clearing denominators gives $h,hP,hQ$ with
+integral coefficients in $\mathcal O_K$ and degrees at most $4,6,7$ respectively.
+Modulo $q$ the roots of $h$ are simple, so Lemma~\ref{lem:distance} gives
+$\val(h(r))\le3l$ by taking an unramified lift of a simple root if the residue is a
+root. Differentiate the expressions for $a,b$ using \eqref{eq:der} and
+\eqref{eq:chain} and solve the resulting system to get
+\begin{equation}\label{eq:flow}
+                  \diff x=x^2 P(r)+\Op{M_0-50l},\qquad
+                  \diff r=x Q(r)+\Op{M_0-50l}.
+\end{equation}
+More precisely the unknowns are $\diff x,x\diff r$, with coefficient rows
+$(A,A'),(B,B')$. Their entries have valuations at least $-4l$ and the determinant has
+valuation at most $3l$. Final division by $x$ costs at most $l$, giving the required
+precision.
+
+\subsection{Recursive polynomials and the resultant}
+Define
+\[
+ R_1=A,\quad R_2=(-11+2A)/H,\qquad
+ R_{j+1}=(A+jP)R_j+Q R_j'\quad(j\ge2).
+\]
+For $j\ge2$ write $R_j$ with denominator $D_A^{j-1}h^{2j-4}$ and numerator of degree
+at most $11j-20$. Indeed from $j=2$ each step increases the two denominator exponents
+by $1,2$ and the numerator degree by at most $11$. At $r$ this denominator has
+valuation at most $8jl$. We claim that for $2\le j\le l+1$,
+\begin{equation}\label{eq:rec}
+                 a_j=x^j R_j(r)+\Op{M_0-80l-20jl}.
+\end{equation}
+The case $j=2$ follows from \eqref{eq:xy}. For induction apply $\diff$ to the right
+side and add $a$ times the original expression. By \eqref{eq:chain} the
+differentiation of $R_j(r)$ has error of valuation at least $M_0-16jl$, while
+$R_j'(r)$ has valuation at least $-16jl$. Differentiating $x^j$ has error of valuation
+at least $M_0-j$ by $\val(x)\ge-1$ and the product rule. Substituting \eqref{eq:flow}
+has error of valuation at least $M_0-50l-16jl-j-1$. Differentiating the old error or
+multiplying it by $a$ loses at most one. These estimates meet the precision for the
+next step, and the main term is $x^{j+1}R_{j+1}(r)$, proving \eqref{eq:rec}.
+
+Put
+\[
+ G=R_{l+1}-A R_l,\qquad F_*=D_A^l h^{2l-2}G .
+\]
+Then $F_*$ is an integral polynomial of degree at most $11l$. Use $a_{l+1}=a,\ a_l=1$
+and \eqref{eq:rec} and divide by $x^{l+1}$ to obtain
+\begin{equation}\label{eq:lastlower}
+              \val(F_*(r))\ge M_0-22l^2.
+\end{equation}
+Multiplication by $A(r)$ costs at most $2l$ and division by $x^{l+1}$ at most $l(l+1)$.
+
+We prove that the minimum coefficient valuation $\nu$ of $F_*$ is at most $\sigma$.
+Section~\ref{sec:small} gives a simple root $\beta$ of $h$ in an unramified extension,
+where $D_A(\beta),D_B(\beta)$ are units and $Q,R_3$ have simple poles at $\beta$ with
+unit residues. Indeed choose such a root modulo $q$ and lift, since the definition of
+$R_3$ gives at most a simple pole. Work in characteristic zero. If $R_j$ has pole
+order $2j-5$ then $Q R_j'$ has order exactly $2j-3$ as a pole and the term $(A+jP)R_j$
+has smaller pole order. The multiplier for the highest pole coefficient is
+$-(2j-5)\res_{\beta} Q$ with $\res_{\beta}$ denoting residue. Thus for $G$ the
+coefficient of pole order $2l-3$ has $\nu$ equal to
+\[
+                \nu_q\left(\prod_{j=3}^{l}(2j-5)\right)\le\sigma.
+\]
+Here $l=q-1$ so at most one factor equals $q$. After restoring the denominator, the
+linear Taylor coefficient of $F_*$ at $\beta$ has this valuation. This proves the
+claim, including the empty product for $l=2$.
+
+Remove the common power of $q$ from the coefficients and apply \eqref{eq:eval} and
+Lemma~\ref{lem:distance} to get $\val(F_*(r))\le\sigma n_0+33l^2$. This contradicts
+\eqref{eq:room} and \eqref{eq:lastlower}, completing part two of Theorem~\ref{th:loc}.
+When $u$ is even, if $\ord_q(10)$ is even then $h_0$ is even too. Otherwise the order
+already divides $(q-1)/2$, so $l\le(q-1)/2$ in both cases. Lemma~\ref{lem:bridge}
+carries the characteristic-zero assertion over to individual primes.
+
+\section{Low-degree polynomial checks}\label{sec:small}
+We give reproducible checks for all the fixed polynomials. Over $\Q[z]$ take
+$H=11,\ \kappa=22$ in the definitions of Section~\ref{sec:contradiction}. Put
+\[
+ h_*=297z^4-22z^3+850z^2-22z+297 .
+\]
+Simplification gives
+\[
+ \Delta=\frac{-10h_*}{(z-11)^2(11z-1)^2},\qquad h=-160h_*.
+\]
+The two linear coefficients on eliminating $x^2,y^2$ correspond, up to signs and
+constants, to
+\[
+ \begin{aligned}
+ 121B-9A&=-20z(364z^2-11z+297)/((z-11)(11z-1)),\\
+ 121A-9B&=20(297z^2-11z+364)/((z-11)(11z-1)).
+ \end{aligned}
+\] Write $\operatorname{num}$ for the reduced numerator. Compute the Sylvester
+determinants below. The table lists prime divisors of their absolute values without
+multiplicity.
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+First polynomial&Second polynomial&Primes in the resultant\\\midrule
+$h_*$&$h_*'$&$2,3,5,7,11,31,67,103$\\
+$h_*$&$110h_*Q$&$2,3,5,11,31,67$\\
+$h_*$&$(z-11)(11z-1)$&$2,3,5,11,67$\\
+$\operatorname{num} C$&$\operatorname{num} E$&$2,3,5,11,13,47$\\
+$11+9z^2$&$2-22z$&$2,5,67$\\
+$9+11z^2$&$22-2z$&$2,5,67$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Put $J_*=605(11z-1)h_*R_3$, an integral polynomial. With $a=\deg J_*-\deg h_*+1$ the
+remainder on dividing $297^a J_*$ by $h_*$ has coefficient gcd
+$2\cdot3^4\cdot11^4\cdot67$. Thus $J_*$ modulo $q$ cannot vanish at all roots of
+$h_*$. These calculations are reproduced in \texttt{checks/mountain\_local.py}. The
+rational functions follow the residue-field calculation of \cite{pr}, Section~7.
+Retaining $H,\kappa$ in mixed characteristic allows us to use the leading pole
+coefficient when $l=q-1$ even if it carries a factor $q$.
+
+\section{Complete cycles at the target prime}\label{sec:direct}
+We now work directly with $10^m=\zeta\bmod p$, dispensing with the size condition
+\eqref{eq:point}. Suppose
+\begin{equation}\label{eq:fullcycles}
+t=q\ge7\text{ prime},\quad \ord_q(10)=q-1,\qquad
+ (r/q,q-1)=1 .
+\end{equation}
+Then $\ell=q(q-1),\ g=q,\ m=r/q=u\delta$. Since $m$ is odd, $u=5^c$. For $c\le1$ we
+have $u\mid20$ and an explicit witness in \cite{pr}. We may restrict attention to
+$m=5^c\delta$ with $c\ge2$. Put $J=(p-1)/r$, a positive even integer.
+
+\begin{thm}\label{th:direct}
+Under \eqref{eq:fullcycles}, if $(U(m),V(m))=0\bmod p$ and $c\ge2$, then
+\begin{equation}\label{eq:directbound}
+ p\le \min\bigl(10^{20m}20^9,\ 2^{128}m^{10}r^{22},\
+                           2^{128}m^{10}J^{22}\bigr).
+\end{equation}
+More precisely, $p$ divides three nonzero integers given below, depending respectively
+on $m$, $(m,q)$ and $(m,J)$. Consequently
+\[
+\#\{p\le X:\ \eqref{eq:fullcycles}\text{ holds and }
+             \underline d\{k:p\mid M(k)\}=0\}
+        \ll X^{1/3}(\log X)^{-2/3}.
+\]
+This absolute count uses no lower bound for the number of primes in
+\eqref{eq:fullcycles}.
+\end{thm}
+
+\subsection{Two independent indices}
+Interpret division in the exponents using inverses modulo $q$. Put
+\[
+ c_*= \zeta^{1/(9m)},\quad y=\zeta^{-1/9},\quad x=y^{10},\qquad
+ A=\frac{x+1}{x-1},\qquad H=\frac{y+1}{y-1}.
+\]
+In $\F_p$ we have
+\begin{align}
+ 200c_*U(m)&=-99+90rA+50mr(A^2-H^2), \nonumber\\
+ 200c_*^{-1}V(m)&=81+10r(A-10H)+50mr(A^2-H^2). \label{eq:driftfull}
+\end{align}
+Indeed as $j=1,\ldots,q(q-1)$, the variables $z=\zeta^j$ and
+$n\equiv 10^{j-1}/m\bmod q$ run independently over the $q$th roots of unity and
+$1,\ldots,q-1$. Since $81E_{j-1}=1+(9j-10)10^{j-1}$,
+\[
+              P_j=c_*x^n z^n,\qquad P_{j+1}=c_* x^n z^{10n}.
+\]
+so $L_*=-c_*$. For each nontrivial $q$th root of unity $b$ we have
+\[
+ \sum_{n=1}^{q-1}(n-q/2)b^n=\frac q2\,\frac{b+1}{b-1},\qquad
+ \sum_{n=1}^{q-1}\frac{n(q-n)}2 b^n=q\ssm(b).
+\]
+With the first row of \eqref{eq:sum} the two sums for $P_j$ are
+$-c_*qA/2,c_*q\ssm(x)$, respectively. For $P_{j+1}$ reindex by the least positive
+residue of $10n$. Since $x=y^{10}$ we need just replace $A,x$ by $H,y$. Inverting
+phases changes the signs of $A,H$, preserves the values of $\ssm$ and inverts the
+common factor. Apply $4\ssm(x)=A^2-1$ to obtain \eqref{eq:driftfull}.
+
+Assuming both expressions vanish, set $T=1/r=-J\bmod p$. Subtract and substitute back
+to obtain
+\begin{align}
+ 4A+5H=9T,\qquad 50m(A^2-H^2)=55H-46A, \label{eq:twoeasy}\\
+ 25m(H-T)(H-9T)=100H-92T .\label{eq:easyh}
+\end{align}
+The last equation eliminates $A$.
+
+\subsection{An integer depending on the smooth part and the factor at three}
+In the second identity express $A,H$ in terms of $y$. Clear denominators and divide by
+$(y-1)^2$. Put
+\begin{align*}
+ B(Y)={}&(Y^{10}-1)/(Y-1),\\
+ P_m(Y)={}&200m(Y^{10}-YB(Y)^2)\\
+  &+\big(46(Y^{10}+1)-55(Y+1)B(Y)\big)B(Y).
+\end{align*}
+This is an integral polynomial of degree $20$. Since $10^m y^9=1$,
+\[
+                     p\mid D_m:=\res_Y(10^mY^9-1,P_m(Y)).
+\]
+For the nine complex roots of $10^m y^9=1$ we have $|y|=10^{-m/9}<1/590$. By geometric
+series $|B|\le590/589$, $|B-1|\le1/589$, $|A+1|\le2|y|^{10}/(1-|y|^{10})$ and
+$|H+1|\le2|y|/(1-|y|)$. Thus
+\[
+ |50m(A^2-H^2)|\le200m\left(\frac{|y|^{10}}{(1-|y|^{10})^2}
+                        +\frac{|y|}{(1-|y|)^2}\right)<8.6,
+ \qquad |55H-46A|>8.8 .
+\]
+The first estimate uses $m10^{-m/9}\le25\cdot10^{-25/9}$. Consequently $D_m\ne0$. Also
+$|55H-46A|<9.2$ and $P_m(y)=(y^{10}-1)^2(50m(A^2-H^2)+46A-55H)$, giving
+\[
+                       0<|D_m|<10^{20m}20^9 .
+\]
+Here $D_m$ is independent of the variable prime $q$.
+
+\subsection{Eliminating by order and by index}
+Put
+\begin{align*}
+ N(W)&=\tfrac12((W+1)^{10}+(W-1)^{10}),\\
+ D(W)&=\tfrac12((W+1)^{10}-(W-1)^{10}),\\
+ F_T(W)&=4N(W)+(5W-9T)D(W),\\
+ G_T(W)&=25m(W-T)(W-9T)-100W+92T.
+\end{align*}
+From $y=(H+1)/(H-1)$ and $A=N(H)/D(H)$ we obtain
+\[
+ p\mid R_{m,q}:=\res_W(rF_{1/r},r^2G_{1/r}),\qquad
+ p\mid R'_{m,J}:=\res_W(F_{-J},G_{-J}).
+\]
+Here we compute the two integral resultants using respectively the rational values
+$1/r,-J$. The polynomials $N$ and $D$ have no common complex root. We exclude common
+roots of the resultant pairs next.
+
+For $T=1/r$ put $w=rW$. The equation $G_T(W)=0$ becomes
+\[
+                 25(w-1)(w-9)-q(100w-92)=0.
+\]
+The roots lie in $(0,1),(9,\infty)$, respectively, so $W$ is real and positive. For
+$W>0$ we have $N(W)/D(W)>0$, and for $0<W<1$ the ratio exceeds one. If $w>9$ then
+$(9/r-5W)/4<0$. If $w<1$ the latter expression is less than one. In either case
+equality with $N(W)/D(W)$ is impossible. This proves $R_{m,q}\ne0$.
+
+For $T=-J$ the discriminant of $G_T$ is $40000m^2J^2-40800mJ+10000>0$ and both roots
+are real and negative. Suppose $W$ is a common root and put $h=-W>0,\ a=-N(W)/D(W)>0$.
+The elimination in \eqref{eq:twoeasy} gives
+\[
+       4a+5h=9J,\qquad |a-h|\le \frac{55}{50m}<\frac1{20}.
+\]
+Thus $h>J-1/20\ge39/20$. For $z=(h-1)/(h+1)\in(0,1)$,
+\[
+           a=\frac{1+z^{10}}{1-z^{10}}\le
+             \frac{1+z^2}{1-z^2}=\frac{h^2+1}{2h}.
+\]
+This gives $h-a>1/2$, a contradiction. Hence $R'_{m,J}\ne0$.
+
+Let $b$ equal $r,J$ respectively. The integral polynomials have degrees $10,2$, and
+their sums of absolute coefficients are bounded by $2^{14}b$ and $2^{10}mb^2$ by the
+binomial theorem. Hadamard's inequality on the Sylvester matrix bounds the absolute
+resultant by $2^{128}m^{10}b^{22}$. This proves \eqref{eq:directbound}.
+
+\subsection{Counting exceptions}
+Consider $X<p\le2X$. For fixed $m$ the integer $D_m$ gives at most $O(m/\log X)$
+exceptions. Also each $q$ or each $J$ for fixed $m$ gives at most $O(1)$ exceptions,
+since the logarithm of the corresponding nonzero absolute resultant is $O(\log X)$. As
+$qJ\le 2X/m$, when $m\le X^{3/4}$ we may split into
+\[
+q\le (2X\log X/m)^{1/2}\qquad\text{or}\qquad
+     J\le (2X/(m\log X))^{1/2}.
+\]
+The elementary prime count $\pi(b)\ll b/\log b$ bounds the total by
+$O((X/(m\log X))^{1/2})$. For $m>X^{3/4}$ count simply by $\min(q,J)\le(2X/m)^{1/2}$.
+Since $m$ runs over three geometric progressions of ratio five, apply the first
+estimate for $m\le(X\log X)^{1/3}$ and the second and third thereafter. Geometric
+summation gives $O(X^{1/3}/(\log X)^{2/3})$ and summing over dyadic intervals
+preserves this bound. Lemma~\ref{lem:bridge} now gives
+Theorem~\ref{th:direct}.\hfill$\square$
+
+The check \texttt{checks/mountain\_full.py} takes $14$ sets of parameters and compares
+\eqref{eq:driftfull} against $1\,934\,700$ individual layer transformations. This
+verifies the normalization and signs independently of the counting argument.
+
+\begin{thebibliography}{9}
+\bibitem{pr}
+Qichao Wang, \href{https://github.com/dongxuelian2/oeis-papers/blob/cdc2e15768ce9a2ab99e75709275bf254fd2c722/papers/A077187/main.tex}{Prime divisors of mountain concatenations in a fixed base},
+\emph{OEIS Papers}, revision cdc2e15, 2026.
+\end{thebibliography}
+\end{document}
