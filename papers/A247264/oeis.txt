@@ -1,0 +1,30 @@
+Author review notes for A247264
+
+Qichao Wang and Daoyu Dong, 26 December 2026
+When Prefixing a Power of Ten Preserves a Square
+
+Primary entry   A247264   https://oeis.org/A247264
+Review focus    The first root after the six listed terms at n = 0..5
+Paper           Theorem 2.1 and the example at n = 6
+Lean            FirstNewTerm.lean, PrefixSix.certificate, PrefixSix.least
+
+Checks for the author
+- Check the root 5^619*abs(5^935-2^2171) and minimality. The proof
+  considers every possible square length up to and including 2167.
+- The root has 1084 digits. Use an auxiliary a-file for long values.
+  indices.txt encodes 0..1000 by (n,s,j) with root
+  abs(5^(j+1)-2^s*5^(s+1-j)). expanded.txt gives 0..9 in full.
+- Inspect Derek Orr's PARI program dated 13 September 2014. The last
+  expression returns k^2. At n = 0 the entry calls for k = 15.
+
+Optional data   A242268   https://oeis.org/A242268
+- b242268.txt covers 1..704. Credit Reiner Moewald for the original
+  list. His file has 103 rows. To sort them, exchange each of rows
+  52, 58, 64, 69, 74 and 79 with its successor. Compare Section 4.
+
+Editorial guidance
+- Verify the mathematics, data and code independently. Preserve the
+  original question and attribution. Prefer a single proof link with
+  authors, title and year. Write any entry text and replies personally.
+- https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions
+- https://oeis.org/SubmitB.html

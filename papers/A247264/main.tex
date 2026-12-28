@@ -1,0 +1,320 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={When Prefixing a Power of Ten Preserves a Square},pdfauthor={Qichao Wang and Daoyu Dong}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=7000\widowpenalty=7000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\oeis}[1]{\href{https://oeis.org/A#1}{A#1}}
+\title{When Prefixing a Power of Ten Preserves a Square}
+\author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}\\[0.4em]Daoyu Dong\\{\small University of Electronic Science and Technology of China, Chengdu, China}}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $a(n)$ be the least positive integer with nonzero final digit
+whose square remains a square when prefixed by $10^n$.
+We reduce this minimum to two candidates from adjacent continued
+fraction convergents of $\log 10/\log 25$. This gives an exact
+algorithm polynomial in $n$ for the exponents and compact expressions for the first
+1001 terms. The next term after the six displayed on OEIS has 1084
+digits. We also determine the lower and upper exponential rates of
+the digit lengths in terms of a single irrationality exponent.
+\end{abstract}
+
+\section{From a decimal prefix to a rotation}
+
+Let $v$ be a positive integer with $10\nmid v$ and let $d$ be the
+number of decimal digits of $v^2$. Prefixing $v^2$ by the digit 1
+followed by $n$ zeros gives a square precisely when
+\begin{equation}\label{eq:main}
+ w^2-v^2=10^{n+d},\qquad 10^{d-1}\le v^2<10^d
+\end{equation}
+for a positive integer $w$. Chai Wah Wu's \oeis{247264} asks for
+the least such $v$ for each $n\ge0$ \cite{OEIS}. The first four
+values are $15,75,11252109375,375$.
+The abrupt drop at the fourth term reflects a lower as well as an
+upper constraint on the approximation error.
+
+Set
+\[
+ \alpha=\frac{\log 10}{2\log 5},\qquad
+ \delta_n=\frac{\operatorname{arsinh}(10^{-n/2})}{\log 5}.
+\]
+We have $1/\sqrt{10}\le\delta_{n+1}/\delta_n<1/2$.
+The lower bound follows from concavity of $\operatorname{arsinh}$,
+and the upper bound follows from
+$\sinh(2\operatorname{arsinh}x)=2x\sqrt{1+x^2}<\sqrt{10}x$
+for $0<x\le1/\sqrt{10}$.
+
+\begin{theorem}\label{thm:parameter}
+The solutions of \eqref{eq:main} with $10\nmid v$ are in bijection
+with the integer pairs
+\begin{equation}\label{eq:interval}
+ s\ge1,\qquad \delta_{n+1}<|s\alpha-j|<\delta_n .
+\end{equation}
+They are given by
+\begin{equation}\label{eq:value}
+ d=s+2-n,\qquad
+ v=\left|5^{j+1}-2^s5^{s+1-j}\right|,\qquad
+ w=5^{j+1}+2^s5^{s+1-j}.
+\end{equation}
+For fixed $n$ the number of solutions with $d\le D$ is
+$2(\delta_n-\delta_{n+1})D+o(D)$.
+\end{theorem}
+\begin{proof}
+Put $N=n+d$. The two roots have the same parity, so
+$(w+v)/2$ and $(w-v)/2$ are positive integers of product $10^N/4$.
+Both are smaller than $\sqrt{2}\,10^{N/2}<5^N$, and therefore both
+are multiples of 5. Since $10\nmid v$, they have opposite parity.
+This requires $N\ge3$. The odd factor is $5^{j+1}$ for some
+$0\le j\le N-2$. The other is the second summand of $w$ in
+\eqref{eq:value}, with $s=N-2$. Now
+\[
+ v/10^{(s+2)/2}=\left|\sinh((j-s\alpha)\log 5)\right|.
+\]
+The digit interval gives \eqref{eq:interval}. Equality at either end
+would make the square of an odd multiple of 5 a power of 10.
+
+Conversely $\delta_0<1$ and $0<\alpha<1$ imply $0\le j\le s$ in
+\eqref{eq:interval}. The formulas give an odd multiple of 5 for $v$
+and imply the digit inequalities, which in particular force $d\ge2$.
+The odd factor is uniquely determined by the roots. Finally $\alpha$
+is irrational by unique factorization. Equidistribution of $s\alpha$
+modulo 1 \cite[Chapter~1]{KN}, counting integers in both translated
+intervals in \eqref{eq:interval}, gives the asserted mean.
+\end{proof}
+
+For $n=0,1,2$ the squares $v^2$ give \oeis{242268}, \oeis{247261}
+and \oeis{247262}. For $n=2,3$ the roots $v$ give \oeis{247312} and
+\oeis{247263}. The test at $n=0$ can give two roots at one length,
+since $\delta_0>1/2$. They must be ordered by the value of $v$.
+
+\section{The first admissible denominator}
+
+The least $s$ in \eqref{eq:interval} gives the least possible $d$
+and hence the minimum after ordering any ties. At $n=0$, $s=j=1$
+gives $v=15$, and $s=1,j=0$ fails the digit test. For $n\ge1$
+we have $\delta_n<1/2$, so $j$ is unique. We use a continued fraction
+stopping rule as in the decimal concatenation calculation \cite{Lift},
+with a second endpoint to account for overly close approximations.
+
+Let $p_i/q_i$ be the convergents of $\alpha$ starting with $0/1,1/1$,
+and write $\varepsilon_i=|q_i\alpha-p_i|$. Consecutive error terms
+have opposite signs before taking absolute values. The vectors
+$(q_i,p_i),(q_{i-1},p_{i-1})$ form a basis of $\Z^2$, and
+\begin{equation}\label{eq:cfbound}
+ (q_i+q_{i+1})^{-1}<\varepsilon_i<q_{i+1}^{-1}
+\end{equation}
+by the standard convergent identities \cite{CF}.
+
+\begin{theorem}\label{thm:first}
+For $n\ge1$ put $L=\delta_{n+1}$, $U=\delta_n$.
+Take the first $i$ with $E=\varepsilon_i<U$ and set
+$E'=\varepsilon_{i-1}$. Define
+\[
+ m=\left\lfloor L/E\right\rfloor+1,\qquad
+ h=\left\lfloor(E'-U)/E\right\rfloor+1 .
+\]
+The pair giving $a(n)$ is
+\[
+ (s_n,j_n)=
+ \begin{cases}
+ h(q_i,p_i)+(q_{i-1},p_{i-1}),&h<m,\\
+ m(q_i,p_i),&h\ge m.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Here $i\ge2$ since $\delta_1<1-\alpha$.
+The pair $m(q_i,p_i)$ works. Indeed $mE>L$, and either $m=1$
+or $mE\le L+E\le2L<U$. A candidate with $0<s<mq_i$ has the form
+\[
+ (s,j)=b(q_i,p_i)+c(q_{i-1},p_{i-1}),\qquad
+ |s\alpha-j|=|bE-cE'|.
+\]
+If $c<0$ then $b>0$ and the error exceeds $E'\ge U$.
+If $c=0$ then $1\le b<m$ and the error is at most $L$.
+If $c\ge1$ then $b<m$, so $bE\le L$. For $c\ge2$ the error is
+at least $2E'-L>U$. This leaves $c=1$. Now $E'-bE\ge U-L>L$,
+and the upper test is exactly $b\ge h$. Since $q_{i-1}<q_i$,
+the first such candidate precedes $mq_i$ precisely when $h<m$.
+\end{proof}
+
+\paragraph{The first missing term.}
+At $n=6$ the neighboring pairs are $(678,485)$ and $(1493,1068)$.
+Multiplying $E',E,L,U$ by $\log25$ puts them respectively in
+\[
+ (0.002082,0.002083),\quad(0.000162,0.000163),\quad
+ (0.000632,0.000633),\quad(0.001999,0.002000).
+\]
+Hence $m=4$ and $h=1$, so $(s_6,j_6)=(2171,1553)$ and
+\[
+ \boxed{a(6)=5^{619}\left|5^{935}-2^{2171}\right|}.
+\]
+The square has 2167 digits and the root has 1084. An independent Lean
+proof in \texttt{FirstNewTerm.lean} verifies minimality by checking the
+two neighboring powers of 25 for each possible square length through
+2167. The same convergent
+pair gives $(s_7,j_7)=(2986,2136)$ and $(s_8,j_8)=(1493,1068)$.
+The root lengths are 1491 and 744.
+
+\section{Growth of the minimum}
+
+Let $\mu(\alpha)$ be the supremum of real $\mu$ for which
+$|\alpha-p/q|<q^{-\mu}$ has infinitely many solutions in integers
+$p,q$ with $q>0$. Put $R=\mu(\alpha)-1$.
+
+\begin{theorem}\label{thm:growth}
+We have $1\le R<\infty$ and
+\[
+ \liminf_{n\to\infty}\frac{2\log\log a(n)}{n\log10}=\frac1R,
+ \qquad
+ \limsup_{n\to\infty}\frac{2\log\log a(n)}{n\log10}=R .
+\]
+In particular $a(n)$ grows doubly exponentially in $n$.
+\end{theorem}
+\begin{proof}
+The best-approximation property of convergents and \eqref{eq:cfbound}
+give $R=\limsup_i\log q_{i+1}/\log q_i\ge1$. Indeed for
+$q_i\le q<q_{i+1}$ the minimum of $|q\alpha-p|$ is $\varepsilon_i$.
+For $p_i/q_i$ apply Matveev's bound \cite[Theorem~2]{Mat} to
+$10^{q_i}25^{-p_i}-1$. The bases are fixed, rational and
+multiplicatively independent. With logarithmic height parameters
+$\log10,\log25$ and exponent bound $q_i$ for $i\ge1$, it gives
+$\log|10^{q_i}25^{-p_i}-1|>-C\log q_i$ for a constant $C$ and
+all large $i$. The absolute value is
+$\asymp\varepsilon_i$, proving finiteness of $R$.
+
+Put $X_n=1/\delta_n\asymp10^{n/2}$. With $i$ chosen as in
+Theorem~\ref{thm:first}, \eqref{eq:cfbound} gives
+\[
+ q_i<X_n<2q_{i+1},\qquad q_i\le s_n\le mq_i\ll q_{i+1}.
+\]
+The last bound follows from $L<U\le\varepsilon_{i-1}<1/q_i$
+and $E>1/(2q_{i+1})$. Thus the lower and upper limits of
+$\log s_n/\log X_n$ lie between $1/R$ and $R$.
+On a subsequence with $\log q_{i+1}/\log q_i\to R$, choose $n$
+so that $\delta_{n+1}<\varepsilon_i<\delta_n$. Then
+$X_n\asymp q_{i+1}$ and $s_n\le q_i$, attaining the lower limit.
+
+For $R>1$ use the same subsequence and take the first $n$ with
+$\delta_n\le\varepsilon_{i-1}/2$. Then
+$X_n\asymp q_i$ and $\varepsilon_i<\delta_n$ for large $i$, since
+$q_{i+1}/q_i\to\infty$. We have $E'-U\ge U>L$, so $h\ge m$ and
+$s_n=mq_i\gg q_{i+1}$. This attains the upper limit.
+For $R=1$ the two bounds already agree. Finally $s_n$ grows at least
+exponentially by the positive lower limit. The digit length
+$s_n+2-n$ of $a(n)^2$ gives $\log\log a(n)=\log s_n+O(1)$.
+\end{proof}
+
+\section{Checking the compact expressions}
+
+\begin{theorem}\label{thm:cost}
+The pair $(s_n,j_n)$ has $\Theta(n)$ bits and can be computed
+deterministically in a number of bit operations polynomial in $n$.
+\end{theorem}
+\begin{proof}
+Section 3 gives $s_n=\exp(\Theta(n))$ and
+$q_i,q_{i+1}=\exp(O(n))$ at the stopping point. All coefficients in
+Theorem~\ref{thm:first}, including the two floor quotients, are
+$\exp(O(n))$. There are $O(n)$ continued fraction steps since the
+denominators grow at least as fast as the Fibonacci numbers.
+
+Work in units of $\log25$, so a convergent error becomes
+$|q\log10-p\log25|$. The two cutoffs become $\log\rho_k$, where
+\[
+ \rho_k=\exp(2\operatorname{arsinh}(10^{-k/2}))
+ =\frac{10^k+2+2\sqrt{10^k+1}}{10^k},\qquad k=n,n+1.
+\]
+For $k\ge1$ this is quadratic irrational. Indeed if $z^2=10^k+1$,
+one of $z\pm1$ would be divisible by $5^k>z+1$.
+The polynomial $10^k X^2-(2\cdot10^k+4)X+10^k$ gives logarithmic
+height $O(k)$.
+
+Every comparison with an endpoint, including the two integer boundaries
+of each floor in Theorem~\ref{thm:first}, reduces to the sign of
+\[
+ u\log10-v\log25\pm\log\rho_k,\qquad |u|,|v|\le\exp(O(n)).
+\]
+This form is nonzero by irrationality of $\rho_k$. Apply
+\cite[Theorem~2]{Mat} to $10^u25^{-v}\rho_k^{\pm1}-1$, omitting zero
+exponents. The field degree is at most two, the product of height
+parameters is $O(n)$ and the logarithm of the exponent bound is $O(n)$.
+The absolute value of the form is thus at least $\exp(-O(n^2))$,
+using $|e^t-1|\le3|t|$ for $|t|\le1$. Pure Euclidean comparisons
+satisfy the same bound using just the two rational bases.
+
+It follows that $O(n^2)$ bits of precision suffice. More explicitly,
+at precision $M$ the series below give errors $O(M2^{-M})$ after
+rescaling. The Euclidean recurrences amplify these errors by at most
+$\exp(O(n))$, since consecutive signed remainders are linear forms
+with the convergent coefficients and their signs alternate.
+The same bound covers multiplication by either floor quotient.
+Doubling the precision until all comparisons separate terminates
+with $M=O(n^2)$. The series use $O(M)$ terms and each step uses
+integer arithmetic on $O(M+n)$ bits.
+\end{proof}
+
+\paragraph{Numerical certificates.}
+The table \texttt{indices.txt} gives $(n,s_n,j_n)$ for $0\le n\le1000$.
+The following bounds permit integer verification of every decision
+in the Euclidean algorithm. Use the common scale $S=10^{1048}$ and
+multiply the interval endpoints in Theorem~\ref{thm:first} by $\log25$.
+Begin with the scaled remainders $S\log25,S\log10$.
+
+For $b=3,9$ sum the integer parts of
+$2S/((2j+1)b^{2j+1})$, starting at $j=0$ and stopping at the first
+zero. The corresponding logarithms are $\log 2$ and $\log(5/4)$.
+After $r$ nonzero terms the scaled sum has error $<r+2$ by the geometric
+tail. For $n\ge1$, the scaled cutoff $2S\operatorname{arsinh}(10^{-n/2})$
+is an alternating sum. Its positive term magnitudes start at
+$2S10^{-n/2}$ and have successive ratio
+\[
+ \frac{(2j+1)^2}{(2j+2)(2j+3)10^n}<1/10.
+\]
+Round the initial magnitude down by integer square root, and round
+down after each multiplication. Each magnitude error is less than 2
+by induction. Stopping at the first rounded zero after $r$ nonzero
+terms gives total error less than $2(r+1)$.
+
+The program \texttt{prefixes.py} propagates these intervals and
+accepts a quotient only when the extreme ratios have the same floor.
+They suffice at the stated precision. The independent integer check
+in \texttt{verify.py} visits $1\le s\le20087$, testing the two integers
+bracketing $s\alpha$ by comparing $25^j$ with $10^s$. It recovers the
+first ten minima. For \oeis{242268} it gives 704 terms below $10^{1000}$.
+The first 103 agree with Moewald's table after exchanging adjacent
+entries at positions $52,58,64,69,74,79$ with their successors.
+
+\begin{thebibliography}{9}
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+\oeis{242268} (\href{https://oeis.org/A242268/b242268.txt}{R. Moewald's table}),
+\oeis{247261}, \oeis{247262}, \oeis{247263}, \oeis{247264} and
+\oeis{247312}, accessed 26 December 2026.
+\bibitem{KN}
+L. Kuipers and H. Niederreiter, \emph{Uniform Distribution of Sequences},
+Wiley, 1974.
+\bibitem{CF}
+A.~Ya. Khinchin, \emph{Continued Fractions}, Dover, 1997, Chapters I--II.
+\bibitem{Mat}
+M. Ddamulira and F. Luca,
+\href{https://pure.mpg.de/rest/items/item_3181483_3/component/file_3181485/content#page=7}{On the $x$-coordinates of Pell equations which are $k$-generalized
+Fibonacci numbers}, \emph{J. Number Theory} \textbf{207} (2020),
+156--195, Theorem~2 (Matveev).
+\bibitem{Lift}
+\emph{Three-Block Decimal Concatenation Exact Lift},
+\href{https://github.com/ddy314/decimal-fraction-concatenation-conjecture/blob/08a0fcbb591822623fa9146c7701ed810dec1fff/proofs/a2-ray24-digit-transport-crt.md}{a continued fraction criterion}
+and \href{https://github.com/ddy314/decimal-fraction-concatenation-conjecture/blob/08a0fcbb591822623fa9146c7701ed810dec1fff/proofs/a2-ray24-rotated-gram.md}{logarithmic estimates}.
+\end{thebibliography}
+\end{document}

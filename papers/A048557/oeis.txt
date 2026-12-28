@@ -1,0 +1,38 @@
+Author review notes for A359800
+
+Qichao Wang and Daoyu Dong, 26 December 2026
+Growth of Nested Perfect Powers and Least Square Extensions
+
+Primary entry   A359800   https://oeis.org/A359800
+Review focus    Thomas Scheuerle's question, 14 January 2023
+Paper           Theorems 3.1 and 3.2
+Lean            LeastExtension.lean, namespace LeastExtension
+                exists_minimum, even_formula, even_unique, odd_unbounded
+
+Checks for the author
+- For even-length minima check m = 2*n*10^digits(2*n)+1 and uniqueness
+  of the index. For odd-length minima check unbounded recurrence.
+- Distinguish an attained odd-length value from an arbitrary integer
+  of odd length. The finite orbit criterion appears in Theorem 3.2.
+
+Related entry   A061110   https://oeis.org/A061110
+Review focus    Charles R. Greathouse IV's question, 19 September 2012
+Paper           Theorem 1.1 and Section 2
+Lean            Growth.lean, SquareGrowth.double_exponential
+- Check the external input ThreePlaceBound against the cited Subspace
+  Theorem. The Lean reduction gives 10^(2^k) for all block indices
+  i >= N+4*k. Here i = 0 is the first block after the seed.
+  The paper proves the sharper limit log(log(a(n)))/n -> log(2).
+- Compare the two rules at step 10. The square in A048557 has 351
+  digits and the cumulative square in A061110 has 352 digits.
+
+Optional data
+- b061110.txt covers 1..12, b051671.txt covers 0..10 and b048559.txt
+  covers 0..9. Check whether the entry calls for blocks or full squares.
+
+Editorial guidance
+- Verify the mathematics, data and code independently. Preserve the
+  original question and attribution. Prefer a single proof link with
+  authors, title and year. Write any entry text and replies personally.
+- https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions
+- https://oeis.org/SubmitB.html

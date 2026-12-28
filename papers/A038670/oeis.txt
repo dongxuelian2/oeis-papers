@@ -1,0 +1,36 @@
+Author review notes for A193095
+
+Qichao Wang and Daoyu Dong, 26 December 2026
+How Many Ways Can a Decimal Integer Split into Two Squares?
+
+Primary entry   A193095   https://oeis.org/A193095
+Review focus    A universal bound on the number of cuts
+Paper           Theorem 1.1, first two assertions, and Section 2
+Lean            CutBound.lean, namespace SquareCuts
+                decimal_cut, append_zeros, at_most_five, at_most_four
+                primitive_pair, unbounded_two
+
+Checks for the author
+- A cut requires two nonzero squares in their usual decimal expansions.
+  Check the bounds 5 for all n and 4 for 5 not dividing n. Compare
+  OnyxZeroCool's earlier bound 6, cited in the paper.
+- Separate the finite searches in Theorem 1.3 from these uniform bounds.
+  Check w(n) <= 2 below 10^48, <= 3 below 10^100 and <= 4 below 10^1000000.
+- Keep Zhuorui He's conjecture of 21 June 2026 in A192993 open. The
+  equality with A038670 holds for values below 10^48. A third cut at
+  any larger value would give a counterexample.
+
+Optional data   A192993   https://oeis.org/A192993
+- b192993.txt covers indices 1..19804, all values below 10^23.
+  Preserve credit for 1..5649 to Michael S. Branicky, including
+  1..100 from Klaus Brockhaus and 101..469 from Zhuorui He.
+- A038670 has the same list in this range. David A. Corneth's link
+  credits 12262 terms through 10^21. Recheck the live file before
+  extending it and retain the credits for this range.
+
+Editorial guidance
+- Verify the mathematics, data and code independently. Preserve the
+  original question and attribution. Prefer a single proof link with
+  authors, title and year. Write any entry text and replies personally.
+- https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions
+- https://oeis.org/SubmitB.html
