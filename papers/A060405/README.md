@@ -18,6 +18,8 @@ The new upper bound awaits independent review. Section 5 gives the two degree co
 
 Run `python3 checks/lucas.py` to check the rational and integer bounds on the last page and the two sieve moduli. The option `--logs` checks the recorded counts as well. The numerical checks cover the constants used in the argument. The [index](../../README.md) retains the independent results of the main paper.
 
+[The sieve comparison](square-index.pdf#page=20) accounts for the two extra tests in the scalar count. The segmented implementation uses an additional order test at primes above 65,536. The runs through 2,310,000 give 3,830,795 filtered tests and 3,830,797 scalar tests, with identical surviving classes. To reproduce the filtered rows, run `checks/lift_extend.cpp` as compiled below with the successive argument pairs `0 65536`, `65536 1524829` and `1524829 2310000`.
+
 ## Reproducing Theorem 1.1
 
 Use a C++17 compiler with unsigned 128-bit integers. OpenMP distributes independent prime-power tests across threads. Omitting `-fopenmp` gives a serial run.

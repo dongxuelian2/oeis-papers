@@ -39,7 +39,7 @@ The 50 groups are ordered by their lowest OEIS number. Each group links to its m
 - **[A006716 / A027675](papers/A006716/)**
   - [A006716](https://oeis.org/A006716): Squares with digits 1, 4, 9.
   - [A027675](https://oeis.org/A027675): When squared gives number composed of digits {1,4,9}.
-  - **Result:** We proved that exactly 17 roots of weight at most 27 give squares over `{1,4,9}` and that the square length is at most `min(67r^2/63+25r/12, 999r^2/1000+6r)` for root weight `r`. For a fixed number of periodic pieces we proved a linear bound in their total period under a condition verified for [606 periods](papers/A006716/weight.pdf).
+  - **Result:** We proved that exactly 17 roots of weight at most 27 give squares over `{1,4,9}` and that the number of such roots of arbitrary weight through `X` is `O_epsilon(X^((3/4) log_10 3 + epsilon))` for every `epsilon > 0`. For a fixed number of periodic pieces we proved a linear length bound when their pairwise period gcds belong to the [606 verified periods](papers/A006716/weight.pdf).
 
 - **[A018796 / A018851 / A272677 / A272678](papers/A272678/)**
   - [A018796](https://oeis.org/A018796): Smallest square that begins with n.
@@ -96,7 +96,7 @@ The 50 groups are ordered by their lowest OEIS number. Each group links to its m
 
 - **[A077187](papers/A077187/)**
   - [A077187](https://oeis.org/A077187): Smallest k such that the concatenation 123...(k-1) k (k-1)...321 ( a concatenation of natural numbers from 1 to k and back to 1) is a multiple of prime(n), or 0 if no such number exists.
-  - **Result:** We proved divisibility for every prime other than 2 and 5 for which the largest divisor of `ord_p(10)` coprime to 10 is at most 149. Using the near-primitive-root density theorem under the extended Riemann hypothesis, we proved that the nonzero entries have density one.
+  - **Result:** We proved divisibility for every prime other than 2 and 5 for which the largest divisor of `ord_p(10)` coprime to 10 is at most 149. Using the bounded-degree number field `abc` and Dedekind zeta results cited in [Theorem 10.1](papers/A077187/drift.pdf), we bounded the primes through `X` with zero lower density of witnesses by `O(X log log X / log^2 X)`.
 
 - **[A079495](papers/A079495/)**
   - [A079495](https://oeis.org/A079495) (published): Numbers k such that the sum of the squares of the digits of k in base 3 is 0 (mod 3).
@@ -172,7 +172,7 @@ The 50 groups are ordered by their lowest OEIS number. Each group links to its m
 - **[A231206 / A231207](papers/A231206-A231207/)**
   - [A231206](https://oeis.org/A231206): List the minimum run lengths of terms whose concatenation yields a prime; always use the smallest (positive) number not occurring earlier.
   - [A231207](https://oeis.org/A231207): The prime a(n) = concatenate(A231206(S(n-1)+1 .. S(n))) occurring in the construction of A231206, where S(n) = Sum_{1 &lt;= k &lt;= n} A231206(k).
-  - **Result:** We proved that the greedy construction in every base gives a computable permutation with computable inverse. We proved a lower bound of order `log R / log log R` for the mean positive displacement over the first `R` block ends, and the law `S_N ~ N^2/2` under [short-interval prime counts](papers/A231206-A231207/boundaries.pdf).
+  - **Result:** We proved that the greedy construction in every base gives a computable permutation with computable inverse, with mean positive displacement over the first `R` block ends at least of order `log R / log log R`. We proved `S_N ~ N^2/2` under [short-interval prime counts](papers/A231206-A231207/boundaries.pdf) and a power saving under the decimal hypotheses of Corollary 6.3.
 
 - **[A236383](papers/A236383/)**
   - [A236383](https://oeis.org/A236383): Smallest k such that k^2 is a concatenation of two numbers x and y where y = x + n^2 and x and y have the same number of digits.

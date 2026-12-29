@@ -12,6 +12,8 @@ In base 10 write `ord_p(10) = uv` with `u` supported on 2 and 5 and `gcd(v,10) =
 
 The [supplement](drift.pdf) ([LaTeX](drift.tex)) gives local nonvanishing criteria in Theorems 1.1 and 6.1. Theorem 9.1 works directly modulo the target prime. Put `r = ord_p(10)` and `t = v/gcd(v,9)`. When `t=q` is prime, `ord_q(10)=q-1` and `gcd(r/q,q-1)=1`, the number of primes up to `X` with zero lower density of divisible mountains is `O(X^(1/3)/(log X)^(2/3))`.
 
+[Theorem 10.1](drift.pdf#page=14) bounds the number of primes through `X` with zero lower density of witnesses by `O(X log log X / log^2 X)` across all decimal orders. [The proof](layer-count.tex) uses bounded-degree number field `abc` and the Dedekind zeta zero theorem at the cited revision. [Proposition 11.1](drift.pdf#page=16) gives a [trace test and a single-sign test](period-trace.tex) for the characteristic-zero resultant, including a case where every embedding loses one of the two period sums.
+
 The pointwise question asks whether every prime other than 2 and 5 divides a decimal mountain.
 
 ## Arithmetic checks

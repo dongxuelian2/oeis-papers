@@ -4,6 +4,8 @@
 
 The [supplement](weight.pdf) ([LaTeX](weight.tex)) bounds the length by `min(67r^2/63+25r/12, 999r^2/1000+6r)`. Its Theorem 5.1 classifies roots through weight 27, hence all squares through 54 digits. The list still consists of the 17 roots in A027675. Theorem 4.1 bounds the length linearly in the sum of the periods for a fixed number of pieces under a condition on base-ten Wieferich primes. The verified list contains 606 periods, including 1 through 376 and 230 further periods up to 896.
 
+[Theorem 6.1](weight.pdf#page=7) bounds the count of admissible roots through `X` by `O_epsilon(X^((3/4) log_10 3 + epsilon))` for every positive `epsilon`. The proof in [counting.tex](counting.tex) treats triples of roots with a common suffix. [Theorem 7.1](weight.pdf#page=9) in [shared-periods.tex](shared-periods.tex) replaces the restriction on individual periods by one on pairwise gcds, allowing arbitrarily large pairwise coprime periods. Finiteness for unrestricted words remains open.
+
 ## Supplement checks
 
 Use Python 3 with [python-flint](https://pypi.org/project/python-flint/) for the last calculation. The first three use the standard library.

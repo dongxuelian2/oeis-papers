@@ -42,7 +42,9 @@ their resultant by removing common powers separately in the two columns, countin
 multiplicities across embeddings and using an approximate derivative in mixed
 characteristic. In a family with a complete cycle modulo an auxiliary prime, direct
 evaluation at the target prime gives an absolute exceptional count of order at most
-$X^{1/3}/(\log X)^{2/3}$ up to $X$.
+$X^{1/3}/(\log X)^{2/3}$ up to $X$. Over all orders the inputs of
+Theorem~\ref{th:allcount} give $O(X\log\log X/(\log X)^2)$ exceptions.
+Proposition~\ref{prop:trace} gives two further local tests.
 \end{abstract}
 
 Write $M(k)=1\Vert2\Vert\cdots\Vert k\Vert(k-1)\Vert\cdots\Vert1$, with double bars
@@ -1271,7 +1273,21 @@ The check \texttt{checks/mountain\_full.py} takes $14$ sets of parameters and co
 \eqref{eq:driftfull} against $1\,934\,700$ individual layer transformations. This
 verifies the normalization and signs independently of the counting argument.
 
+\input{layer-count}
+\input{period-trace}
+
 \begin{thebibliography}{9}
+\bibitem{deep}
+L. Alp\"oge et al., \href{https://math.mit.edu/~drew/alpoge-anon-claude/}{research and verification records}.
+L. Sernau and Claude, revision 6b1a33c,
+\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Theorems/AbcNumberField.lean#L38-L54}{bounded-degree number field $abc$ theorem}
+and \href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Theorems/Riemann.lean}{Dedekind zeta zero theorem}.
+\bibitem{gm}
+L. Greni\'e and G. Molteni,
+\href{https://arxiv.org/abs/1709.07609}{An effective Chebotarev density theorem under GRH}.
+\bibitem{kp}
+P. Kurlberg and C. Pomerance,
+\href{https://arxiv.org/abs/math/0405120}{On the period of the linear congruential and power generators}.
 \bibitem{pr}
 Qichao Wang, \href{https://github.com/dongxuelian2/oeis-papers/blob/cdc2e15768ce9a2ab99e75709275bf254fd2c722/papers/A077187/main.tex}{Prime divisors of mountain concatenations in a fixed base},
 \emph{OEIS Papers}, revision cdc2e15, 2026.

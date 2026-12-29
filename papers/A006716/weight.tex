@@ -33,7 +33,9 @@ An exact two-ended search gives the seventeen roots of weight at most
 $27$, allowing arbitrarily long strings of zeros. For a bounded number
 of periodic pieces we obtain a linear bound in the sum of their periods
 under a local condition on base-ten Wieferich primes. We verify the
-condition for $606$ periods.
+condition for $606$ periods. It suffices to test the pairwise gcds of the
+periods. We also bound the number of admissible roots through $X$ by
+$O_\varepsilon(X^{(3/4)\log_{10}3+\varepsilon})$ for every $\varepsilon>0$.
 \end{abstract}
 
 Let $x$ be a positive integer with every decimal digit of $x^2$ in $\mathcal D=\D$.
@@ -645,7 +647,14 @@ directly. Repeating the run with $8+16$ and four overlapping digits reproduces t
 cuts, two- and nine-digit counts and roots of all six branches in the table of
 \cite{pr} at weight $24$.
 
+\input{counting}
+\input{shared-periods}
+
 \begin{thebibliography}{9}
+\bibitem{sh} P. Shmerkin,
+\href{https://arxiv.org/abs/1907.07121}{$L^q$ dimensions of self-similar measures, and applications: a survey}.
+\bibitem{cs} E. Corso and P. Shmerkin,
+\href{https://arxiv.org/abs/2409.04608}{Dynamical self-similarity, $L^q$-dimensions and Furstenberg slicing in $\R^d$}.
 \bibitem{pr}
 Qichao Wang and Daoyu Dong, \href{https://github.com/dongxuelian2/oeis-papers/blob/cdc2e15768ce9a2ab99e75709275bf254fd2c722/papers/A006716/main.tex}{Decimal Squares with Digits $1,4,9$. Sparse Roots and Local Square Tests},
 \emph{OEIS Papers}, revision cdc2e15, 2026.

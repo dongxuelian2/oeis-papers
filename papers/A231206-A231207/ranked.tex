@@ -1,0 +1,157 @@
+\section{A ranked estimate for the actual prefixes}\label{sec:ranked}
+Here the prime intervals enter through a statistic of the individual blocks.
+Set $J=E(N)$, and let $P(N)$ be the sum of $v_j$ over $j\le J$ with
+$j$ outside the image of $i\mapsto S_i$, including the initial index.
+For the remaining $j\le J$, sort the values $v_j$ and the lengths $L_j$
+separately into decreasing lists $x_i$ and $l_i$, padded by zeros. Put
+\[
+ W_k(N)=P(N)+\sum_{i>k}x_i,\qquad k\ge0.
+\]
+The list of lengths consists of all the terms of $W_0(J)$ since $L_{S_i}=v_i$,
+so $\sum_{i>k} l_i\le W_k(J)$.
+
+For $n=S_j$ let $G_j$ be one plus the longest run of consecutive suffixes
+$n<t\le n^3$ of the same digit length for which appending $t$ to the
+ordinary prefix of block $j$ always gives a composite number. Allow a run
+of length zero. Define
+\[
+ h(L,n)=L\max(1,\log(2n)/\log(2L)),\qquad
+ D_N=\max\left(\{1\}\cup
+ \left\{G_j/h(L_j,S_j)^2:j\le J,\ j\in\{S_i:i\ge1\}\right\}\right).
+\]
+Let $R_N$ sum the $v_j>S_j^3$ over the same indices as in the maximum.
+\begin{lem}\label{le:ranked}
+Uniformly for $k\ge0$,
+\[
+ W_k(N)\le 2P(N)+2R_N+C_bD_N\left(N^{3/2}\log^2(2N)+W_k(E(N))^2\right).
+\]
+If $D_N=N^{o(1)}$, then $R_N=O(1)$.
+\end{lem}
+\begin{proof}
+Remove the terms in $R_N$ from the sorted values and denote the remaining
+list by $y_i$. Then $Y=P(N)+R_N+\sum_{i>k}y_i\ge W_k(N)$ by maximality
+of the sum of the first $k$ original values.
+For $i>k$ and $y_i>b^2N$, let $B$ be the largest power of $b$ at most
+$y_i$. Among the first $i$ blocks in the new ordering choose one with
+$L_j\le l_i$. In $[B/b,B)$ every suffix exceeds $N$ and is less than
+$y_i\le v_j\le S_j^3$. Greediness puts each successful suffix at an earlier
+block end. Its value is counted by $Y$, since it is strictly below $y_i$.
+There are at least $\lfloor(B-B/b)/G_j\rfloor$ successes and each exceeds
+$y_i/b^2$. Thus $y_i^2\ll_b G_jY$, also when $G_j>B-B/b$ by $Y\ge y_i$.
+
+For $L_j\ge N^{1/4}$ we have $h(L_j,S_j)\ll L_j$, and otherwise it is
+$O(N^{1/4}\log(2N))$. Summing over at most $\sqrt{2N}$ positions gives
+\[
+ Y\le P(N)+R_N+O_b(N^{3/2})
+       +O_b\left(\sqrt{D_N Y}\left(\sum_{i>k}l_i+N^{3/4}\log(2N)\right)\right).
+\]
+Absorb half of $Y$ by the arithmetic-geometric mean inequality.
+For a term of $R_N$ apply the same interval argument at the largest power
+$B\le n^3$. For large $n$, successes occur among at most $j-1$ earlier
+ends. Hence $n^3\ll_b jG_j\ll_b\sqrt n D_n n^2\log^2(2n)$, impossible
+eventually if $D_n=n^{o(1)}$.
+\end{proof}
+
+\subsection{Orbit exponents}
+Let $A\ge0$, $3/2<\lambda\le2$, $\mathcal L(N)=\log^A(2N)$ and
+$T(N)=N^\lambda/\mathcal L(N)$.
+\begin{thm}\label{th:ranked}
+Assume $D_N=O(\mathcal L(N))$ and $P(N)=o(T(N))$.
+There are finitely many fixed disjoint orbits, possibly none, such that
+\[
+ S_N=T_N+\sum_\nu a(t_\nu(N))+o(T(N)),
+\]
+where $t_\nu(N)$ is the last point through $N$ in the indicated orbit.
+On each retained orbit $\log a(i)/\log i$ tends to some
+$\gamma_\nu\in[\lambda,2]$ and $a(i)\gg i^{\gamma_\nu}/\mathcal L(i)$.
+\end{thm}
+\begin{proof}
+At $k=0$ use $\sum l_i\le S_J\le N$ in the proof of Lemma~\ref{le:ranked}.
+Together with \eqref{eq:untr} this gives $W_0(N),S_N\ll N^2\mathcal L(N)$.
+Set $Z_k(N)=W_k(N)/T(N)$ and $Z_k(0)=0$. Since $J\le\sqrt{2N}$,
+$\mathcal L(N)T(J)^2\ll T(N)$ for $J\ge1$ by eventual monotonicity.
+Thus $Z_k(N)\le e_N+C Z_k(J)^2$ with $e_N\to0$ uniformly in $k$.
+
+Choose $\epsilon>0$ with $C\epsilon<1/2$. Beyond $N_0$ take
+$e_N\le\epsilon/2$ and $P(N)\le\epsilon T(N)$. Choose $N_1$ so $J\ge N_0$
+for $N>N_1$ and take $k\ge E(N_1)$. On $[N_0,N_1]$ we have $W_k=P$.
+Since $J<N$, induction gives $Z_k\le\epsilon$ thereafter, and the upper
+limit $z$ satisfies $z\le Cz^2$. Thus $W_k(N)=o(T(N))$ for this fixed $k$.
+
+For $d(i)=a(i)/T(i)$ we claim $d(S_j)\le C_1d(j)^2+o(1)$ uniformly.
+Write $n=S_j$. If $j$ has no predecessor, use $v_j\le P(n)$.
+For the other indices it suffices to consider $v_j>b^2\max(n,W_k(n))$.
+Eventually $v_j\le n^3$. The interval $[B/b,B)$ at the largest power
+$B\le v_j$ contains at most $k$ successes since all exceed $W_k(n)$.
+Thus $v_j\ll_{b,k}G_j\ll h(L_j,n)^2\mathcal L(n)$.
+If $L_j<n^{1/4}$ this is $o(T(n))$. Otherwise use $h(L_j,n)\ll L_j=a(j)$
+and $\mathcal L(n)T(j)^2\ll T(n)$.
+
+Take $C_1\eta<1/2$ with $\eta>0$. At late positions $d(j)\le\eta$ propagates
+to $S_j$. Every sufficiently late orbit start satisfies this bound since
+ordinary entries are at most their indices. Retain the finitely many orbits
+eventually always above $\eta$. On the union of all others the upper limit
+$z'$ is at most $\eta$ and satisfies $z'\le C_1(z')^2$ by taking predecessors
+and using $d(i)\to0$ at starts. Thus $z'=0$. The removed top $k$ entries
+on these other orbits contribute $o(T(N))$. Earlier points on a retained
+orbit through $N$ have values bounded by their successor indices, hence
+by $N$. Their block ends together contribute $O(N^{3/2})$.
+Equation~\eqref{eq:untr} gives the asserted expansion.
+
+On a retained orbit write $s_r=\log i_r$, $u_r=\log a(i_r)$.
+The large-value case above applies eventually since $W_k(n)=o(T(n))$
+and $a(i_r)>\eta T(i_r)>i_{r+1}^{1/4}$. Thus
+\[
+ 2s_r-\log2\le s_{r+1}\le2s_r+A\log s_r+O(1),\qquad
+ u_{r+1}\le2u_r+A\log s_r+O(1).
+\]
+As $s_{r+1}\le3s_r$ eventually, the positive increments of $2^{-r}s_r$
+and $2^{-r}u_r$ are summable. Both sequences converge, the first to a
+positive limit by the lower recurrence. Their limiting ratio gives
+$\gamma=\lim u_r/s_r\in[\lambda,2]$. Iterate the upper inequality for
+$u_r-\gamma s_r$ into the future and use $2^{-r}(u_r-\gamma s_r)\to0$:
+\[
+ u_r-\gamma s_r\ge-\sum_{j\ge0}2^{-j-1}(A\log s_{r+j}+O(1))
+                 \ge-A\log s_r-O(1).
+\]
+This proves the lower bound.
+\end{proof}
+
+\subsection{Two prime counts}
+The respective hypotheses of Theorem~\ref{th:ranked} follow from the
+following two assumptions at all sufficiently large real $x$, for fixed $C>0$:
+\[
+ \cnt(x,C\HH(x)^2(\log\log x)^A)\ge1,\qquad
+ \cnt\left(x,\HH(x)^{2\lambda-1}/(\log\log x)^{A+1}\right)\ge\HH(x).
+\]
+Indeed at suffixes $n<t\le n^3$ we have $\log x\ll_b L_j\log(2n)$,
+$\log\log x\gg_b\log(2L_j)$ and $\log\log x\ll_b\log(2n)$ for the
+concatenation $x$. On each fixed digit length these integers are consecutive,
+giving the first implication.
+
+For ordinary $j$ we have $L_j=j+O(\sqrt j)$. Put $w=\min(v_j,n^3)$.
+When $w>b^2n$ take $B$ the largest power of $b$ at most $w$.
+At the left concatenation endpoint $x$ of $[B/b,B)$ we have
+$\HH(x)\ge(2-o(1))j$, since the ordinary prefix entries are $\gg j^2$.
+The second assumed width must exceed $B-B/b$, or there would be more
+successful suffixes than earlier ends. Thus
+$w\ll_b n+\HH(x)^{2\lambda-1}/(\log\log x)^{A+1}$, using the first term
+alone for $w\le b^2n$. Since $\HH(x)\ll_b j\log(2n)$ this is $o(n^3)$,
+so $w=v_j$ eventually. Summed for $j\le J$ the first terms are $O(N^{3/2})$.
+The second terms for $j<N^{1/4}$ total $O_b(N^{\lambda/2}\log^3(2N))$.
+For larger $j$, $\log\log x\gg\log N$ and $\HH(x)\ll_b j$, giving
+$O_b(N^\lambda/\log^{A+1}(2N))$ in total. This yields $P(N)=o(T(N))$.
+
+\begin{cor}\label{cor:decimalpower}
+In base ten assume $\cnt(x,33\HH(x)^2/25)\ge1$ and
+$\cnt(x,\HH(x)^{3-\epsilon})\ge\HH(x)$ for all sufficiently large $x$,
+with fixed $0<\epsilon<1$. Then $S_N=N^2/2+O(N^{2-\delta})$ for some
+$\delta>0$.
+\end{cor}
+\begin{proof}
+Use $A=0$ and $\lambda=2-\epsilon/4$. The second assumed interval fits
+in the second width above eventually. Theorem~\ref{th:decimal} gives
+$a(i)=o(i^2)$ from the first assumption. The lower bound in
+Theorem~\ref{th:ranked} excludes $\gamma_\nu=2$. Take $2-\delta$
+strictly between $\max(\{\lambda\}\cup\{\gamma_\nu\}_\nu)$ and $2$.
+\end{proof}

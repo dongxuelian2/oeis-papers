@@ -14,6 +14,8 @@ Theorem 5.1 in base ten gives `a(n) = o(n^2)` and `S_n = O(n^2)` assuming one pr
 
 Run `python3 checks/mantissa.py` to reproduce the directed lower bounds in Section 5.4. All 4,501 grid points reach the cap by iteration 210, where the row sum is 32,182,150,000.
 
+[Section 6](boundaries.pdf#page=7) gives an unconditional [ranked inequality](ranked.tex) in terms of gaps along the actual concatenation intervals. Theorem 6.2 gives limiting exponents on finitely many orbits under its two bounds. In base ten, Corollary 6.3 gives `S_N = N^2/2 + O(N^(2-delta))` for some `delta > 0` if each sufficiently late interval of length `33 H(x)^2/25` contains a prime and each of length `H(x)^(3-epsilon)` contains at least `H(x)` primes for some fixed `0 < epsilon < 1`.
+
 ## Results of the main paper
 
 - In every integer base, the lexicographically least sequence exists and is a computable permutation with computable inverse. Both are asymptotic to the identity in natural density.

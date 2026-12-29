@@ -1,0 +1,195 @@
+\section{Counting roots by triples}\label{sec:triples}
+Let $A(X)$ count the positive integers $x\le X$ with $x^2$ on $\D$. Write
+$\alpha=\log_{10}3$.
+\begin{thm}\label{th:triples}
+For every $\varepsilon>0$ we have $A(X)\ll_\varepsilon X^{3\alpha/4+\varepsilon}$.
+\end{thm}
+We group roots by their last $k$ digits. A triple in one group gives two
+digit differences with a common subtrahend. At a single position this gives
+$25$ choices, and at a second position the subtrahend has $3$ choices.
+The inequality $25\cdot3<10^2$ permits a two-dimensional estimate.
+
+\subsection{A residue count}
+There are $O(3^k)$ classes modulo $10^k$ whose squared residue, padded to $k$
+digits, is on $\D$. For each word $w$ there are at most two roots modulo $5^k$.
+If $v_2(w)<k$, solubility requires $v_2(w)=2j$ and there are at most
+$4\cdot2^j$ roots modulo $2^k$, by passing to odd roots modulo $2^{k-2j}$.
+If $2^k\mid w$ there are $2^{\lfloor k/2\rfloor}$ roots. For $0\le h\le k$
+there are at most $2^h3^{k-h}$ words divisible by $2^h$, since each of the
+first $h$ digits from the right has prescribed parity once the preceding
+digits are fixed. Thus the Chinese remainder theorem bounds the count by
+\[
+ 8\cdot3^k\sum_{0\le j<k/2}(8/9)^j+2\cdot2^{k+\lfloor k/2\rfloor}\ll3^k .
+\]
+
+\subsection{Concentration at one scale}
+Translate the digits by $-1$. Write
+\[
+ D=\{0,3,8\},\quad L=8/9,\quad \Delta=D-D=\{0,\pm3,\pm5,\pm8\},\qquad
+ \Lambda=\{(e-d,f-d):d,e,f\in D\}.
+\]
+Each nonzero difference determines the two digits, whence $|\Lambda|=25$.
+Strings on $\Delta$ with different prefixes of length $i$ represent numbers
+at distance at least $(2-2L)10^{-i}$, even with arbitrary tails. At the first
+difference the gap is at least two units of that position and the tails can
+cancel at most $2L$ units. This works in the maximum norm for $\Lambda$ too.
+
+For $\theta\in[1,10]^2$ form
+\[
+ P_\theta(\mathbf d,\mathbf z)=\sum_{j=1}^r10^{-j}(z_j-\theta d_j),
+ \qquad (d_j,z_j)\in D\times\Lambda .
+\]
+\begin{lem}\label{le:strip}
+If $1,\theta_1,\theta_2$ are linearly independent over $\Q$, then for every
+$\varepsilon>0$ and all sufficiently large $r$,
+\[
+ \sup_{v\in\R^2}\#\{(\mathbf d,\mathbf z):
+       \|P_\theta(\mathbf d,\mathbf z)-v\|_\infty\le40\cdot10^{-r}\}
+ \le10^{\varepsilon r}.
+\]
+\end{lem}
+\begin{proof}
+Write $D_q(\mu)$ for the lower limit of
+$-\log_2\sum_{Q\in\mathcal Q_m}\mu(Q)^q/((q-1)m)$, with the logarithm taken
+of the sum, for the dyadic partition $\mathcal Q_m$ at mesh $2^{-m}$ and $q>1$.
+Consider independent uniform symbols in a finite alphabet of size $b$ with
+contraction $1/10$. Exponential separation means that distinct words at
+infinitely many levels $r$ give points at distance at least $c^r$ for some
+$c>0$. Under this hypothesis the line formula is
+$D_q=\min(1,\log_{10}b)$ by \cite[Theorem 3.1]{sh}. In the plane,
+\cite[Corollary 4.2]{cs} gives $D_q=\log_{10}b$ provided every line projection
+has $L^q$ dimension strictly greater than $D_q-1$.
+
+We also need the following one-dimensional consequence for exact overlaps.
+Let $\mu_r$ be the distribution of the first $r$ terms. If along infinitely
+many $r$ its distinct atoms are $c^r$-separated and have mass at most $10^{-r}$,
+then $D_q=1$ for all $q>1$. Indeed $\sigma(q)=(q-1)D_q$ is concave and
+continuous. A strict inequality $\sigma(q)<q-1$ somewhere would hold at a
+differentiability point. At such a point \cite[Proposition 3.12]{sh}
+gives, for each fixed positive integer $R$,
+\[
+ \sigma(q)=\lim_{r\to\infty}
+       -r^{-1}\log_{10}\sum_{I\in\mathcal Q_{R\lceil r\log_2 10\rceil}}\mu_r(I)^q .
+\]
+Taking $10^{-R}<c$, along the given levels the sum is at most
+$10^{-r(q-1)}$, a contradiction.
+
+For irrational $\xi$ and fixed $C\ge1$, infinitely many $r$ satisfy
+\[
+  10^{-r}|A+B\xi|\ge10^{-4r}
+  \qquad(A,B\in\Z,\ 0<\max(|A|,|B|)\le C10^r).
+\]
+Otherwise every sufficiently large $r$ gives a rational approximation with
+denominator at most $C10^r$ and error below $10^{-3r}$. Distinct approximants
+at consecutive levels have distance at least $C^{-2}10^{-2r-1}$, forcing
+eventual equality and then rationality.
+
+Apply this with $\xi=\theta_1$ when the $d$-strings differ, and use the
+prefix separation when they agree. The measure $\mu$ of the infinite
+series defining $P_\theta$ has exponential separation on its $75$ symbols.
+Covering by $O(75^r)$ boxes of side $10^{-r}$ gives $D_q(\mu)\le\log_{10}75<2$.
+Consider any projection $(u,v)\mapsto au+bv$, up to scaling.
+If $a,b$ are rationally independent, the projected $z$-series alone has
+exponential separation by the same argument with $\xi=b/a$ and dimension
+one by the line formula. Convolution with the independent projected
+$d$-series preserves this lower bound by convexity, since each translated
+interval meets at most two cells of the same mesh.
+
+Otherwise take $a,b$ coprime integers. Here $\xi=a\theta_1+b\theta_2$ is
+irrational. Distinct projected atoms have the required separation along a
+subsequence. An exact coincidence fixes the $d$-string and the linear
+combination of the two $z$-coordinates. If $a\ne0$, fixing the second
+coordinate string leaves at most one first coordinate string by prefix
+separation. For $a=0$ interchange coordinates. Each atom thus has mass at
+most $(7/75)^r<10^{-r}$. The preceding consequence gives dimension one.
+
+The plane formula now gives $D_q(\mu)=\log_{10}75$ for every $q>1$.
+At mesh $2^{-\lceil r\log_2 10\rceil}$ each mass is bounded by the
+$q$th root of the sum of $q$th powers. First choosing $q$ large and then
+$r$ large bounds the mass of any box of radius $60\cdot10^{-r}$ by
+$75^{-r}10^{\varepsilon r}$, since a bounded number of cells covers the box.
+Each counted prefix contributes all its continuations to this box, with
+probability $75^{-r}$.
+\end{proof}
+
+\subsection{Rational slopes and the count}
+Fix $0<\varepsilon<1$. At any point of Lemma~\ref{le:strip}, fix one
+admissible $r$. The same bound with radius $20\cdot10^{-r}$ holds in an open
+neighborhood, by the Lipschitz bound $L$ in $\theta$. Cover the rational
+lines of dependence by open strips
+$\theta_1\in I_j$ or $\theta_2-c_j\theta_1\in J_j$ with
+\[
+ \sum_j |I_j|^\varepsilon+\sum_j|J_j|^\varepsilon
+      <(1-10^{-\varepsilon})/4 .
+\]
+There are countably many lines. Take a finite subcover of $[1,10]^2$ by
+strips and neighborhoods, retaining also the diagonal strip. Call points
+outside the retained strips good. Each good point has the reduced-radius
+bound at a length from one finite list.
+
+Suppose a set $F$ of positive integers in a single decade has no three
+distinct elements $x<y_1,y_2$ giving a good point
+\[
+ \theta=10^h((y_1-x)/x,(y_2-x)/x)\in[1,10)^2,\qquad h\in\Z_{\ge0}.
+\]
+Then $|F|\ll_\varepsilon(1+\operatorname{diam}F)^\varepsilon$.
+Indeed take $x=\min F$, $H=\operatorname{diam}F\ge1$, and group the other
+points by $t=x10^{-h}$ with $u=(y-x)/t\in[1,10)$. In each group either all
+$u$ lie in the vertical intervals or there is $u_0$ outside them. In the
+latter case all $u$ lie in the union of $c_j u_0+J_j$, including $u_0$ by
+the diagonal strip. Since $1/10<t\le H$, the covering intervals in the
+original variable have lengths $H_i$ with $\sum_i H_i^\varepsilon<H^\varepsilon/4$
+by geometric summation. Induct on the integer diameter. The singleton
+interval contributions and $x$ cost $O_\varepsilon(\log(2H))$, absorbed by
+enlarging the induction constant. Each other subset inherits the hypothesis
+and has diameter at most $H_i<H$.
+
+\begin{proof}[Proof of Theorem~\ref{th:triples}]
+For $n$-digit roots set $k=\lfloor3n/4\rfloor$, $s=n-k$, $B=10^k$.
+Group by square length $l$ and root residue modulo $B$, giving $O(3^k)$ groups.
+Count all good triples within groups, with $0\le h\le s$ since the differences
+are at least $B$. Fix $l,h$ and the three square prefixes of length $s$.
+Put
+\[
+ T=10^{l/2},\quad U=x^2/T^2,\quad V_j=y_j^2/T^2,\quad
+ a_j=(y_j-x)/T=\sqrt{V_j}-\sqrt U.
+\]
+Each $a_j$ is a multiple of $B/T$ in an interval of length $O(10^{-s})$
+since $U,V_j\ge1/10$. Thus each has $O(1)$ possibilities across all groups.
+
+Fix both $a_j$. For a nonempty batch choose the good $\theta$ of one triple
+and one corresponding $r$. Subtract one from each of the remaining $l-s$
+digits to form fractions $X,Y_j$ on $D$. Write $U=U_0+10^{-s}X$ and
+$V_j=V_{j,0}+10^{-s}Y_j$, absorbing the constant shifts. Then
+\[
+ Z=(Y_1-X,Y_2-X)=\psi(X),\qquad
+ \psi'_j(u)=a_j/\sqrt{U_0+10^{-s}u},\qquad
+ \|10^h\psi'(u)-\theta\|_\infty\ll10^{-s}\quad(0\le u\le L).
+\]
+The scaled derivative equals $\theta$ at the chosen triple. For large $n$
+the last bound is at most $10^{-r}$ uniformly over the finite list,
+and $h+k\le l-s$.
+
+The range of $Z$ has diameter $O(10^{-h})$, so its first $h$ digit
+differences have $O(1)$ possibilities by prefix separation. Given prefixes
+$X_i,Z_{h+i}$ of the indicated lengths, read the next $r$ digits
+$\mathbf d,\mathbf z$ of the respective strings for $i+r\le k$.
+The two tails and the derivative error give
+\[
+ \|P_\theta(\mathbf d,\mathbf z)-10^{h+i}(\psi(X_i)-Z_{h+i})\|_\infty
+ \le(L+10L+L)10^{-r}<20\cdot10^{-r}.
+\]
+Thus at each step at most $10^{\varepsilon r}$ extensions occur.
+Iterating, with at most $75^r$ choices for the remainder, gives
+$O_\varepsilon(10^{\varepsilon k})$ prefixes of $X$ of length $k$.
+The first $s+k=n$ digits of $U$ determine $x$ up to $O(1)$ possibilities
+and $y_j=x+Ta_j$.
+
+Delete the roots in all these triples. Each remaining group satisfies the
+diameter bound just proved. The number of $n$-digit roots is therefore
+\[
+ \ll_\varepsilon(s+1)3^{3s}10^{\varepsilon k}+3^k10^{\varepsilon n}
+ \ll_\varepsilon10^{(3\alpha/4+\varepsilon)n}.
+\]
+Sum over $n$ to obtain the result.
+\end{proof}

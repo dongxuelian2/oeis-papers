@@ -904,6 +904,9 @@ the integral closure estimate,
  u_1\equiv\overline T^{l_1}v_1\pmod{\mathfrak a_1},\qquad
  l_1=\mathfrak d(m_1-48-m_0).
 \]
+Indeed expand $(J+(\overline T^{\mathfrak d}))^{m_1-48}$.
+Every summand with at least $m_0$ factors from $J$ lies in $\mathfrak a_1$.
+All other summands have the stated common power of $\overline T$.
 Here $\deg u_1=(Mg+L_0+d_1)m_1$. By $B_1m_1\ge M m_1+\ceil{l_1/g}+m_0$ and
 \eqref{eq:cancel}, the polynomial $Z_1=\overline C^{B_1m_1}v_1$ is a multiple of
 $\overline C^{G_1\Delta}$ and, modulo $\mathfrak a_1$, a multiple of
@@ -950,10 +953,15 @@ By \eqref{eq:cl2} and the integral closure estimate, modulo $\mathfrak a_2$ we h
        \equiv\overline T^{l_2}v_2,\qquad
  l_2=2L_2(m_2-48-m_0-m_1).
 \]
-Premultiplication by $\overline C^{B_1m_1}$ absorbs the terms of $I_1^{m_1}$. Using
+More explicitly, first expand
+$(J+I_1+(\overline T^{2L_2}))^{m_2-48}$.
+Discard the terms in $J^{m_0}$, then multiply the entire expansion by
+$\overline C^{B_1m_1}$. This puts the terms with at least $m_1$ factors from
+$I_1$ in $\mathfrak a_2$. The remaining terms retain both the prefactor
+and at least $l_2$ powers of $\overline T$. Using
 \eqref{eq:cancel} again, with $B_2m_2\ge L_2m_2+\ceil{l_2/g}+m_0$, we see that
-$Z_2=\overline C^{B_2m_2}v_2$ is a multiple of $\mathfrak a_2$ modulo
-$\overline H^{L_2m_2}$. It is also a multiple of $\overline C^{G_2\Delta}$ since $v_2$
+$Z_2=\overline C^{B_2m_2}v_2$ belongs to
+$\mathfrak a_2+(\overline H^{L_2m_2})$. It is also a multiple of $\overline C^{G_2\Delta}$ since $v_2$
 may be chosen divisible by $\overline C^{B_1m_1}$. Modulo $\mathfrak a_2$, the
 polynomial $Z_2$ has a representative of pole degree at most
 \[
@@ -963,7 +971,8 @@ polynomial $Z_2$ has a representative of pole degree at most
 Here $m_2=4m_1$, so $l_2-L_2m_2>L_2m_1$. The polynomial $Z_2$ of degree $L-l_2$ lies
 directly in $(K_1+P_1(G_2))\cap(K_1+M(G_2))$. By Proposition \ref{prop:arithmetic},
 $Z_2$ vanishes at the given point. The difference
-$\mathcal Z-\overline T^{l_2}Z_2\in\mathfrak a_2$ has degree $L$ and lies in $K_1$, so
+$\mathcal Z-\overline T^{l_2}Z_2\in\mathfrak a_2$ has degree at most $L$ and lies in $K_1$.
+We evaluate the two elements separately at the point, so
 $\mathcal Z$ must vanish there as well. This explains the simultaneous use of all
 homogeneous components. But we can choose $p$ coprime to $tw$, and $\mathcal Z$ is
 then a product of three nonzero quantities, a contradiction.
@@ -1319,7 +1328,15 @@ Adding all $K$ defects to the third term gives precisely
 $\sum_{j=1}^K\nu(t'+jq') M_x\le K(\log q'+K)M_x$. Keeping all nodes allows a choice at
 the end. Substituting
 $\|\xi(t')\|^2=\|x\|^2+\|\omega\|^2/K^2-2\langle x,\omega\rangle/K$ and simplifying
-gives \eqref{eq:pencil} for every positive integer $K$.
+gives \eqref{eq:pencil} for every positive integer $K$. In detail, replacing the first
+two pairings by $e$ leaves $(\log q')\langle x,\omega\rangle$. The finite nodes and
+the last norm term contribute at most
+\[
+ K^2 M_x+(\log q')K(M_x-\|x\|^2)
+ =K^2 M_x+(\log q')\big(\|\omega\|^2/(2K)-\langle x,\omega\rangle\big).
+\]
+This cancellation keeps the coefficient of $\|\omega\|^2$ independent of the
+truncation radius.
 
 \smallskip
 \noindent\textbf{Verification of interpolability.}
@@ -1338,7 +1355,7 @@ Give $C_*$ the weights $|e|l_3$ and $k_\gamma l_3$ on the two respective groups.
 point $\omega$ is independent of the center since each Taylor coefficient uses only
 terms of at least its degree.
 
-Apply the fiber formula of $\mathcal F$, Jets, \href{\sernau/FractionHeight/Jets.lean}{\texttt{isInterpolable}}, one coordinate at a time. For the moving coordinate $s/q'$ read all Taylor coefficients, taking the individual degree bound $\max(j,\max k_\gamma)$, and extend $A_*$ by zero for $|e|\ge j$. Adjacent orders differ by just one digit and each degree increases the degree weight by one copy of $l_3$. Thus the adjacent weight and degree balance conditions of the \href{\sernew/Lift/FullNorm/Interpolation.lean}{full-norm interpolation theorem} hold. The degree weight is absorbed by $\omega$ since term $e$ uses only components of degree at least $|e|$. The norm of $A_*$ and its inner product with the degree weight involve only orders below $j$. The nonsingular transformation gives equality with the profile norm and inner product. The fiber given by the theorem is $\omega\dotplus K\,\xi(t')$. The conclusion extends to adding any nonnegative multiple of $C_*$ to $A_*$. Indeed the inner product of the fiber with $\omega$ is the sum of the inner products of all placed points with $\omega$. Apply the fiber addition formula \texttt{add\_smul} in $\mathcal F$, OneStep. These identities hold for any number of nodes independently of the height estimates.
+Apply the fiber formula of $\mathcal F$, Jets, \href{\sernau/FractionHeight/Jets.lean}{\texttt{isInterpolable}}, one coordinate at a time. For the moving coordinate $s/q'$ read the full box of Taylor coefficients with individual degree bound $D'=\lceil\max(j,\max k_\gamma)\rceil$ and extend $A_*$ by zero for $|e|\ge j$. For a center with denominators $q_h$, multiply the coefficient of order $e$ by $\prod_h q_h^{D'-e_h}$. In coordinate $i$, the binomial contribution from order $e_i+u$ then acquires the factor $q_i^u(s/q_i)^u=s^u$. Thus moving this coordinate is precisely the integral Taylor translation required in the fiber formula. Adjacent orders differ by just one digit and each degree increases the degree weight by one copy of $l_3$. Thus the adjacent weight and degree balance conditions of the \href{\sernew/Lift/FullNorm/Interpolation.lean}{full-norm interpolation theorem} hold. The degree weight is absorbed by $\omega$ since term $e$ uses only components of degree at least $|e|$. The norm of $A_*$ and its inner product with the degree weight involve only orders below $j$. The nonsingular transformation gives equality with the profile norm and inner product. The fiber given by the theorem is $\omega\dotplus K\,\xi(t')$. The conclusion extends to adding any nonnegative multiple of $C_*$ to $A_*$. Indeed the inner product of the fiber with $\omega$ is the sum of the inner products of all placed points with $\omega$. Apply the fiber addition formula \texttt{add\_smul} in $\mathcal F$, OneStep. These identities hold for any number of nodes independently of the height estimates.
 
 \begin{proof}[Proof of Proposition \ref{prop:frac}]
 First prove \eqref{eq:frach}. Take $K=r^2=\scaleA^{2610}$. Let $u_\gamma$ be the
@@ -1549,8 +1566,9 @@ Use the two comparison lemmas in $\mathcal J$, \href{\sernau/JetDuality/Cell.lea
 \end{equation}
 Probability here is dimension in a common distributive lattice. The individual
 low-digit filtrations of jointly uniform classes and their cone sums lie in a common
-flat (\texttt{isFlat\_range\_piFiltration}). They can be counted as ordinary random
-variables. Equivalently, take the finite distributive lattice generated by finitely
+flat (\href{\sernew/ModP/SpectralMeasure/Vector.lean}{\texttt{isFlat\_range\_piFiltration}}).
+By \href{\sernew/Foundations/Filtration/Split.lean}{\texttt{IsFlat.exists\_isDistributive}},
+all their levels lie in one distributive sublattice. Equivalently, take the finite distributive lattice generated by finitely
 many thresholds, use dimension increments as atom probabilities and refine the
 thresholds. A finite distributive lattice is the lattice of lower sets of a finite
 poset. The dimension valuation gives nonnegative increments of sum one. Refinement
@@ -1578,7 +1596,7 @@ common column of $M_*$ positions for $V$, all classes jointly uniform. The expec
 proportion of positions satisfying $w_1<-8\tau$ is at least $2^{-46}$. Thus with
 probability at least $2^{-47}$ the proportion is at least $2^{-47}$. In each row of
 $X$ the mean of $h-x$ has variance at most $12/M_*$ by orthogonality of the same
-filtration at distinct positions (\texttt{inner\_coneSum\_apply} in Cell) and the sum
+filtration at distinct positions (\href{\sernew/ModP/Family/Basic.lean}{\texttt{inner\_coneSum\_apply}}) and the sum
 of squares bound. Thus the probability that any row mean exceeds $\tau$ is at most
 $48\cdot12\cdot 2^{60}/M_*$. The probability that any of $x,h,y$ has absolute value at
 least $2^{24}$ at any position is at most $97 M_*2^{-1000}$. Hence with probability at
@@ -1603,7 +1621,10 @@ uniformity, so at least one corner has \texttt{cellProbability} at least
               \ge 2^{-50-(56+50+2\cdot362)48}=2^{-39890}.
 \]
 By the two local inequalities the dimension modulo the high space exceeds
-$2^{-39950}$. Finitely many choices allow us to fix the corner in the ultrafilter. All
+$2^{-39950}$. After scaling by $\rho$ each endpoint is a multiple of $1/32$,
+hence on the $2^{-29}$ grid of \href{\sernau/JetDuality/Margins.lean}{Margins}.
+The event uses normalized coordinates, so the choice applies to every admissible
+power of $p$ in the jet scale. Finitely many choices allow us to fix the corner in the ultrafilter. All
 normalized components exceed $-N$. At a general point replace $(X,V)$ by $(X+o V,V)$,
 preserving joint uniformity and hence the same choice of corner.
 
@@ -1848,6 +1869,38 @@ Section~\ref{sec:combine} is
  12+304+4+332-32\cdot1285=-40\,468.
 \]
 Thus $2^{-40\,300}$ lies strictly between the two bounds.
+
+\subsection*{Reconciliation of the two sieve counts}
+The segmented computation in \texttt{checks/lift\_extend.cpp} gives the following
+results for the range of Proposition~\ref{prop:sieve}. Each lift ends with empty
+candidate sets at all three anchors.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Prime power $H$ & Lifts & Period tests & Largest multiplier\\
+\midrule
+$H\le 65\,536$ & $6\,625$ & $113\,633$ & $6\,160$\\
+$65\,536<H\le1\,524\,829$ & $109\,568$ & $2\,426\,108$ & $4\,038$\\
+$1\,524\,829<H\le2\,310\,000$ & $54\,320$ & $1\,291\,054$ & $4\,280$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a prime $p>65536$ the segmented program additionally requires
+$q=kp+1<p^2$, $2^{q-1}\equiv1\bmod q$ and $(2^k-1,q)=1$.
+Each prime divisor of $q$ then has multiplicative order of $2$ divisible by $p$,
+so $q$ is prime. The Jacobi test of \texttt{verify\_lifts.cpp} also allows
+composite moduli. To compare, run through the primes $65536<p\le2310000$ and
+$k\le4280$, retaining the pairs passing the congruences and both matrix
+period tests but failing the extra filter before the segmented lift finishes.
+These pairs are
+\[
+ (175949,912),\ (271409,1062),\ (411233,960),\
+ (567067,1290),\ (602999,162),\ (1574681,888).
+\]
+Run each lift to exhaustion under each rule. The Jacobi counts are
+$22,22,23,20,22,23$ and the filtered counts are $21,21,22,22,21,23$.
+Their differences sum to $2$, accounting for the totals $3\,830\,797$ and
+$3\,830\,795$. Both runs give the same divisibility by $D_0$.
 
 \begin{thebibliography}{9}
 \bibitem{pr}
