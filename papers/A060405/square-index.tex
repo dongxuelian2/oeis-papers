@@ -1,0 +1,1917 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,booktabs,longtable,array,enumitem}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\setlist{itemsep=1pt,topsep=2pt}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}\newcommand{\cE}{\mathcal E}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+\newcommand{\wt}{\operatorname{wt}}\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\scaleA}{\mathsf A}\newcommand{\heightD}{\mathsf D}
+\newcommand{\sernew}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\sernau}{\sernew/WittVanishing}
+\theoremstyle{plain}
+\newtheorem{target}[thm]{Proposed theorem}
+\title{Square Indices in the Lucas--Pell Sum\\A Three-Level Witt Vector Argument}
+\author{Proof proposal for A060405\\{\small Companion to the paper by Qichao Wang and Daoyu Dong}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose an upper bound $n<2^{3\,280\,000}$ for positive odd square indices of
+$L_n+P_n$. The argument uses an auxiliary function on length-three Witt vectors, a
+quotient and remainder construction, and two degree comparisons. This bound would
+overlap the prime-power sieve and leave the unique nonnegative index $3$. The main
+paper gives an independent finite classification.
+\end{abstract}
+
+\section{Square indices and the finite sieve}
+Let $L_0=2,L_1=1$ and $P_0=0,P_1=1$. Use the recurrences
+\[
+ L_{n+2}=L_{n+1}+L_n,\qquad P_{n+2}=2P_{n+1}+P_n
+\]
+in both directions and put $a_n=L_n+P_n$.
+\begin{target}\label{th:main}
+For $n\ge0$, the sum $a_n$ is a square if and only if $n=3$.
+\end{target}
+
+\begin{prop}\label{prop:sieve}
+Put $D_0=\lcm(1,\ldots,2\,310\,000)$. If $n\ge0$ and $a_n$ is a square, then $n$ is
+odd and either $n=3$ or $n\ge D_0-3>2^{3\,280\,000}$.
+\end{prop}
+\begin{proof}
+Theorem 1.1 of the cited revision of~\cite{pr} excludes even indices and gives the
+three classes $3,-3,-1$ modulo $D_0$. Their nonnegative representatives below $D_0-3$
+consist of $3$ alone. The integer
+\[
+ D_0=\prod_{\ell\ \mathrm{prime},\ \ell\le2\,310\,000}
+       \ell^{\max\{j:\ell^j\le2\,310\,000\}}
+\]
+has $3\,333\,183$ binary digits, giving the strict inequality.
+\end{proof}
+
+The remaining assertion is the upper bound
+\[
+ n>0,\quad n\ \text{odd},\quad a_n=y^2,\quad y\in\Z
+          \quad\Longrightarrow\quad n<2^{3\,280\,000}.
+\]
+First we write the equation as a double cover of a torus. A function with vanishing
+conditions at two points controls low-order translates, after which we eliminate four
+higher coordinates. A quotient and a remainder then constrain the sizes of the two
+units simultaneously. The resulting valuation estimates imply two integral closure
+inclusions.
+
+Section~\ref{sec:cuts} derives a contradiction from these inclusions and
+Proposition~\ref{prop:arithmetic}. Sections~\ref{sec:arith}--\ref{sec:combine} give
+the proposed proof of that proposition. They use intermediate results on filtrations,
+lifting and local duality from the fixed revision of~\cite{ser}. The changes in the
+quantitative estimates, in particular the pencil bound in Section~\ref{sec:fraction}
+and the local lower bound in Section~\ref{sec:local}, are part of this proposal.
+
+\section{An auxiliary function on three levels}
+Let $p$ be any sufficiently large prime, $k=\overline{\F}_p$ and $P=p^2$. Write $W_3$
+for length-three $p$-typical Witt vectors, using Witt operations on vectors. Give
+coordinate $i=0,1,2$ weight $p^i$. The $i$th sum coordinate is homogeneous and the
+$i$th product coordinate separately homogeneous in both inputs, of weight $p^i$. In
+characteristic $p$ the part of product coordinate $i$ containing level $i$ variables
+for $i>0$ is $X_0^{p^i}Y_i+Y_0^{p^i}X_i$. Choose a root $\sqrt2$ in $W_3(k)$. For a
+multiplicative valuation let $\ell$ be its logarithm, $\ell(0)=-\infty$, and
+$\|X\|=\max_i p^{-i}\ell(X_i)$. All valuations are trivial on $k$. Put
+\[
+ f(U,V)=\sqrt2+4U-4V+\sqrt2\,UV,\qquad u=U_0,\quad v=V_0.
+\]
+Work over $k$, with $u,v$ the zeroth coordinates of two independent Witt vectors.
+Normalize the higher coordinates by
+\[
+ x_i=U_i/u^{p^i},\qquad y_i=V_i/v^{p^i}\qquad(1\le i\le2).
+\]
+For the section construction give the four higher coordinates the auxiliary weights
+\[
+        \wt'(x_1)=\wt'(y_1)=p,\qquad
+        \wt'(x_2)=\wt'(y_2)=2P .
+\]
+This allows $(x_1 y_1)^p$ in a second-level change of coordinates. For translation,
+elimination and subsequent sections we retain the original weights $1,p,P$. Set
+$d_0=132,\ K=99,\ a_0=7,\ \tau=9/16$. For real $i,j$ write
+\[
+ \mathcal D(i,j)=\min(7i/2+j,i+7j/2).
+\]
+\begin{lem}\label{lem:aux}
+For sufficiently large $p$ there exists a nonzero rational function
+\[
+ G=f(u,v)^{-KP}\sum_{\boldsymbol b,\boldsymbol c}
+     g_{\boldsymbol b,\boldsymbol c}(u,v)\prod_{i=1}^2 x_i^{b_i}y_i^{c_i}
+\]
+with the following two properties.
+\begin{enumerate}
+\item $(b_1+c_1)p+2(b_2+c_2)P\le d_0P$. In each coefficient $g$ all Laurent monomials
+$u^iv^j$ have exponents in $[-a_0 P,(K+a_0)P]$, and
+ \[
+     \min\{\mathcal D(i,j),\mathcal D(KP-i,KP-j)\}
+               \ge (9/2)\tau P.
+ \]
+\item On the Witt equation $Z^2=f(U,V)$ substitute for $V$ the expression
+$(Z^2-\sqrt2-4U)/(\sqrt2 U-4)$. The resulting $G$, viewed as a rational function in
+$U_0,\ldots,U_2,Z_0,\ldots,Z_2$, is regular at the prime divisor $Z_0=0$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+\textbf{Local frames.}
+Take $X=\PP^1_k\times\PP^1_k$ and let $C$ be the closure of $f=0$. Since
+$\sqrt2\sqrt2-4(-4)=18\ne0$, the curve $C$ is the graph of a fractional linear
+transformation, isomorphic to $\PP^1$ of bidegree $(1,1)$. It misses the four corners
+and meets the four boundary lines transversely. Let $E_0$ be the trivial bundle with
+basis all monomials of auxiliary weight at most $d_0P$ in $x_i,y_i$.
+
+Keep the original frame off $C$. Near $C$ take a standard affine chart with parameters
+$u$ or $1/u$ and $v$ or $1/v$. Dividing $f$ by the corresponding monomial gives a
+local equation $g$. Write $u,v$ for the new parameters in this paragraph. Under
+inversion the normalized higher coordinates transform by triangular polynomials with
+leading term the negative of the respective coordinate. This follows from the product
+formula since a normalized Witt vector has first coordinate $1$. Define $g$ in the
+Witt ring by the same substitutions and division. Write $A=u g_u,\ D=v g_v$. The local
+logarithmic partial derivatives $A,D$ have no common zero on $C$ by smoothness in the
+torus and transversality at the boundary.
+
+Where $D$ is invertible use $x_i$ as tangential variables. Introduce $z^2=g$ formally
+and denote the higher coordinates of the square root Witt vector by $z_i$. Solving
+$Z^2=g(U,V)$ in succession gives
+\[
+ 2z^{p^i}z_i=A^{p^i}x_i+D^{p^i}y_i+
+\text{terms of lower index}.
+\]
+The lower terms may involve $z,z_1,\ldots,z_{i-1}$. For $i=1$ they contain no higher
+coordinates and for $i=2$ they have total degree at most $2p$ in first-level
+coordinates. Indeed a product coordinate has total weight $2p^i$ and a sum of products
+retains this bound at level $i$. All variables of level $i$ occur in the displayed
+linear terms. This also bounds auxiliary weights under inversion, by successively
+setting the product of two normalized vectors equal to $1$. Give $z_i$ the same
+auxiliary weight as $x_i$ and take the new local frame
+\begin{equation}\label{eq:frame}
+ z^\epsilon \prod_i x_i^{a_i-b_i}z_i^{b_i},\quad
+ 0\le b_i\le a_i,\quad a_1 p+2a_2P\le d_0P,\quad
+ \epsilon\in\{0,1\},\quad \epsilon\equiv\sum_i b_i\bmod2.
+\end{equation}
+Since $p$ is odd, negation changes $z,z_i$ simultaneously to their negatives, so these
+expressions are defined over the ground field. Interchange parameters where $A$ is
+invertible.
+
+To see that the frames define a vector bundle $\cE$, invertibility of $D$ allows
+successive expression of $y_i$ as regular polynomials in $x_j,z_j,z$ with denominators
+powers of $D$ and without increasing auxiliary weight. Invertibility of $A$ gives the
+reverse change. If the local equations differ by a unit monomial $q$, replace $Z$ by
+$Z\sqrt{q}$. Adjoin a square root of $q_0$. All higher coordinates of $\sqrt{q}$
+follow successively from the square relation, with unit denominators. First-level
+coordinates are affine in the old first-level ones. Second-level coordinates are
+affine in the old second-level ones with other terms of total degree at most $2p$ in
+first-level variables. These properties persist under composition. Sign invariance of
+\eqref{eq:frame} makes the coefficients descend to the original ring on overlaps, with
+both transitions regular. In odd powers of $z$ keep one factor $z$ and replace even
+powers by $g$, giving closure in the listed invariant monomials. Where $g$ is
+invertible the inverse is also regular. Thus $E_0\subset\cE$ with quotient supported
+on $C$. Filtering in increasing lexicographic order of $(a_2,a_1)$ makes the lower
+terms strictly decreasing.
+
+\medskip
+\textbf{Graded pieces and degrees.}
+Fix $\boldsymbol a$. Write $L=\sum_i a_i p^i,\ B_1=\sum_i b_i p^i$ using the original
+weights. The corresponding graded frame in the graded space of $E_0$ takes the form
+\begin{equation}\label{eq:graded}
+ g^{-\floor{B_1/2}}\prod_i x_i^{a_i-b_i}
+       (A^{p^i}x_i+D^{p^i}y_i)^{b_i}
+\end{equation}
+up to a nonzero constant, using $B_1\equiv\epsilon\bmod 2$. On $C$ the vector $(A,D)$
+defines a line subbundle $\cO_C(-C)$ of degree $-2$ in the trivial rank-two bundle.
+Changing the local equation scales the restriction by the corresponding unit, and the
+signs from parameter inversion cancel those from changing normalized coordinates. The
+quotient line bundle has degree $2$. Level $i$ is the $i$th Frobenius pullback, giving
+respective degrees $-2p^i,2p^i$.
+
+Filter each graded quotient by pole order $j\ge1$. By \eqref{eq:graded}, taking the
+principal part of order $j$ retains just the basis elements with $B_1\ge2j$, with an
+additional factor $\cO_C(jC)$. Indeed the normal vector in parentheses and the
+tangential representative form an invertible local frame. Changing the tangential
+representative can only increase the normal counts at each level. Filtering further by
+these counts gives for each admissible $\boldsymbol b$ a line bundle of degree
+\[
+    2(L-2B_1)+2j .
+\]
+This uses triangular changes of basis and works in characteristic $p$ independently of
+semisimplicity of symmetric powers.
+
+Twist both bundles by $T=\cO_X(2a_0P,2a_0P)$. The degree of $T$ on $C$ is $+4a_0P$. By
+$\chi(\cO_{\PP^1}(m))=1+m$ and additivity,
+\begin{equation}\label{eq:chi}
+ \chi((\cE/E_0)\otimes T)=
+ \sum_{\boldsymbol a,\boldsymbol b}
+ \sum_{j=1}^{\floor{B_1/2}}
+       \bigl(1+4a_0P+2L-4B_1+2j\bigr).
+\end{equation}
+Put $r_0=\rk E_0$. By K\"unneth, $H^1(X,T)=0$, so quotient sections lift. Also
+$H^2(X,(\cE/E_0)\otimes T)=0$. Thus $h^0(X,\cE\otimes T)$ is at least $r_0(2a_0P+1)^2$
+plus \eqref{eq:chi}.
+
+\medskip
+\textbf{Conditions at two corners.}
+When $z_i$ in \eqref{eq:frame} are expressed in $x_j,y_j$, their pole orders at $z=0$
+are at most $(2^i-1)p^i$. The lower terms of square coordinate $i$ have total weight
+$2p^i$ and we divide by $2z^{p^i}$, giving the recursion from $c$ to $2c+1$. Thus
+$\cE\subset E_0(KP C)$ since the total pole order in $z$ is at most
+$b_1p+3b_2P\le3d_0P/2$ and in $g=z^2$ at most $3d_0P/4=K P$. Represent $T$ by $a_0P$
+copies of each boundary, giving the stated fraction and exponent box. Near $(0,0)$
+multiply by $(uv)^{a_0P}$ and require the Taylor series of each basis coefficient to
+omit terms with $\mathcal D(i,j)<(9/2)(a_0+\tau)P$. Impose the analogous condition at
+$(\infty,\infty)$ in reciprocal coordinates. The local equations of $f$ at both
+corners are units. The permitted series form ideals, making these conditions
+equivalent to the restriction on numerators. The nonlinear parts of the reciprocal
+change preserve the conditions since the transition matrix on all monomials is regular
+and invertible.
+
+Each basis element at each corner costs at most
+\[
+              (9/2)(a_0+\tau)^2P^2+O(P).
+\]
+conditions. The region is the union of two triangles in the first quadrant. Scaling
+out $(a_0+\tau)P$ gives successive vertices
+\[
+        (0,0),\quad (9/2,0),\quad (1,1),\quad (0,9/2).
+\]
+
+\medskip
+\textbf{The surplus.}
+Fix $\boldsymbol a$ and average over $0\le b_i\le a_i$. Write
+$s=a_1/p,\ j=a_2,\ l=s+j$. Then
+\[
+ \mathbb E B_1=L/2,\quad
+ \mathbb E B_1^2=L^2/4+\tfrac1{12}\sum_i p^{2i}a_i(a_i+2).
+\]
+Thus the mean after summing \eqref{eq:chi} over the pole orders and dividing by $P^2$
+is
+\[
+        l^2/16+a_0l-7(s^2+j^2+2j)/48+O(1/p).
+\]
+With $R=132-2j$ take the Riemann sum on $0\le s\le R$ with density $s$ and total mass
+$R^2/2$. The means of $s,s^2$ are $2R/3,R^2/2$. Hence the lower bound for sections
+minus all conditions, multiplied by $2/(p^2P^2)$, tends to
+\begin{align*}
+ &\sum_{j=0}^{66}(j+1)R^2\left[
+ 4a_0^2-9(a_0+\tau)^2+a_0(2R/3+j)\right.\\
+ &\hspace{26mm}\left.
+ +\frac{R^2/2+4jR/3+j^2}{16}
+ -\frac{7(R^2/2+j^2+2j)}{48}\right]
+ =\frac{1862298031}{96}>0.
+\end{align*}
+The summand with $R=0$ contributes zero to the limit. This gives a nonzero section.
+Regularity of the local frame at the branch divisor gives the second assertion.
+\end{proof}
+
+\subsection{Denominators of individual translated coefficients}
+Put $c_0=d_0+a_0=139$ and set
+\[
+ Q=(uv)^{c_0P} f(u,v)^{KP}G .
+\]
+In the original coordinates this is a nonzero polynomial of weight at most $245P$ in
+each group and total weight at most $490P$. Write $Q_I$ for the coefficients of the
+translates $Q(U+\Xi,V+\Psi)$. Use only translation monomials with group weights
+$e_1,e_2$ satisfying $e=e_1+e_2<P$. Put
+\begin{equation}\label{eq:shift}
+   G_I=Q_I\,u^{e_1}v^{e_2}(uv)^{-c_0P-\floor{e/2}} f(u,v)^{-KP+e}.
+\end{equation}
+
+\begin{lem}\label{lem:gipoly}
+On the open set of $Z^2=f(U,V)$ with $U,V$ invertible, $G_I$ is polynomial in the
+coordinates of $U,V,U^{-1},V^{-1},Z$ with weight at most $6400P$. The total degree in
+$Z$ may be taken even in every monomial.
+\end{lem}
+\begin{proof}
+In the discrete valuation ring at the generic point of $Z_0=0$ with parameter $Z_0$,
+put $\Delta=f(U+\Xi,V+\Psi)-f(U,V)$. By homogeneity of multiplication, in $\Delta$
+each term of coordinate $i$ has translation weight at least $p^i$. In the completion
+in the translation variables form the Witt expression
+\[
+ Z'=Z+\sum_{j\ge1}\binom{1/2}{j}\Delta^j Z^{1-2j}.
+\]
+The binomial coefficients are integral at $p$ and $Z'^2=f(U+\Xi,V+\Psi)$. In general,
+in $W^{-m}$ the coordinate of level $i$ has denominator dividing $W_0^{(m+i)p^i}$.
+Indeed write $W=[W_0](1+T)$, so $T_0=0,\ T_i=W_i/W_0^{p^i}$ and $T^3=0$. Apply
+$(1+T)^{-m}=1-mT+\binom{m+1}2 T^2$. Only the last level of $T^2$ can be nonzero. Thus
+the denominator exponent at level $i$ is at most $ip^i$ before multiplication by
+$[W_0^{-m}]$. At level $i$ the translation weight of $\Delta^j$ is at least $jp^i$, so
+below translation weight $P$ only the terms at $i=0,1$ of $\Delta^j Z^{1-2j}$ with
+$j\ge1$ need consideration besides the initial $Z$. Their denominator order is at most
+$(2j-1+i)p^i\le 2jp^i$. In adding Witt vectors, denominator orders at most twice the
+translation weights persist since this bound is closed under addition and
+multiplication of coefficients. Thus all required coordinates of $Z'$ satisfy the
+bound.
+
+Write $G$ as a fraction in $U,Z$ with denominator invertible at the generic point and
+substitute $U+\Xi,Z'$. The denominator has unit constant term, so recursive inversion
+by weight preserves the bound. Both other factors in $Q$ are $P$th powers and
+contribute just their constant terms below translation weight $<P$. Thus $Q_I$
+vanishes to order at least $2KP-2e$ at the generic point.
+
+Put $D=\sqrt2 u-4$. After substitution of $V=(Z^2-\sqrt2-4U)/(\sqrt2 U-4)$, clearing
+the denominator at level $i$ by $D^{(i+1)p^i}$ leaves numerator weight at most
+$(i+3)p^i$. Thus after substitution $D^{1470P}Q_I$ is polynomial of weight at most
+$2940P$ and divisible by $Z_0^{2(KP-e)}$ by the vanishing just proved. Also
+$f(u,v)^{KP-e}$ clears the denominator of $Q_I/f(u,v)^{KP-e}$. Use
+\[
+             \sqrt2 f(u,v)-D(4+\sqrt2 v)=18
+\]
+raised to the power $1569P$. Each term is divisible by one of the two clearing
+factors, giving a polynomial representative for the quotient of weight at most
+$(3138+2940)P$. Including the monomial factors in \eqref{eq:shift} keeps the weight
+below $6400P$. Finally average the representations for $Z$ and $-Z$. Since $p$ is odd,
+Witt negation acts coordinatewise.
+\end{proof}
+
+\section{Low-degree elimination and two slopes}\label{sec:elimination}
+We give the elimination argument following the reduction in variables and then in degree from \href{\sernau/JetElimination/Main.lean}{JetElimination} in \cite{ser}. Keeping track of the degree lost in each column of the determinant gives the final degree bound $2^{47}$. The same argument supplies interpolation on lines.
+
+\subsection{Translation and determinants}
+Start with any finite collection of length-three Witt vectors $X$. Use weights $1,p,P$
+before division by $P$. Write $H$ for translation variables, $D_I F=[H^I]F(X+H)$, and
+$|I|$ for weight. Fix a family of tests, each comprising a field extension with a
+nonarchimedean valuation, a point $x$ over that field, and real parameters
+$\sigma,\rho\ge0$ with $\|x_c\|\le\sigma$ for every vector. The valuation is trivial
+on $k$. For $F(x+H)$ use the logarithmic Gauss norm
+\[
+                 \max_I\bigl(\ell(D_I F(x))-|I|\rho\bigr).
+\]
+Say $F$ has type $(y,\eta)$ if it has weight at most $y$ and this norm is at most
+$y\sigma-\eta(\rho+\sigma)$ in every test. With the trivial valuation and
+$\sigma=0,\rho=1$, the norm condition says that the weighted order of vanishing under
+translation is at least $\eta$.
+
+Types add under multiplication and are preserved by sums of the same type. For a fixed
+weight bound a nonpositive $\eta$ can be replaced by $0$ since the norm of $X+H$ at
+$x$ in coordinate $j$ is at most $p^j\sigma$. A translation derivative of weight $e$
+changes the type to $(y-e,\eta-e)$. Indeed two translations compose by the Witt sum,
+so the coefficient of a monomial of weight $e$ in the second translation variables
+increases the logarithmic Gauss norm by at most $e\rho$ while lowering the weight
+bound by $e$. Both assertions use homogeneity of Witt addition.
+
+Call a coordinate set $S$ downward closed if it contains every lower coordinate of the
+same vector as each of its members. Below $S$ is downward closed and contains all
+first coordinates.
+
+\begin{lem}[Column degrees]\label{lem:det}
+Suppose there are $t$ coordinates outside $S$, let $B\ge1$ be real, and write $V_y$
+for the polynomials of type $(y,y/B)$. If some integer $\gamma\ge1$ satisfies
+$(V_\gamma)\cap k[S]\ne(0)$, where parentheses denote the generated ideal, then for
+every $\epsilon>0$ there is a nonzero $R\in k[S]$ of type $(C\eta,\eta)$ with
+$\eta>0,\ C\le(1+\epsilon)B^{t+1}$.
+\end{lem}
+\begin{proof}
+Write a nonzero $F\in k[S]$ as $\sum v_i g_i$ with $v_i\in V_\gamma$ and $g_i$ of
+weight at most $c$. Translate only outside $S$, setting the remaining $H$ coordinates
+to zero. For any sufficiently large integer $d$ index columns by translation monomials
+of weight at most $d$, denoted by $H^\beta$. The available rows are
+\[
+      \bigl([H^\beta](H^\alpha u_*(X+H))\bigr)_\beta,\qquad
+      u_*\in V_y,\quad y+|\alpha|\le d,\quad y\in\Z_{\ge0}.
+\]
+Choose a nonzero full determinant minimizing the row costs $(-y,|\alpha|)$, ordering
+each pair lexicographically and taking the componentwise partial order between cost
+lists. There are finitely many cost lists and $u_*=1,y=0$ gives the identity matrix.
+
+Each row satisfies $y+|\alpha|\ge d-\gamma-c$. Otherwise multiply the row by $F$. The
+variables in $S$ are untranslated, so move $F$ inside the translation. Expanding
+$g_i(X+H)$ gives rows with $y$ increased by $\gamma$ and translation monomial weight
+increased by at most $c$. All are admissible and at least one can replace the original
+row leaving the determinant nonzero, a contradiction.
+
+The determinant belongs to $k[S]$. Indeed replace $H^\alpha$ by $(X+H)^\alpha$. The
+difference contains only lighter translation terms, which after multiplication by
+$u_*(X+H)$ arise from cheaper rows. Over the fraction field a cheaper row expands in
+the chosen basis using only rows of at most its cost, as otherwise it could replace a
+more expensive row. The simultaneous change is therefore unitriangular. The new rows
+are translation coefficients of $X^\alpha u_*$. Translating a monomial in variables
+outside $S$ has highest weight part the corresponding monomial in $H$, again giving a
+unitriangular matrix. Thus the determinant equals the coefficient determinant of
+$X^\alpha u_*$ on the monomial basis outside $S$.
+
+The original column of weight $b=|\beta|$ has type
+\[
+             \left(d-b,\;\max\{0,(d-\gamma-c)/B-b\}\right).
+\]
+Indeed each nonzero entry is a derivative of weight $b-|\alpha|$ starting with weight
+at most $d-|\alpha|$, and $y/B-(b-|\alpha|)\ge(d-\gamma-c)/B-b$. Write
+$A(s)=\sum_\beta\max(0,s-|\beta|)$ over all monomials outside $S$. The determinant has
+type $(A(d),A((d-\gamma-c)/B))$. Write the weights outside $S$ as $w_1,\ldots,w_t$.
+With $p$ fixed let $d\to\infty$. A simplex Riemann sum gives
+$A(s)\sim s^{t+1}/((t+1)!\prod_i w_i)$, so the ratio tends to $B^{t+1}$.
+\end{proof}
+
+\subsection{Derivative ideals and first coordinates}
+\begin{lem}\label{lem:idealmeet}
+Let $Q\ne0$ have weight at most the positive integer $\gamma$ and put $B\ge1$ and
+$\delta=\gamma/B$. If outside $S$ there are $t\ge1$ coordinates and $p>1.01 B^t$, then
+\[
+                       (D_I Q:|I|<t\delta)\cap k[S]\ne(0).
+\]
+\end{lem}
+\begin{proof}
+We first prove a fact about a point $x$ whose coordinates in $S$ are algebraically
+independent over $k$. Suppose that adjoining a higher coordinate $Y$ keeps
+$S'=S\cup\{Y\}$ downward closed. For any $R\in k[S']\setminus\{0\}$ we have
+\[
+                     p\cdot\ord_x R\le\wt R,
+\]
+Here order refers to translation. If $R(x)=0$, take the minimal polynomial of the
+extra coordinate over $k(S)$ and clear denominators to obtain a primitive polynomial
+$f$. By Gauss's lemma the ideal of polynomials in $k[S']$ vanishing at $x$ is $(f)$.
+Write $R=f^a h,\ h(x)\ne0$. Both weight and order are additive on products so it
+suffices to treat $f$.
+
+Put $e=\ord_x f>0$. For $0<|I|<e$ the polynomial $D_I f$ vanishes at $x$ and still
+belongs to $k[S']$ by downward closure. Its smaller weight forces it to be zero. For a
+constant vector $v$ write $\mathcal T_v$ for translation. Then $(\mathcal T_v-1)f$ has
+weight at most $\wt f-e$. As $D_I$ commutes with translation, the vanishing of these
+lower derivatives persists and the argument iterates. If $\wt f<pe$ then
+\[
+           (\mathcal T_{pv}-1)f=(\mathcal T_v-1)^p f=0 .
+\]
+Over $k$ the image of multiplication by $p$ on Witt vectors consists precisely of
+vectors with zero first coordinate, by $p(v_0,v_1,v_2)=(0,v_0^p,v_1^p)$ and perfection
+of $k$. Thus $f$ depends just on the first coordinates, contrary to algebraic
+independence.
+
+Induct on $t$. If the stated intersection is zero then inverting every nonzero element
+of $k[S]$ leaves the derivative ideal proper. Choose a prime over it. At the generic
+point $x$ over the resulting fraction field the $S$ coordinates are algebraically
+independent and $\ord_x Q\ge t\delta$. Adjoin a first available $Y$. For $t=1$ the
+preceding fact gives an immediate contradiction. For $t>1$ induction gives
+$(D_I Q: |I|<(t-1)\delta)\cap k[S']\ne(0)$. Use the trivial valuation and the single
+test point $x$. The derivatives have order at least $\delta$ and thus lie in
+$V_\gamma$. Lemma~\ref{lem:det} gives a nonzero $R\in k[S']$ with ratio of weight to
+order at most $1.01 B^t<p$. This contradicts the fact just proved.
+\end{proof}
+
+\subsection{Two consequences}
+\begin{lem}\label{lem:elim}
+Let $p$ be sufficiently large. In two vectors $U,V$ suppose $Q\ne0$ has weight at most
+$490P$. Take all tests with $\sigma,\rho\ge0$ and $\|U\|,\|V\|\le\sigma$ for which
+every translation coefficient of weight less than $P$ satisfies
+\begin{equation}\label{eq:low}
+          \ell(Q_I)\le(490P-|I|)\sigma-(P-|I|)(\rho+\sigma),
+\end{equation}
+Then some nonzero $h_*\in k[u,v]$ of degree at most $\kappa=2^{47}$, independent of
+the valuation and point, satisfies $\ell(h_*)\le\kappa\sigma-\rho$ in every such test.
+\end{lem}
+\begin{proof}
+By \eqref{eq:low} and the automatic bounds for high weights, $Q$ has type $(490P,P)$
+on this family. Let $S$ consist of the two first coordinates. Apply
+Lemma~\ref{lem:idealmeet} with $\gamma=490P,\ t=4,\ B=196000$. For weights $<P/100$
+the derivatives $Q_I$ generate an ideal meeting $k[S]$ nontrivially. Now take $B=495$.
+The derivatives belong to $V_\gamma$ since $490/495<99/100$. Thus Lemma~\ref{lem:det}
+gives nonzero $R\in k[S]$ of type $(C\eta,\eta)$ with $\eta>0$ and
+$C\le1.01\cdot495^5$.
+
+Take $q=p^j>\eta$ and an integer $i$ with $3q\le i\eta<4q$. Decompose by the two
+exponents modulo $q$ in $R^i$. Take the Hasse partial derivative corresponding to an
+occurring residue monomial of largest total degree. The coefficients of the residue
+groups are $q$th powers, so the derivative is some nonzero $h_*^q$ and its order is
+below $2q$. By the type rules, taking a $q$th root gives $h_*$ of type $(4C,1)$ with
+$4C<2^{47}$. Evaluation at the center proves the assertion.
+\end{proof}
+
+\begin{cor}[Line interpolation]\label{cor:gridline}
+Let $\Xi$ be a Witt polynomial map in one variable of ordinary degree at most $g$.
+Take positive integers $N,\Delta$ and suppose $p>B_0>1.01(3gN)^3$. If a polynomial of
+weight at most $N\Delta P$ has translation order at least $\Delta P$ at $\Xi(i)$,
+$0\le i<B_0$, then it vanishes on the entire image. Here $i$ denotes the image of a
+rational integer in the Witt ring.
+\end{cor}
+\begin{proof}
+Pull back by $\Xi$ to obtain $Q$ of weight at most $\gamma=gN\Delta P$, retaining the
+order lower bound at each $i$. Indeed in the Witt difference $\Xi(X+H)-\Xi(X)$ the
+coordinate of level $j$ has translation weight at least $p^j$ in every monomial, and
+in $\Xi(X)$ the coordinate of level $j$ has weight at most $gp^j$. If $Q\ne0$ use the
+points $i$ with trivial valuations and take $B=3gN$, with $S$ the one first
+coordinate. By Lemma~\ref{lem:idealmeet} the ideal generated by derivatives of weight
+below $2\Delta P/3$ meets $k[S]$ nontrivially. These derivatives lie in $V_\gamma$.
+Lemma~\ref{lem:det} gives a nonzero univariate polynomial of degree at most
+$1.01(3gN)^3\eta$ with multiplicity at least $\eta>0$ at each of the $B_0$ distinct
+first coordinates, a contradiction.
+\end{proof}
+
+\subsection{Separating two real slopes}
+Write $\lambda=\log((1+\sqrt5)/2),\ \nu=\log(1+\sqrt2)$ and
+$a_+=\nu+\lambda,\ a_-=\nu-\lambda$. We have $1.36<a_+<1.37$ and $0.40<a_-<0.41$. For
+$|i|,|j|\le2^{47}$ and $(i,j)\ne(0,0)$,
+\begin{equation}\label{eq:shortcf}
+                          |i a_+ + j a_-|>2^{-50}.
+\end{equation}
+Indeed, take $m=238835765462182,\ q=70140880622349$, a coprime pair with
+$q<2^{46},\ m>2^{47}$ and $|q a_+-m a_-|<2\cdot10^{-15}$. Thus $im+jq\ne0$ and
+$q|ia_++ja_-|\ge a_--2^{47}\cdot2\cdot10^{-15}>1/10$. Verify the decimals using
+$z=(x-1)/(x+1)$ and $\log x=2\sum_{j<100} z^{2j+1}/(2j+1)+R$ with $0<R<4\cdot2^{-201}$
+since $0<z<1/2$.
+
+\section{Eight variables and a common numerator}\label{sec:seven}
+Consider a large positive odd integer $n$. Suppose
+\[
+ \alpha=(1+\sqrt5)/2,\quad\beta=1+\sqrt2,\quad
+ A=\alpha^n,\quad B=\beta^n,\quad y^2=L_n+P_n .
+\]
+Thus $L_n=A-A^{-1}$ and $P_n=(B+B^{-1})/(2\sqrt2)$. Put
+\[
+ U=A/B,\qquad V=A^{-1}/B,\qquad Z=2y/\sqrt B .
+\]
+Direct calculation gives $Z^2=f(U,V)$. We work over $F=\Q(\sqrt2,\sqrt5)$, using
+$\sqrt B$ only in the auxiliary construction.
+
+\subsection{Scale and graphs}
+Take
+\[
+ E=2^{103},\qquad g=2E,\quad D=g,\quad
+ a=\ceil{\lambda E}+1,\quad b=2\ceil{\nu E/2}+2,\quad d_R=D-a-b.
+\]
+Thus $a< b<E$, and $d_R$ lies between $E/2$ and $E$. Suppose $t$ is a positive integer
+satisfying $|\log t-n/E|<1/E$. Later $t$ will be a power of a large integer. Choose a
+positive integer $\upsilon$ as in Section~\ref{sec:fraction}. Put
+\[
+ c=\floor{t^{g-8}/(L_nP_n)},\qquad
+ s=t^{g-8}-c L_nP_n,\qquad w=\upsilon t^g+1 .
+\]
+Thus
+\begin{equation}\label{eq:near}
+             (w,t)=1,\qquad w-\upsilon t^g=1 .
+\end{equation}
+Give the eight variables $(T,X,X',Y,W,R,S_*,H)$ degrees $(1,a,a,b,b/2,d_R,a+b,1)$ and
+take the point
+\[
+ \left(\frac1t,\ \frac A{t^a},\ \frac{A^{-1}}{t^a},\
+ \frac{\sqrt2 B}{t^b},\ \frac y{t^{b/2}},\ \frac c{t^{d_R}},\
+ \frac{s}{t^{a+b}},\ 1\right).
+\]
+The numerators lie in $\Z[\sqrt2,\alpha]$, and the conjugates of each fraction have
+absolute value at most $4$. For $R,S_*$ use $a-\lambda E<2,\ b-\nu E<4$ and
+$L_nP_n\sim e^{(\lambda+\nu)n}/(2\sqrt2)$. With $n$ large and $a,b$ fixed this follows
+directly from the stated error in $\log t$ and $|L_nP_n|>e^{(\lambda+\nu)n}/4$. Note
+that $W$ uses the integer numerator $y$. Define a dependent quantity and four forms of
+degree $D$ by
+\begin{align}
+ Y'&=4W^2-4T^{b-a}(X-X')-Y,\nonumber\\
+ \Phi_0&=0,\qquad
+ \Phi_1=T^{D-2a}(XX'-T^{2a}), \nonumber\\
+ \Phi_2&=T^{D-2b}(YY'-2T^{2b}),\qquad
+ \Phi_3=R(X-X')(Y+Y')-4H^{g-8}T^8+4S_*T^{d_R} .\label{eq:graphs}
+\end{align}
+At the given point $Y'=\sqrt2 B^{-1}/t^b$ and all four forms vanish. Adjoin a
+coordinate of degree $D$, denoted by $C$, with value $w/t^g$. Consider the four graphs
+$C=\upsilon H^g+T^g+\Phi_i$. They permit interpolation on rational integer grids.
+
+\subsection{Two ideals}
+Over $k$ let the same letters denote nine independent Witt vectors with coordinates
+weighted by their respective degrees times $1,p,p^2$. Put
+$\overline{T}=T_0^P,\ \overline H=H_0^{gP},\ \overline C=C_0^P$. Report all
+homogeneous degrees divided by $P$. By ordinary weight we mean the weight ignoring the
+nine initial degrees, using only $1,p,p^2$ and then dividing by $P$. In the polynomial
+ring in the $27$ coordinates set
+\[
+ J=\big((C-\upsilon H^g-T^g-\Phi_i)_j^{\,P/p^j}:0\le i\le3,\ 0\le j\le2\big).
+\]
+All generators are homogeneous of degree $D$. On the corresponding graph each has
+translation order at least $1$ in ordinary weight. Indeed the difference on expanding
+about a graph point has zero constant term and every monomial of error coordinate $j$
+has translation weight at least $p^j$. The vectors with such lower bounds $p^j$ form
+an ideal under Witt operations.
+
+To homogenize Lemma~\ref{lem:gipoly} use, on $T_0\ne0$, the variables
+\[
+  A=X/T^a,\quad A'=X'/T^a,\qquad
+  B=Y/(\sqrt2\,T^b),\quad B'=Y'/(\sqrt2\,T^b),\quad y=W/T^{b/2}.
+\]
+These quotients are Witt quotients. First regard $A,A',B,B',y$ as independent.
+Substitute for $U,V,U^{-1},V^{-1}$ in the lemma the vectors $AB',A'B',A'B,AB$
+respectively. For $Z=2y\sqrt{B'}$ proceed as follows. Write $[r]$ for a Teichm\"uller
+lift with $r^2=B'_0$. Let $S$ be the vector with first coordinate $1$ and higher
+coordinates $B'_j B_0^{p^j}$. Use $Z=[r]\cdot 2y\sqrt S$ with $\sqrt S$ of first
+coordinate $1$. When $BB'=1$ this gives the desired root. By the triangular equations
+$(\sqrt S)_i$ has original weight in the higher coordinates of $S$ at most $2p^i$,
+since the lower terms of coordinate two have total degree at most $2p$ in first-level
+coordinates. Substituting $S$ gives the bound $4p^i$. In each $Z_i$ factor out
+$r^{p^i}$, leaving weight in $y,B,B'$ at most $5p^i$. The total degree in $Z$ is even,
+hence the exponent of $r$ is even. Replacing even powers by powers of $B'_0$ gives a
+polynomial in $A,A',B,B',y$, denoted by $\mathcal G_I$, of ordinary weight at most
+$38400$. On the two inverse-pair relations together with $y^2=A-A'+(B+B')/(2\sqrt2)$
+this agrees with $G_I$.
+
+Put
+\[
+ d_1=2^{18}E,\quad L_0=2^{21}E,\quad c_1=E/32,\quad
+ M=2^{39},\quad L_2=2^{51}E .
+\]
+
+\medskip
+\noindent\textbf{Formal correction in normal directions.}
+Before homogenizing $\mathcal G_I$ we correct the substitution. A small error in three
+equations can enter a high-weight expression without gaining a factor $P$ in the
+valuation. For example a first-level displacement can occur just once in a higher Witt
+sum coordinate. We therefore correct all low-weight error terms.
+
+Write $x=(A,A',B,B',y)$ and $c_*=(2\sqrt2)^{-1}$. Set
+\[
+ \mathcal F(x)=\bigl(AA'-1,BB'-1,y^2-A+A'-c_*(B+B')\bigr).
+\]
+Its Jacobian modulo the three equations admits a polynomial right inverse of degree at
+most $3$, denoted by $\mathcal R$. Indeed put $s=A+A',\ l=B-B',\ d=A-A'-c_*(B+B')$ and
+take directions $D_A=(A,-A',0,0,0)$ and $D_B=(0,0,B,-B',0)$, with $D_y$ the last
+coordinate direction. Take
+\[
+ V_*=\tfrac29(-sD_A+c_*lD_B-d y D_y/2).
+\]
+The first two directional derivatives vanish and the third is
+\[
+ \tfrac29(s^2-c_*^2 l^2-d y^2).
+\]
+By $s^2-c_*^2l^2=d(y^2-\mathcal F_3)+4AA'+BB'/2$ this equals $1$ modulo the equations.
+Thus take the columns $A\partial_{A'}-A V_*, B\partial_{B'}+c_*B V_*,V_*$. We have
+$\mathcal F'(x)\mathcal R=1+\sum_j \mathcal F_j(x)D_j(x)$ with entries of $D_j$ of
+degree at most $2$.
+
+Introduce three formal variables $\xi$. Denote the homogeneous quadratic part by
+$\mathcal F^{[2]}$. Solve recursively for a vector series $q$ without constant term by
+\[
+ q=-\xi-\sum_j \xi_j D_j(x) q-\mathcal F^{[2]}(\mathcal R q),\qquad
+ x^*=x+\mathcal R q .
+\]
+In $q$ each coefficient of $\xi$-degree $m$ has degree in $x$ at most $6(m-1)$ by
+recursion. For $x^*-x$ the corresponding bound is $6m$. On setting $\xi=\mathcal F(x)$
+we have $\mathcal F(x^*)=0$ wherever the series converges.
+
+These operations take place in the Witt ring. In coordinates give $\xi_{j,i}$ weight
+$p^i$. In each term of $x^*_i$ with $\xi$ weight $e$ the $x$ weight is at most
+$p^i+6e$. Indeed in a correction term of degree $m$, at level $i$ the $\xi$ weight is
+$mp^i$ and the $x$ weight is at most $6mp^i$. Witt addition is homogeneous by level.
+Thus in $\mathcal G_I(x^*)$ each term of $\xi$ weight $e$ has $x$ weight at most
+$38400P+6e$. Discard all terms with $e\ge P$ and then substitute $\xi=\mathcal F(x)$,
+giving a polynomial of weight at most $38408P$ denoted by $\mathcal A_I(x)$. The
+weights here precede division by $P$. On $\mathcal F=0$ the polynomial agrees with
+$\mathcal G_I$.
+
+Define $F_I=\overline T^{d_1}\mathcal A_I$ with the indicated quotients substituted.
+This is polynomial of homogeneous degree $d_1$. Indeed for $T^{-a}$ the denominator at
+level $i$ divides $T_0^{(a+i)p^i}$ and each quotient coordinate has homogeneous degree
+zero. Thus the denominator exponent is at most $38408(E+2)P<d_1P$. Put
+\[
+ I_1=\bigl(\overline H^M\overline T^{L_0}F_I:|I|<P\bigr).
+\]
+Write $\operatorname{cl}(I)$ for the integral closure of an ideal $I$.
+\begin{prop}\label{prop:closure}
+In the above polynomial ring,
+\begin{align}
+ I_1&\subset\operatorname{cl}\bigl(J+(\overline T^{\,L_0+d_1+c_1})\bigr),
+       \label{eq:cl1}\\
+ (\overline H\overline T)^{L_2}&\in
+    \operatorname{cl}\bigl(J+I_1+(\overline T^{\,2L_2})\bigr).
+       \label{eq:cl2}
+\end{align}
+\end{prop}
+
+\begin{proof}
+By the valuative criterion for integral closure of ideals, for each fraction field
+valuation bounded by $1$ on the ring it suffices to bound the absolute value of each
+left generator by the largest absolute value of the right generators. Discrete
+valuations suffice. Put $h=-\ell(T_0)\ge0$ and $z=-g\ell(H_0)\ge0$. The case $h=0$ is
+immediate. Call $J$ small if the logs of all its generators are at most $-L_0 hP$.
+Unless $J$ is small both inequalities follow from the respective factors
+$\overline T^{L_0},\overline T^{L_2}$ on the left. Suppose $J$ small. Then
+$\|C-\upsilon H^g-T^g-\Phi_i\|\le-L_0h$ and consequently $\|\Phi_i\|\le-L_0h$. When
+$z>2^{-16}E h$ we have $Mz>(L_0+d_1+c_1)h$ and thus \eqref{eq:cl1}. When $z\ge h$ we
+already have \eqref{eq:cl2}.
+
+\smallskip
+\noindent\textbf{Sizes of the two pairs of units.}
+Suppose $0\le z\le 2^{-16}E h$. The denominator bound for $T^{-j}$ gives
+\begin{align*}
+ \max(\|A\|,\|A'\|)&\le(a+2)h,\qquad
+ \max(\|B\|,\|B'\|)\le(b+2)h,\\
+ \|y\|&\le(b/2+2)h,\\
+ \max(\|AA'-1\|,\|BB'-1\|)&\le-(L_0-D-2)h .
+\end{align*}
+Thus in each pair the first coordinate logarithms are opposites. From the first
+coordinate of $\Phi_3$ and $\min(L_0,d_R)h>8h+z$ we obtain
+\[
+ \ell(R_0)+\ell(X_0-X'_0)+\ell(Y_0+Y'_0)=-8h-(1-8/g)z.
+\]
+All three terms are nonpositive and each of the last two is at least $-8h-z$. Thus
+\[
+  ah-8h-z\le|\ell(A_0)|\le ah,\qquad
+  bh-8h-z\le|\ell(B_0)|\le bh.
+\]
+Also $y^2=A-A'+(B+B')/(2\sqrt2)$ holds identically, so $2\ell(y_0)=|\ell(B_0)|$.
+
+\smallskip
+\noindent\textbf{Passing to the exact equations.}
+Use either $L=L_0$ or $L=L_2$ and suppose all generators of $J$ have logarithms at
+most $-LhP$. The preceding bounds on $\|\mathcal F_j\|$ still hold with $L_0$ replaced
+by $L$, the third equation being identically zero. The components of $x$ have
+logarithmic size at most $2Eh$. The formal correction converges in the completion,
+with displacement of logarithmic size at most $-(L-20E)h$. Thus the first coordinate
+logarithms of $x^*$ remain unchanged. Using the first two and the next two components
+of $x^*$ as inverse pairs take $U=A^*/B^*,\ V=(A^*)^{-1}/B^*$ and in an algebraic
+extension $Z=2y^*/\sqrt{B^*}$. We have
+\begin{equation}\label{eq:approx}
+ \ell\bigl(\mathcal A_I(x)-G_I(U,V)\bigr)\le -(L-2^{17}E)hP .
+\end{equation}
+Indeed each discarded term of weight $e$ has logarithmic size at most
+$(38400P+6e)2Eh-e(L-D-2)h$ with $e\ge P$. This explains the retention of all the
+low-weight terms.
+
+Put $\delta=10h+z$. In each inverse pair divide the vector of positive first
+coordinate logarithm by the Teichm\"uller lift of that coordinate. The result has
+logarithmic size at most $\delta$. Its inverse has size at most $2\delta$ on the same
+scale, by writing $X=1+V$ and using $1-V+V^2$ since vectors of zero first coordinate
+cube to zero. Write $s_1=\ell(u),s_2=\ell(v)$. Then
+\begin{equation}\label{eq:angles}
+ \|U\|\le s_1+4\delta,\quad \|V\|\le s_2+4\delta,\qquad
+ (s_1,s_2)=(\pm a_+,\pm a_-)Eh+O_{\infty}(2\delta)
+\end{equation}
+or the same with components exchanged, where both signs agree and the last term
+denotes an error at most $2\delta$ per coordinate. Thus $s_1,s_2$ have the same sign,
+with absolute ratio between $2/7$ and $7/2$, and $|s_1|+|s_2|>1.7Eh$. The first
+coordinate logarithm of $f(u,v)$ is $\max(0,s_1+s_2)$.
+
+\smallskip
+\noindent\textbf{First integral closure.}
+Take $L=L_0$. For a numerator monomial of $G$, say $u^i v^j$, the two group weights
+after taking $Q_I$ are $i+c_0P,j+c_0P$ minus $e_1,e_2$ respectively. Thus in
+estimating \eqref{eq:shift} by first coordinate logarithms the two groups together
+contribute
+\[
+ (i-\floor{e/2})s_1+(j-\floor{e/2})s_2
+           -(KP-e)\max(0,s_1+s_2).
+\]
+By the two corner conditions this is at most $-(\tau P-\ceil{e/2})(|s_1|+|s_2|)$. The
+upward deviations in \eqref{eq:angles} cost at most $490P\cdot4\delta$. Since
+$z\le2^{-16}Eh$ and $\tau=9/16$, the total is at most $-c_1hP$. By \eqref{eq:approx}
+the logarithm of $F_I$ is at most $-(d_1+c_1)hP$. This proves \eqref{eq:cl1}.
+
+\smallskip
+\noindent\textbf{Second integral closure.}
+Suppose the valuation inequality for \eqref{eq:cl2} fails. Then $z<h$ and all
+generator logarithms of $J$ and $I_1$ are at most $-L_2hP$. By definition of $I_1$,
+\[
+   \ell(\mathcal A_I)\le-(L_2-L_0-d_1-M)hP.
+\]
+Thus at $L=L_2$, formulas \eqref{eq:approx} and \eqref{eq:shift} give
+$\ell(Q_I)\le-2^{50}EhP$ since restoring the factors contributes less than $2^{12}EhP$
+to the logarithm. Take $\sigma=2Eh,\ \rho=2^{49}Eh$. All inequalities \eqref{eq:low}
+hold and the elimination lemma gives
+\[
+                 \ell(h_*(u,v))\le\kappa\sigma-\rho\le-2^{48}Eh.
+\]
+But by \eqref{eq:shortcf}, \eqref{eq:angles} and $\delta\le11h$ the logarithms of
+distinct monomials of $h_*$ differ by at least $2^{-50}Eh-44\kappa h>0$. Each
+logarithm is at least $-2\kappa Eh$, so the unique largest term contradicts the upper
+bound. This proves \eqref{eq:cl2}.
+\end{proof}
+
+\section{From integral closure to two degree comparisons}\label{sec:cuts}
+We state the arithmetic input and reduce the geometric argument to degree estimates.
+The quantitative arithmetic assertion is proved in the subsequent sections.
+
+Adjoin copies of $T,X,X',Y,W,R,S_*$ to the nine Witt vectors. Each copy has the degree
+and the value at the given point of its original. This gives $16$ vectors with
+$b_*=48$ coordinates. Write $S_0,S_1$ for the sets of coordinates of the first $9,16$
+vectors, respectively. Put
+\[
+             \mathfrak r=2^{332},\qquad N=\mathfrak r/2^{30}=2^{302}.
+\]
+For $j=0,1$ give each vector in $S_j$ other than $H$ pole weight equal to its degree
+divided by $g$. Give all remaining vectors pole weight zero. The pole degree is the
+weighted degree computed with these weights in place of the vector degrees. Since
+$H=1$ and the denominators are powers $t^e$, these weights give the exponents of the
+allowed denominators $t^e$ relative to $t^g$.
+
+\begin{prop}[Two cuts]\label{prop:arithmetic}
+Under the size conditions of Section \ref{sec:arith}, there are arbitrarily large
+primes $p$, a place of degree one above $p$ and a positive integer $\Delta$ for which
+the following rules hold. Evaluate the point via $\mathcal O_F\to\Z_p\to W_3(k)$ at
+that place. We may avoid any prescribed finite set of primes when choosing $p$.
+Restrict all spaces to polynomials of ordinary weight at most $(N-510)\Delta$. Every
+space obtained at the end of the following procedure vanishes at the given point.
+\begin{enumerate}
+\item On graph $i$, given by $C=\upsilon H^g+T^g+\Phi_i$, all copies agree with their
+originals. Take the space of polynomials vanishing to translation order at least
+$1536\Delta$ at every $\Z_p$-point on the graph. Measure order by ordinary weight on
+the translation variables in $S_j$ and weight zero on all other translation variables.
+This is an initial space at step $j$ for $0\le j\le1$.
+\item We may take subspaces and sums, and retain any space at the next step.
+\item Suppose we have obtained a space $K$ at step $j$. For an integer
+$1024\le G\le N$ let $P_j(G)$ be the space of pole degree at most $G\Delta-1024\Delta$
+and let $M(G)$ be the space of multiples of $\overline C^{G\Delta}$. At the next step
+we may take
+\[
+                 (K+P_j(G))\cap(K+M(G)).
+\]
+Make one such cut at step zero and one at step one.
+\end{enumerate}
+Only the finite sums in the procedure below are needed. At most four initial spaces
+enter each step. Both sides of the next intersection may use the same space from the
+preceding step.
+\end{prop}
+
+\begin{proof}[Derivation of the contradiction from Proposition \ref{prop:arithmetic}]
+Put
+\[
+ m_0=2^{13}\Delta,\quad m_1=2^{40}\Delta,\quad m_2=2^{42}\Delta .
+\]
+Also put
+\[
+ B_1=2^{40},\quad B_2=2 L_2,\qquad
+ L=(g+1)L_2m_2+g(B_1m_1+B_2m_2) .
+\]
+Work simultaneously with the homogeneous components of degrees up to $L$. As all
+vector degrees are at least $1$, the ordinary weight is at most $L$. Since $g=2^{104}$
+and $L_2=2^{154}$, we have $L<(3+2^{-50})2^{300}\Delta<(N-510)\Delta$. All ideal
+operations below are homogeneous. In a representation of a homogeneous element by
+homogeneous generators, each coefficient may be replaced by its component of the
+required degree. The cuts therefore apply term by term.
+
+We use the following consequence of the Brian\c{c}on--Skoda theorem in the polynomial
+ring in the original $27$ variables. We have
+$\operatorname{cl}(\mathfrak a)^m\subset\mathfrak a^{m-48}$ for $m\ge48$. Here is a
+direct proof in characteristic $p$. Localize at any maximal ideal. The Rees algebra
+has dimension at most $49$. Its special fiber has dimension at most $48$ since the
+extended maximal ideal is nonzero. The residue field is infinite, so Noether
+normalization of the fiber uses at most $48$ linear forms. Their lifts generate a
+subideal $\mathfrak b$ such that, for large $j$,
+$\mathfrak a^{j+1}=\mathfrak b\mathfrak a^j$ by the corresponding equality in the
+fiber and Nakayama's lemma. Hence
+$\operatorname{cl}(\mathfrak a)=\operatorname{cl}(\mathfrak b)$. Finiteness of the
+extension of Rees algebras gives a fixed $c$ with
+$\operatorname{cl}(\mathfrak b)^j\subset\mathfrak b^{j-c}$. For
+$x\in\operatorname{cl}(\mathfrak b)^m$ and sufficiently large $q=p^s$ we obtain
+\[
+       x^q\in\mathfrak b^{mq-c}\subset
+                 (\mathfrak b^{m-48})^{[q]} .
+\]
+The superscript in brackets denotes the ideal generated by $q$th powers. The middle
+inclusion follows by dividing at most $48$ exponents by $q$ and taking integer parts.
+Frobenius is faithfully flat, as seen by reducing each exponent modulo $q$ in the
+polynomial ring and localizing. Thus $x\in\mathfrak b^{m-48}$. The zero ideal case is
+immediate.
+
+\smallskip
+\noindent\textbf{Step zero.}
+The part of $J^{m_0}$ in degrees at most $L$ lies in the sum of the four initial
+spaces. In each product of generators at least $m_0/4\ge1536\Delta$ factors belong to
+a single graph, and multiplication preserves the lower bound on translation order.
+Denote the sum of these spaces by $K_0$.
+
+\smallskip
+\noindent\textbf{Removing common powers.}
+We use the following observation twice. Suppose that modulo an ideal $\mathfrak a$ we
+have
+\[
+  \overline T^l v\equiv0\pmod{\mathfrak a+(\overline H^r)},\qquad
+  (\overline C-\upsilon\overline H-\overline T^g)^{m_0}\in\mathfrak a,
+\]
+Then for $q\ge r+\ceil{l/g}+m_0$,
+\begin{equation}\label{eq:cancel}
+       \overline C^q v\in\mathfrak a+(\overline H^r).
+\end{equation}
+Expand the power of $\overline C$ using the three displayed terms. Here
+$\overline C-\upsilon\overline H-\overline T^g\in J$ since this difference is the
+$P$th power of the first coordinate of the error vector of graph zero.
+
+\smallskip
+\noindent\textbf{First cut.}
+Put $G_1=B_1m_1/\Delta$, $\mathfrak d=L_0+d_1+c_1$ and $\mathfrak a_1=J^{m_0}$. We
+seek to include the part of $(\overline C^{B_1}I_1)^{m_1}$ of degrees up to $L$. It
+consists of sums of terms $\overline C^{B_1m_1}y_1u_1$ where $u_1$ is a product of
+$m_1$ specified generators of $I_1$ and $y_1$ is homogeneous. By \eqref{eq:cl1} and
+the integral closure estimate,
+\[
+ u_1\in(\overline H^{M m_1}),\qquad
+ u_1\equiv\overline T^{l_1}v_1\pmod{\mathfrak a_1},\qquad
+ l_1=\mathfrak d(m_1-48-m_0).
+\]
+Indeed expand $(J+(\overline T^{\mathfrak d}))^{m_1-48}$.
+Every summand with at least $m_0$ factors from $J$ lies in $\mathfrak a_1$.
+All other summands have the stated common power of $\overline T$.
+Here $\deg u_1=(Mg+L_0+d_1)m_1$. By $B_1m_1\ge M m_1+\ceil{l_1/g}+m_0$ and
+\eqref{eq:cancel}, the polynomial $Z_1=\overline C^{B_1m_1}v_1$ is a multiple of
+$\overline C^{G_1\Delta}$ and, modulo $\mathfrak a_1$, a multiple of
+$\overline H^{Mm_1}$. Thus modulo $\mathfrak a_1$ it admits a representative of pole
+degree at most
+\[
+ \frac{\deg Z_1-gM m_1}{g}
+      =G_1\Delta+\frac{(L_0+d_1)m_1-l_1}{g}
+      \le G_1\Delta-4096\Delta .
+\]
+Indeed $\overline H$ has degree $g$ and pole degree zero.
+
+We used $\mathfrak d/g<1180000$ and $c_1m_1/g=2^{34}\Delta$, which give
+$(l_1-(L_0+d_1)m_1)/g\ge (2^{34}-1180000\cdot8240)\Delta$. To apply this bound to
+homogeneous forms of total degree at most $L$, we must also account for the factor
+$y_1\overline T^{l_1}$. Write each of the seven duplicated variables as the Witt sum
+of its copy and the difference from its copy. Also write
+\[
+ C=(\upsilon H^g+T_{\rm copy}^g)+(C-\upsilon H^g-T_{\rm copy}^g).
+\]
+Expand in coordinates. Retain the terms of total ordinary weight less than
+$1536\Delta$ in the error coordinates, obtaining $y'_1$. The omitted terms vanish to
+translation order at least $1536\Delta$ on graph zero at step one. At step zero each
+error coordinate has pole degree at most its ordinary weight. The copies, $H$ and
+$\upsilon H^g+T_{\rm copy}^g$ all have pole degree zero. Thus $y'_1$ has pole degree
+at most $1536\Delta$. Now $y'_1 Z_1$ belongs to $(K_0+P_0(G_1))\cap(K_0+M(G_1))$. Its
+difference from the desired term is a sum of an element of $K_0$ and an element
+vanishing to the requisite order on graph zero at step one. After the first cut,
+adjoin the initial space of that graph and retain $K_0$. The resulting space $K_1$
+contains the part in degrees at most $L$ of the ideal
+\[
+                \mathfrak a_2=J^{m_0}+(\overline C^{B_1}I_1)^{m_1}.
+\]
+
+\smallskip
+\noindent\textbf{Second cut.}
+Set $G_2=(B_1 m_1+B_2 m_2)/\Delta$. Consider the following monomial of degree $L$,
+\[
+ \mathcal Z=\overline C^{G_2\Delta}(\overline H\overline T)^{L_2m_2}.
+\]
+By \eqref{eq:cl2} and the integral closure estimate, modulo $\mathfrak a_2$ we have
+\[
+ u_2:=\overline C^{B_1 m_1}(\overline H\overline T)^{L_2m_2}
+       \equiv\overline T^{l_2}v_2,\qquad
+ l_2=2L_2(m_2-48-m_0-m_1).
+\]
+More explicitly, first expand
+$(J+I_1+(\overline T^{2L_2}))^{m_2-48}$.
+Discard the terms in $J^{m_0}$, then multiply the entire expansion by
+$\overline C^{B_1m_1}$. This puts the terms with at least $m_1$ factors from
+$I_1$ in $\mathfrak a_2$. The remaining terms retain both the prefactor
+and at least $l_2$ powers of $\overline T$. Using
+\eqref{eq:cancel} again, with $B_2m_2\ge L_2m_2+\ceil{l_2/g}+m_0$, we see that
+$Z_2=\overline C^{B_2m_2}v_2$ belongs to
+$\mathfrak a_2+(\overline H^{L_2m_2})$. It is also a multiple of $\overline C^{G_2\Delta}$ since $v_2$
+may be chosen divisible by $\overline C^{B_1m_1}$. Modulo $\mathfrak a_2$, the
+polynomial $Z_2$ has a representative of pole degree at most
+\[
+              G_2\Delta+\frac{L_2 m_2-l_2}{g}
+                   \le G_2\Delta-4096\Delta.
+\]
+Here $m_2=4m_1$, so $l_2-L_2m_2>L_2m_1$. The polynomial $Z_2$ of degree $L-l_2$ lies
+directly in $(K_1+P_1(G_2))\cap(K_1+M(G_2))$. By Proposition \ref{prop:arithmetic},
+$Z_2$ vanishes at the given point. The difference
+$\mathcal Z-\overline T^{l_2}Z_2\in\mathfrak a_2$ has degree at most $L$ and lies in $K_1$.
+We evaluate the two elements separately at the point, so
+$\mathcal Z$ must vanish there as well. This explains the simultaneous use of all
+homogeneous components. But we can choose $p$ coprime to $tw$, and $\mathcal Z$ is
+then a product of three nonzero quantities, a contradiction.
+\end{proof}
+
+\section{Arithmetic scales and small integers}\label{sec:arith}
+We now prove Proposition \ref{prop:arithmetic}. Three choices reduce the constants. We
+separate box sizes from degrees in the small integer estimate, retain both Lipschitz
+constants in the fraction estimate and average over finitely many vertices in the
+local duality argument.
+
+\subsection{Conventions}
+Suppose for the rest of the argument that
+\[
+ n\ge 2^{3280000},\quad
+ \ell_*=\max\bigl(32,\ceil{\log_2(\log_2 n+2)}\bigr),\quad
+ \scaleA=2^{\ell_*},\qquad r=\scaleA^{1305}.
+\]
+Choose a positive integer $t_0$ within $3$ of $\exp(2n/r)$ and coprime to $6$. Put
+$t=t_0^{r/g}$, $Q=t^g=t_0^r,\ w=\upsilon Q+1$ and write
+\[
+             \heightD=\log Q,\qquad \nu_0=\log t_0=\heightD/r .
+\]
+We choose $1\le\upsilon\le r$ in the next section. We have $g\mid r$ and
+$|\heightD-2n|<1$, as required in Section \ref{sec:seven}, and
+\begin{equation}\label{eq:scales0}
+         \scaleA^{102000}\le\heightD,\qquad \log_2\heightD\le\scaleA.
+\end{equation}
+Indeed, for $\ell_*=32$ we have $32\cdot102000<3280000$, and for $\ell_*>32$ we have
+$2^{\ell_*-1}-2>102000\ell_*$. These inequalities also bound the rounding error.
+
+We identify the external results by their directories in \cite{ser}. Write $\mathcal D,\mathcal F,\mathcal L,\mathcal J$ for \href{\sernau/DigitHeight/DigitUniformTuple.lean}{DigitHeight}, \href{\sernau/FractionHeight/Basic.lean}{FractionHeight}, \href{\sernau/FiltrationLiouville/Main.lean}{FiltrationLiouville} and \href{\sernau/JetDuality/Defs.lean}{JetDuality}, respectively. The uniform height scale there gives too large a constant here. We give the modified estimates below. Take the normed filtration cone over $F$ with three digits. We need its existence and the scale-independent lemmas specified below. For an object indexed by a scale, use the existence theorem in $\mathcal D$, Scales, at any sufficiently large auxiliary scale. We use only the resulting cone.
+
+\smallskip
+\noindent\textbf{Filtrations.}
+A real filtration is a decreasing family of subspaces $U_s$ indexed by $s$. Meets and
+joins, denoted by $\wedge,\vee$, are taken level by level. The shift
+$\operatorname{sh}_a U$ moves the jumps by $a$, so its level $s$ is $U_{s-a}$. The
+relative value $[U:V]$ is the integral of $\dim(U_s/(U_s\cap V_s))$ in $s$, with
+normalized dimension. Polarization gives the inner product, and $\|U\|$ is the
+distance to the origin. In a common flat the filtrations are real random variables,
+the relative value is $\mathbb E (U-V)_+$, the metric is the root mean square
+distance, and the meet and join are minimum and maximum. Cone addition $\dotplus$
+doubles the midpoint and agrees with addition in a common flat. Write $H_\Lambda$ for
+the Lipschitz height of \cite{ser}, obtained by Lipschitz regularization of the
+integral of negative degree. It is nonnegative, monotone in $\Lambda$, positively
+homogeneous, subadditive for $\dotplus$, submodular for meet and join and invariant
+under constant shifts. Below $\|\cdot\|$ in the cone is distinct from logarithmic size
+on Witt vectors.
+
+For a vector $V$ taking values in $\cO_F$ on finitely many sample coordinates, let
+$\zeta(V;A)$ be the digit filtration point (digitPoint) of \cite{ser}. Write $\mu$ for
+the spectral parameter of a digit. The profile $l_j$ gives the lowest $j$ digits the
+weight $\mu\,1_{(1/2,3/2]}(\mu)$ for $0\le j\le3$. Write $I_j(u,v)$ for the profile
+with weight the indicator of $(u,v]$. Full norm means that the digit point of $V$
+attains the norm of the profile. For one full-norm vector, addition of profiles agrees
+with cone addition. Inner products integrate against $d\mu/\mu$ for each digit of each
+component, then sum. In particular $\|l_j\|^2=j$. Reduction in the limit over large
+primes gives the corresponding digit filtration. Unless otherwise indicated, digit
+uniformity means full norm on $I_3(1/2,3/2)$. We can adjoin independent noise uniform
+on $\{0,\ldots,3^6-1\}$, which has full norm even on $I_3(1/2,9/2)$. Nonsingular
+linear changes with entries in $\cO_F$ preserve digit uniformity. Multiplication of a
+component by a nonzero constant preserves its point. These facts are the full-norm,
+restriction, change of variables and inner product formulas in $\mathcal D$,
+DigitUniformTuple.
+
+We also use the truncation estimate in $\mathcal D$, ProjectionsAndTails. If the
+weights on $m$ components are bounded by $u I_3(1/2,3/2)$ and $x$ has full norm,
+truncation to $[-R,R]$ gives
+\begin{equation}\label{eq:tail}
+ d(x,x^{[R]})\le2u e^{-k}\quad
+\text{for}\quad R\ge u(2^{18}\cdot 3m+5+2k),\quad k\in\mathbb N.
+\end{equation}
+
+\subsection{Two Lipschitz constants}
+Take
+\[
+\begin{array}{c|ccc}
+ i &\Lambda_i&\chi_i& h_i\\ \hline
+ 0&\heightD\scaleA^{16}&1/(\heightD\scaleA^{2655})&\heightD/\scaleA^{2620}\\
+ 1&\heightD\scaleA^{1312}&1/(\heightD\scaleA^{3937})&\heightD/\scaleA^{1310}
+\end{array}
+\] and put $B_*=\scaleA^{1310},\ q=3^{B_*},\ I=\scaleA^{5280}$.
+\begin{lem}\label{lem:small}
+For a digit-uniform random variable $V$ taking rational integer values of absolute
+value at most $\exp(B_*)$,
+\[
+             H_{\Lambda_i}(\zeta(V;l_j))\le h_i\qquad (0\le j\le3,\ i=0,1).
+\]
+\end{lem}
+\begin{proof}
+We start with windows $I_j(u,3u)$ for $1/2\le u\le3/2$. We recalculate the errors in \href{\sernew/Lift/Residue/OneDigit.lean}{Lift/Residue/OneDigit} in residue characteristic $3$ with boxes of rank one. Fix $(\Lambda,\chi)=(\Lambda_i,\chi_i)$. Let $h(j)$ be the supremum of the heights of rational integer variables of full norm on this window and absolute value at most $q^4$. This supremum is bounded by $\Lambda\sqrt{3\log 3}$. We claim that
+\begin{equation}\label{eq:digitstep}
+ h(j+1)\le3h(j)+\frac{2^{27}}{\chi I}+\tfrac12\chi\Lambda^2
+ \qquad (0\le j<3).
+\end{equation}
+
+Given $V$, take two independent uniform integer box variables $T,Y$ independent of
+$V$, with respective side lengths $q^6,q^4$, and put $X=V+T$. These are the boxes of
+OneDigit with the standard nonnegative representatives. Use the weights
+$a=I_{j+1}(u,3u)$ and $c=I_j(u,3u)$. For each $s\in\cO_F$ the pair $(X+sY,Y)$ has full
+norm for these weights by the independent addition lemma of $\mathcal D$,
+OneMoreDigit, using uniformity of $Y$ modulo $3^j$. The combined norm is
+$\rho_0=\sqrt{(2j+1)\log 3}<3$. Let $\tau_s$ be the reduction of this digit point in
+the limit over large primes. Let $y_s$ be its cheapest lift, minimizing
+$\chi H_\Lambda(y)+d(\operatorname{red}y,\tau_s)^2/2$ among centered points $y$. Write
+$\operatorname{red}$ for this limiting reduction and $\operatorname{red}_3$ for
+reduction at a fixed place above $3$.
+
+We give the numerical bounds in turn.
+\begin{enumerate}
+\item At $0,1,2,3,q^3,\infty$ take the classes of $X+sY$ (of $Y$ at infinity) modulo
+the respective side lengths $q^6,q^6,q^6,q^6,q^7,q^4$. These fill the boxes and
+overflow by at most $2/q$ times their side lengths. The estimate
+\texttt{dist\_info\_le} for boxes bounds the distance from the information point to
+the information point of its class by $2/I^2$, since $2I^8\le q$. The class
+information point has norm at most $\sqrt{7\log q}$. The proof of
+\texttt{isLightCondition\_info} in OneDigit therefore gives light conditions with
+coefficients at most $3u$, norm bound $R=100\sqrt{B_*}$ and loss $e=32/I^2$ for each.
+The displacement loss is at most $3u\rho_0\cdot 2/I^2$ and the full-norm loss is zero.
+
+\item Apply \texttt{exists\_meetsConditions} of \href{\sernew/Lift/Pencil/CheapestLifts.lean}{Lift/Pencil/CheapestLifts} with $m=B_*^2 I^6<q^3$ nodes and factor $u t'$, where $t'=1/(B_* I^4)$. The small-gap condition on the pencil is \texttt{hasSmallGaps} of OneDigit. Use zero norm loss, six light conditions and node height parameter $q^3$. Denote the pencil filtration by $\Xi$. The degree bound on its mean exceeds the orbit degree $\Delta_0$ by at most
+\begin{align*}
+ &m u(t'\rho_0)^2/2+6e+\frac{(6R)^2}{m u t'}\\
+ &\qquad+4\chi(m+7)^2\log(4q^3)(m u t'\rho_0+6R)^2
+     \ \le\ 2^{22}/I^2 .
+\end{align*}
+The last term times $I^2$ is at most $2^{18}\chi B_*^7 I^{18}<1$ since
+$7\cdot1310+18\cdot5280-2655-102000=-445$. The other terms times $I^2$ are bounded
+respectively by $7,192,720000$.
+
+We also need two qualitative consequences of that theorem. Denote by $W_b$ the fiber
+of $\Xi$ after reduction at the chosen place above $3$, evaluated at $b$. For every
+centered point $o$,
+\begin{equation}\label{eq:fibre}
+ \langle W_b,\operatorname{red}_3 o\rangle
+       \ge\inf_s\langle\tau_s,\operatorname{red}o\rangle-\chi H_\Lambda(o),
+ \qquad \|W_b\|\le\sup_s\|y_s\|.
+\end{equation}
+In the second bound one may replace the supremum by a value at some $s$ depending on
+$b$. For the first bound, apply the gradient inequality to the cheapest lifts. Taking
+means preserves a lower bound on the inner product with a constant filtration, and
+reduction to a fiber increases that inner product weakly. For the second bound, the
+distance of the mean to a constant is at most the distance of some node to it. Take
+the constant zero. See the first fiber argument in the proof of
+\texttt{exists\_dist\_sq\_le} in OneDigit.
+
+\item Count at any place above $3$. The coefficients at the three finite points are
+$u$ and the coefficient at infinity is $3v$ with $v=u/(1+1/I)$. The estimate
+\texttt{orbitDegreeBound\_le\_gapWeight\_add} in OneDigit gives
+\[
+            \Delta_0-\operatorname{gapWeight}(3v)\le 3v(j+1)/I^2 .
+\]
+By the local parabolic degree inequality on $\PP^1(\F_3)$ (proof of
+\texttt{profileMass\_le\_inner\_fibre}), the inner product of the zero fiber with the
+information point of each class for $s=0,3,q^3$ falls short of the mass of $a$ by at
+most
+\[
+        \frac{3v(j+1)/I^2+2^{22}/I^2}{u-v}
+                   \le 2^{25}/I.
+\]
+More explicitly, write $\mathcal I$ for the information point, $U_l=(X+lY)\bmod q^6$
+for $l=0,1,2$, and $K'=Y\bmod q^4$. The upper bound used in the parabolic degree
+inequality is
+\[
+ \langle W_b,\operatorname{red}_3\mathcal I(U_l)\rangle+
+ \langle W_b,\operatorname{red}_3\mathcal I(K')\rangle
+                 \le(2j+1)\log3 .
+\]
+This follows from joint uniformity of $(U_l,K')$ and
+\texttt{inner\_red\_info\_add\_le} in OneDigit. The required lower bound for the inner
+product with the opposite information point is $-(2j+1)\log3$. Apply \eqref{eq:fibre}
+using the zero height of that point and
+\texttt{neg\_profileMass\_le\_inner\_oppositeInfo}. Here $0,1,2$ represent the three
+nodes in $\F_3$. The separate light conditions for $s=0,3,q^3$ all lie over the same
+residue point zero. Their moduli are $q^6,q^6,q^7$, respectively. Only individual
+uniformity of these classes is needed.
+
+\item Put $K_0=Y\bmod3^j$. The reduction of the $c$ window of $Y$ above $3$ is
+$\operatorname{red}_3\mathcal I(K_0)$. Take $o=\zeta(Y;c)$ in \eqref{eq:fibre}. The
+second component in $\tau_s$ is always $Y$, so
+$\langle\tau_s,\operatorname{red}o\rangle\ge j\log3$. Thus
+$\langle W_0,\operatorname{red}_3\mathcal I(K_0)\rangle\ge j\log3-\chi h(j)$. Since
+$(3,q^3)=(3)$, the supermodularity inequality for the three classes and this class
+(OneDigit, \texttt{sub\_inner\_red\_info\_le}) gives an inner product of the zero
+fiber with the information point of $(X\bmod 3^{j+1},Y\bmod 3^j)$ of at least
+$\rho_0^2-3(\chi h(j)+2^{25}/I)$. Indeed the lower bound is the sum of the first three
+inner products plus three times the inner product for $K_0$, less $2\rho_0^2$. The
+joint information point has norm $\rho_0$ and the zero fiber has norm at most that of
+some $y_s$. Nonnegativity of squared distance gives
+\[
+ \|y_s\|^2\ge \rho_0^2-6(\chi h(j)+2^{25}/I).
+\]
+This proves the final distance estimate of OneDigit in our setting.
+\end{enumerate}
+The cheapest lift inequality \texttt{two\_mul\_lipschitzHeight\_le} gives
+\[
+ 2\chi H_\Lambda\bigl(\zeta((X+sY,Y);(a,c))\bigr)
+       \le\rho_0^2-\|y_s\|^2+(\chi\Lambda)^2 .
+\]
+By the independent projection inequality in $\mathcal D$, OneMoreDigit, dropping
+$(T+sY,Y)$ can only decrease the height. Combining the bounds gives
+\eqref{eq:digitstep}.
+
+Iterate three times from $h(0)=0$. By the window restriction formula in $\mathcal D$,
+SmallIntegers, the height on $ I_j(u,3/2)$ is at most twice the preceding window
+bound. Indeed add independent noise on $3^6$ points to $V$. Split the sum of the two
+windows $(1/2,3/2]$ and $(u,3u]$ at level one. Their overlap is the desired window.
+Project back to $V$. The sum of the two integers has absolute value less than $q^4$.
+Integrating the restrictions $\mu>s$ for $0\le s\le2$ gives $l_j$, at a further cost
+of at most a factor of two. The total bound is
+\[
+ 4(1+3+9)\left(\frac{2^{27}}{\chi I}+\frac{\chi\Lambda^2}{2}\right)<h_i .
+\]
+Apart from numerical factors, for $i=1$ the two terms are
+$\heightD/\scaleA^{1343},\heightD/\scaleA^{1313}$ and for $i=0$ they are
+$\heightD/\scaleA^{2625},\heightD/\scaleA^{2623}$.
+\end{proof}
+
+\section{Fractions with quadratic units in the numerator}\label{sec:fraction}
+For $0\ne v\in\cO_F$ write $\nu(v)=\log|\mathrm N_{F/\Q}v|/4$. Use the pairing
+$b_v(y,x)$ of $\mathcal D$, DivisorPairing. It measures the drop in height of $y$ when
+the denominator over $v$ is relaxed according to the weights of $x$. The sum of the
+norms of the local terms is at most $\nu(v)\|x\|$. Write
+\begin{align*}
+ e_v(y,x)&=b_v(y,x)-\nu(v)\langle y,x\rangle,\\
+ \delta_v(y,x)&=\tfrac12\nu(v)(\|y\|^2+\|x\|^2)-b_v(y,x).
+\end{align*}
+Both quantities are nonnegative. We will repeatedly use the general position estimate
+of the same source,
+\begin{equation}\label{eq:genpos}
+ e_v(y,x)\le H_{\Lambda'}(y)+\|y\|\sqrt{2\nu(v) H_{\Lambda'}(x)}
+               \qquad(2\nu(v)\|x\|\le\Lambda').
+\end{equation}
+
+Take $48$ independent pairs $(X_\beta,V_\beta)$ of independent uniform integers on
+$3^6$ points. Set
+\[
+ \xi_\beta(i,x;j)=\zeta(t_0^iX_\beta+xV_\beta;l_j),\qquad
+ \eta(\kappa)=\zeta((V_\beta)_\beta;(\kappa_\beta l_3)_\beta),\qquad
+ \Lambda=\heightD\scaleA^2.
+\]
+\begin{prop}\label{prop:frac}
+Suppose $1\le j\le3,\ 0\le i\le\kappa_\beta,\ 0\le\kappa_\gamma\le r$ and all
+conjugates of $x\in\Z[\sqrt2,\alpha]$ have absolute value at most $4t_0^i$. Then
+\begin{align}
+ H_\Lambda(\xi_\beta(i,x;j))-
+       e_{t_0}(\xi_\beta(i,x;j),\eta(\kappa))&\le\heightD/\scaleA^{1295},
+       \label{eq:frach}\\
+\delta_w(\xi_{\beta_0}(r,1;1),\xi_{\beta_0}(0,-\upsilon;1))&\le\heightD/\scaleA^{2605}.
+       \label{eq:defect}
+\end{align}
+Here \eqref{eq:frach} holds for every component and every choice of the given
+parameters. In \eqref{eq:defect}, for a component $\beta_0$ fixed in advance, there
+exists $1\le\upsilon\le r$ such that the inequality holds with $w=1+\upsilon Q$.
+\end{prop}
+
+\subsection{Interpolation polynomials at two centers}
+Fix $\ell=2$ or $3$ and take $s=\ceil{\log_2(16\nu_0)}$. Use the following $d=s+4$
+numbers as the coordinates of a center,
+\[
+ \ell^{-2^j}\ (0\le j\le s),\qquad
+ \frac{1+\ell\sqrt2}{\ell^5},\quad
+ \frac{1+\ell\alpha}{\ell^5},\quad
+ \frac1{\ell t_0}.
+\]
+Each numerator is coprime to its denominator, and every conjugate of the numerator has
+absolute value at most half the denominator. Write $q_h$ and $t_h$ for the denominator
+and numerator of each entry. Order the pure powers of $\ell$ first, with $\ell t_0$
+last. The product of preceding denominators always divides a power of the next
+denominator. The two centers have the same dimension and
+\begin{equation}\label{eq:center}
+ d\le 2\scaleA,\qquad
+ v_\ell=\prod_h q_h=t_0\ell^{m_\ell},\qquad
+ \log(v_2v_3)\le 2^{12}\nu_0 .
+\end{equation}
+
+At either center there is a polynomial $\Psi$ with integer coefficients whose
+difference from $m x/t_0^{i+1}$ vanishes to order three, with
+\begin{equation}\label{eq:interpol}
+ m=12800,\qquad \deg\Psi\le i+\scaleA^2,\qquad
+|\text{each coefficient}|\le\scaleA^2 .
+\end{equation}
+First express $\sqrt2,\alpha$ by linear forms in the coordinates $(1+\ell y)/\ell^5$
+and $1/\ell$, multiplying the former by $\ell^4$ and subtracting the latter. For
+$b=2,5$ put
+\[
+      J_b(Z)=\frac{15b^2Z-10bZ^3+3Z^5}{8b^2}.
+\]
+At $\sqrt b$ its value is $\sqrt b$ and its first two derivatives vanish. Replace
+$\sqrt2$ by $J_2$ applied to its linear form, and $\alpha$ by
+$\bigl(1+J_5(2\alpha-1)\bigr)/2$ with the linear form substituted. Expand $x$ in
+$1,\sqrt2,\alpha,\sqrt2\alpha$. The four sums and differences of conjugates give
+coefficients of absolute value at most $32t_0^i$. Multiplication by $m=32\cdot400$
+clears all denominators. This gives an order-three interpolant of $mx$ of degree at
+most ten, with coefficients bounded by $2^{200}t_0^i$ since the sum of absolute
+coefficients in each linear form is at most $82$.
+
+We use the following division. Suppose $1/q$ is a center coordinate and $P$ interpolates $q^k y$ with coefficients bounded by $q^k B$. Then $y$ has an interpolant with degree increased by at most $k+3$ and coefficient bound $B+q^6$. Expand $(1-qZ)^{-3}$ through $Z^{k-1}$, multiply by $P$ and take least nonnegative residues of the coefficients modulo $q^k$ to give $R$. Use $(P-R(1-qZ)^3)/q^k$. This is the mixed radix construction of \href{\sernau/Interpolant/Fractions.lean}{Interpolant/Fractions}.
+
+Put $D_\ell=\ell^{6\cdot2^s}$. Multiply the interpolant of $mx$ by $\ell^{i+1}D_\ell$.
+The coefficient bound is at most $(\ell t_0)^{i+1}D_\ell$. Divide first by
+$(\ell t_0)^{i+1}$, with error $(\ell t_0)^6\le D_\ell$. Then divide by $D_\ell$ using
+successively $q=\ell^{2^{s-1}},\ldots,\ell^2,\ell,\ell$, each time with $k=6$. At
+every step except the last the error $q^6$ equals the factor still to be removed. Thus
+the final bound on coefficients is $2+s+\ell^6$ and that on degree is $10+i+4+9(s+1)$,
+proving \eqref{eq:interpol}. The exponent $i$ occurs only once in the degree bound.
+
+\subsection{Cost of moving a single coordinate}
+We detail the pencil interpolation estimate. Let $K$ be any positive integer. Let
+$t'/q'$ be a center coordinate and $a$ the product of preceding denominators. Place
+filtration points $z_1,\ldots,z_K$ at $-1,\ldots,-K$ and $\omega$ at $\infty$. Write
+$z_\infty=\omega$. We are in the interpolable setting of $\mathcal F$, OneStep, where
+the Harder--Narasimhan fiber at $t'/q'$ is $K x$ with $x=\xi(t')\dotplus \omega/K$ and
+$z_j=\xi(-jq')$. The points $\xi(s)$ have the same norm and the same inner product
+with $\omega$, and
+$\sum_{j\in\{1,\ldots,K,\infty\}}\langle z_j,\omega\rangle=K\langle x,\omega\rangle$.
+We verify these properties below.
+
+Put $C_\lambda(v,y)=H_\lambda(y)-e_v(y,\omega)$ and $M_x=(\|x\|^2+\|\xi(t')\|^2)/2$.
+Let $L$ bound the sum of norms of the $K+1$ points including $\infty$. If
+$\|z_j\|\le R$ for a positive integer $R$, and $G\ge12(\log(aq')+K)L$, then
+\begin{align}
+ C_\lambda(aq',x)+\sum_{j=1}^K\delta_{t'+jq'}(x,z_j)
+ &\le\frac{1}{K}\sum_{j\in\{1,\ldots,K,\infty\}} C_{\lambda+G}(a,z_j)
+   +\frac{\log q'}{2K}\|\omega\|^2+K^2 M_x+\mathcal E/K,\label{eq:pencil}\\
+ \mathcal E&=47(K+1)^4R^2+(\lambda+G)\sum_j d(z_j,z_j^{[R]}).\nonumber
+\end{align}
+Denote \texttt{farTerms} in $\mathcal D$, \href{\sernau/DigitHeight/FarPencilLaw.lean}{FarPencilLaw}, by $\Phi$. This is the local term in \texttt{lipschitzHeight\_farFibre\_le}. That theorem bounds the sum of norms by $(K+1)R$. We justify the use of $2L$ here. Write $b_*'=\log(aq')+K$ and denote the fiber by $W(z)$, so $W(z)=Kx$. By the infimum formula for regularized height it suffices to prove, for any tuple of limits $\theta_j$ of finite filtrations and height bounds $c_j\ge0$,
+\begin{align*}
+ H_\lambda(W(z))&\le \sum_j c_j+\Phi(z)+47(K+1)^4R^2\\
+     &\qquad+(\lambda+G)\left(\sum_j d(\theta_j,z_j)+\sum_j d(z_j,z_j^{[R]})\right).
+\end{align*}
+Let $p_j=\theta_j^{[R]}$ and $D'=\sum_j d(p_j,z_j)$. Truncation is nonexpansive, so
+the expression in parentheses on the last line is at least $D'$. If $D'\le L$, then
+$\sum\|p_j\|\le2L$. The fiber estimate for truncated finite filtrations and
+\texttt{farTerms\_sub\_le} give respectively
+\begin{align*}
+ H_\lambda(W(p))&\le \sum_j c_j+\Phi(p)+47(K+1)^4R^2,\\
+ \Phi(p)-\Phi(z)&\le 6b_*'\cdot 2L D'\le G D'.
+\end{align*}
+Now use $d(W(p),W(z))\le D'$. If $D'>L$, then $\|W(z)\|\le L$ gives
+$H_\lambda(W(z))\le\lambda L$, and $\Phi(z)\ge-3b_*'L^2$ since both pairings and the
+norm term each have absolute bound $b_*'L^2$. Here $(\lambda+G)D'$ already suffices.
+This proves the modified constant.
+
+Divide by $K$. The local term $\Phi(z)/K$ equals
+\[
+ b_{aq'}(x,\omega)-K^{-1}\sum_j b_a(z_j,\omega)
+        +\sum_{j=1}^K b_{t'+jq'}(x,z_j)-K\log q'\,\|x\|^2 .
+\]
+Adding all $K$ defects to the third term gives precisely
+$\sum_{j=1}^K\nu(t'+jq') M_x\le K(\log q'+K)M_x$. Keeping all nodes allows a choice at
+the end. Substituting
+$\|\xi(t')\|^2=\|x\|^2+\|\omega\|^2/K^2-2\langle x,\omega\rangle/K$ and simplifying
+gives \eqref{eq:pencil} for every positive integer $K$. In detail, replacing the first
+two pairings by $e$ leaves $(\log q')\langle x,\omega\rangle$. The finite nodes and
+the last norm term contribute at most
+\[
+ K^2 M_x+(\log q')K(M_x-\|x\|^2)
+ =K^2 M_x+(\log q')\big(\|\omega\|^2/(2K)-\langle x,\omega\rangle\big).
+\]
+This cancellation keeps the coefficient of $\|\omega\|^2$ independent of the
+truncation radius.
+
+\smallskip
+\noindent\textbf{Verification of interpolability.}
+Given $j\in\{1,2,3\}$, let $G_\gamma$ enumerate the $96$ random integers above. Choose
+independently a random polynomial $a_*$ whose coefficients of total degree below $j$
+are independent uniform integers on $3^6$ points, with all other coefficients zero.
+Consider
+\[
+                       a_*+\sum_\gamma G_\gamma\Psi_\gamma.
+\]
+Suppose $\deg\Psi_\gamma\le k_\gamma$. Take the Taylor coefficients of total order
+$|e|<j$ at a center and keep the $G_\gamma$. Clear denominators component by
+component. This nonsingular integral linear transformation gives a digit-uniform
+tuple. Give $A_*$ the weight $l_{j-|e|}$ at each component $e$ and zero at $G_\gamma$.
+Give $C_*$ the weights $|e|l_3$ and $k_\gamma l_3$ on the two respective groups. Its
+point $\omega$ is independent of the center since each Taylor coefficient uses only
+terms of at least its degree.
+
+Apply the fiber formula of $\mathcal F$, Jets, \href{\sernau/FractionHeight/Jets.lean}{\texttt{isInterpolable}}, one coordinate at a time. For the moving coordinate $s/q'$ read the full box of Taylor coefficients with individual degree bound $D'=\lceil\max(j,\max k_\gamma)\rceil$ and extend $A_*$ by zero for $|e|\ge j$. For a center with denominators $q_h$, multiply the coefficient of order $e$ by $\prod_h q_h^{D'-e_h}$. In coordinate $i$, the binomial contribution from order $e_i+u$ then acquires the factor $q_i^u(s/q_i)^u=s^u$. Thus moving this coordinate is precisely the integral Taylor translation required in the fiber formula. Adjacent orders differ by just one digit and each degree increases the degree weight by one copy of $l_3$. Thus the adjacent weight and degree balance conditions of the \href{\sernew/Lift/FullNorm/Interpolation.lean}{full-norm interpolation theorem} hold. The degree weight is absorbed by $\omega$ since term $e$ uses only components of degree at least $|e|$. The norm of $A_*$ and its inner product with the degree weight involve only orders below $j$. The nonsingular transformation gives equality with the profile norm and inner product. The fiber given by the theorem is $\omega\dotplus K\,\xi(t')$. The conclusion extends to adding any nonnegative multiple of $C_*$ to $A_*$. Indeed the inner product of the fiber with $\omega$ is the sum of the inner products of all placed points with $\omega$. Apply the fiber addition formula \texttt{add\_smul} in $\mathcal F$, OneStep. These identities hold for any number of nodes independently of the height estimates.
+
+\begin{proof}[Proof of Proposition \ref{prop:frac}]
+First prove \eqref{eq:frach}. Take $K=r^2=\scaleA^{2610}$. Let $u_\gamma$ be the
+coefficient of $G_\gamma$ in $t_0^i X_\beta+xV_\beta$. Choose $\Psi_\gamma$
+interpolating $m u_\gamma/t_0^{i+1}$. For $X_\beta$ use $i=0,x=1$, for $V_\beta$ use
+the given $i,x$ and elsewhere take the zero polynomial. Give $G_\gamma$ the initial
+weight $\kappa'_\gamma$ equal to zero on $X$ and the corresponding $\kappa_\gamma$ on
+$V$. Take $k_\gamma=\kappa'_\gamma+\scaleA^2$. After each move add $C_*/K$ to $A_*$.
+
+Initially let each unmoved coordinate be any integer in $-1,\ldots,-K$. Taylor
+coefficients have absolute value at most $\exp(B_*)$. There are at most $(2r+1)^d$
+monomials of degree at most $2r$. Substitution and binomial factors cost at most
+$(2K)^{2r}$ and the coefficients contribute a further factor at most
+$2^{20}\scaleA^2$, giving logarithm below $B_*$. There are fewer than $\scaleA^3$
+low-order coefficients and retained $G_\gamma$ together. By Lemma \ref{lem:small} and
+subadditivity of height the initial $H_{\Lambda_1}$ is at most $\scaleA^3 h_1$. Also
+\begin{equation}\label{eq:flag}
+ \|\omega\|\le 2^{10}r,\qquad H_{\Lambda_i}(\omega)\le 2^{10}r h_i.
+\end{equation}
+Indeed the sum of degree weights is at most $96(r+\scaleA^2)+2\scaleA^3$ and each
+$l_3$ has norm $\sqrt3$. After moving $u$ coordinates the point has weight
+$A_*+(u/K)C_*$ and norm at most $\scaleA^2$ by summing the squared weights.
+
+In \eqref{eq:pencil} take
+\[
+ R=\scaleA^{1310},\qquad L=2K\scaleA^2,\qquad G=\heightD\scaleA^{1309},\qquad
+ \lambda=5\Lambda+(d-u-1)G
+\]
+Perform step $u+1$. By \eqref{eq:center} and \eqref{eq:flag}, $L$ bounds the sum of
+norms, $G\ge12(2^{12}\nu_0+K)L$ and $5\Lambda+dG\le\Lambda_1$. Apply \eqref{eq:tail}
+with $k=\scaleA^2,\ u_{\rm tail}=\scaleA^{1306}$ to get
+$\mathcal E<\heightD/\scaleA^{3000}$. The first term is at most
+$2^{10}\scaleA^{13060}$ and for the second use $\exp(-\scaleA^2)\le\heightD^{-2}$.
+After subtracting the average over the $K$ finite points the right side is at most
+\[
+ \frac{2^{10}r h_1}{K}+
+ \frac{2^{12}\nu_0(2^{10}r)^2}{2K}
+       +K^2\scaleA^4+\frac{\mathcal E}K
+               <\heightD/\scaleA^{1303}.
+\]
+Induction over all choices of the unmoved coordinates gives for the final point $x_*$
+\[
+ C_{5\Lambda}(v_\ell,x_*)\le
+         \scaleA^3 h_1+d\heightD/\scaleA^{1303}<\heightD/\scaleA^{1301}.
+\]
+
+Let $C_0$ be obtained from $C_*$ by setting its weights on $G_\gamma$ to zero. On the
+final tuple let $s_*,y_*$ be the points with weights $A_*+C_0$ and $C_0$,
+respectively. Both profiles are nondecreasing in degree, so translation preserves
+their points. The error vanishes to order three. Thus $s_*$ is the point of the
+polynomial
+\[
+             t_0^{i+1}a_*+m\sum_\gamma u_\gamma G_\gamma
+\]
+with profile $A_*+C_0$, independently of the center, and $y_*$ reads only $a_*$. This
+is \texttt{point\_jetsAt\_eq} of $\mathcal F$, Jets. Also
+$x_*\dotplus y_*=s_*\dotplus(d/K)\omega$ and
+$\langle s_*,\omega\rangle\le\langle x_*,\omega\rangle+\langle y_*,\omega\rangle$.
+Since $\log(v_2v_3)\|\omega\|\le\Lambda$, apply \texttt{htSubExcess\_le\_add} of
+$\mathcal F$, OneStep, to obtain
+\[
+ C_{3\Lambda}(v_\ell,s_*)\le C_{5\Lambda}(v_\ell,x_*)
+     +2\scaleA^3 h_1+4\Lambda(d/K)\|\omega\|
+        \le\heightD/\scaleA^{1299}.
+\]
+At $a=t_0 2^{m_2}3^{m_3}$ use \eqref{eq:genpos} with $3\Lambda$ in place of
+$\Lambda'$, together with \eqref{eq:flag}, $3\Lambda\le\Lambda_0$ and
+$\|s_*\|\le\scaleA^2$, to get $C_{3\Lambda}(a,s_*)\ge-\heightD/\scaleA^{1300}$. The
+two additional factors are coprime, and the local pairings satisfy
+\[
+ C_{3\Lambda}(t_0,s_*)+C_{3\Lambda}(a,s_*)=
+ C_{3\Lambda}(v_2,s_*)+C_{3\Lambda}(v_3,s_*).
+\]
+Thus $C_{3\Lambda}(t_0,s_*)\le\heightD/\scaleA^{1298}$.
+
+Finally apply $\mathcal F$, Main, \href{\sernau/FractionHeight/Main.lean}{\texttt{ht\_sub\_pair\_le\_of\_independent}}. Here $\eta=\eta(\kappa)$ reads only $G_\gamma$, $\nu_0\|\eta\|\le\Lambda$, and $Y=m\sum_\gamma u_\gamma G_\gamma$ is a component of a nonsingular transformation, hence digit-uniform. Its point is $\xi=\xi_\beta(i,x;j)$, orthogonal to $\eta$. Using the independent $a_*$ in the constant term of $s_*$ as noise gives
+\[
+ H_\Lambda(\xi)-b_{t_0}(\xi,\eta)
+  \le H_{3\Lambda}(s_*)-b_{t_0}(s_*,\eta)
+  \le C_{3\Lambda}(t_0,s_*)+\nu_0\|s_*\|\,d(\eta,\omega).
+\]
+The last step uses $\langle s_*,\omega\rangle\ge0$ because the two points have
+nonnegative profiles on the same tuple. The profiles of $\eta,\omega$ differ by
+$\scaleA^2$ on each $G_\gamma$ and by at most two on the noise, so
+$d(\eta,\omega)\le\scaleA^4$. This proves \eqref{eq:frach}.
+
+\smallskip
+To prove \eqref{eq:defect} fix $\beta=\beta_0$. Move once with the univariate
+polynomial $X_\beta+ZV_\beta$, one digit, center $1/Q$ and
+$\omega=\zeta(V_\beta;l_3)$. Set
+\[
+ K'=r,\quad z_j=\xi_\beta(0,-j;1),\quad
+ t_*=\xi_\beta(r,1;1),\quad x=t_*\dotplus\omega/K' .
+\]
+In \eqref{eq:pencil} take $K=K'$,
+\[
+ a=1,\quad \lambda=\Lambda,\quad R=\scaleA^4,\quad
+ L=2K',\quad G=\heightD\scaleA^{1309}.
+\]
+Each finite node has norm one, $\|\omega\|=\sqrt3$, $\|x\|\le3$,
+$G\ge12(\heightD+K')L$ and $\Lambda+G\le\Lambda_1$. The integer values at the nodes
+are bounded by $\exp(B_*)$. Again \eqref{eq:tail} with $u_{\rm tail}=2,k=\scaleA^2$
+gives $\mathcal E<\heightD/\scaleA^{3000}$. Thus
+\[
+ C_\Lambda(Q,x)+\sum_{j=1}^{K'}\delta_{1+jQ}(x,z_j)
+ \le 2h_1+ 2\heightD/K'+9K'^2+\mathcal E/K' .
+\]
+By \eqref{eq:genpos}, $C_\Lambda(Q,x)\ge -3\sqrt{2\heightD h_0}$. Hence for some
+$1\le\upsilon\le r$,
+\[
+ \delta_{w}(x,z_\upsilon)\le
+ \frac{2h_1+2\heightD/r+9r^2+\mathcal E/r+3\sqrt{2\heightD h_0}}r
+       <\heightD/\scaleA^{2609}.
+\]
+
+It remains to replace $x$ by $t_*$. Use the mixed difference inequality of \href{\sernew/Foundations/Filtration/BusemannPairing.lean}{BusemannPairing, \texttt{sub\_sub\_le\_sqrt}}. Writing $z=z_\upsilon$ gives
+\begin{align*}
+ &\delta_w(t_*,z)-\delta_w(x,z)-\delta_w(t_*,x)\\
+ &\quad=b_w(t_*,x)-b_w(x,x)-b_w(t_*,z)+b_w(x,z)
+       \le d(t_*,x)\sqrt{2\nu(w)\delta_w(x,z)} .
+\end{align*}
+Combining this with $\delta_w(t_*,x)\le\nu(w)d(t_*,x)^2/2$ gives
+\[
+ \sqrt{\delta_w(t_*,z)}
+ \le\sqrt{\delta_w(x,z)}+\sqrt{\nu(w)/2}\,d(t_*,x).
+\]
+Here $\heightD\le\nu(w)\le\heightD+\log(2r)\le2\heightD$ and $d(t_*,x)\le2/r$.
+Squaring yields \eqref{eq:defect}.
+\end{proof}
+
+\section{Choice of corners in local jet duality}\label{sec:local}
+This section concerns local linear algebra, independently of \eqref{eq:frach}. As in
+\cite{ser}, take an ultralimit over stages $(m,\mathfrak p)$ where $\mathfrak p$ is a
+degree-one place of $F$ of residue characteristic $p$. Both $m$ and $p$ tend to
+infinity and $p$ exceeds any prescribed function of $m$. The phrase \emph{almost all stages} refers to a set in this ultrafilter. We can exclude any fixed finite set of places. Use jointly
+uniform classes $(\widetilde X,\widetilde V)$ modulo $p^m$ indexed by $48$ blocks
+$\beta=(c,i)$ with vector name $c$ and $0\le i<3$. The block has depth $i+1$ and
+corresponds to levels $0$ through $i$ of that vector. Take $\beta_0=(C,0)$ and choose
+$\upsilon$ by Proposition \ref{prop:frac}. Put $\lambda_c=\upsilon$ for $c=C$ and
+$\lambda_c=0$ otherwise. Replace the first basis vector of the uniform model by
+$\widetilde X_\beta-\lambda_c\widetilde V_\beta$. This determinant-one change
+preserves joint uniformity. Let $x_\beta(z)$ be the filtration of the $i+1$ lowest
+digits of $\widetilde X_\beta+(z-\lambda_c)\widetilde V_\beta$ and let $y_\beta$ be
+the three-digit filtration on $\widetilde V_\beta$, with weights $l_j$ of Section
+\ref{sec:arith}.
+
+\smallskip
+\noindent\textbf{Reduction.}
+Apply the results of $\mathcal L$, \href{\sernau/FiltrationLiouville/ReductionWithNoise.lean}{ReductionWithNoise}. Obtain $(\widetilde X,\widetilde V)$ by adding independent uniform residue noise to $(X,V)$. For any nonsingular integral linear transformation of a digit-uniform tuple, weighted on the low digits, the number field point represents the filtration of the same transformation modulo the place. We may choose the noise weight bound above $r$ since it need only control the weights on $(X,V)$. Reduction respects constant shifts, finite meets and joins. Distances, norms, inner products and relative values are ultralimits of their stage values, so stage inequalities pass to the represented points. Explicitly, $\xi_\beta(i,x;j)$ represents $x_\beta(\lambda_c+x/t_0^i)$ when $j$ is the block depth, and $\eta(\kappa)$ represents $\sum_\beta^{\dotplus}\kappa_\beta y_\beta$. In the first assertion discard the unit factor $t_0^i$, as in $\mathcal L$, ModPrimes, \texttt{reducesWithNoise\_linePoint}. In particular the actual value of $C$ is $\upsilon+1/Q$, corresponding to $\xi_\beta(r,1;j)$, while $C=0$ corresponds to $\xi_\beta(0,-\upsilon;j)$. The number field variables $X_\beta,V_\beta$ remain independent throughout. Graph interpolation uses a fixed finite set of integral points, so these operations apply simultaneously.
+
+Take real corner coordinates $A_\beta,B_\beta$ and set $\rho=\mathfrak r=2^{332}$. Put
+\begin{align*}
+ \mathcal W&=\bigwedge_\beta \operatorname{sh}_{-B_\beta/\rho} y_\beta,\\
+ Z_\omega(u)&=\operatorname{sh}_{-(\sum\omega_\beta B_\beta+u)/(s\rho)}
+                  \biggl(\mathop{\sum\nolimits^{\dotplus}}_\beta
+                               \frac{\omega_\beta}{s}\, y_\beta\biggr),
+                  \qquad s=\sum_\beta\omega_\beta\ge1,\\
+ D(z,I,\theta)&=\mathcal W\wedge\bigwedge_{\beta=(c,i)\in I}
+       \operatorname{sh}_{(\theta-A_\beta)/\rho} x_\beta(z_c).
+\end{align*}
+For $Z_\omega$ with nonnegative weights $\omega$ we have $\mathcal W\le Z_\omega(0)$
+since a minimum is bounded by the average. All sets $I$ of blocks are downward closed
+within each vector. Here $o$ denotes the stage image of the point of Section
+\ref{sec:seven} including its copies.
+
+\begin{lem}[Jet duality with an explicit relative value]\label{lem:dual}
+One can fix corners with $|A_\beta|,|B_\beta|\le2^{24}\rho$ such that at almost all
+stages and for arbitrarily large positive integers $\Delta$ there is an
+order-reversing map from filtrations $U$ to polynomial spaces $\mathcal A(U)$ with
+$\mathcal A(U\vee V)=\mathcal A(U)\cap\mathcal A(V)$. It has the following properties.
+Degrees and orders in the first three assertions are in units of $\Delta$.
+\begin{enumerate}
+\item Suppose every polynomial of ordinary weight at most $N$ vanishing to order at
+least one in all coordinates at a finite family $z_t$ vanishes at $z$. Then
+$D(z,I,\theta)\le Z_{\bf1}(N)\vee\bigvee_t D(z_t,I,\theta+2)$.
+\item Polynomials of ordinary weight at most $N-510$ and translation order at least
+$|I|\theta+510$ at $z$ with respect to $I$ belong to $\mathcal A(D(z,I,\theta))$.
+\item For $0\le\omega_\beta\le1$ with equal weights on each vector, polynomials of
+ordinary weight at most $N-510$ and $\omega$-degree at most $u-510$ belong to
+$\mathcal A(Z_\omega(u))$.
+\item If $F\in\mathcal A(U)$ is nonzero at $o$, then
+ \begin{equation}\label{eq:bigcell}
+                  [D(o,S_1,0):U]\ge 2^{-40300}.
+ \end{equation}
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Use the construction of $\mathcal J$, \href{\sernau/JetDuality/Main.lean}{Main} and \href{\sernau/JetDuality/Annihilator.lean}{Annihilator}. At almost all stages $m\ge3$, $\Delta_0=m!/\rho\in\mathbb N,\ \Delta_0\ge36$ and $p\ge \rho^{510}m!$. Take $a\ge3$ and $\Delta=p^a\Delta_0,\ \sigma=\rho\Delta=p^a m!$. Since $\rho\ge2^{113}\cdot48\cdot3$, all conditions of $\mathcal J$, Margins, hold. Model existence, translation operators, the pairing, interpolation and the first three assertions follow from those results, relaxing the total error of $10$ per block from $480$ to $510$. We recalculate the lower bound for the fourth assertion.
+
+\smallskip
+\noindent\textbf{The local event.}
+Divide filtration values by the model scale $\sigma$ and put $\tau=2^{-30}=N/\rho$.
+Temporarily let $\zeta_j$ denote the filtration of $j$ digits of a single class modulo
+$p^3$ with variance $j$ and mean zero. For each block take a pair of classes $X,V$,
+all classes jointly uniform. Write $d$ for its depth and within that block put
+\[
+      x=\zeta_d(X),\quad h=\zeta_{d-1}(X),\quad
+      y=\zeta_3(V),\quad w_1=\zeta_1(V).
+\]
+Use the two comparison lemmas in $\mathcal J$, \href{\sernau/JetDuality/Cell.lean}{Cell}, lines 246 and 279. First bound the cell probability from below, then subtract the high layers. If both $a_\beta=A_\beta/\rho,\ b_\beta=B_\beta/\rho$ are at least $-N$, the dimension at the origin of the order-zero space modulo the high space (\texttt{highSpan} defined by lowering the corner by $\Delta/8$) is at least the probability of the following simultaneous conditions in all blocks, less $\rho^{-480}$,
+\begin{equation}\label{eq:cell}
+ \begin{gathered}
+ x\ge a_\beta,\qquad y\ge b_\beta,\qquad
+ x+y<a_\beta+b_\beta+1/(8\rho),\\
+ x+h+w_1<2a_\beta-2\tau .
+ \end{gathered}
+\end{equation}
+Probability here is dimension in a common distributive lattice. The individual
+low-digit filtrations of jointly uniform classes and their cone sums lie in a common
+flat (\href{\sernew/ModP/SpectralMeasure/Vector.lean}{\texttt{isFlat\_range\_piFiltration}}).
+By \href{\sernew/Foundations/Filtration/Split.lean}{\texttt{IsFlat.exists\_isDistributive}},
+all their levels lie in one distributive sublattice. Equivalently, take the finite distributive lattice generated by finitely
+many thresholds, use dimension increments as atom probabilities and refine the
+thresholds. A finite distributive lattice is the lattice of lower sets of a finite
+poset. The dimension valuation gives nonnegative increments of sum one. Refinement
+preserves squared norms and linear combinations. Endpoints use the closed levels of
+the filtrations. We use this interpretation only for filtrations of individual
+classes. The layer involving $X+p^{d-1}V$ is already handled by the first Cell
+inequality. The single-cell probability \texttt{cellProbability} in the upper bound is
+invariant under replacement by any jointly uniform family of classes.
+
+\smallskip
+\noindent\textbf{Counting by proportions of admissible choices.}
+By $\mathcal L$, OneDigit, $\Pr(w_1<-8\tau)\ge2^{-46}$. At almost all stages, for
+$0\le j\le3$ and any uniform class $U$ we also have
+\[
+                     \Pr(|\zeta_j(U)|\ge 2^{24})<2^{-1000}.
+\]
+Indeed apply \eqref{eq:tail} to a single small integer with $u=2,\ k=1024,\ R=2^{23}$.
+Truncation uses meets and joins with constants. By the reduction rule the root mean
+square distance to the stage truncation is below $2^{-1000}$. Apply Chebyshev's
+inequality. Uniform classes are related by sample permutations, so the estimate holds
+simultaneously. Reduction from $p^m$ to $p^3$ preserves the three digits.
+
+Take $M_*=2^{200}$. For each block use $M_*$ distinct positions for $X$. Use one
+common column of $M_*$ positions for $V$, all classes jointly uniform. The expected
+proportion of positions satisfying $w_1<-8\tau$ is at least $2^{-46}$. Thus with
+probability at least $2^{-47}$ the proportion is at least $2^{-47}$. In each row of
+$X$ the mean of $h-x$ has variance at most $12/M_*$ by orthogonality of the same
+filtration at distinct positions (\href{\sernew/ModP/Family/Basic.lean}{\texttt{inner\_coneSum\_apply}}) and the sum
+of squares bound. Thus the probability that any row mean exceeds $\tau$ is at most
+$48\cdot12\cdot 2^{60}/M_*$. The probability that any of $x,h,y$ has absolute value at
+least $2^{24}$ at any position is at most $97 M_*2^{-1000}$. Hence with probability at
+least $2^{-50}$ the lower bound for the proportion, the upper bounds for the means and
+all absolute bounds hold simultaneously.
+
+On this event in each row a proportion at least $2^{-56}$ of the positions satisfy
+$h-x\le2\tau$. Indeed if the proportion is $v$ the row mean is at least
+$2\tau(1-v)-2^{25}v$. Select one position from each row independently, then choose
+$48$ positions from the common column without replacement. Each row has conditional
+success probability at least $2^{-56}$. In the common column each selection,
+conditional on all previous successes, has probability at least $2^{-50}$ of
+satisfying $w_1<-8\tau$. This random choice averages over finite index sets. It
+requires no independence of events within the flat.
+
+Divide $[-2^{24},2^{24})$ into $2^{362}$ equal intervals of length $1/(32\rho)$. For
+the selected $x,y$ take their left endpoints as $a_\beta,b_\beta$. This gives
+\eqref{eq:cell} since $2/(32\rho)<1/(8\rho)$ and $2x+2\tau-8\tau<2a_\beta-2\tau$.
+Average over the positions and sum over the corners. Each selection preserves joint
+uniformity, so at least one corner has \texttt{cellProbability} at least
+\[
+              \ge 2^{-50-(56+50+2\cdot362)48}=2^{-39890}.
+\]
+By the two local inequalities the dimension modulo the high space exceeds
+$2^{-39950}$. After scaling by $\rho$ each endpoint is a multiple of $1/32$,
+hence on the $2^{-29}$ grid of \href{\sernau/JetDuality/Margins.lean}{Margins}.
+The event uses normalized coordinates, so the choice applies to every admissible
+power of $p$ in the jet scale. Finitely many choices allow us to fix the corner in the ultrafilter. All
+normalized components exceed $-N$. At a general point replace $(X,V)$ by $(X+o V,V)$,
+preserving joint uniformity and hence the same choice of corner.
+
+Finally, in the last part of the proof of \texttt{jetDuality} in $\mathcal J$,
+Annihilator, if $F(o)\ne0$ the intersection of the order-zero space with the level
+$-1/(8\rho)$ of $U$ lies in the high space. Thus at each level of $[-1/(8\rho),0]$ the
+relative dimension is at least the bound just proved. The relative value therefore
+exceeds $2^{-39950}/(8\rho)>2^{-40300}$, proving \eqref{eq:bigcell}.
+\end{proof}
+
+\section{Combining the height estimates}\label{sec:combine}
+We complete the proof of Proposition \ref{prop:arithmetic}. We use the same letters
+for number field points and the stage filtrations they represent. Heights always refer
+to the former.
+
+\subsection{One comparison with denominators}
+At step $j$ take pole weights $\omega$, $j=0,1$. Put $s=\sum_\beta\omega_\beta$, so
+$1\le s\le48$. Write
+\[
+ T_j=D(o,S_j,0),\quad \eta=\eta(r\omega),\quad
+ \xi'=\xi_{\beta_0}(r,1;1),\quad \xi=\xi_{\beta_0}(0,-\upsilon;1),\quad \beta_0=(C,0).
+\]
+Here $C$ is the dependent vector of the graph. Put
+\[
+ \epsilon_0=\heightD/\scaleA^{1300},\quad
+ c(V)=H_\Lambda(V)+\epsilon_0\|V\|-e_{t_0}(V,\eta),\qquad
+ c_0(V)=H_\Lambda(V)+\epsilon_0\|V\|.
+\]
+We have
+\[
+ \nu_0\|\eta\|+\nu(w)\|\xi\|\le\Lambda/10,
+\]
+\[
+ \max\left\{\sqrt{2\nu_0 H_{\Lambda_0}(\eta)},\
+       \sqrt{2\nu(w) H_{\Lambda_0}(\xi)},\
+       \sqrt{2\nu(w)\delta_w(\xi',\xi)}\right\}\le\epsilon_0/2.
+\]
+Indeed $\|\eta\|\le 96r$, the two heights are at most $48rh_0,h_0$ respectively,
+$\heightD\le\nu(w)\le 2\heightD$ and the defect is bounded by \eqref{eq:defect}. Thus
+\eqref{eq:genpos} gives $c(V)\ge\epsilon_0\|V\|/2$.
+
+For a real function $f$ of points write
+$\partial f(V,U)=f(V)+f(U)-f(V\wedge U)-f(V\vee U)$. For $z=0$ or $\xi$ we have
+\begin{equation}\label{eq:meet}
+ c(V\wedge U)+\partial b_w(\cdot,z)(V,U)
+          +\nu_0\,\partial\langle\cdot,\eta\rangle(V,U)\le2(c(V)+c(U)).
+\end{equation}
+To check the numerical conditions, follow the proof of \href{\sernau/FiltrationLiouville/Main.lean}{\texttt{residualHeight\_inf\_add\_le}} in $\mathcal L$, Main. Put $G=\Lambda/5$ and $b=b_{t_0}(\cdot,\eta)+b_w(\cdot,z)$. Since $(w,t_0)=1$ the sum of the norms of the local terms is at most $G$. Submodularity of the height with local terms gives
+\[
+ H_\Lambda(V\wedge U)+H_G(V\vee U)+\partial b(V,U)
+        \le H_{\Lambda+4G}(V)+H_{\Lambda+4G}(U).
+\]
+Concavity in the Lipschitz constant gives $H_{\Lambda+4G}+H_G\le2H_\Lambda$. By
+\eqref{eq:genpos} bound the three occurrences of $H_G(x)$ below by
+$e_{t_0}(x,\eta)-\epsilon_0\|x\|/2$. Now use $\|V\vee U\|,\|V\wedge U\|\le\|V\|+\|U\|$
+to obtain \eqref{eq:meet}.
+
+Let $0\le\gamma<g'\le N,\ g'-\gamma\ge2$, $Z(u)=Z_\omega(u)$ and
+$O=D(0,\{\beta_0\},g')$. If
+\[
+ Z(N)\wedge\mathcal W\le Y\le\mathcal W,\qquad
+ K=(Y\wedge Z(\gamma))\vee(Y\wedge O),
+\]
+then
+\begin{equation}\label{eq:twocut}
+ [T_j:K]\le(1+3N)[T_j:Y]+\frac{15\rho}{\heightD}
+                                 \max\{c(T_j),c_0(Y),c_0(K)\}.
+\end{equation}
+Indeed $Z(u)=\operatorname{sh}_{l-u/(s\rho)}\zeta$ where
+$\eta=sr\zeta,\ l=-\sum_\beta\omega_\beta B_\beta/(s\rho)$. When $V\le Z(0)$ and
+$(V\vee U)\wedge Z(u)\le U$, the inner product slope inequality ($\mathcal D$,
+DivisorPairing, \texttt{mul\_relVal\_le\_submodularGap\_inner}) gives
+\[
+        \nu_0\,\partial\langle\cdot,\eta\rangle(V,U)
+                 \ge-\frac{u\heightD}{\rho}[V:U],
+\]
+since $sr\nu_0/(s\rho)=\heightD/\rho$. Set $Z_*=T_j\wedge Y$. For $(T_j,Y)$ use
+$u=N,z=0$ and for $(Z_*,K)$ use $u=\gamma,z=\xi$. By \eqref{eq:meet},
+\begin{align*}
+ c(Z_*)&\le2(c(T_j)+c_0(Y))+\frac{N\heightD}{\rho}[T_j:Y],\\
+ c(Z_*\wedge K)+\partial b_w(\cdot,\xi)(Z_*,K)
+ &\le2(c(Z_*)+c_0(K))+\frac{\gamma\heightD}{\rho}[Z_*:K].
+\end{align*}
+The required inclusions follow from $T_j\vee Y\le\mathcal W$ and $Z_*\vee K\le Y$
+respectively.
+
+We also have $Z_*\le\operatorname{sh}_{-A_{\beta_0}/\rho}\xi'$ and
+$Y\wedge\operatorname{sh}_{(g'-A_{\beta_0})/\rho}\xi\le K$. The local slope inequality
+at $w$ (the second cut in $\mathcal L$, Main,
+\texttt{liouville\_inequality\_filtration}) gives
+\begin{align*}
+ \frac{g'\nu(w)}{\rho}[Z_*:K]
+ &\le\partial b_w(\cdot,\xi)(Z_*,K)+e_w(Y,\xi)
+             +d(Z_*,Z_*\wedge K)\sqrt{2\nu(w)\delta_w(\xi',\xi)}\\
+ &\le\partial b_w(\cdot,\xi)(Z_*,K)+c_0(Y)+c(Z_*)+c(Z_*\wedge K).
+\end{align*}
+Subtract and use $g'\nu(w)-\gamma\heightD\ge\heightD$ and $[Z_*:K]=[T_j:K]-[T_j:Y]$ to
+obtain \eqref{eq:twocut}.
+
+\subsection{Bounds for the points}
+Each $T_j$ is a meet of at most $97$ shifts with absolute shifts at most $2^{25}$. At
+step $j$ the pole weights give denominator exponents $r\omega_\beta$. All these
+fractions satisfy Proposition \ref{prop:frac}, so the value of $c$ on each term is at
+most $\heightD/\scaleA^{1295}+2^{26}\epsilon_0$. The stage filtrations here lie in one
+flat since we may use
+$(\widetilde X_\beta+(o_c-\lambda_c)\widetilde V_\beta,\widetilde V_\beta)_\beta$
+simultaneously. Thus the inner product with $\eta$ is modular for these meets and
+joins, also in the limit. With $z=0$ in \eqref{eq:meet}, each meet costs a factor of
+at most four on the maximum bound, so
+\begin{equation}\label{eq:heightfinal}
+         c(T_j)\le4^{96}(\heightD/\scaleA^{1295}
+                    +2^{26}\epsilon_0)<\epsilon_*:=\heightD/\scaleA^{1285}.
+\end{equation}
+
+We construct filtrations of small ordinary height for the graph conditions. Let each
+independent variable range over $0,\ldots,B_0-1$ where $B_0=2^{1250}$. The eight
+variables determine the graph point and its copies. For each graph $\Xi$ and $I=S_j$
+put
+\begin{equation}\label{eq:grid}
+ U_{\Xi,I}=\mathcal W\wedge\left(Z_{\bf1}(N)\vee
+\bigvee_{\text{grid points }v}D(\Xi(v),I,16)\right).
+\end{equation}
+At almost all stages and for every $\Delta$ with the duality of Lemma \ref{lem:dual},
+the annihilator of this filtration contains the initial space for the graph, since
+$48\cdot16+510<1536$ and $Z_{\bf1}(N)$ annihilates the whole weight range. Also
+\begin{equation}\label{eq:gridin}
+                         T_j\le U_{\Xi,S_j}.
+\end{equation}
+Indeed the graph coordinates including the copies are integral polynomials of degrees
+at most $g$ and $1.01(3gN)^3<B_0<p$. Fix seven variables and vary the eighth along a
+line. By Corollary \ref{cor:gridline}, any polynomial of ordinary weight at most
+$N\Delta$ vanishing to order at least $\Delta$ at the $B_0$ image points vanishes on
+the whole image of that line. By Lemma \ref{lem:dual}(1), freeing one variable reduces
+$16$ by two. After eight steps $D(o,I,0)$ lies in the parentheses. It already lies in
+$\mathcal W$, proving \eqref{eq:gridin}.
+
+\smallskip
+\noindent\textbf{Effect of the grid size on heights and norms.}
+At a grid point each coordinate $z_c$ is a rational integer. For nonzero
+$z_c-\lambda_c$ the logarithm of the absolute value is less than $2^{130}+\log(2r)$
+since the graph has degree at most $g=2^{104}$ and sum of absolute coefficients below
+$2^{10}+r$. Thus $X_\beta+(z_c-\lambda_c)V_\beta$ satisfies Lemma \ref{lem:small}.
+Constant shifts preserve height. By subadditivity for both meets and joins each graph
+filtration has $H_\Lambda$ at most $2^{10010}h_0$. The norm requires a separate
+estimate. By \eqref{eq:grid} the graph filtration lies between
+$Z_{\bf1}(N)\wedge\mathcal W$ and $\mathcal W$. Both endpoints have norm less than
+$2^{33}$ since each $Z$ or single shifted block has norm at most $2^{26}$ and the
+window is a meet of only $48$ terms. If $A\le V\le B$ then
+$d(V,B)=d(V\vee A,V\vee B)\le d(A,B)$, whence $\|V\|\le\|A\|+2\|B\|$. Thus each graph
+filtration has norm less than $2^{35}$ independently of the grid size. The same two
+bounds hold for $\mathcal W,Z(u),O$ with $0\le u\le N$.
+
+\subsection{The two rounds}
+Assign to each space a filtration $U$ such that the space lies in $\mathcal A(U)$.
+Retain the filtration for a subspace and take the meet for a sum. We may carry it to
+the next step since $T_1\le T_0$ after the first cut, and the second cut still uses
+$T_1$ for the test. Use \eqref{eq:grid} for the initial spaces. For the cut in
+Proposition \ref{prop:arithmetic} take
+\[
+  \gamma=G-514,\qquad g'=G-510,\qquad
+  Y=(U\vee Z(N))\wedge\mathcal W,\qquad
+  K=(Y\wedge Z(\gamma))\vee(Y\wedge O).
+\]
+The filtration $Y$ still annihilates the original space. Also $Z(\gamma)$ annihilates
+the part of pole degree at most $(G-1024)\Delta$, and $O$ annihilates the multiples of
+$\overline C^{G\Delta}$ since $\overline C=C_0^P$ has order one in the first block.
+Thus $K$ annihilates the desired intersection. Take $K$ as the new filtration.
+
+In an expression for each of $Y,K$ in the two rounds using meets and joins, the graph
+filtrations and $\mathcal W,Z,O$ occur fewer than $2^{12}$ times altogether. Each
+round adds at most four initial spaces. Each cut uses the previous expression twice
+with six more terms, and retaining the preceding space costs at most one further copy.
+Thus
+\[
+         c_0(Y),c_0(K)\ \le\ 2^{12}(2^{10010}h_0+2^{35}\epsilon_0)
+                                    <\epsilon_*.
+\]
+All expressions here are fixed independently of $\Delta$, so we may first compare them
+over the number field.
+
+Relative value is subadditive for meets in the second variable and
+$[T_j:Y]\le[T_j:U]$. By \eqref{eq:gridin} the initial values are zero. By
+\eqref{eq:twocut} and \eqref{eq:heightfinal}, after two rounds including retention of
+the old spaces each required relative value is at most
+\[
+        2^{12}(1+3N)\,15\rho\,\epsilon_*/\heightD
+           <2^{12+304+4+332-32\cdot1285}<2^{-40301}.
+\]
+This comparison holds in the ultralimit, so at almost all stages the relative values
+are less than $2^{-40300}$. Only finitely many filtrations occur. Allowing all
+$1024\le G\le N$ simultaneously requires just a further finite intersection. By Lemma
+\ref{lem:dual} (4) every polynomial in each assigned space vanishes at $o$. This
+proves Proposition \ref{prop:arithmetic}.
+\hfill$\square$
+
+\clearpage
+\section*{Conclusion of the proposed proof}
+With Proposition~\ref{prop:arithmetic}, the contradiction of Section~\ref{sec:cuts}
+excludes odd solutions with $n\ge2^{3\,280\,000}$. Proposition~\ref{prop:sieve} leaves
+$n=3$, and $L_3+P_3=4+5=9$ verifies this index.
+\hfill$\square$
+
+\section*{Numerical checks}
+The two ends of the argument use different scales. The following calculations record
+the margins in the comparisons and can be reproduced with \texttt{python3
+checks/lucas.py} from the paper directory.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Value or bound\\
+\midrule
+Bit length of $D_0$ & $3\,333\,183$\\
+$D_0\bmod 1\,000\,000\,007$ & $872\,023\,321$\\
+Section dimension estimate in Lemma~\ref{lem:aux} & $1862298031/96$\\
+$|q a_+-m a_-|$ in Section~\ref{sec:elimination} & $<193644\cdot 10^{-20}$\\
+$a$ in Section~\ref{sec:seven} & $4880067670989824262472737002799$\\
+$b$ in Section~\ref{sec:seven} & $8938190052885050351379240929004$\\
+$g-a-b$ & $6464151879776795810095273354213$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the two cuts the powers $m_i$ are linear in $\Delta$. The ratios below are
+minimized at $\Delta=1$, since the loss of $48$ is independent of $\Delta$.
+Substitution gives
+\[
+ \frac{l_1-(L_0+d_1)m_1}{g\Delta}\ge 7\,459\,569\,535,\qquad
+ \frac{l_2-L_2m_2}{g\Delta}\ge 2\,475\,880\,060\,015\,930\,085\,031\,804\,928 .
+\]
+Both exceed $4096$. The interpolation cost satisfies $48\cdot16+510=1278<1536$.
+
+For the local estimate, the exponent lost on selecting a corner is
+\[
+ 50+48(56+50+2\cdot362)=39\,890 .
+\]
+Subtracting the high-space bound $2^{-332\cdot480}$ leaves more than $2^{-39\,950}$.
+The interval of integration has length $2^{-335}$, so the resulting lower bound
+exceeds $2^{-40\,285}$. On the other hand the exponent in the final upper bound of
+Section~\ref{sec:combine} is
+\[
+ 12+304+4+332-32\cdot1285=-40\,468.
+\]
+Thus $2^{-40\,300}$ lies strictly between the two bounds.
+
+\subsection*{Reconciliation of the two sieve counts}
+The segmented computation in \texttt{checks/lift\_extend.cpp} gives the following
+results for the range of Proposition~\ref{prop:sieve}. Each lift ends with empty
+candidate sets at all three anchors.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Prime power $H$ & Lifts & Period tests & Largest multiplier\\
+\midrule
+$H\le 65\,536$ & $6\,625$ & $113\,633$ & $6\,160$\\
+$65\,536<H\le1\,524\,829$ & $109\,568$ & $2\,426\,108$ & $4\,038$\\
+$1\,524\,829<H\le2\,310\,000$ & $54\,320$ & $1\,291\,054$ & $4\,280$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a prime $p>65536$ the segmented program additionally requires
+$q=kp+1<p^2$, $2^{q-1}\equiv1\bmod q$ and $(2^k-1,q)=1$.
+Each prime divisor of $q$ then has multiplicative order of $2$ divisible by $p$,
+so $q$ is prime. The Jacobi test of \texttt{verify\_lifts.cpp} also allows
+composite moduli. To compare, run through the primes $65536<p\le2310000$ and
+$k\le4280$, retaining the pairs passing the congruences and both matrix
+period tests but failing the extra filter before the segmented lift finishes.
+These pairs are
+\[
+ (175949,912),\ (271409,1062),\ (411233,960),\
+ (567067,1290),\ (602999,162),\ (1574681,888).
+\]
+Run each lift to exhaustion under each rule. The Jacobi counts are
+$22,22,23,20,22,23$ and the filtered counts are $21,21,22,22,21,23$.
+Their differences sum to $2$, accounting for the totals $3\,830\,797$ and
+$3\,830\,795$. Both runs give the same divisibility by $D_0$.
+
+\begin{thebibliography}{9}
+\bibitem{pr}
+Qichao Wang and Daoyu Dong, \href{https://github.com/dongxuelian2/oeis-papers/blob/cdc2e15768ce9a2ab99e75709275bf254fd2c722/papers/A060405/main.tex}{Effective separation from squares for the sum of the Lucas and Pell numbers},
+\emph{OEIS Papers}, revision cdc2e15, 2026.
+\bibitem{ser}
+L. Alp\"oge et al., effective height estimates, in L. Sernau's
+\href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16}{revision 6b1a33c}.
+See the \href{\sernau/Main.lean}{overview of Witt vanishing},
+\href{\sernew/Lift/Pencil/CheapestLifts.lean}{lifts on pencils},
+\href{\sernau/JetElimination/Main.lean}{jet elimination} and
+\href{\sernau/OneDenominator/Negligible.lean}{degree comparison with one denominator}.
+\end{thebibliography}
+\end{document}

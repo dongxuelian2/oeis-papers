@@ -1,0 +1,674 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,booktabs,longtable,array,enumitem}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\setlist{itemsep=1pt,topsep=2pt}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}\newcommand{\cE}{\mathcal E}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+\newcommand{\D}{\{1,4,9\}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\title{Decimal Squares with Digits $1,4,9$\\Carry Bounds, Periods and Roots of Weight at Most 27}
+\author{Supplement for A006716\\{\small Companion to the paper by Qichao Wang and Daoyu Dong}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For square length $N$ and root weight $r$ we prove
+$N\le\min(67r^2/63+25r/12,999r^2/1000+6r)$.
+An exact two-ended search gives the seventeen roots of weight at most
+$27$, allowing arbitrarily long strings of zeros. For a bounded number
+of periodic pieces we obtain a linear bound in the sum of their periods
+under a local condition on base-ten Wieferich primes. We verify the
+condition for $606$ periods. It suffices to test the pairwise gcds of the
+periods. We also bound the number of admissible roots through $X$ by
+$O_\varepsilon(X^{(3/4)\log_{10}3+\varepsilon})$ for every $\varepsilon>0$.
+\end{abstract}
+
+Let $x$ be a positive integer with every decimal digit of $x^2$ in $\mathcal D=\D$.
+Write $r=\wt(x)$ for the number of nonzero digits in the root and $N$ for the decimal
+length of the square. The conjecture asks whether there are finitely many such $x$. We
+first give an estimate uniform in $r$.
+\section{A length bound using the positions of the digits}
+\begin{thm}\label{th:length}
+We have
+\[
+ N\le\min\left\{\frac{67}{63}r^2+\frac{25}{12}r,\
+                  \frac{999}{1000}r^2+6r\right\}.
+\]
+In particular, along any sequence of solutions of unbounded and increasing length,
+$\liminf r/\sqrt N\ge\sqrt{1000/999}$.
+\end{thm}
+The earlier carry bound is $(9r^2+10r)/8$~\cite{pr}. We charge pairs of digits, then
+exploit the restriction of the root positions to the first half of the square length.
+Both finite calculations below use rational arithmetic on the inequalities.
+
+\subsection{A potential for the carry}
+Counting from the right, write the $i$th nonzero digit as $u_i$ and its position as
+$f_i$, starting with the units position $0$. Thus $0=f_1<\cdots<f_r\le(N-1)/2$, since
+$x^2\ge10^{2f_r}$. Before carrying, position $2f_i$ receives $u_i^2$, and position
+$f_i+f_j$ receives $2u_i u_j$ for $i<j$. Give each input $h$ an integral cost $c(h)$
+by the tables
+\begin{align*}
+ (c(u^2))_{u=1}^9&=(6,6,8,11,9,10,13,16,11),\\
+ C=(c(2uv))_{u,v=1}^9&=
+ \begin{pmatrix}
+ 9&6&10&6&6&8&12&11&6\\
+ 6&6&8&11&9&15&9&10&10\\
+ 10&8&6&15&10&10&9&7&11\\
+ 6&11&15&10&6&7&11&16&9\\
+ 6&9&10&6&6&10&9&6&8\\
+ 8&15&10&7&10&9&11&12&9\\
+ 12&9&9&11&9&11&8&9&12\\
+ 11&10&7&16&6&12&9&7&18\\
+ 6&10&11&9&8&9&12&18&8
+ \end{pmatrix}.
+\end{align*}
+The same $h$ always has the same cost. Let $\mathcal H$ be the set of all inputs in
+the tables.
+\begin{lem}\label{le:charge}
+There is a nonnegative integer-valued function $w$ with $w(0)=0$ such that for
+$a\ge0,\ h\in\mathcal H,\ d\in\mathcal D$,
+\[
+ w(a+h)\le w(a)+c(h),\qquad w(10a+d)\ge w(a)+6.
+\]
+On $0\le a<500$ we have $w\le22$. For $500\cdot10^j\le a<500\cdot10^{j+1}$ with
+$j\ge0$, take $w(a)=28+6j$.
+\end{lem}
+\begin{proof}
+Use the prescribed values on the tail. To reproduce the first $500$ values, on
+$0\le a<500$ start with $w_0(a)=0$, and on $500\le a\le661$ hold the value fixed at
+$28$. For $0\le a<500$ iterate simultaneously
+\[
+ w_{i+1}(a)=\max\left\{
+ w_i(a),\ \max_{h\in\mathcal H}(w_i(a+h)-c(h)),\
+w_i(\floor{a/10})+6\ \text{if }a\bmod10\in\mathcal D
+ \right\},
+\]
+Omit the last term when its condition fails. Taking maxima gives
+\[
+ w_{11}=w_{10},\quad w_{10}(0)=0,\quad
+ \max_{a<500}w_{10}(a)=22,\quad \sum_{a<500}w_{10}(a)=7868 .
+\]
+Hence $w_{10}$ on the first interval satisfies the stated inequalities from the
+iteration. For $a\ge500$, adding $h\le162$ can cross at most one boundary and
+$c(h)\ge6$, proving the addition inequality. If $a<500$ and $10a+d\ge500$, then
+$w(10a+d)=28\ge22+6$. If $a\ge500$, the argument $10a+d$ lies exactly one level
+higher.
+\end{proof}
+
+Let $P_k$ denote the total cost at $k$. Write $s_k$ for the incoming carry, with
+$s_0=s_N=0$. Apply Lemma~\ref{le:charge} successively to the inputs at each position
+and emit one digit to get
+\begin{equation}\label{eq:local}
+                        P_k+w(s_k)-w(s_{k+1})\ge6 .
+\end{equation}
+The coefficient before carrying is at most $81r$ at every position, so $0\le s_k\le9r$
+by induction.
+
+\subsection{Digit frequencies}
+Let $p_i$ be the proportion of the digit $i$ among the nonzero digits in the root. Put
+$\boldsymbol p=(p_1,\ldots,p_9)$ and $C_0=268/21$. Summing \eqref{eq:local} and using
+$0\le 2c(u^2)-C_{uu}\le25$ gives
+\begin{equation}\label{eq:sum}
+                     12N\le r^2\,\boldsymbol p C\boldsymbol p^{\mathsf T}+25r .
+\end{equation}
+To prove $\boldsymbol p C\boldsymbol p^{\mathsf T}\le C_0$, partition the digits into $\{2,6\},\{3,4,8,9\},\{1,5,7\}$. Entries between groups are at most $12$, so it suffices to bound the normalized maximum within each group. The last gives at most $12$. In the first group let digit $2$ have proportion $z$. The quadratic form is $9+12z-15z^2\le57/5$. In the second group fix $p_4+p_9$. Since $2C_{49}=C_{44}+C_{99}$, the objective is affine in the split, so take $p_4=0$ or $p_9=0$. If $p_4=0$, separate $3$ as a singleton. The other two digits give $8+20z-21z^2\le268/21$. If $p_9=0$, moving the mass of $3$ to $8$ weakly increases every contribution. This leaves the matrix $\left(\begin{smallmatrix}10&16\\16&7\end{smallmatrix}\right)$ with maximum $186/15$, proving the first bound.
+
+Suppose the second bound fails. The first bound rules out $r\le60$. For $m=p_2+p_6$ we
+then have
+\begin{equation}\label{eq:mass}
+                             m<9/25 .
+\end{equation}
+Indeed, if $m\ge9/25$, set $z=p_2/m$. Checking the columns of the table bounds the
+weighted cross term between the first group and the remaining digits by
+$\max(12-2z,11)$. For $12-2z$, completing the square bounds the full form by
+\[
+ 9m^2+24m(1-m)+C_0(1-m)^2+(16m-4)^2/60 .
+\]
+For $11$ the bound is $(57/5)m^2+22m(1-m)+C_0(1-m)^2$. Both bounds are convex in the
+mass and have values at $m=9/25$ and $m=1$ strictly below $12\cdot999/1000$,
+contradicting \eqref{eq:sum}.
+
+\subsection{Fourier estimates for the positions}
+Take the rational vectors
+\[
+ g=(0,21/4,7,-7,0,-79/10,0,11,-10),\quad
+ z=(0,1,0,0,0,-1,0,0,0),\quad \eta=221/40.
+\]
+Check entry by entry that $21C_{uv}\le268-g_ug_v-\eta z_u z_v$. At the points of
+$[0,\pi]$ given by $\theta_i=2\pi f_i/N$ put three types of atoms, defining measures
+\[
+ A=\frac1r\sum_i(1+g_{u_i}/\sqrt{268})\delta_{\theta_i},\quad
+ B=\frac1r\sum_i(1-g_{u_i}/\sqrt{268})\delta_{\theta_i},\quad
+ H=\frac1r\sum_i\sqrt{\eta/268}\,z_{u_i}\delta_{\theta_i}.
+\]
+The first two are positive. With $\rho=49/250$ they satisfy $A\ge\rho B,\ B\ge\rho A$
+by $268(1-\rho)^2\ge121(1+\rho)^2$. Write
+$\widehat A(j)=\int e^{ij\theta}\,dA(\theta)$ and similarly for the others. Let $A,B$
+have respective masses $1+t,1-t$. Interchange $A,B$ if necessary to give
+$a=\int\sin\theta\,dA\le b=\int\sin\theta\,dB$, reversing the sign of $t$ accordingly.
+Thus $0\le\rho b\le a\le b$.
+
+Put $W=\max_k w(s_k)$. For $1\le j<N$ we have
+\begin{equation}\label{eq:budget}
+ \left|\widehat A(j)\widehat B(j)\right|
+ \le E_j-t^2,\qquad
+ E_j=1-\frac{12\cdot999}{1000C_0}+\frac{\eta(9/25)^2}{268}
+           +\frac{-22r+4\pi j W}{C_0 r^2}.
+\end{equation}
+To check the direction, in $2P_k$ replace the off-diagonal costs by their entrywise
+upper bounds above. Use the same matrix bound for the diagonal with the extra term
+$d_i=2c(u_i^2)-C_{u_i u_i}$. The Fourier sum of the new costs is
+\[
+ C_0r^2\bigl(\widehat A(j)\widehat B(j)-\widehat H(j)^2\bigr)
+                  +\sum_i d_i e^{2ij\theta_i}.
+\]
+By \eqref{eq:local} the new cost plus $2(w(s_k)-w(s_{k+1}))-12$ is pointwise
+nonnegative. Its Fourier sums are bounded in modulus by its value at frequency zero.
+At nonzero frequency the constant disappears and the carry difference contributes at
+most $2NW|1-e^{2\pi ij/N}|\le4\pi jW$. The diagonal corrections on both sides total at
+most $50r$, and $\left|\widehat H(j)\right|\le\sqrt{\eta/268}\,m$. Apply
+\eqref{eq:mass}, the assumption $12N>12\cdot999r^2/1000+72r$, and discard the
+nonpositive term $-\widehat H(0)^2$ at frequency zero to get \eqref{eq:budget}.
+
+\subsection{Exclusion using the upper semicircle}
+Take $J=200$, so $2J<N$. Frequency one gives
+\[
+                         ab\le E_1-t^2 .
+\]
+For $1\le j\le J$ use $1-\cos(2j\theta)=2\sin^2(j\theta)\le 2j\sin\theta$ on
+$0\le\theta\le\pi$. When $\operatorname{Re}\widehat B(2j)\ge0$, integration against
+$A$ and $A-\rho B$ respectively gives
+\[
+ \operatorname{Re}\widehat A(2j)
+ \ge\max\{1+t-2ja,\ 1+t-\rho(1-t)-2j(a-\rho b)\}=:D_j .
+\]
+For $\operatorname{Re}\widehat B(2j)<0$ the upper bound below holds automatically.
+Thus in all cases
+\begin{equation}\label{eq:cos}
+ \operatorname{Re}\widehat B(2j)
+ \le\begin{cases}
+ \min(1-t,(E_{2j}-t^2)/D_j),& D_j>0,\\
+ 1-t,&D_j\le0 .
+ \end{cases}
+\end{equation}
+The absolutely convergent Fourier series
+\[
+ \sin\theta=\frac2\pi\left(1-2\sum_{j\ge1}\frac{\cos(2j\theta)}{4j^2-1}\right)
+ \quad (0\le\theta\le\pi),
+\]
+gives
+\begin{equation}\label{eq:sine}
+ b\ge\frac2\pi\left(1-t-\sum_{j=1}^J
+ \frac{2\operatorname{Re}\widehat B(2j)}{4j^2-1}-\frac{1-t}{2J+1}\right).
+\end{equation}
+Direct integration gives the coefficients, and partial fractions telescope in the tail.
+
+Here is the rational interval calculation proving that
+\eqref{eq:budget}--\eqref{eq:sine} are incompatible. Split the range of $r$ into four
+intervals
+\[
+ [60,180],\quad [180,540],\quad [540,1800],\quad [1800,\infty).
+\]
+In the first three, $W\le34$ since $s_k\le9r$. In the last, $W/r\le34/1800$. This
+holds directly when $9r<50000$, and each subsequent tenfold increase of the threshold
+adds just $6$ to the bound on the numerator. Using $\pi<22/7$, replace the last term
+of \eqref{eq:budget} by
+\[
+ \max_{x=L,U}\frac{-22x+(88/7)j\cdot34}{C_0x^2},
+\]
+Here $L,U$ are the endpoints, with the value zero at $\infty$. Use convexity in $1/x$
+in the first three ranges and the ratio bound in the last. Round the resulting $E_j$
+up to a multiple of $10^{-9}$. The first frequency gives $|t|<0.26$.
+
+Divide $[-0.26,0.26]$ into $520$ closed intervals of width $1/1000$, each denoted by
+$[l,u]$. Put $v=\max(0,l,-u)$ and $e=E_1-v^2$. Discard the interval if $e<0$.
+Otherwise round $a_+=\sqrt e$ up and start at $b_-=0$. Maintain $a\le a_+$ and
+$b\ge b_-$. All directed rounding below is on the grid of mesh $10^{-9}$.
+\begin{enumerate}
+\item In the formula for $D_j$ substitute $t=l,\ a=a_+,\ b=b_-$ and round down. Use
+this value for the denominator in \eqref{eq:cos}, $\max(0,E_{2j}-v^2)$ for the
+numerator and $1-l$ for the mass bound. Round the result up to obtain $q_j$.
+\item In the parentheses of \eqref{eq:sine} start at $1-u$, subtract the upward
+roundings of $2q_j/(4j^2-1)$ individually, then subtract the upward rounding of
+$(1-l)/(2J+1)$. Multiply by $7/11$, round down, and take the maximum with the current
+$b_-$. This is valid since $b\ge0$ and $2/\pi>7/11$.
+\item If $b_->0$, decrease $a_+$ to the minimum of itself and the upward rounding of
+$e/b_-$. Discard the interval when $a_+<\rho b_-$.
+\end{enumerate}
+The table counts new exclusions at each step. The integer calculation in
+\texttt{checks/carry\_fourier.py} verifies both cost tables, the potential and the
+counts.
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrr}\toprule
+$r$ & Initial & 1 & 2 & 3 & 4 & 5 & 6 & 7 & Total\\\midrule
+$[60,180]$ &50&203&157&110&0&0&0&0&520\\
+$[180,540]$&28&191&137&105&59&0&0&0&520\\
+$[540,1800]$&20&183&127&81&64&45&0&0&520\\
+$[1800,\infty)$&16&180&125&73&50&36&38&2&520\\\bottomrule
+\end{tabular}
+\end{center}
+This contradiction proves Theorem~\ref{th:length}.\hfill$\square$
+
+\section{One periodic piece at an arbitrary position}
+Index positions from the units digit $0$. A piece has period $d$ if it occurs in the
+infinite repetition of a word of length $d$. Both end copies may be partial. We may
+take $d$ at most the length of the piece.
+
+\begin{prop}\label{pr:single}
+If a piece in the square has length $l$ and period $d$ then, for every integer $M\ge1$,
+\[
+ l\le \frac N2+2d+\frac{N+d}{M+1}+3+
+                 \frac{2^{2^{12(M-1)+89}}}{\log 10}.
+\]
+In particular, along any sequence with $N\to\infty$ and $d=o(N)$ we have
+$l\le N/2+o(N)$.
+\end{prop}
+\begin{proof}
+Let the positions be $[a,b)$ and put $s=10^d-1$. Starting with position $a$ as units,
+read the period word $B$ toward the left. From $b$ read its rotation $B'$ in the same
+way, extending the pattern if necessary. The value of the piece is
+$(10^b B'-10^a B)/s$, since shifting the word up one place makes
+$10B_{\rm new}-B_{\rm old}$ equal the outgoing digit times $s$. Put
+$U=\floor{x^2/10^b},\,R=x^2\bmod10^a$. Then
+\[
+ sx^2=A10^b+C,\qquad A=sU+B'>0,\qquad C=sR-10^aB.
+\]
+If $C=0$ then $s\mid B$ and $0<B\le s$ forces $B=s$, giving the contradiction
+$R=10^a$. We have $A\le10^{N-b+d}$ and $|C|<10^{a+d}$. Divide by $g=\gcd(A10^b,C)$ and
+take the three absolute values. The largest is the sum of the other two and the terms
+are pairwise coprime. Let $T$ be the largest and $R_0$ the radical of their product.
+Then
+\[
+ T\ge sx^2/g\ge10^{N+d-2}/g,\qquad
+ R_0\le 10A\,\frac{|C|}{g}\,s x\le 10^{1+3N/2-l+3d}/g .
+\]
+Use the explicit theorem of \cite{abc} on $abc$, namely
+$\log T\le 2^{2^{12(M-1)+89}}+(1+1/M)\log R_0$. Substitute and drop the favorable
+$\log g$ term. For the last assertion first fix $M$ and then let $M$ tend to infinity.
+\end{proof}
+
+\section{Rational squares and rotating decimal words}
+Call a prime $p\nmid10$ Wieferich to base ten if $10^{p-1}\equiv1\bmod p^2$. We use
+the three directly verifiable examples $\mathcal W=\{3,487,56598313\}$, allowing for
+further primes of this type.
+
+\begin{thm}\label{th:rot}
+Let $B$ be a word on $\mathcal D$ of length $d$ and let $a\ge0,\ 0\le R<10^a$ be
+integers. If
+\begin{equation}\label{eq:rat}
+                     R-\frac{10^a B}{10^d-1}=(u/v)^2,\qquad
+                     \gcd(u,v)=1,\quad v>0 ,
+\end{equation}
+then $v$ has a base-ten Wieferich prime divisor outside $\mathcal W$, say $p$, with
+$\ord_p(10)\mid d$.
+\end{thm}
+
+\begin{proof}
+For $B=10^d-1$ the left side is negative. Otherwise put $x=B/(10^d-1)$. Its reduced
+denominator is $v^2>1$ and is coprime to $10$. The orbit $x_j=\{10^jx\}$ consists of
+rotations of the repeating word, with all fractional digits in $\mathcal D$. Put
+$h=\ord_{v^2}(10)$. Suppose every Wieferich prime factor of $v$ lies in $\mathcal W$.
+
+\medskip
+\textbf{Restricting the prime divisors.}
+For $p^b\Vert v$ put $k_p=\ord_p(10)$ and $w_p=v_p(10^{k_p}-1)$, where $v_p$ is the
+prime valuation. We have $\ord_{p^{2b}}(10)=k_pp^{\max(0,2b-w_p)}$ by binomial
+expansion at an odd prime. If removing one factor $p$ from the denominator decreases
+the order, it decreases by a factor $p$ and the orbit contains points spaced $1/p$
+apart, forming a full set of $p$ points on the circle. Indeed a single orbit value
+modulo $v^2/p$ has $p$ distinct lifts. This contradicts avoidance of $[0.5,0.9)$, of
+length greater than $1/p$. Thus
+\begin{equation}\label{eq:primebound}
+2b-w_p\le \max\bigl(\{v_p(k_q):q\mid v,\ q\text{ prime},\ q\ne p\}\cup\{0\}\bigr).
+\end{equation}
+Each $p$ outside $\mathcal W$ requires a larger $q\mid v$ with $p\mid k_q$. Descending
+induction leaves just the primes in the table. Check the orders by raising ten to the
+indicated order and, for every prime $s\mid k_p$, testing
+$10^{k_p/s}\not\equiv1\bmod p$. Compute $w_p$ using residues modulo $p^3$.
+\begin{center}\small
+\begin{tabular}{rrrrrrrrrrr}\toprule
+$p$&3&7&11&13&23&31&127&487&599&56598313\\
+$k_p$&1&6&2&6&22&15&42&486&299&56598312\\
+$w_p$&2&1&1&1&1&1&1&2&1&2\\\bottomrule
+\end{tabular}
+\end{center}
+Here $56598312=2^3\cdot3\cdot31\cdot127\cdot599$, $299=13\cdot23$ and $486=2\cdot3^5$.
+From \eqref{eq:primebound}, in $v$ the exponent of $3$ is at most $3$ and the
+remaining exponents are at most $1$. Moreover $h=\lcm_{p\mid v} k_p$.
+
+\medskip
+\textbf{Differences of rotations.}
+For two fractions with every digit in $\mathcal D$, the fractional part of their
+difference avoids
+\begin{equation}\label{eq:gaps}
+           \bigcup_{c\in\{8,35,53,80\}}(c/90,(c+2)/90).
+\end{equation}
+The difference of their leading digits belongs to $\{0,\pm3,\pm5,\pm8\}$ and the tails
+differ by at most $8/90$. Reduce modulo one. For each $l\mid h$ the differences
+$\{x_j-x_{j+h/l}\}$ trace a complete orbit under multiplication by ten with reduced
+denominator
+\[
+                      D_l=\frac{v^2}{\gcd(v^2,10^{h/l}-1)}
+\]
+Every point must avoid \eqref{eq:gaps}. Apply each line below when the indicated prime
+occurs.
+\[
+\begin{array}{c|c|l}
+p\mid v &l&\text{Possible } D_l\\\hline
+ 31 & 5 &31^2\\
+ 127& 7 &127^2,\ 7\cdot127^2\\
+ 599&13 &599^2,\ 13\cdot599^2\\
+ 487& 3 &487^2
+\end{array}
+\] In the second line, only $k_{127}$ contains $7$, to the first power. In addition to
+the factor $127^2$, if $7^2\mid v^2$, then $10^{h/7}-1$ lacks exactly one factor of
+$7$. In the fourth line the order has five factors of $3$. Dividing by three still
+cancels $3^6$ since $\ord_{3^6}(10)=3^4$. The other two lines follow directly from the
+order table.
+
+All six denominators are impossible. The last line below gives the largest number of
+multiplications by ten to first enter \eqref{eq:gaps}, allowing a hit at time zero.
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+Denominator & $31^2$ & $127^2$ & $7\cdot127^2$ & $599^2$ & $13\cdot599^2$ & $487^2$\\
+Reduced numerators&930&16002&96012&358202&4298424&236682\\
+Maximum steps&123&90&83&147&136&147\\\bottomrule
+\end{tabular}
+\end{center}
+For each denominator $D$ and each $1\le j<D,\ (j,D)=1$, test whether $cD<90j<(c+2)D$
+holds for some $c$. On failure replace $j$ by $10j\bmod D$ and repeat. Equivalently,
+find the longest circular run of misses on each orbit.
+
+\medskip
+\textbf{Half-period sums.}
+With $31,127,599,487$ excluded, induction in \eqref{eq:primebound} gives
+$1<v\mid3\cdot56598313$. For $v=3$ the repeating decimal must be $1/9$ or $4/9$. Then
+\eqref{eq:rat} gives $u^2\equiv-1$ or $-4\bmod9$, both impossible.
+
+It remains to consider $q=56598313\mid v$. We have $h=q-1$ and
+$10^{h/2}\equiv-1\bmod q^2$ because the square of this power is $1$ and the power
+itself differs modulo $q$ from $1$. Thus $\{x_j+x_{j+h/2}\}=s/9$ with a value
+independent of $j$, say $s\in\{0,\ldots,8\}$. Add the first $17$ digits from the two
+rotations, recording the carry to the left as $c$ and the carry from the right as $t$.
+For digits $i,j$ we require $i+j+t=s+10c$. Allow integer part $0$ or $1$, start with
+$(n_0,n_1)=(1,1)$ and perform $17$ iterations of
+\[
+ n'_t=\sum_{\substack{i,j\in\mathcal D,\ c=0,1\\i+j+t=s+10c}}n_c
+                    \qquad(t=0,1).
+\]
+For $s=0,\ldots,8$, the final values of $n'_0+n'_1$ are
+$0,131072,1,768,131072,131072,0,0,2$, respectively. But $v^2\le9q^2<10^{17}$, so the
+$h$ distinct values of $x_j$ have distinct prefixes of length $17$, contradicting
+$h=56598312>131072$.
+\end{proof}
+Both finite calculations are implemented in \texttt{checks/rotation.py}.
+
+\section{A lower bound on the sum of the periods}
+Call $d$ admissible if every Wieferich prime with $\ord_p(10)\mid d$ belongs to
+$\mathcal W$. It suffices that for every divisor of $d$ with $k>1$ the only repeated
+prime factors allowed in $\Phi_k(10)$ are $487$ and $56598313$, where $\Phi_k$ denotes
+the cyclotomic polynomial. Indeed for $k=\ord_p(10)>1$ the prime $p$ divides none of
+the numbers $10^j-1$ at proper divisors, so $p^2\mid10^k-1$ implies
+$p^2\mid\Phi_k(10)$. The case $k=1$ concerns just $3$.
+
+Write $\mathcal E_0(L)=L,\ \mathcal E_{i+1}(L)=2^{\mathcal E_i(L)}$.
+\begin{thm}\label{th:linear}
+If $x^2$ is a concatenation of $s$ pieces with admissible periods $d_i$, then
+\[
+       N<(d_1+\cdots+d_s)\,\mathcal E_{4s}(10^6+s^2).
+\]
+In particular, for fixed $s$ the sum of the periods cannot be $o(N)$, even for periods
+varying with $N$.
+\end{thm}
+\begin{proof}
+Take $D=\prod_i(10^{d_i}-1)$ and $H=\sum_i d_i$, so $\log D<3H$. Let the boundaries be
+$0=a_0<a_1<\cdots<a_s=N$. Collecting boundary terms in the rotation formula of
+Proposition~\ref{pr:single} gives
+\[
+ x^2=\sum_{i=0}^s c_i10^{a_i},\qquad |c_i|\le1,\qquad Dc_i\in\Z .
+\]
+For each $i<s$ the partial sum through $a_i$ equals $x^2\bmod10^{a_i}$ minus
+$10^{a_i}$ times the repeating fraction at the low end of the next piece.
+Theorem~\ref{th:rot} excludes a rational square.
+
+We use the approximation lemma of \cite{pr}, Section~5, under the heading
+\emph{Replacing an approximation by a rational identity}. Its hypotheses allow
+arbitrary periods.
+For clarity, put
+\[
+ L\ge10^6,\quad P=\mathcal E_4(L),\quad D_0=2^{L^2},\quad
+ B_0=D_0^2N/P,\quad B_*=2^{12D_0^2}N/P,\quad N\ge P .
+\]
+Work in a real number field of degree at most two with logarithmic absolute
+discriminant at most $B_0$. Suppose a nonzero integer multiple of $x$ plus at most
+$D_0$ terms $z_i10^{e_i}$ has absolute value at most $10^{-N}$. Assume all
+coefficients are algebraic integers with every conjugate bounded in modulus by
+$\exp B_0$, and $-4LN\le e_i\le N$. Then there is an identity
+\[
+ Ex=\sum_i Z_i10^{e_i},\qquad
+ E,Z_i\in\Z,\quad 1\le E\le e^{B_*},\quad |Z_i|\le e^{B_*}.
+\]
+The cited proof uses the effective Subspace Theorem. We choose parameters to obtain
+linear dependence on the sum of the periods.
+
+Suppose $N\ge H\mathcal E_{4s}(10^6+s^2)$. For $0\le j<s$ take
+$L=\mathcal E_{4j}(10^6+s^2)$ with $P$ as above. The $s$ intervals $(N/P,N/L]$ are
+disjoint and there are just $s-1$ interior deficits $N-a_i$, so at least one interval
+is empty of deficits. Fix its $L,P$. Then $H\le N/P$. From the terms of deficit at
+most $N/P$ factor out $10^{2t}$ with $2t$ the greatest even integer at most the
+smallest exponent of those terms. This gives $x^2=A10^{2t}+B$ with
+\[
+ |B|\le s10^{N-N/L},\quad 0<A\le10^{N/P+3},\quad DA\in\Z,\quad
+ \left|\frac B{A10^{2t}}\right|\le10^{-N/(2L)} .
+\]
+Indeed $x^2\ge10^{N-1}$ and $N-2t\le N/P+1$. Truncate the binomial series for the
+square root at degree $4L$. The error is at most
+$2\sqrt A\,10^t10^{-(4L+1)N/(2L)}\le4\cdot10^{-3N/2}$. Expanding the powers gives at
+most $(s+1)^{4L+1}\le D_0$ terms with exponents in $[-4LN,N]$. Write $a=DA$ and clear
+denominators by multiplying by $D(4a)^{4L}$, since $\sqrt A=\sqrt{aD}/D$ and
+$4^j\binom{1/2}{j}$ is integral. Since $\log D<3N/P$, the logarithms of the absolute
+values of the conjugates of the nonzero coefficients are bounded above by
+$(4L+3)\log(4aD)\le B_0$, and the scaled error is below $10^{-N}$. The absolute
+discriminant is at most $4aD$, as required for the lemma.
+
+Next choose $u=N/8^{j+1}$ with $0\le j\le 2D_0$ so that $(u,8u]$ contains none of the
+interior boundaries $a_i$ or the exponents $e_i$ of the identity. Counting guarantees
+such a choice. Let $C$ be the partial sum for $x^2$ through $u$ and $Y$ the partial
+sum for $Ex$ through $u$. Even with negative exponents, $Y$ is integral as it is the
+difference of $Ex$ and higher integral terms. Hence
+\[
+ D(E^2 C-Y^2)\in10^{\floor{8u}}\Z,\qquad
+ |D(E^2 C-Y^2)|\le D(s+1+D_0^2)\exp(2B_*)10^{2u}
+                         <10^{\floor{8u}} .
+\]
+The last inequality follows from $u\ge N/8^{2D_0+1}$, $\log D<3N/P$ and
+$P=\mathcal E_4(L)$. For instance $P>2^{20D_0^2}$, so $2B_*+3N/P+\log(s+1+D_0^2)<u$.
+Thus $C=(Y/E)^2$, contradicting the property of the partial sums.
+\end{proof}
+
+An example admitted by this criterion despite a repeated prime factor is period $486$.
+At the largest order the value is
+\[
+ \Phi_{486}(10)=10^{162}-10^{81}+1=487^2\cdot69499\cdot67430557\cdot q ,
+\]
+where the quotient $q$ is a prime of $144$ digits. The three distinct small primes and
+$q$ pass rigorous primality tests. The proper divisors are at most $243$. The earlier
+squarefreeness condition on $\Phi_{486}(10)$ excludes this example.
+
+\medskip
+Using the Cunningham tables \cite{cunningham} with deterministic FLINT primality tests
+gives $606$ admissible periods, including $1$ through $376$ and $230$ additional
+periods up to $896$. The list has gaps. In \texttt{checks/periods.txt}, verified by
+\texttt{checks/periods.py}, each row starts with $k>1$ and the remaining entries
+multiply to $\Phi_k(10)$. For each listed $d$ all divisors greater than one have rows.
+The product of all factors on the divisor rows times $9$ equals $10^d-1$, so induction
+identifies the cyclotomic values. This extends the proposition on periodic pieces of
+the root in the last section of the earlier paper to these periods, since its period
+restriction serves to exclude \eqref{eq:rat}.
+
+\section{Enumeration by the weight of the root}\label{sec:join}
+The following computer-assisted result allows arbitrary zero strings between occupied
+positions.
+\begin{thm}\label{th:join}
+For $r\le27$ the admissible roots $x$ are the following $17$ integers.
+\begin{gather*}
+1,\ 2,\ 3,\ 7,\ 12,\ 21,\ 38,\ 107,\ 212,\ 31488,\ 70107,\ 387288,\\
+95610729,\ 446653271,\ 3148717107,\ 21081079479,\ 648070211589107021 .
+\end{gather*}
+In particular this gives all solutions with $N\le54$.
+\end{thm}
+\begin{proof}
+Use the two-ended enumeration of \cite{pr} with the split $9+18$. We spell out the
+recursion including short roots and zeros.
+
+\textbf{Leading digits.}
+For a positive integer $a$ let $C(a)$ be the least integer at least $a$ written over
+$\mathcal D$. Find the first forbidden digit from the left, increase it to the next
+allowed digit and replace all following digits by $1$. For an allowed word take $a$
+itself. If $p$ is a nonempty root prefix followed by $s$ digits, then
+$p^2\le\floor{x^2/10^{2s}}<(p+1)^2$. Hence
+\[
+                         C(p^2)\le p^2+2p .
+\]
+From the empty prefix append one digit at a time with nonzero first digit. Retain each
+nonempty prefix passing this test with weight at most $9$. Tabulate every retained
+$p$, even if it ends in $0$. For every $p$ try extending by five digits starting with
+a nonzero digit. Test each extension as above with unrestricted weight for these five
+digits. Pair each successful five-digit word $b$ with $p$, grouping by $b$ and
+$p\bmod100$.
+
+To see termination, for fixed $p$ followed by $s$ zeros we have
+$C(p^2 10^{2s})-p^2 10^{2s}\ge(10^{2s}-1)/9$, but the test allows just $2p10^s$. This
+bounds each run of zeros, so induction on weight gives a finite tree. The counts are
+$983920$ prefixes and $215314570$ pairs. The longest prefix has $28$ digits. From the
+left, the maximum position increments for nonzero digits $1$ through $9$ are
+$1,3,4,7,5,6,7,10,9$, counting the first position as $1$.
+
+\textbf{Trailing digits.}
+The last square digit forces the units digit $u$ of the root to be one of
+$1,2,3,7,8,9$. Start at $z=u,k=1$. Keep the $k$-digit suffix $z$ including any leading
+zeros, and $h=\floor{z^2/10^k}$. After testing $u$ itself try prepending
+$d\in\{0,\ldots,9\}$ recursively. Keep a child precisely when
+$(h+2ud)\bmod10\in\mathcal D$, updating by
+\[
+ z'=z+d10^k,\qquad h'=\floor{\frac{h+2dz+d^2 10^k}{10}},\qquad k'=k+1 .
+\]
+This follows by expanding $(z')^2$. When $d\ne0$ and $h'$ is zero or has only allowed
+digits, emit the short root $z'$. Record a cut and stop at the $18$th nonzero digit. A
+continued sequence of zeros makes $h$ equal $0$ and then the next zero fails. Thus
+this tree is finite too. For parallel execution number nodes at the $5$th nonzero
+digit in traversal order and assign each to its residue modulo the thread count. Only
+thread zero records short roots before the $5$th nonzero digit, with thread index $0$.
+
+\textbf{Joining the two ends.}
+Each root with more than $18$ nonzero digits has a unique expression $p10^k+z$ where
+$z$ is a cut and $p>0$ has weight at most $9$. The cut starts with a nonzero digit, so
+the first five digits of $z$ give exactly the tabulated $b$. Removing the verified low
+$k$ digits from the square leaves
+\[
+                         Q=p^2 10^k+2pz+h .
+\]
+Within the group for $b$ let $r_0=p\bmod100$ denote the class. Select the classes for
+which $(2r_0 z+h)\bmod100$ padded to two digits passes. For each such $p$ check the
+last digits of $Q$ successively at widths $6$, $9$ and $\min(k,18)$. Finally square
+and check every digit directly. The four columns count cuts and pairs passing the
+two-, six- and nine-digit tests.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$u$ & Cuts & Two digits & Six digits & Nine digits\\
+\midrule
+1 & 3993789111 & 859949609771 & 6965512807 & 188096798 \\
+2 & 2511901028 & 540881438363 & 4381228087 & 118296561 \\
+3 & 2157326239 & 464519716540 & 3762738275 & 101582876 \\
+7 & 8862017359 & 1908187986144 & 15456290707 & 417319368 \\
+8 & 4136129323 & 890581205656 & 7213712840 & 194759975 \\
+9 & 2420914174 & 521280603833 & 4222413693 & 114009110 \\
+\midrule
+Total & 24082077234 & 5185400560307 & 42001896409 & 1134064688 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The surviving roots are precisely those listed, and direct squaring verifies each.
+Since $N\le54$ implies $x<10^{27}$, the last assertion follows.
+\end{proof}
+
+\subsection{Integer bounds in the implementation}
+The program \texttt{checks/sparse.cpp} can be reproduced with arbitrary-precision
+integers by the rules above. It tabulates $C$ for four-digit chunks, using the actual
+width of the leading chunk and zero padding elsewhere. From low to high, if a chunk
+requires an increase $\Delta>0$ and the lower $j$ digits have value $a$, increase the
+whole number by $\Delta10^j+(10^j-1)/9-a$. A change higher up replaces this increment.
+For $p<10^{19}$ use unsigned $128$-bit squaring. For $10^{19}\le p<10^{34}$ split at
+$10^{16}$ and square in two parts. The high part after removing $32$ digits is below
+$10^{36}$ and each step fits below $2^{128}$. Longer inputs use strings. Runtime
+checks include all five trial digits. Each class modulo $100$ has at most $88539$
+prefixes, so $18$ bits suffice for the index.
+
+In the suffix recursion the quantity before division by $10$ is below $100\cdot10^k$.
+For $k\le36$ use $128$-bit integers, then two parts separated at $10^{32}$. The
+longest cut observed has $57$ digits. The program stops before capacity is exceeded.
+For $Q$ test the last $18$ digits in chunks of $10^9$. Each step sums at most four
+numbers below $10^{18}$ and one below $10^{10}$, fitting in an unsigned $64$-bit
+integer.
+
+The following identity also permits a parallel six-digit test. Put
+\[
+ a=\floor{p/100}\bmod 10^4,\quad b_0=2z\bmod 10^4,\quad
+ c=\floor{(h+2r_0z)/100}\bmod10^4,\qquad M=2^{32}.
+\]
+Let $v=(a\floor{b_0 M/10^4}+\floor{(c+1/2)M/10^4})\bmod M$. Then
+\[
+ \floor{\frac{10^4}{2^{16}}\floor{\frac{v}{2^{16}}}}
+                  =(ab_0+c)\bmod 10^4.
+\]
+Indeed, relative to the exact residue of $ab_0+c+1/2$ modulo $10^4$, the two
+truncations lose less than $10^8/M+10^4/2^{16}<1/2$ in total, so the floor is correct
+even at wraparound. For the resulting four-digit integer $y$ we have
+$\floor{5243y/2^{19}}=\floor{y/100}$ since $0\le y(5243/2^{19}-1/100)<1/100$. This
+permits two byte lookups. A scalar implementation can compute $(ab_0+c)\bmod10^4$
+directly. Repeating the run with $8+16$ and four overlapping digits reproduces the
+cuts, two- and nine-digit counts and roots of all six branches in the table of
+\cite{pr} at weight $24$.
+
+\input{counting}
+\input{shared-periods}
+
+\begin{thebibliography}{9}
+\bibitem{sh} P. Shmerkin,
+\href{https://arxiv.org/abs/1907.07121}{$L^q$ dimensions of self-similar measures, and applications: a survey}.
+\bibitem{cs} E. Corso and P. Shmerkin,
+\href{https://arxiv.org/abs/2409.04608}{Dynamical self-similarity, $L^q$-dimensions and Furstenberg slicing in $\R^d$}.
+\bibitem{pr}
+Qichao Wang and Daoyu Dong, \href{https://github.com/dongxuelian2/oeis-papers/blob/cdc2e15768ce9a2ab99e75709275bf254fd2c722/papers/A006716/main.tex}{Decimal Squares with Digits $1,4,9$. Sparse Roots and Local Square Tests},
+\emph{OEIS Papers}, revision cdc2e15, 2026.
+\bibitem{abc}
+L. Alp\"oge et al., explicit height theorems, edition maintained by
+L. Sernau, revision 6b1a33c,
+\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Theorems/Abc.lean}{explicit $abc$ inequality}
+and
+\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Theorems/Subspace.lean}{effective Subspace Theorem}.
+\bibitem{cunningham}
+The Cunningham Project,
+\href{https://homes.cerias.purdue.edu/~ssw/cun/pmain1126a.txt}{Tables $10-$ and $10+$},
+\href{https://homes.cerias.purdue.edu/~ssw/cun/appa1126a.txt}{Appendix A},
+November 2026. The tables supply candidate factors. The checks verify
+their primality, multiplicities and products.
+\end{thebibliography}
+\end{document}

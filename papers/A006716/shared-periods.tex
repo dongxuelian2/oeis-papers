@@ -1,0 +1,98 @@
+\section{A condition on pairs of periods}\label{sec:shared}
+Use the boundaries and periods of Theorem~\ref{th:linear}, starting at the
+units digit. Put $q_i=10^{d_i}-1$, let $B_i,B_i'$ be the two rotations
+from Proposition~\ref{pr:single}, and set
+\[
+ h_i=q_i/(q_i,B_i),\qquad f_i=\ord_{h_i}(10),\qquad H=\sum_i d_i,
+\]
+where $(q_i,B_i)$ denotes the gcd and $\ord_1(10)=1$. The two fractions
+have the same reduced denominator $h_i$ and the infinite word has least
+period $f_i\mid d_i$.
+
+\begin{thm}\label{th:shared}
+Suppose $N\ge H\mathcal E_{4s}(10^6+s^2)$. There exists a set
+$I\subseteq\{2,\ldots,s\}$ with at least two members such that
+\[
+ \sum_{i\notin I}(a_i-a_{i-1})<2^{-100}N,\qquad
+ M=\lcm_{i\in I} h_i\ \text{is a square}.
+\]
+Each $h_i$ for $i\in I$ divides the lcm of the others, and the same holds for
+the $f_i$. A base-ten Wieferich prime $p$ outside $\mathcal W$ satisfies
+$p^2\mid h_{\min I}$ and $\ord_p(10)\mid(d_i,d_j)$ for distinct $i,j\in I$.
+Consequently the bound of Theorem~\ref{th:linear} holds whenever all
+pairwise gcds of periods other than the first are admissible, in particular
+for pairwise coprime periods of arbitrary size.
+\end{thm}
+\begin{proof}
+Use the proof of Theorem~\ref{th:linear} through its application of the
+approximation lemma. That calculation up to the identity for $Ex$ applies
+to arbitrary periods. Keep $D,L,P,D_0,B_*$ from that proof.
+We first obtain integers $0=b_0\le\cdots\le b_s$, with $b_s>0$, such that
+\[
+ F(Z)=\sum_{i=1}^s\left(\frac{10^{a_i}B_i'}{q_i}Z^{b_i}
+                  -\frac{10^{a_{i-1}}B_i}{q_i}Z^{b_{i-1}}\right)
+\]
+is a square in $\Q[Z]$.
+
+Expand $DE^2x^2-D(\sum Z_\nu10^{e_\nu})^2=0$ using the rotation
+formula. The sum of the absolute integer coefficients is at most
+$(2s+D_0^2)D\exp(2B_*)<10^W$ with $W=10B_*$. Sort the exponents and
+split at every gap greater than $W$. Each group sums to zero, since at
+a cut between $v<w$ the lower sum is an integral multiple of $10^w$
+of absolute value less than $10^{v+W}$. This includes negative exponents.
+
+Assign variables $b_i^*,r_\nu^*$ to $a_i,e_\nu$, using
+$r_\nu^*+r_\mu^*$ for $e_\nu+e_\mu$. Impose equality of adjacent new
+exponents within each group and $b_0^*=0$. With $K=2^{20D_0}$ choose
+$U\in\{W,KW,\ldots,K^sW\}$ so that no piece length lies in $(U,KU]$.
+Also impose $b_i^*=b_{i-1}^*$ for lengths at most $U$. The original
+exponents solve these equations to within $U$. There are at most $2D_0$
+variables and each row has $\ell^1$ norm at most four. Choose a nonsingular
+minor of full rank. Correct only its columns, using the inverse of this
+minor on the row errors. By Hadamard's inequality and integrality of its
+determinant, the corrections have size at most
+$2D_0\,4^{2D_0}U<KU/3$. The selected rows span the row space.
+Thus long pieces retain their order and all remaining lengths sum to at most
+\[
+ sU\le N\,10s\,2^{20D_0s+12D_0^2}/P<2^{-100}N
+\]
+by $D_0=2^{L^2}$, $L\ge10^6+s^2$ and $P=\mathcal E_4(L)$.
+Clear the rational solution's denominators by a common positive factor
+to get $b_i,r_\nu$. Multiplying each old term by the corresponding new
+power of $Z$ preserves each zero sum. Hence
+$F=(\sum_\nu (Z_\nu/E)10^{e_\nu}Z^{r_\nu})^2$. The lowest surviving
+exponent of the square root is nonnegative by comparison of lowest powers.
+
+Let $I=\{i:b_i>b_{i-1}\}$ and $j=\min I$. Then
+\[
+ F(0)=(x^2\bmod 10^{a_{j-1}})-10^{a_{j-1}}B_j/q_j .
+\]
+It is nonzero, since integrality of the second term forces $B_j=q_j$
+and the first term is smaller. Thus $F(0)>0$, $j>1$ and the reduced
+denominator of this rational square is $h_j$. Theorem~\ref{th:rot}
+gives the asserted Wieferich prime dividing its square root's denominator.
+
+For any prime $p\mid M$ write $e=\max_{i\in I}v_p(h_i)$ and take $I_p$
+to be the maximizers. Each collapsed piece contributes an integer coefficient.
+The two unsigned coefficients of each other piece differ by an integer. Thus
+\[
+ p^eF(Z)\bmod p=\sum_{i\in I_p}c_i(Z^{b_i}-Z^{b_{i-1}}),
+ \qquad c_i\in\F_p^\times .
+\]
+The first left endpoint occurs once, giving a nonzero polynomial.
+The minimum coefficient valuation of a square is twice that of its
+root, by scaling the root to minimum valuation zero and reducing. Hence
+$e$ is even and this reduction is a square. If $I_p$ were a singleton,
+the multiplicity of $1$ would be $p^{v_p(b_i-b_{i-1})}$, odd since
+$p\nmid10$. Each maximum occurs at least twice. This proves the lcm
+claims, using the order modulo an lcm for the claim about $f_i$.
+Apply the same argument to the prime from Theorem~\ref{th:rot} to obtain
+the required pair.
+\end{proof}
+
+If $|I|=2$, the two denominators agree and the two least periods agree.
+In this case $F=A_0+A_1Z^u+A_2Z^v$, $0<u<v$, has $A_0,A_2>0$.
+A binomial has simple nonzero roots in characteristic zero, so $A_1\ne0$.
+The first positive exponent in the square root is $u$, giving $u\le v/2$.
+The reciprocal polynomial similarly gives $v-u\le v/2$.
+Thus $u=v/2$ and $A_1^2=4A_0A_2$.

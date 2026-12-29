@@ -1,0 +1,775 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\D}{\mathcal D}
+\newcommand{\len}{\ell}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\e}{\mathrm e}
+\title{Decimal Squares with Digits $1,4,9$\\Sparse Roots and Local Square Tests}
+\author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}\\[0.4em]Daoyu Dong\\{\small University of Electronic Science and Technology of China, Chengdu, China}}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a square with decimal digits in $\{1,4,9\}$, we bound its length by
+$(9r^2+10r)/8$, where $r$ counts the nonzero digits of its root. We give a
+quadratic length bound also for every prefix of the root, an integer
+enumeration through $r=24$ and uniform bounds for the first seven gaps
+between occupied positions. A separate Fourier estimate
+counts the words passing square tests modulo $10^n m$ when $(m,10)=1$ and
+$\log m\log\log(3m)=o(n)$. We give a family of moduli exhibiting the threshold
+for uniform distribution and an elementary descent for repeated square blocks.
+Using the effective Subspace Theorem, we bound the lengths of square
+words built from a fixed number of strings of periods at most $376$.
+When the periods at both ends are sublinear in the word length $n$,
+the two pieces together have length at most $n/2+o(n)$.
+An elementary carry argument controls the lengths of periodic pieces
+in the roots themselves.
+\end{abstract}
+
+\section{Positions and length}
+Let $\D=\{1,4,9\}$. A word means a nonempty decimal string over $\D$, also
+viewed as an integer. OEIS A006716 lists the square words and A027675 their
+positive roots \cite{oeis}. For $x>0$ let $\len(x)$ be its decimal length and
+$\wt(x)$ the number of nonzero digits. We call $x$ admissible if $x^2$ is a
+word. The finiteness of the entire set of admissible roots is open.
+We begin with a bound that counts the digits produced by carrying.
+
+\begin{theorem}\label{thm:length}
+If $x$ is admissible and $r=\wt(x)$, then
+\[
+ \len(x^2)\le \min\{(9r^2+10r)/8,\;2^{r+1}-2\}.
+\]
+\end{theorem}
+\begin{proof}
+For $s\ge0$ let $R_s=(10^s-1)/9$ and
+$F(a)=\max\{s:R_s\le a\}$ for integers $a\ge0$. Start with $w=F$ and
+make the following changes on the indicated integers:
+\[
+\begin{array}{c|l}
+ w(a)&a\\ \hline
+ 3/2&12,13,16,17,128,162\\
+ 2&112,126\\
+ 5/2&129,\ldots,138\ \text{or}\ 163,\ldots,172 .
+\end{array}
+\]
+These weights satisfy
+\begin{equation}\label{eq:weights}
+ w(a+b)\le w(a)+w(b),\qquad
+ w(10q+d)\ge 1+w(q)\quad(d\in\D).
+\end{equation}
+For the first inequality take $a,b>0$. If the right side is less than $3$,
+one summand has weight $1$ and hence lies in $[1,10]$. Two such summands
+give a sum at most $20$. Adding a term of weight $3/2$ gives a sum at most
+$27$ or in one of the two intervals of weight $5/2$. For right side at
+least $3$, all sums below $1111$ work. For larger sums the larger
+summand is at least $556$ and has unchanged weight at least $F(a+b)-1$,
+since $R_{s+1}>2R_s$. The second inequality follows from
+$R_{s+1}=10R_s+1$ at unchanged arguments, as $w\le F$. Among the changed
+arguments ending in $\D$ the quotient $q$ is $12,13,16$ or $17$.
+
+Expand $x^2$ before carrying, with contributions $u^2$ from each nonzero
+digit $u$ and $2uv$ from each unordered pair of occupied positions.
+The first inequality in \eqref{eq:weights} allows the contributions at one
+position and the incoming carry to be combined. The second charges at
+least one unit for the output digit and leaves the weight of the outgoing
+carry. Summation bounds $\len(x^2)$ by the total initial weight.
+Every diagonal costs at most $2$. Among the products $2uv>110$ the
+possibilities are $112,126,128,144,162$. Thus the pair cost is at most $2$,
+except for an $8,9$ pair of cost $3$, with a saving of $1/2$ for each
+$8,8$ or $9,9$ pair. If $b,c$ count the digits $8,9$, respectively, we obtain
+\[
+ \len(x^2)\le r(r+1)+bc-\tfrac12\bigl(\tbinom b2+\tbinom c2\bigr)
+ \le r(r+1)+\tfrac18(b+c)^2+\tfrac14(b+c).
+\]
+
+For the second bound write the occupied positions from the right as
+$0=f_1<\cdots<f_r$. The first position is $0$ since the square ends in
+$\D$. Below $f_{i+1}$ the square agrees with the square of
+$x\bmod 10^{f_{i+1}}<10^{f_i+1}$. If $f_{i+1}>2f_i+2$, the digit at position $2f_i+2$ would be zero. Hence
+$f_r\le2^r-2$ and $\len(x^2)\le2f_r+2$.
+\end{proof}
+
+\begin{corollary}\label{cor:span}
+Set $K(j)=(9j^2+10j)/8$. If $p$ is a $k$-digit prefix of weight $j$ of
+an admissible root, then $k\le K(j)+1$. Number the occupied positions
+from the left as $e_1>\cdots>e_r=0$. For $1\le j<r$,
+\[
+ e_1-e_{j+1}\le K(j)+1,\qquad e_{r-j}\le K(j).
+\]
+\end{corollary}
+\begin{proof}
+If $s$ digits follow $p$, then
+$W=\lfloor x^2/10^{2s}\rfloor=p^2+h$ is a word with $0\le h\le2p$.
+In the carrying argument for $p^2$ include $h$ at position zero.
+It gives $\len(W)\le K(j)+w(h)$. We have $w(h)\le k+1$ since
+$2p<2\cdot10^k<R_{k+2}$. If $\len(W)=2k-1$, the stronger
+$2p<2\cdot10^k/\sqrt{10}<R_{k+1}$ gives $w(h)\le k$. The two
+possible lengths $2k$ and $2k-1$ thus give the same bound on $k$.
+
+Take the prefix ending just before the $(j+1)$st nonzero digit for
+the first span bound. For the other end, the last $e_{r-j}$ digits of
+$x$ have weight $j$ and determine that many final square digits.
+Charge just these positions in \eqref{eq:weights}, discarding the
+nonnegative value of the remaining carry.
+\end{proof}
+
+\section{A finite enumeration for unbounded root length}
+For $y>0$ let $C(y)$ be the least word at least $y$. At the first digit
+outside $\D$, increase it to the next permitted digit and put $1$ in every
+later place. If every digit belongs to $\D$, take $C(y)=y$.
+
+\begin{lemma}\label{lem:high}
+Every nonempty leading string $p$ of an admissible root satisfies
+\begin{equation}\label{eq:prefix}
+ C(p^2)<(p+1)^2.
+\end{equation}
+The tree starting at the empty string and appending digits subject to
+\eqref{eq:prefix}, a nonzero first digit and a fixed weight bound is finite.
+\end{lemma}
+\begin{proof}
+If $s$ digits follow $p$, the integer $\lfloor x^2/10^{2s}\rfloor$ is a
+word in $[p^2,(p+1)^2)$. For an extension of a $k$-digit prefix $p$ by $z$ zeros put $B=10^z$.
+The next word at or above $p^2B^2$ has value at least
+$p^2B^2+(B^2-1)/9$. Thus continuation requires
+$B^2-1<18pB+9$, so $z\le k+1$. For leading digit at most $3$,
+$p<4\cdot10^{k-1}$ gives $z\le k$. Thus each distance $e_j-e_{j+1}$
+is at most $e_1-e_j+3$, with $+2$ for leading digit $1,2,3$. Induct on the number of
+remaining nonzero digits, with finitely many possible zero runs before
+the next one or the end.
+\end{proof}
+
+\begin{proposition}\label{prop:gaps}
+Read the occupied positions of an admissible root from the left.
+The successive distances, whenever defined, have upper bounds
+$3,4,7,5,6,7,10$ for the first seven gaps. The spans $e_1-e_{j+1}$
+for $j=1,\ldots,8$ have respective upper bounds $3,6,11,13,15,18,22,25$.
+The first two distances form a pair in
+\[
+ \{(1,1),(1,2),(1,3),(2,1),(2,2),(2,3),(2,4),(3,1)\}.
+\]
+\end{proposition}
+\begin{proof}
+For each retained string $p$ of weight $j$ ending in a nonzero digit,
+count the distance $g$ from its last digit to the preceding nonzero digit.
+The following are the counts, with zeros indicating empty classes.
+\begin{center}
+\begin{tabular}{r|rrrrrrrrrr}
+\toprule
+$j\backslash g$&1&2&3&4&5&6&7&8&9&10\\\midrule
+2&19&18&2&0&0&0&0&0&0&0\\
+3&102&37&18&5&0&0&0&0&0&0\\
+4&410&133&35&8&0&5&2&0&0&0\\
+5&1621&522&147&25&7&0&0&0&0&0\\
+6&6227&1898&545&113&66&11&0&0&0&0\\
+7&24011&7172&2133&664&170&54&21&0&0&0\\
+8&92455&27596&8483&2717&837&234&52&26&11&4\\\bottomrule
+\end{tabular}
+\end{center}
+To reproduce the finite calculation start at $(p,j,z)=(0,0,0)$.
+For every digit $d$ with $v=10p+d>0$ and $j'=j+[d>0]\le8$, test
+\eqref{eq:prefix} at $v$. On success, increment entry $(j',z+1)$ if
+$d>0$ and $j'>1$, then recurse at $(v,j',0)$ for $d>0$ and at
+$(v,j',z+1)$ for $d=0$. The largest length at each weight (including
+terminal zeros) gives the corresponding span bound by the prefix choice
+in Corollary~\ref{cor:span}. Keeping the last two distances at weight
+three gives the set of pairs above. The two second-digit prefixes with
+$g=3$ are $7007$ and $7008$. Every word in either square interval begins with $491$.
+The counts are given by mode \texttt{0} of
+\texttt{verify\_sparse.cpp}. Lemma~\ref{lem:high} applies to the prefix
+ending at the $j$th occupied position regardless of subsequent digits.
+\end{proof}
+
+\begin{theorem}[Computer-assisted classification]\label{thm:classification}
+The admissible roots of weight at most $24$ are precisely
+\[
+\begin{gathered}
+1,\ 2,\ 3,\ 7,\ 12,\ 21,\ 38,\ 107,\ 212,\ 31488,\ 70107,\ 387288,\\
+95610729,\ 446653271,\ 3148717107,\ 21081079479,\ 648070211589107021 .
+\end{gathered}
+\]
+In particular this covers every square word of at most $48$ digits.
+\end{theorem}
+\begin{proof}
+We enumerate the low digits from right to left, retaining the lower $k$
+digits $x$ of a possible root, $B=10^k$ and $h=\lfloor x^2/B\rfloor$.
+The bottom $k$ square digits already belong to $\D$. Start at the six
+possible units $u=1,2,3,7,8,9$, testing $u^2$ itself as well.
+For each next digit $d$ compute
+\[
+ H=h+2dx+d^2B,\qquad x'=x+dB,\qquad h'=\lfloor H/10\rfloor.
+\]
+Keep the child precisely when $H\bmod10\in\D$, since higher root digits
+leave that position fixed. When $d>0$, record $x'$ if all the remaining
+digits of $h'$ lie in $\D$, accepting an empty remainder. Continue to the
+sixteenth nonzero digit. Consecutive zeros eventually exhaust the carry,
+so this recursion terminates.
+
+At a cut after $16$ nonzero digits, a longer root has the unique form
+$pB+x$, with $x$ of length $k\ge16$ and $1\le\wt(p)\le8$. Keep leading
+strings $p$ from Lemma~\ref{lem:high}, including those ending in zeros.
+Let $s$ be the first four digits of $x$. The four successive extensions
+of $p$ by these digits must all pass \eqref{eq:prefix}. We tabulate the
+resulting pairs $(p,s)$ in advance. There are $255029$ choices of $p$
+before extension and $18599623$ pairs. The remaining test is exact:
+\begin{equation}\label{eq:join}
+ \left\lfloor\frac{(pB+x)^2}{B}\right\rfloor=p^2B+2px+h .
+\end{equation}
+We first check the last two and then the last nine digits of $2px+h$,
+padded to those widths. They agree with \eqref{eq:join} since $10^9\mid B$.
+The final test inspects every digit of \eqref{eq:join}. Thus every accepted
+integer has a square over $\D$, and every eligible root occurs on its unique
+low path and, if needed, its unique high extension.
+
+The following counts give checkpoints for the integer computation. The
+middle column after cuts counts pairs passing the two-digit check. The next
+counts full tests of \eqref{eq:join} after the nine-digit check.
+\begin{center}
+\begin{tabular}{r|rrr|r}
+\toprule
+$u$&Cuts&Two digits&Nine digits&Roots\\ \midrule
+1&268438529&49955022897&10916779&4\\
+2&168861048&31421491474&6869760&3\\
+3&145006946&26984535244&5901265&1\\
+7&595664920&110848214721&24241462&4\\
+8&278012907&51735517940&11315040&3\\
+9&162718950&30281179405&6620155&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The code uses unsigned $128$-bit integers for $p<10^{19}$ in
+\eqref{eq:prefix} and for the low recurrence at $k\le36$, where
+$H<100\cdot10^{36}$. For larger arguments and for \eqref{eq:join} it uses
+arbitrary precision. The nine-digit check reduces each factor modulo
+$10^9$ before multiplication, keeping the intermediate below $2\cdot10^{18}$.
+The output grouped by $u$ gives the displayed list. A square of length
+at most $48$ has root less than $10^{24}$.
+\end{proof}
+
+\section{How many words pass local square tests?}
+We count square residues including zero. Fix $m$ coprime to $10$ and
+write $R(m)$ for the number of distinct square residues modulo $m$.
+For the local test at the prime $2$ define the constant
+\begin{equation}\label{eq:delta}
+ \delta=\sum_{j\ge0}3^{-2j-3}
+ \#\{W\in\D^{2j+3}:W\equiv 2^{2j}\pmod{2^{2j+3}}\}.
+\end{equation}
+
+\begin{theorem}\label{thm:local}
+Suppose that $n\to\infty$ and $\log m\log\log(3m)=o(n)$. The number of
+$n$-digit words that are squares modulo $10^nm$ is
+\[
+ (\delta+o(1))3^n R(m)/m,\qquad \delta\ge 2/27.
+\]
+The same asymptotic holds after removing all ordinary integer squares.
+\end{theorem}
+
+The estimate rests on the distribution of the free initial digits.
+This is an instance of the affine random process discussed, for example,
+by Eberhard and Varj\'u \cite{ev}. We include both a direct bound in
+relative error and an obstruction for short lengths.
+
+\begin{lemma}\label{lem:mix}
+Let $U$ be a uniform string of $N$ digits in $\D$, with $m>1$ and
+$(m,10)=1$. Put $h=\lceil\log_{10} m\rceil$ and $q=\lfloor N/h\rfloor$.
+There is an absolute constant $\rho<1$ such that for $q\ge1$,
+\[
+ \max_{r\bmod m}\left|m\Pr(U\equiv r\bmod m)-1\right|
+ \le 10\bigl((1+10\rho^q)^h-1\bigr).
+\]
+For $m=10^h-1$ and $N=hq$ the left side is at least $\sqrt{h}\,c^q$
+for an absolute constant $c>0$.
+\end{lemma}
+\begin{proof}
+Write $\e(t)=\exp(2\pi i t)$ and
+$G(t)=|\e(t)+\e(4t)+\e(9t)|/3$. Equality $G(t)=1$ forces $3t,8t$
+integral, so take $\rho=\max_{1/100\le t\le99/100}G(t)<1$.
+Fourier inversion and independence bound the error by
+\[
+ \sum_{a=1}^{m-1}\prod_{i=0}^{N-1}G(10^ia/m)
+ \le\sum_{a=1}^{m-1}\left(\prod_{i=0}^{h-1}G(10^ia/m)\right)^q.
+\]
+Indeed, drop the remaining factors after $qh$ and use H\"older on the
+$q$ groups of $h$ factors. Multiplication by $10^h$ permutes the nonzero
+residues.
+
+Represent $a/m$ by its first $h+1$ decimal digits after the point. These
+strings are distinct since $1/m\ge10^{-h}$. Mark an adjacent pair if it
+differs from both $00$ and $99$. Each mark gives a factor at most $\rho$.
+At least one mark occurs since $1/m\le a/m\le 1-1/m$. With $j$ marks there
+are at most $10\binom hj10^j$ strings, by specifying the first digit,
+the marked positions and the digit after each mark. Every unmarked pair
+forces the next digit. Summing proves the first bound.
+
+For the second bound $G$ is everywhere positive. Three unit vectors
+summing to zero would make $\e(3t),\e(8t)$ the two primitive cube roots of
+unity, forcing $9t,24t$ and hence $3t$ integral, a contradiction.
+Thus $-\log G(t)\le C t^2$ on $[0,1/9]$ by Taylor expansion at zero and
+compactness. For $m=10^h-1$,
+$\sum_{i<h}(10^i/m)^2=(10^{2h}-1)/(99m^2)$ is bounded. The product for
+one group at frequency $1$ is therefore at least an absolute $c>0$.
+At each of the $h$ distinct frequencies $1,10,\ldots,10^{h-1}$ the product
+is cyclically permuted and repeats $q$ times. Parseval gives mean square
+relative error at least $hc^{2q}$, as required.
+\end{proof}
+
+In particular the relative error tends uniformly to zero for
+$N/(h\log(2h))\to\infty$, while $q=o(\log h)$ fails for the displayed
+family as $h\to\infty$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Every word ends in a unit square modulo $5$, so its two roots modulo $5$
+lift uniquely at each step. For an odd integer, being a square modulo $2^k$
+with $k\ge3$ is equivalent to being $1\bmod8$ and gives four roots.
+Indeed, at level $3$ all odd residues square to $1$, and at level $k$
+pair the roots by adding $2^{k-1}$. The two squares differ by $2^k$
+modulo $2^{k+1}$, giving two lifts for one member of each pair.
+After factoring out an even power $2^{2j}$ one obtains exactly the condition
+in \eqref{eq:delta} when at least three further binary places are available.
+For $j=0$ the two allowed endings are $441$ and $449$, giving $2/27$.
+Thus each odd word with one of these endings has eight roots modulo $10^n$
+for $n\ge3$.
+
+Expose the final $t=\lfloor n/2\rfloor$ decimal digits. For $2j+3\le t$
+the events in \eqref{eq:delta} depend just on these digits and are disjoint.
+The remaining possibilities for local squares have $2^{t-2}\mid W$.
+For $s\le n$ the fraction of words divisible by $2^s$ is at most $(2/3)^s$:
+given divisibility by $2^i$ for the last $i$ digits, the next digit has
+prescribed parity since $10^i/2^i$ is odd. At most two choices work.
+This proves convergence of \eqref{eq:delta} with tail at most $(2/3)^{t-2}$,
+and gives the same bound for the undecided suffixes.
+
+For every fixed suffix, Lemma~\ref{lem:mix} on the $n-t$ earlier digits
+gives probability $(1+o(1))/m$ for each class modulo $m$, since $10^t$
+is invertible there. For $m=1$ this holds identically. Summing over the
+$R(m)$ classes and using the Chinese remainder theorem yields the formula.
+Finally, each of the $3^{\lceil n/2\rceil}$ possible leading halves of a
+square determines an interval of width $10^{\lfloor n/2\rfloor}$, containing
+at most two squares by the spacing of roots squared. This cost is negligible
+compared with $3^n/m$ since $\log m=o(n)$.
+\end{proof}
+
+\section{Repeating one square block}
+The following decimal case of Ljunggren's theorem on square geometric sums
+\cite{ss} admits a short elementary proof. It supplies a concrete family
+that separates local and integer squareness.
+
+\begin{proposition}
+Let $A>0$ be a square of $d$ decimal digits and $W_k$ the concatenation
+of $k$ copies of $A$. Then $W_k$ is a square exactly for $k=1$.
+If $d\ge3$, there is for every modulus $M$ an infinite arithmetic progression
+of $k$ for which $W_k$ is a square modulo $M$.
+\end{proposition}
+\begin{proof}
+Put $B=10^d$ and $S_k=(B^k-1)/(B-1)$, so that $W_k=A S_k$.
+For $k=2t$, the factors $S_t$ and $B^t+1$ are coprime since $S_t$
+is odd and divides $B^t-1$. The second factor is $2\bmod3$.
+
+For $k=2t+1>1$, a square $S_k=y^2$ would give
+\[
+ Bx^2-(B-1)y^2=1,\qquad x=B^t.
+\]
+Every positive solution of this equation has odd $x$. To see this, take
+$y>1$, so $x<y$ and $B(y-x)(y+x)=y^2-1$. Consequently $y>B$,
+and $y^2>4B$ since $B\ge10$. The transformation
+\[
+ x'=(2B-1)x-2(B-1)y,\qquad y'=(2B-1)y-2Bx
+\]
+preserves the equation and the parity of $x$. Both entries are positive:
+$(2B-1)^2x^2-4(B-1)^2y^2=x^2+4(B-1)$ and
+$(2B-1)^2y^2-4B^2x^2=y^2-4B$.
+Also $Bx>(B-1)y$ by the equation, hence $y'<y$. Descent reaches
+$(1,1)$, contradicting the even value $B^t$.
+
+For the local assertion write $M=2^a5^b m$, $(m,10)=1$.
+For $d\ge3$, $S_k\equiv1\pmod{40}$ for every $k$, so $S_k$ is a
+square modulo $2^a5^b$. Each positive multiple $k$ of
+$\varphi((B-1)m)$ gives $m\mid S_k$ by Euler's theorem. The Chinese
+remainder theorem finishes the proof. Taking $A=441$ keeps every digit
+in $\D$.
+\end{proof}
+
+
+\section{Finitely many pieces of bounded period}\label{sec:period}
+A string has period $d$ if it is a segment of the infinite repetition
+of a word of length $d$. Its length can end partway through a copy.
+Write $\mathcal E_0(x)=x$, $\mathcal E_{j+1}(x)=2^{\mathcal E_j(x)}$.
+
+\begin{theorem}\label{th:period}
+Let $\mathcal P\subset[1,H]\cap\mathbb Z$ be a set of periods such that
+$\Phi_k(10)$ is squarefree whenever $k>1$ divides a member of
+$\mathcal P$, where $\Phi_k$ is the cyclotomic polynomial.
+If a square word of length $n$ is the concatenation of $r$ strings
+with periods in $\mathcal P$, the effective Subspace Theorem of
+\cite{effective} gives
+\[
+ n<\mathcal E_{4r}(10^6+(H+r)^2).
+\]
+In particular, for each fixed $r$ there are finitely many square words
+formed from $r$ constant strings. The same holds with each string
+allowed its own period up to $376$.
+\end{theorem}
+
+For the last assertion we verified squarefreeness for $2\le k\le376$
+by a product of distinct certified primes for each $\Phi_k(10)$.
+The $375$ products use $1371$ factors counted across rows.
+The program \texttt{verify\_periods.py} takes the factors in
+Tables $10-$ and $10+$ of~\cite{cun} as hints and checks the products
+and primality. The case of constant strings uses an empty list of
+cyclotomic tests.
+
+The argument reads the square from opposite ends. A gap near the top
+allows a binomial approximation to the root. An explicit height bound
+turns the approximation into an exact rational linear combination of
+powers of ten. A second gap at the bottom then forces a rational square
+with an impossible repeating expansion.
+
+\begin{lemma}\label{lem:lowconstant}
+For $d\in\mathcal P$, a $d$-digit word $B$ and integers $a\ge0$,
+$0\le R<10^a$, the rational number
+\[
+ R-10^a B/(10^d-1)
+\]
+is outside the set of rational squares.
+\end{lemma}
+\begin{proof}
+Suppose it equals $(u/v)^2$ in lowest terms with $v>0$.
+The case $B=10^d-1$ gives a negative value. Otherwise the fraction
+$B/(10^d-1)\in(0,1)$ has reduced denominator $v^2>1$, prime to $10$.
+Its orbit under multiplication by ten modulo one consists of rotations
+of the repeating block, and thus lies in
+\[
+ [0.1,0.2)\ \cup\ [0.4,0.5)\ \cup\ [0.9,1).
+\]
+Let $p$ be the largest prime divisor of $v$, and $p^b\Vert v$.
+If the order of ten modulo $p^{2b}$ exceeds its order modulo
+$p^{2b-1}$, the ratio is $p$. The orders at all other prime powers
+in $v^2$ are prime to $p$. Hence the orbit contains a full fibre
+modulo $v^2/p$, namely $p$ points equally spaced by $1/p$ on the
+circle. The empty interval $[0.5,0.9)$ rules this out for $p\ge3$.
+
+For $k=\operatorname{ord}_p(10)$ we conclude $p^{2b}\mid10^k-1$.
+Indeed raising a number congruent to $1$ modulo the odd prime $p$
+to the $p$th power raises the valuation of its difference from $1$
+by exactly one. If $k>1$, then $k\mid d$ and $p$ divides none of
+the factors $\Phi_j(10)$ for proper divisors $j$ of $k$. Thus
+$p^2\mid\Phi_k(10)$, a contradiction. If $k=1$, then $p=3$,
+$b=1$ and $v=3$. In that case $B/(10^d-1)=c/9$ with $c=1$ or $4$
+by its repeating digits. This would give $u^2\equiv-c\pmod9$,
+impossible for a square.
+\end{proof}
+
+\subsection{Replacing an approximation by a rational identity}
+We give parameter details since the field and forms vary with the word.
+The absolute logarithmic height $h$ uses maximum norms and local weights
+divided by the degree of the field. Use $S$ consisting of all infinite places and
+those over $2,5$ in a number field $K$ of degree at most four.
+For $m$ linearly independent forms at each place, with at most $m+4$
+distinct forms overall and $h(1:L)\le B$ for each coefficient row $L$,
+we use the following specialization of
+\texttt{schmidt\_subspace\_effective} in~\cite{effective}.
+Let $M$ be a positive integer and $m\ge2$. If $\mathbf y\ne0$ satisfies
+\begin{align}
+ \prod_{w\in S}\prod_{j=1}^m
+ \left(\frac{|L_{wj}(\mathbf y)|_w}{\|\mathbf y\|_w}\right)^{n_w}
+ &\le\exp(-(m+1/M)h(\mathbf y)),\label{eq:smallperiod}\\
+ h(\mathbf y)&\ge
+ 2^{(16(2m+5))^{3m+37} M^4(1+\lfloor\log_2(5M)\rfloor)^3}
+ (1+B+\log|\operatorname{disc} K|+\log10),\label{eq:largeperiod}
+\end{align}
+there is a nonzero relation on $\mathbf y$ over $K$ of projective
+height at most $4^m(m+1)^2(1+B)$. Here $n_w$ are the local degree
+weights, $|p|_w=1/p$ at $w\mid p$, and $\|\cdot\|_w$ is the maximum
+norm. This uses the relative height of the point itself for the bound
+in the cited theorem and takes the degree-th root of its product inequality.
+
+\begin{lemma}\label{lem:collapse}
+Let $K$ be a real field of degree at most two. Take an integer $L\ge10^6$, put $P=\mathcal E_4(L)$,
+$D_0=2^{L^2}$, $n\ge P$, and let $x$ be the root of a square word
+of length $n$. Suppose that in $K$ as above,
+$\log|\operatorname{disc}K|\le B_0=D_0^2n/P$, and
+\[
+ \left|c_0 x+\sum_{i=1}^j c_i10^{e_i}\right|\le10^{-n},
+ \qquad j\le D_0,\qquad -4Ln\le e_i\le n .
+\]
+Here $e_i$ are integers, the $c_i$ are algebraic integers of house
+at most $\exp(B_0)$, and $c_0$ is a nonzero rational integer.
+Then there is an identity
+\begin{equation}\label{eq:collapse}
+ E x=\sum_{i=1}^j z_i10^{e_i},\qquad
+ E,z_i\in\mathbb Z,\quad 0<E\le \exp(B_*),\quad |z_i|\le\exp(B_*),
+ \qquad B_*=2^{12D_0^2}n/P .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At a step with $s\ge1$ remaining powers take
+$\mathbf y=(x,10^{e_1},\ldots,10^{e_s})$, relabelling the subscripts.
+At infinity use the approximating form followed by the last $s$
+coordinates. Conjugate its coefficients at the second embedding if
+present, so the same small real value occurs at both embeddings.
+Use the identity at finite places. Outside $S$ the maximum norm is
+one. We have
+\[
+ n/3\le h(\mathbf y)\le20Ln .
+\]
+For the lower bound take one exponent $e$. When $e\le0$ use $\log x$.
+For $e>0$ the gcd of $x$ and $10^e$ is at most $2^e$ since $5\nmid x$,
+so use $\max(\log x,e\log10)-e\log2\ge(\log5/\log10)\log x$.
+For the upper bound multiply the vector by $10^{4Ln}$.
+
+Let $B$ bound the log houses of the current coefficients, initially $B_0$.
+As long as $B\le B_*$ and the approximation error is at most $\exp(-n)$,
+\eqref{eq:smallperiod} holds with $M=20L$ by the product formula for
+the powers of ten. For $m=s+1\le2D_0$ the power of two in
+\eqref{eq:largeperiod} is at most $2^{2^{D_0^2}}$ by taking logarithms
+twice. This times $1+2B_*+\log10$ is below $n/3$ since
+$\log_2\log_2 P=2^{2^L}$. Thus the stated theorem gives a relation.
+Normalize one nonzero entry to $1$ and take the normalized trace to
+$\mathbb Q$. The entries of this rational row have height at most
+$2\cdot4^m(m+1)^2(1+B)+2\log2$ by the height inequalities for sums.
+Clearing their denominators gives an integral relation with log
+absolute coefficients at most $2^{8D_0}B$.
+
+A nonzero coefficient of $x$ in the integral relation gives~\eqref{eq:collapse}.
+Otherwise eliminate one power using the integral relation, multiplying
+the approximation throughout by the coefficient of that power.
+The coefficient of $x$ stays a nonzero integer. The new log houses
+are at most $2^{10D_0}B$ and the error grows by a factor at most
+$\exp(2^{8D_0}B)$. Through $D_0$ steps the successive bounds and
+the sum of the logarithms of all error factors are at most $B_*$,
+so the error stays below $\exp(-n)$. Exhausting the powers would
+leave a nonzero integer of absolute value below one. This proves
+the lemma.
+\end{proof}
+
+\subsection{Two gaps in the exponents}
+\begin{proof}[Proof of Theorem~\ref{th:period}]
+Write the positions of the boundaries, counted from the right, as
+$0=a_0<a_1<\cdots<a_r=n$. Put
+$D=\prod_{d=1}^H(10^d-1)$. On a piece occupying positions
+$[a,b)$, numbered from the units place $0$, take the repeating
+$d$-digit block $B$ starting at its low end, and its rotation $B'$
+starting at the high boundary $b$. Read both with the digit at the
+specified position as units, extending the periodic pattern as needed.
+The contribution of the piece is
+\[
+ 10^b B'/(10^d-1)-10^a B/(10^d-1).
+\]
+Indeed advancing one position replaces $B$ by the rotation $B_1$
+with $10B_1-B$ equal to the outgoing digit times $10^d-1$.
+Consequently
+\[
+ x^2=\sum_{i=0}^r c_i10^{a_i},\quad |c_i|\le1,\quad Dc_i\in\mathbb Z .
+\]
+For every $i<r$ the partial sum through $i$ is of the form in
+Lemma~\ref{lem:lowconstant}, taking $R=x^2\bmod10^{a_i}$.
+
+Suppose $n\ge\mathcal E_{4r}(10^6+(H+r)^2)$.
+Among the $r$ disjoint intervals
+\[
+ (n/P,n/L],\qquad L=\mathcal E_{4j}(10^6+(H+r)^2),
+ \quad P=\mathcal E_4(L),\quad 0\le j<r ,
+\]
+one avoids every deficit $n-a_i$ for $0<i<r$.
+For that pair $L,P$ write $x^2=A10^{2t}+B_1$, collecting in the
+first term the exponents with deficit at most $n/P$ and taking $2t$
+to be the largest even integer at most the smallest such exponent.
+Then
+\[
+ |B_1|\le r10^{n-n/L},\quad
+ 0<A\le10^{n/P+3},\quad DA\in\mathbb Z,\qquad
+ |B_1/(A10^{2t})|\le10^{-n/(2L)}
+\]
+by $10^{n-1}\le x^2<10^n$ and $n-2t\le n/P+1$.
+
+Truncating the binomial series at $4L$ gives
+\[
+ \left|x-\sqrt A\,10^t\sum_{j=0}^{4L}\binom{1/2}j
+                (B_1/(A10^{2t}))^j\right|
+ \le 2\sqrt A\,10^t10^{-(4L+1)n/(2L)}\le 4\cdot10^{-3n/2}.
+\]
+Expansion gives at most $(r+1)^{4L+1}\le D_0$ powers of ten with
+exponents in $[-4Ln,n]$. For $a=DA$ multiply by $D(4a)^{4L}$.
+This clears the coefficients since $\sqrt A=\sqrt{aD}/D$ and
+$4^j\binom{1/2}j$ is integral.
+The log houses are bounded by
+\[
+ (4L+3)\log(4aD)\le D_0^2 n/P ,
+\]
+using $|Dc_i|\le D$, $\log D\le 3H^2$ and retaining separate terms
+in the expansion. The same bound holds for the log discriminant
+of $\mathbb Q(\sqrt{aD})$ since its absolute discriminant is at most
+$4aD$. The scaled error is below $10^{-n}$.
+Lemma~\ref{lem:collapse} therefore gives~\eqref{eq:collapse}.
+
+For the second gap take $u=n/8^{j+1}$ for some $0\le j\le2D_0$
+so that $(u,8u]$ contains none of the internal $a_i$ or exponents
+$e_i$ of~\eqref{eq:collapse}. There are fewer than $2D_0$ such
+numbers. Write $C$ for the partial sum for $x^2$ through exponents
+at most $u$ and $Y$ for the analogous sum for $Ex$. The latter
+is integral even with negative exponents, by subtracting the
+remaining integer terms from $Ex$. Thus
+\[
+ D(E^2 C-Y^2)\in10^{\lfloor 8u\rfloor}\mathbb Z,\qquad
+ |D(E^2 C-Y^2)|\le D(r+1+D_0^2)\exp(2B_*)10^{2u}
+                  <10^{\lfloor 8u\rfloor}.
+\]
+The last inequality uses $u\ge n/8^{2D_0+1}$ and $n\ge P$.
+It follows that $C=(Y/E)^2$, contradicting
+Lemma~\ref{lem:lowconstant} since $a_r=n>u$.
+\end{proof}
+
+
+\subsection{A bound for the two ends together}
+One can allow arbitrary periods at the two ends, with a bound
+uniform in both periods.
+
+\begin{theorem}\label{th:ends}
+Suppose the first $k$ and last $l$ digits of a square word of length
+$n$ have periods $d,e$, respectively. Put $D=1+d+e$. For every
+integer $M\ge2$,
+\[
+ n\ge D\cdot 2^{2^{400}M^4(1+\log_2 M)^3}
+ \qquad\Longrightarrow\qquad
+ k+l\le n/2+n/M .
+\]
+In particular if $d+e=o(n)$ the two lengths total at most $n/2+o(n)$.
+\end{theorem}
+\begin{proof}
+Write the word as $x^2$, put $j=\lfloor n/2\rfloor$, and take the
+blocks $A,B$ of lengths $d,e$ aligned to the left and right ends,
+respectively, extending the patterns as needed. Put
+\[
+ \alpha=\sqrt{10^{n-2j}A/(10^d-1)},\qquad
+ \beta=\sqrt{-B/(10^e-1)} .
+\]
+The leading expansion and the trailing congruence give
+\[
+ |x-\alpha10^j|\le4\cdot10^{n/2-k},\qquad
+ x^2-\beta^2\equiv0\pmod{10^l}.
+\]
+Indeed the error before taking the square root is at most $10^{n-k}$,
+and the low pattern sums geometrically modulo $10^l$.
+Use $K=\mathbb Q(\alpha,\beta)$ and $\mathbf y=(x,10^j,1)$.
+The degree is at most four and $\log|\operatorname{disc}K|\le100D$.
+For example, use the spanning products of the two integral radicals
+$(10^d-1)\alpha,(10^e-1)\beta$ with exponents zero and one,
+select a basis and bound the square of its embedding determinant.
+
+At each infinite place take $x\mp\alpha10^j$ with the sign giving
+the real estimate, and at each place over $p=2,5$ choose the smaller
+in absolute value of $x\pm\beta$. The other factor is at least
+$|2\beta|_w$, so the smaller one is at most $p^{-l}/|2\beta|_w$.
+Complete the frames with the last two coordinates. Their rows satisfy
+$h(1:L)\le5D$. The powers of ten cancel in the product over $S$,
+and the product of the factors $1/|2\beta|_w$, with local weights,
+is at most $2\sqrt B$. Thus the numerator product in~\eqref{eq:smallperiod}
+is at most $8\sqrt B\,10^{n/2-k-l}$.
+
+If $k+l>n/2+n/M$, this is below $\exp(-h(\mathbf y)/M)$ since
+$n\le h(\mathbf y)\le(n/2)\log10$ in our range. The norm of the
+point is one outside $S$, giving~\eqref{eq:smallperiod}.
+For~\eqref{eq:largeperiod} take $m=3$ and the row height bound $5D$.
+The exponent there is at most $2^{360}M^4(1+\log_2 M)^3$.
+Normalize and take the trace of the resulting relation as in
+Lemma~\ref{lem:collapse}. Its height before the trace is at most
+$1024(1+5D)$, so clearing denominators gives
+\[
+ u x+v10^j+w=0,\qquad \max(|u|,|v|,|w|)\le\exp(10^6 D)
+\]
+with rational integers, $u\ne0$ by the size of $10^j$.
+
+Now $10^{\min(j,l)}$ divides the positive integer
+$(10^e-1)w^2+Bu^2$. Thus $l\le10^7D$, forcing
+$k>n/2+n/(2M)$. At infinity we obtain
+\[
+ |u\alpha+v|\le 10^{-j}(|w|+4|u|10^{n/2-k}).
+\]
+This forces $u\alpha+v=0$, since otherwise its absolute value is
+at least $\exp(-3\cdot10^6D)$ by the height bound in the field
+$\mathbb Q(\alpha)$. Hence $|w|<1$ and $x^2=10^n A/(10^d-1)$,
+impossible for an integer strictly between zero and $10^n$.
+\end{proof}
+
+\subsection{An elementary bound for pieces of the root}
+
+The same list of periods also controls repetitions in the root.
+Here a period can use arbitrary decimal digits.
+
+\begin{proposition}\label{prop:rootperiod}
+Suppose $x$ is admissible and positions $a,\ldots,a+k-1$ in $x$,
+counted from the units digit at position zero, form a string with
+period $d\in\mathcal P$. Then $k\le a+3d+2$. In particular a root
+made of $s$ such strings with periods at most $H$ has length
+at most $(3H+2)(2^s-1)$.
+\end{proposition}
+\begin{proof}
+Write $M=10^d-1$ and take the $d$ digits of the periodic pattern
+starting at $a$ as a block $B$ with the digit at $a$ in the units
+place. Put $y=(x\bmod10^a)-10^a B/M$. Then $|y|\le10^a$ and
+$x\equiv y\pmod{10^{a+k}}$, with a denominator prime to ten,
+by summing the repeated block modulo this power.
+
+Assume $k\ge a+3d+3$. For $2a+1\le t\le a+k$ write
+\[
+ R_t=x^2\bmod10^t,\qquad z_t=(R_t-y^2)/10^t .
+\]
+We have $0\le z_t<1$ since $R_t\ge10^{t-1}$, and $M^2z_t$ is
+integral by the congruence. In fact $z_t>0$ for $t>2a+1$.
+Writing $b_i$ for digit $i$ of $x^2$, we have
+$10z_t=b_{t-1}+z_{t-1}$ whenever both terms are defined.
+Then
+\[
+ z_t-z_{t-d}\in M^{-1}\mathbb Z,\qquad
+ c_t=z_t-2z_{t-d}+z_{t-2d}\in\{-1,0,1\}
+\]
+in their respective ranges, since $z_{t-d}\equiv10^d z_t\bmod1$.
+
+The carries obey $10c_t=b_{t-1}-2b_{t-d-1}+b_{t-2d-1}+c_{t-1}$.
+For incoming carry $-1$, the middle digit is $1$ and the other
+digits are $4,9$ in either order, giving outgoing carry $1$.
+Incoming carry $1$ has no continuation. For incoming carry zero,
+the triples are $(b,b,b)$, $(4,9,4)$, $(9,4,9)$ with outgoing
+carries $0,-1,1$ respectively. This lists all choices by reduction
+modulo ten. Thus at every step with two further steps available
+the three digits agree.
+
+In particular for $T=2a+3d+1$ the steps $T-d+1,\ldots,T$ give
+identical first $d$ digits of $z_T,z_{T-d}$. Their difference has
+absolute value below $10^{-d}$, so it is zero. Hence $Mz_T$ is an
+integer and $z_T$ repeats a $d$-digit word over $\D$. Now
+$y^2=R_T-10^T z_T$ contradicts
+Lemma~\ref{lem:lowconstant}. For the length bound start at $a=0$
+and iterate $a+k\le2a+3H+2$ from right to left.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer
+Sequences}, \href{https://oeis.org/A006716}{A006716} and
+\href{https://oeis.org/A027675}{A027675}.
+\bibitem{ev} S. Eberhard and P. P. Varj\'u,
+\emph{Mixing time of the Chung--Diaconis--Graham random process},
+\href{https://arxiv.org/abs/2003.08117}{arXiv:2003.08117}.
+\bibitem{ss} N. Saradha and T. N. Shorey,
+\emph{The equation $(x^n-1)/(x-1)=y^q$ with $x$ square},
+Math. Proc. Cambridge Philos. Soc. \textbf{125} (1999), 1--19,
+\href{https://doi.org/10.1017/S0305004198002564}{doi:10.1017/S0305004198002564}.
+\bibitem{effective} L. Alp\"oge, Anonymous and Claude,
+effective Subspace Theorem, in L. Sernau's edition with Claude,
+\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Theorems/Subspace.lean}{\texttt{abc-lean}, Theorems.Subspace},
+commit \texttt{6b1a33c}, \texttt{schmidt\_subspace\_effective}, 2026.
+\bibitem{cun} The Cunningham Project,
+\href{https://homes.cerias.purdue.edu/~ssw/cun/pmain1126a.txt}{Main Tables},
+Tables $10-$ and $10+$, and
+\href{https://homes.cerias.purdue.edu/~ssw/cun/appa1126a.txt}{Appendix A},
+November 29, 2026.
+\end{thebibliography}
+\end{document}
