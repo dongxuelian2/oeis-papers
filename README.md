@@ -1,8 +1,8 @@
 # OEIS papers
 
-This index groups 88 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
+This index groups 92 OEIS sequences by manuscript. The `(published)` label marks the 31 entries for which OEIS has published the corresponding updates.
 
-The 46 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
+The 47 groups are ordered by their lowest OEIS number. Each group links to its main manuscript, lists the OEIS sequence descriptions, and summarizes the mathematical result. The paper directories include LaTeX sources, PDFs, and supporting verification material.
 
 - **[A001040 / A001053](papers/A001040-A001053/)**
   - [A001040](https://oeis.org/A001040) (published): a(n+1) = n*a(n) + a(n-1) with a(0)=0, a(1)=1.
@@ -135,6 +135,13 @@ The 46 groups are ordered by their lowest OEIS number. Each group links to its m
   - [A136050](https://oeis.org/A136050) (published): Sum of digits of product of twin primes A037074.
   - **Result:** We proved that every term arising from a twin-prime pair other than `(3,5)` is congruent to 8 modulo 9, settling the digit-sum congruence conjecture.
   - **Exceptional difficulty:** The proof required the formidable identity `(6k-1)(6k+1)=36k^2-1` and the full power of reduction modulo 9.
+
+- **[A141351 / A141352 / A141353 / A141354](papers/A141351-A141354/)**
+  - [A141351](https://oeis.org/A141351): a(n) = C(n) + 1 - 0^n where C(n) = A000108(n).
+  - [A141352](https://oeis.org/A141352): Expansion of (1-2x-5x^2-7x^3+x^6)/((1-x)(1-x^3)^2).
+  - [A141353](https://oeis.org/A141353): a(n) = Catalan(n) + 2^n - 0^n.
+  - [A141354](https://oeis.org/A141354): Expansion of (1-5\*x-x^2+x^3)/((1+x)\*(1-x)^3).
+  - **Result:** We proved [Mathar’s two recurrences](papers/A141351-A141354/main.pdf) for `n >= 4` and evaluated both Hankel transforms. For each `n >= 2`, the Hankel determinant of size `n+1` has exactly two simple real zeros as a polynomial in the geometric base.
 
 - **[A152009 / A214972](papers/A214972-A152009/)**
   - [A152009](https://oeis.org/A152009) (published): (L)-sieve transform of {1,4,7,10,...,3n-2,...} (A016777).
