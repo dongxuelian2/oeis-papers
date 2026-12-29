@@ -1,0 +1,166 @@
+\documentclass[9pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={Catalan Numbers with a Geometric Perturbation},
+  pdfauthor={Qichao Wang and Daoyu Dong}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\oeis}[1]{\href{https://oeis.org/A#1}{A#1}}
+\title{Catalan Numbers with a Geometric Perturbation}
+\author{Qichao Wang\\{\small Hebei University of Technology, Tianjin, China}\\[0.4em]Daoyu Dong\\{\small University of Electronic Science and Technology of China, Chengdu, China}}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove two recurrences conjectured by R.~J. Mathar for every $n\ge4$, determine their exceptional terms at $n=3$, and evaluate the corresponding Hankel transforms
+recorded by P.~Barry. Keeping the geometric base $t$ variable gives a determinant polynomial
+of degree $2n$ for each matrix size $n+1\ge3$. It has exactly two real zeros, both simple.
+After multiplication by $n^3$ they converge to $(-15\pm9\sqrt5)/2$.
+\end{abstract}
+
+\section{Two recurrences and two Hankel transforms}
+Write $C_k=\binom{2k}{k}/(k+1)$ and put
+\[
+ a_0(t)=1,\qquad a_k(t)=C_k+t^k\quad(k\ge1),\qquad
+ D_n(t)=\det\bigl(a_{i+j}(t)\bigr)_{0\le i,j\le n}.
+\]
+The bases $1$ and $2$ give Barry's \oeis{141351} and \oeis{141353}, respectively.
+Mathar proposed recurrences for these entries on October 15, 2014 and November 15, 2012 \cite{oeis}.
+Their common form follows by applying the Catalan recurrence first.
+
+\begin{theorem}\label{th:rec}
+For $n\ge4$, writing $a_k=a_k(t)$, we have
+\[
+ (n+1)a_n+(2-4n-2nt)a_{n-1}
+ +\bigl((8n-12)t+(n-1)t^2\bigr)a_{n-2}+(10-4n)t^2a_{n-3}=0.
+\]
+At $n=3$ the left side equals $2t^2$, giving $2$ for \oeis{141351} and $8$ for \oeis{141353}.
+\end{theorem}
+\begin{proof}
+Set $b_k=(k+1)a_k+(2-4k)a_{k-1}$. The left side is $b_n-2tb_{n-1}+t^2b_{n-2}$.
+For $k\ge2$, the Catalan terms cancel, giving $b_k=t^{k-1}((t-4)k+t+2)$.
+For $n\ge4$ the expression therefore vanishes by the second difference of an affine function.
+At $k=1$ the formula would give $2t-2$, whereas $a_0=1$ gives $b_1=2t$.
+The discrepancy enters at $n=3$ with multiplier $t^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:det}
+Define $q_0=1$, $q_1=1-t$, $q_{k+1}=(2-t)q_k-q_{k-1}$ for $k\ge1$. Then
+\begin{align}
+ D_n(t)&=\left(\sum_{k=0}^n q_k\right)^2-n\left(1+\sum_{k=0}^n q_k^2\right) \label{eq:gram}\\
+ &=1+2\sum_{k=1}^n(q_k-1)-\sum_{1\le i<j\le n}(q_i-q_j)^2. \label{eq:var}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $x=2-2\cos\theta$ the recurrence gives the shifted Chebyshev polynomials
+$q_k(x)=\cos((k+1/2)\theta)/\cos(\theta/2)$ \cite{dlmf}.
+The measure $(1+\cos\theta)\,d\theta/\pi$ on $(0,\pi)$ makes these polynomials orthonormal
+by cosine orthogonality. Its $k$th moment in $x$ is
+$(4^{k+1}/\pi)\int_0^{\pi/2}\sin^{2k}u\cos^2u\,du=C_k$ by the beta integral.
+To obtain $a_k(t)$, add evaluation at $t$ and subtract evaluation at $0$.
+Since $q_k(0)=1$ and the leading coefficients are $(-1)^k$, changing from monomials
+to the $q_k$ preserves the Gram determinant and gives $I+vv^\top-ee^\top$,
+where $v=(q_0(t),\ldots,q_n(t))^\top$ and $e$ is the all-ones vector.
+The identity $\det(I+AB)=\det(I+BA)$ reduces the determinant to
+$(1+v^\top v)(1-e^\top e)+(e^\top v)^2$. Expanding gives \eqref{eq:var}.
+\end{proof}
+
+\begin{corollary}\label{cor:oeis}
+The sequences $D_n(1)$ and $D_n(2)$ are \oeis{141352} and \oeis{141354}, respectively.
+\end{corollary}
+\begin{proof}
+At $t=1$ the $q_k$ repeat $(1,0,-1,-1,0,1)$. For $n=3m+r$, $r=0,1,2$,
+the squared sum in \eqref{eq:gram} takes the values $(1,1,0)$ and the sum of squares
+takes $(2m+1,2m+1,2m+2)$. At $t=2$ the block is $(1,-1,-1,1)$, giving
+$D_n(2)=(1+(-1)^n)/2-n(n+2)$, in agreement with W.~I. Hurt's formula \cite{oeis}.
+Summing by residue class using $\sum_{m\ge0}m^2y^m=y(1+y)/(1-y)^3$ gives
+\[
+ \sum_{n\ge0}D_n(1)z^n=\frac{1-2z-5z^2-7z^3+z^6}{(1-z)(1-z^3)^2},\qquad
+ \sum_{n\ge0}D_n(2)z^n=\frac{1-5z-z^2+z^3}{(1+z)(1-z)^3}.\qedhere
+\]
+\end{proof}
+
+\section{Real zeros of the determinant}
+The first two polynomials are $D_0=1$ and $D_1=1-2t$. From size three onward the negative
+axis contributes a second zero. The sum of squared differences in \eqref{eq:var} controls both signs.
+
+\begin{theorem}\label{th:zeros}
+For $n\ge2$, $D_n$ has degree $2n$ and exactly two real zeros $\alpha_n<0<\beta_n$.
+Both are simple, and
+\[
+ \alpha_n<\alpha_{n+1}<0<\beta_{n+1}<\beta_n,\qquad
+ \lim_{n\to\infty} n^3\alpha_n=\frac{-15-9\sqrt5}{2},\qquad
+ \lim_{n\to\infty} n^3\beta_n=\frac{-15+9\sqrt5}{2}.
+\]
+\end{theorem}
+\begin{proof}
+The coefficient of $t^{2n}$ in \eqref{eq:gram} is $1-n$, and $D_n(0)=1$.
+Write $d_i=q_i(t)-1$, $S=\sum_{i=1}^n d_i$, $W=\sum_{i=1}^n d_i^2$ and
+$V=nW-S^2$. Thus $D_n=1+2S-V$. Completing the square gives
+\begin{equation}\label{eq:nest}
+ n D_{n+1}=(n+1)D_n-(n d_{n+1}-S-1)^2.
+\end{equation}
+In particular, negativity persists as the matrix grows.
+
+\smallskip\noindent\textit{Positive axis.}
+Put $\theta_j=\pi/(2j+1)$ and $\tau_j=2-2\cos\theta_j$ for $j\ge1$.
+For $t=2-2\cos\theta$ with $0<\theta\le\theta_n$, each gap
+\[
+ q_{k-1}-q_k=2\sin(k\theta)\tan(\theta/2),\qquad 1\le k\le n,
+\]
+is positive with positive derivative in $\theta$, since $k\theta<\pi/2$.
+Thus every $q_i$ with $1\le i\le n$ decreases and every difference $q_i-q_j$ with
+$i<j\le n$ increases. Equation \eqref{eq:var} gives $D_n'(t)<0$ there.
+On $[\theta_n,\theta_{n-1}]$, the cosine formula gives $q_n\le0$
+and $0\le q_i\le1$ for $i<n$. Hence $D_n\le-1$ on $[\tau_n,\tau_{n-1}]$.
+Starting from $D_1(t)<0$ for $t\ge\tau_1=1$, induction via \eqref{eq:nest}
+gives $D_n(t)<0$ for $t\ge\tau_n$. This proves existence, uniqueness and simplicity.
+At $t=\beta_n$, adding $d_{n+1}$ in \eqref{eq:var} strictly decreases the determinant
+because $q_{n+1}<1$ for $0<\theta<\theta_n$. Thus $\beta_{n+1}<\beta_n$.
+
+\smallskip\noindent\textit{Negative axis.}
+Write $t=-u$ with $u>0$. The recurrence gives
+\[
+ \sum_{i\ge0} q_i(-u)z^i=\frac{1-z}{(1-z)^2-uz},
+ \qquad d_i=\sum_{k=1}^i\binom{i+k}{2k}u^k.
+\]
+In particular $0<d_1<\cdots<d_n$. The logarithmic derivatives $h_i=d_i'/d_i$
+(primes now denote $u$-derivatives) also increase with $i$.
+Indeed the coefficient ratios for $d_{i+1}$ over $d_i$ are
+$(i+1+k)/(i+1-k)$, strictly increasing for $1\le k\le i$.
+Writing $a_k,b_k$ for the coefficients of $d_{i+1},d_i$ and $b_{i+1}=0$,
+pairing indices in $d_{i+1}'d_i-d_{i+1}d_i'$ gives
+$\sum_{k>\ell\ge1}(k-\ell)(a_k b_\ell-a_\ell b_k)u^{k+\ell-1}>0$.
+Consequently
+\[
+ \frac{SW'}2-WS'=\sum_{i<j}d_i d_j(d_j-d_i)(h_j-h_i)>0.
+\]
+Hence $V/S^2=nW/S^2-1$ increases. Multiplying by the positive increasing factor
+$S^2/(1+2S)$ shows that $V/(1+2S)$ has positive derivative. It runs from zero
+to infinity since $S\sim u^n$ and $V\sim(n-1)u^{2n}$ at infinity.
+Its crossing of $1$ gives the unique simple negative zero.
+There $1+2S=V\le S(nd_n-S)$, so $nd_{n+1}-S>2$.
+Equation \eqref{eq:nest} gives $D_{n+1}(\alpha_n)<0$ and thus $\alpha_{n+1}>\alpha_n$.
+
+\smallskip\noindent\textit{Scale.}
+For fixed real $c$ take $t=c/n^3$. Uniformly for $1\le i\le n$ the binomial expansion above gives
+$d_i=-ci(i+1)/(2n^3)+O_c(n^{-2})$, since the tail is bounded by
+$\sum_{k\ge2}(4|c|/n)^k/(2k)!$.
+Riemann sums give $S\to-c/6$ and $nW\to c^2/20$. Therefore
+\[
+ D_n(c/n^3)\longrightarrow 1-c/3-c^2/45.
+\]
+Bracketing each simple root of this quadratic by fixed arguments of opposite sign
+and using uniqueness on each half-axis proves both limits.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} P. Barry, \oeis{141351}, \oeis{141352}, \oeis{141353} and \oeis{141354},
+\emph{The On-Line Encyclopedia of Integer Sequences}, June 27, 2008, with subsequent contributions.
+\bibitem{dlmf} NIST, \emph{Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/18.5.E3}{Eq.~(18.5.3)}, Chebyshev polynomials of the third kind.
+\end{thebibliography}
+\end{document}
