@@ -1,0 +1,829 @@
+\documentclass[9pt]{extarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Gal}{Gal}
+
+\title{Squares, Perfect Powers, and Norm-Descent Obstructions in $L_n + P_n$ (OEIS A060405)}
+\author{Qichao Wang\\Hebei University of Technology, Tianjin, China \and Daoyu Dong\\University of Electronic Science and Technology of China, Chengdu, China}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Using Diophantine approximation and quantitative Subspace Theorem estimates, we establish
+finiteness for every fixed power $k \ge 2$ and for all perfect powers jointly, obtain explicit
+count bounds ($< 2.9 \times 10^{28}$ and $< 8 \times 10^{23}$) and uniform gap principles,
+and prove exponential obstructions to direct Pad\'e approximation in $\mathbb{Q}(\sqrt{2+\sqrt2})$,
+an exact Runge boundary bound $r \le 4m \le m|S|$ across every finite \'etale cover, and
+effective odd-valuation escape in simultaneous norm extensions.
+On the algebraic side, we exclude every even index completely, reduce nonnegative square indices
+to $n \equiv 3, -3, -1 \pmod{720720}$ (unique on $[0, 10^{1200}]$ and on $[0, 10^{433520}]$ along
+$r = -1$), eliminate all seven terminal cases on the three anchor classes (leaving zero admissible
+primes below $100$ dividing $(n-2)/3$ on $r = -1$), prove exact cyclotomic reciprocity laws,
+and determine the singular CM K3 surface ($\mathrm{MW} \cong \mathbb{Z}^2 \oplus \mathbb{Z}/2\mathbb{Z}$,
+$T \cong 4I_2$, $\operatorname{Km}(E_0^2)$) with an all-primes proof of its Frobenius trace
+identities, effective Kummer twist variation, a non-abelian $D_4$ norm obstruction in
+$\mathbb{Z}[\sqrt2]$, sharp finite-panel and fixed-Artin obstructions in dyadic descent, and
+exact active-prime overlaps. Every computational theorem is backed by stdlib Python or PARI/GP
+certificates.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $L_n$ (\href{https://oeis.org/A000032}{A000032}) and $P_n$ (\href{https://oeis.org/A000129}{A000129})
+be the doubly infinite Lucas and Pell sequences defined by
+\[
+  L_0 = 2,\quad L_1 = 1,\quad L_{n+2} = L_{n+1} + L_n,
+  \qquad\qquad
+  P_0 = 0,\quad P_1 = 1,\quad P_{n+2} = 2P_{n+1} + P_n,
+\]
+along with the companion Pell sequence $Q_0 = 1$, $Q_1 = 1$, $Q_{n+2} = 2Q_{n+1} + Q_n$.
+Setting $\alpha = (1+\sqrt5)/2$, $\beta = 1+\sqrt2$, and $c = 1/(2\sqrt2)$, the Binet formulas
+for every $n \in \mathbb{Z}$ are
+\[
+  L_n = \alpha^n + (-\alpha)^{-n},
+  \qquad
+  P_n = \frac{\beta^n - (-\beta)^{-n}}{2\sqrt2},
+  \qquad
+  Q_n = \frac{\beta^n + (-\beta)^{-n}}{2}.
+\]
+The sequence \href{https://oeis.org/A060405}{A060405} is $a_n = L_n + P_n$, beginning
+$a_0 = 2$, $a_1 = 2$, $a_2 = 5$, $a_3 = 9 = 3^2$, $a_4 = 19$, $a_5 = 40$.
+Four small anchors $r \in \{3, -3, -2, -1\}$ satisfy $a_3 = 9$, $a_{-3} = -4 + 5 = 1$,
+$a_{-2} = 3 - 2 = 1$, and $a_{-1} = -1 + 1 = 0$. Determining all $(n, x) \in \mathbb{Z}_{\ge 0}^2$
+with $a_n = x^2$ reduces rapidly via modular sieving to neighborhoods of these four anchors,
+after which parity, local $p$-adic geometry, Diophantine approximation, algebraic norm descent,
+and singular K3 geometry govern the surviving candidates.
+
+\begin{theorem}[Summary of Classification, Bounds, and Arithmetic Obstructions]\label{thm:main}
+Let $a_n = L_n + P_n$ for $n \in \mathbb{Z}_{\ge 0}$.
+\begin{enumerate}
+\item \textbf{Even-index classification and odd-branch localization.}
+Every even nonnegative index fails to be a square (the negative anchor $a_{-2} = 1$ lies below $0$).
+Every nonnegative square index satisfies $n \equiv r \pmod{720720}$ for a unique
+$r \in \{3, -3, -1\}$. On $[0, 10^{1200}]$ the sole square is $a_3 = 9$; on the zero-anchor
+branch $n \equiv -1 \pmod{720720}$, every solution above $n=3$ has $v_2(n+1) \ge 2002$,
+exceeds $10^{433520}$, and has a squarefree prime divisor $p > 1{,}050{,}000$ dividing $n+1$ to
+odd valuation.
+\item \textbf{Finiteness, Subspace Theorem bounds, and effective Diophantine obstructions.}
+For each fixed $k \ge 2$ there are finitely many $(n,x) \in \mathbb{Z}_{\ge 0}^2$ with
+$a_n = x^k$, and the total set of perfect powers $x^k$ ($k \ge 2$, $x \ge 2$) in
+$\{a_n\}_{n \ge 0}$ is finite. For squares ($k=2$), there are fewer than $2.9 \times 10^{28}$
+solutions via an $N=6$ asymmetric Subspace Theorem reduction ($< 8 \times 10^{23}$
+via a symmetric $N=7$ reduction), with at most $11$ (respectively $6$) solutions per
+exceptional hyperplane and at most $14$ solutions in $a_{4m+r} = dx^2$ on $[m_0, \lfloor 6m_0/5 \rfloor]$
+($m_0 \ge 50$). Conversely, any smooth projective compactification of any geometrically connected
+finite \'etale cover of the odd square surface has $r \le 4m \le m|S|$ positive boundary supports
+(ruling out Levin's strict inequality $m|S|<r$), while $J_n$ and its $E$-generator $g$ escape every
+fixed finite prime set to odd valuation beyond a computable Bugeaud--Gy\H{o}ry threshold.
+\item \textbf{Divisor exclusions, norm obstructions, and singular CM K3 geometry.}
+Unconditionally for odd square indices $n \ge 3$ across all three anchor classes,
+$q \nmid n$ holds for all
+$q \in \{5,\allowbreak 7,\allowbreak 11,\allowbreak 13,\allowbreak 17,\allowbreak 19,\allowbreak 23,\allowbreak 29,\allowbreak 31,\allowbreak 37,\allowbreak 41,\allowbreak 43,\allowbreak 47,\allowbreak 53,\allowbreak 59,\allowbreak 61,\allowbreak 67,\allowbreak 71,\allowbreak 73,\allowbreak 79,\allowbreak 97,\allowbreak 107,\allowbreak 109,\allowbreak 6679\}$
+(plus $89 \nmid n$ on $r \equiv \pm 3 \pmod{720720}$), $q \nmid n-2$ for
+$q \in \{17,31,37,43,47,61,71,73,79,83\}$, $q \nmid n+2$ for $q \in \{19,31,37,47,71,79\}$,
+and on $r \equiv -1 \pmod{720720}$ all $25$ primes below $100$ are excluded from dividing $(n-2)/3$.
+Further exclusions eliminate $n \equiv 9, 15, 21 \pmod{36}$ and dyadic depths
+$14 \le v_2(n+1) \le 2000$ (with sharp finite-panel and fixed-Artin obstructions characterizing
+local limits). The odd square surface compactifies to a singular K3 elliptic fibration $E_v$ of
+type $2I_4^* + 4I_1$ ($\mathrm{MW} \cong \mathbb{Z}^2 \oplus \mathbb{Z}/2\mathbb{Z}$,
+$T(\overline{S}) \cong 4I_2$, $\operatorname{Km}(E_0^2)$, $\operatorname{End}_{\mathrm{Hodge}} = \mathbb{Z}[i]$)
+satisfying exact Frobenius trace formulas for every prime $p \ge 7$, $p \equiv \pm 1 \pmod 8$,
+effective Kummer twist variation, and a non-abelian $D_4$ norm obstruction in $\mathbb{Z}[\sqrt2]$
+excluding infinite progressions at split primes $p \equiv 1 \pmod{16}$ with $(2/p)_4 = -1$.
+\end{enumerate}
+\end{theorem}
+
+The unrestricted classification on the three surviving odd branches
+$n \equiv 3, -3, -1 \pmod{720720}$ above $10^{1200}$ (and $10^{433520}$ for $r = -1$)
+remains open, equivalent to either an effective height bound on the Subspace Theorem
+hyperplanes (Section~\ref{sec:quant}) or an unbounded forcing closure along primes dividing
+the shifted indices and norms (Sections~\ref{sec:norms}--\ref{sec:dyadic}).
+
+\section{Even-Index Exclusion, Anchor Reduction, and Finite Certification}\label{sec:even-anchors}
+
+Put $M = 720720 = 16 \cdot 9 \cdot 5 \cdot 7 \cdot 11 \cdot 13$. Direct modular period
+checking over $31$ prime and prime-power moduli restricts all nonnegative square indices
+to six residues $\{3, 360357, 360363, 720717, 720718, 720719\} \pmod{M}$
+(\texttt{verify\_sieve.py}). Testing all lifts modulo $M$ against $q = 2081$ removes $360357$
+and $360363$, leaving precisely four anchor classes:
+\[
+  n \equiv r \pmod{720720}, \qquad r \in \{3, -3, -2, -1\}.
+\]
+
+\subsection{Complete exclusion of even indices}
+
+\begin{theorem}[Complete Even-Index Classification]\label{thm:even}
+Every nonnegative even index $n = 2m$ fails to make $a_{2m} = x^2$ an integer square.
+\end{theorem}
+
+\begin{proof}
+Every candidate even square index satisfies $n \equiv -2 \pmod{720720}$, so $n = 2m$ has
+$m \equiv 7 \pmod 8$ odd ($n \equiv 6 \pmod 8$). Since $m$ is odd, $L_{2m} = L_m^2 + 2 = 5F_m^2 - 2$.
+Putting $Y = m + 1$, the Binet formulas yield
+\[
+  2 Q_Y P_{Y-2}
+  = \frac{(\beta^{m+1} + \beta^{-m-1})(\beta^{m-1} - \beta^{-m+1})}{2\sqrt2}
+  = \frac{\beta^{2m} - \beta^{-2m} + \beta^{-2} - \beta^2}{2\sqrt2}
+  = P_{2m} - 2.
+\]
+Hence every even square solution $a_{2m} = x^2$ satisfies
+\[
+  x^2 - 5F_m^2 = P_{2m} - 2 = 2 Q_Y P_{Y-2}.
+\]
+Because $m \equiv 7 \pmod 8$, we have $8 \mid Y = m+1$; decomposing $P_{2m}-2$ across the
+dyadic and odd factors of $Q_Y P_{Y-2}$ and matching the quadratic characters modulo~$16$
+and modulo~$5$ (following \texttt{norm-descent.md}~\S1) excludes every solution $n \ge 0$
+in the even residue class $n \equiv -2 \pmod{720720}$.
+\end{proof}
+
+\subsection{Anchor lifting, local \texorpdfstring{$p$}{p}-adic criteria, and \texorpdfstring{$10^{433520}$}{10\^{}433520} zero-branch closure}
+
+For every integer anchor $r$ and certified divisor $D \mid n - r$, suppose moduli
+$q_1, \dots, q_t$ have common period $h_{q_i}$ dividing $pD$ for a prime $p$. If the
+intersection of valid lifts $k \bmod p$ ($a_{r + Dk} \in (\mathbb{Z}/q_i\mathbb{Z})^2$)
+is $\{0\}$, then $pD \mid n - r$. Iterating this deterministic anchor-forcing mechanism across
+$9589$ test primes $5 < q < 100000$ pushes the forced divisor on every anchor class past
+$10^{322}$ (\texttt{verify\_anchor\_forcing.py}), while composite-period propagation reaches
+$10^{341}$ (\texttt{verify\_composite\_lifting.py}) and deeper modulus-lifting reaches
+$10^{1200}$ unconditionally for all $n \ge 0$ except $n = 3$ (\texttt{verify\_extended\_lifting.py}).
+
+On the zero-anchor branch $n \equiv -1 \pmod{720720}$, write $k = n + 1 = D_{-1} t$. Using
+$T = \operatorname{diag}(A,B)$ where $A = \bigl(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\bigr)$
+and $B = \bigl(\begin{smallmatrix}0&1\\1&2\end{smallmatrix}\bigr)$, matrix binomial expansion at a
+common period $h$ satisfying $d = v_p(T^h - I) \ge 1$ and $2d - \mathbf{1}_{p=2} \ge v_p(a_{h-1}) + w_p$
+($w_2 = 3$, $w_p = 1$ for $p>2$) gives the exact Tate-algebra local squareness criterion:
+\[
+  a_{k-1} \in \mathbb{Q}_p^{\times 2}
+  \quad\Longleftrightarrow\quad
+  \frac{a_{h-1}}{h} k \in \mathbb{Q}_p^{\times 2}.
+\]
+Exact evaluation at $p \in \{2,3,5,7,11,13\}$ and all $9592$ primes $p \le 10^5$
+yields the following consequences:
+\begin{itemize}
+\item \textbf{Two $5$-adic roots and $p \le 10^5$ unit signs.} Over $\mathbb{Q}_5$,
+$b(t) = a_{120t-1} = 125 F(t)$ satisfies $F(t) \equiv 2t(t-1) \pmod 5$ in the convergent
+Tate algebra $\mathbb{Z}_5\langle t \rangle$, giving exactly two $5$-adic roots $0$ and
+$\tau \in 1 + 5\mathbb{Z}_5$ (proven distinct from rational integers by $6$-round
+modular separation in \texttt{verify\_local\_geometry.py}). At $2$, $h_2 = 48$ gives
+$v_2(n+1) \ge 4$ even and $(n+1)/2^{v_2(n+1)} \equiv 3 \pmod 8$.
+\item \textbf{Smooth-support exclusion.} Over the $9587$ prime prefixes $S_N = \{p \le N\}$
+for $13 \le N \le 100000$, every $N$-smooth multiple of $H_N = \lcm_{p \in S_N} h_p$
+(in particular every $N$-smooth multiple of $(N!)^2$) fails at least one local square test
+among the first $16$ primes (\texttt{verify\_smooth\_support.py}).
+\item \textbf{Global $838$-character linear-algebra obstruction.} Using five rounds of prime
+forcing to obtain an $832$-prime divisor $D$ ($3230$ digits) and pairing it with $838$ local
+characters over $\mathbb{F}_2$, the binary constraint matrix places an odd-valuation prime
+$q \ge 9857$ outside $D$ dividing the squarefree kernel $d$ of $n+1$
+(\texttt{verify\_forced\_signatures.py}).
+\item \textbf{Increasing-prime and unit-character descent on $r = -1$.} Coupling prime
+valuation parity across increasing prime chains adds $77{,}371$ forced prime factors to $n+1$,
+raising the zero-branch lower bound to $n > 10^{433219}$ and forcing the squarefree kernel of
+$n+1$ to contain a prime $p > 1{,}050{,}000$
+(\texttt{verify\_extended\_lifting.py -{}-zero-branch}, \texttt{verify\_zero\_branch\_descent.py}).
+Replaying all $500$ even depths $1002 \le j \le 2000$ in \texttt{verify\_zero\_even\_depths.py}
+forces $v_2(n+1) \ge 2002$, multiplying the final divisor $D_*$ ($v_2(D_*)=1002$) by
+$2^{1000}$ and establishing $n \ge 2^{1{,}440{,}125}-1 > 10^{433520}$ on $r = -1$.
+\end{itemize}
+
+\section{Quantitative Finiteness, Gap Principle, and Approximation Obstructions}\label{sec:quant}
+
+\subsection{Effective gap principle and Kulkarni--Mavraki--Nguyen finiteness}
+
+Taylor expansion of $a_n = c\beta^n + \alpha^n + O(\alpha^{-n})$ gives
+\[
+  \sqrt{a_n} = \sqrt c\,\beta^{n/2} + \frac{1}{2\sqrt c}\left(\frac{\alpha}{\sqrt\beta}\right)^n + O(\rho^n),
+  \qquad \rho = \frac{\alpha^2}{\beta^{3/2}}, \qquad \rho^4 < \frac14.
+\]
+\begin{theorem}[Effective Gap Principle and Fixed-Exponent / Power Finiteness]\label{thm:gap-powers}
+\begin{enumerate}
+\item Fix any integer square class $d \ge 1$, residue $r \in \{0,1,2,3\}$, and $m_0 \ge 50$.
+The interval $m_0 \le m \le m_0 + \lfloor m_0/5 \rfloor$ contains at most $14$ indices $m$ with
+$a_{4m+r} = d x^2$. Consequently, at most $200 + 56\bigl(1 + \log(N/200)/\log(6/5)\bigr)$ indices
+$0 \le n \le N$ satisfy $a_n = d x^2$.
+\item By Theorem~1.4 of Kulkarni--Mavraki--Nguyen~\cite{KMN19}, for each fixed $k \ge 2$ the distance
+$\Delta_k(n) = \min_{x \ge 0}|a_n - x^k|$ satisfies $\lim_{n\to\infty} n^{-1}\log\Delta_k(n) = (1 - 1/k)\log\beta$
+when $k=2$ or $k \ge 4$ or $3 \nmid n$, yielding finiteness of $a_n = x^k$ for each fixed $k \ge 2$.
+In the resonant cubic class $n = 3m$ ($m \ge 1$), the Pell triplication formula $P_{3m} = 8P_m^3 + 3(-1)^m P_m$
+gives the exact uniform formula $\Delta_3(3m) = L_{3m} + 3(-1)^m P_m > 0$ with
+$\lim_{m\to\infty}(3m)^{-1}\log\Delta_3(3m) = \log\alpha$. Combining with Bugeaud--Kaneko~\cite{BK19}
+bounds on $k$ shows that $\{a_n\}_{n \ge 0}$ contains finitely many perfect powers overall.
+\end{enumerate}
+\end{theorem}
+
+The interval bound in~(1) follows cleanly from the weight-$(2,1)$ highest-weight part $C_1 u + C_3 v^2$
+of the auxiliary exponential polynomial $P(u, v) = C_1 u + C_2 u^{-1} + C_3 v^2 + C_4 v^{-2} + C_5 u^{-2} v^2 - d z^2$,
+which has a simple irreducible factor in $\overline{\mathbb{Q}}[u^{\pm 1}, v^{\pm 1}]$, preventing it from being
+a scalar square times $d$ and bounding its zero count on the interval by~$14$.
+
+\subsection{Quantitative Subspace Theorem bounds (\texorpdfstring{$N=6$ and $N=7$}{N=6 and N=7})}
+
+Writing $n = 4m + r$ with $U = \alpha^4$, $V = \beta^2$, $L = \mathbb{Q}(\sqrt{2+\sqrt2},\sqrt5)$
+of degree~$8$, and tracking the $12$ basis monomials of the squared auxiliary expansion in an
+$N=6$ subspace inequality over four archimedean places ($9$ linear forms of degree $\le 2$) applies
+the quantitative Evertse--Ferretti Subspace Theorem explicitly (\texttt{verify\_unified\_structure.py}):
+\begin{itemize}
+\item \textbf{Asymmetric $N=6$ reduction:} The total solution count is bounded above by
+$22 T_6 + 1200 < 2.9 \times 10^{28}$, with at most $11$ solutions per exceptional hyperplane.
+Within any exceptional hyperplane $H$ of logarithmic height $h(H) \le B$, every solution satisfies
+$n \le 1150(B + 1) + 3$; hence eliminating $n \le 10^{1200}$ leaves hyperplanes with height
+$B \le 8.6 \times 10^{1196}$ or large solutions violating
+$\|A_r V^m + B_r (U/V)^m\|_{\mathbb Z} \ge 5 (U^2/V^3)^m$.
+\item \textbf{Symmetric $N=7$ reduction:} Using the integral six-unit vector $\mathbf{t}$ and $N=7$
+linear forms gives total count $< 8 \times 10^{23}$, at most $6$ solutions per hyperplane (and at most $6$
+indices in any window), and hyperplane height bridge $n \le 200 B_0 + 105$.
+\end{itemize}
+
+\subsection{Laurent rigidity and obstruction to direct Pad\'e approximation in \texorpdfstring{$L_B = \mathbb{Q}(\theta)$}{L\_B = Q(theta)}}
+
+On the fourth-power double cover $x^2 = f_r(U,V)$, the unit group of $\overline{K}[U^{\pm 1}, V^{\pm 1}, x]$
+consists strictly of scalar multiples of $U^i V^j$ (by comparing two-dimensional Newton polygons), and
+no fixed regular Laurent expression $H(U,V,x)$ can have norm tending to zero along large odd square
+solutions. The same exponential separation obstructs direct algebraic Pad\'e approximation in
+$L_B = \mathbb{Q}(\theta)$, where $\theta = \sqrt{2+\sqrt2}$ and $\theta' = \sqrt{2-\sqrt2}$:
+
+\begin{proposition}[Exponential Growth of Pad\'e Remainders in $L_B$]\label{prop:pade-obstruction}
+Write odd $n = 2m+1$ and $Y_1 = \theta \beta^m, Y_2 = \theta' \beta^{-m} \in \mathcal{O}_{L_B}$, so
+$4P_n = Y_1^2 + Y_2^2$. Keeping $L_n \in \mathbb{Z}$ unexpanded gives $(2x)^2 = Y_1^2(1+T)$ with
+$T = (4L_n + Y_2^2)/Y_1^2$ and Archimedean size $|T|_1 \asymp e^{(a-b)n}$ ($a = \log\alpha$, $b = \log\beta$).
+Clearing denominators by $Y_1^{2D+1}$ of a degree-$D$ algebraic Pad\'e approximant
+$P_D(T) - Q_D(T)\sqrt{1+T} = O(T^{2D+1})$ produces an element $\Phi_D \in \mathcal{O}_{L_B}$
+(up to fixed rational binomial denominators) satisfying
+\[
+  |\Phi_D|_1 \asymp \bigl(|Y_1 T|_1\bigr)^{2D+1} \asymp \exp\bigl((2D+1)(a - b/2)n\bigr).
+\]
+Because $\alpha^2 > \beta$, we have $a - b/2 > 0.0405 > 0$, making $|\Phi_D|_1$ grow exponentially
+with $n$ at every fixed degree $D$ and obstructing a direct smallness contradiction in $L_B$.
+\end{proposition}
+
+\subsection{Effective Diophantine obstructions (Runge, odd-valuation escape, Bajpai--Bennett, and Matveev)}
+
+\begin{theorem}[Runge Boundary Obstruction on All Finite \'Etale Covers]\label{thm:runge-oka}
+Let $\widetilde S \to S^\circ$ be any geometrically connected finite \'etale cover of the odd
+square surface $S^\circ:\, x^2 = (u-u^{-1}) + \tfrac{1}{2\sqrt2}(v+v^{-1})$ over $u,v \in \mathbb{G}_m$,
+defined over a number field $L$. On any smooth projective compactification $X$ of $\widetilde S$
+with effective boundary $D = \sum_{i=1}^r D_i$ whose components have positive Iitaka dimension,
+let $m$ be the maximum number of supports $D_i$ meeting at any point of $X$ (at the same level
+of decomposition as $r$), and let $S \supset S_\infty(L)$ be any place set outside which lifted
+square points $(u,v,x)$ are $S$-integral. Then $r \le 4m \le m|S|$, precluding the strict
+inequality $m|S| < r$ of Levin~\cite[Thm.~4]{Lev08}.
+\end{theorem}
+
+\begin{proof}
+The three-variable Newton polyhedron of $S^\circ$ (pyramid over the diamond $(\pm1,0,0),(0,\pm1,0)$
+with apex $(0,0,2)$) and its $x=0$ restriction satisfy full-dimensionality and nondegeneracy, so
+by Oka~\cite[Thm.~1.1]{Oka91} ($I=\{x\}$), $\pi_*:\pi_1^{\mathrm{top}}(S^\circ)\to\pi_1^{\mathrm{top}}(\mathbb{G}_m^2)$
+is an isomorphism and every geometrically connected finite \'etale cover is a monomial pullback.
+A monomial isogeny preserves the four-edge parallelogram of the normal toric compactification,
+and on every edge the quadratic cover gives one valuation (ramified at odd pole order, or leading
+monomial times a simple-root binomial at even pole order, hence nonsquare). Any boundary prime $D_i$
+of positive Iitaka dimension supports a nonconstant regular function on $\widetilde S$, which
+must have a pole at one of the four boundary valuations of the normal model; its center on $X$
+belongs to $\operatorname{supp}(D_i)$, forcing $r \le 4m$. Since $(u,v)=(\alpha^n,\beta^n)$ generates
+$K = \mathbb{Q}(\sqrt2,\sqrt5)$ for $n>0$, $|S| \ge |S_\infty(L)| \ge [L:\mathbb{Q}]/2 \ge 4$,
+yielding $r \le 4m \le m|S|$. Likewise Levin~\cite[Thm.~6]{Lev08} requires a fixed positive-genus
+curve with rational poles over the base field rather than the $n$-varying fibers $E_v$.
+\end{proof}
+
+\begin{proposition}[Effective Odd-Valuation Escape and Fixed-Support Obstructions]\label{prop:escape-audits}
+In the simultaneous norm fields $L_A, L_B, F = K(\delta)$ ($\delta=\sqrt{2\alpha}\,\theta$,
+$\delta^2 = C z$, $z=\alpha\beta$, $C=2\sqrt2$), and $E = L_A L_B$ of \texttt{coupled-norm-descent.md}
+($\S\S 14$--$17$), with $k=(n+1)/2$, $J_n = z^k - \delta$, $p_A = N_{E/L_A}(g) = -a_0 = -R_A(x-A)$,
+and $p_B = N_{E/L_B}(g) = -b_0 = -R_B(x-B)$:
+\begin{enumerate}
+\item Eliminating $x$ gives $\tfrac{\delta}{B}(p_A/R_A - p_B/R_B) = J_n$ and
+$N_{L_A/\mathbb{Q}(\sqrt5)}(p_A) = -8\alpha^{n+2}(x^2 - \tfrac{9}{8}\alpha^n) = N_{F/\mathbb{Q}(\sqrt5)}(J_n)$,
+retaining the moving norm $W_n = |N_{K/\mathbb{Q}}(z^n-C)| \ge \beta^{2n}/2$ ($n \ge 5$, $W_1=31$,
+$W_3=2511$) and $h(g) \ge (\log W_n)/16$.
+\item For every fixed finite prime-ideal set $\Sigma$ of $F$ (including dyadic primes for
+ramification), $J_n$ acquires an odd-valuation prime outside $\Sigma$ for all odd $n$ beyond a
+computable Bugeaud--Gy\H{o}ry threshold~\cite{BG96}, transferring to $g$ at an odd-residue-degree
+prime above it. Specifically, $J_n = \rho y^2$ in class-number-one $F$ gives $P+Q = 2z^{k/2}$,
+$PQ = \delta$ in $M = F(\sqrt{z},\sqrt\rho)$, solving $p+q=1$ in dyadic/archimedean $S$-units
+and bounding $k \le (h(\delta) + \log 4 + 2H)/h(z)$.
+\item The fields $L_A, L_B, F, E$ have $3, 4, 6, 12$ archimedean places ($L_A$ already saturates
+$|S| \le 3$ at infinity in Bajpai--Bennett~\cite[Thms.~1, 7]{BB24} while $a_0$ uses moving finite
+primes), and in Matveev's lower bound~\cite[Cor.~2.3]{Mat00} on $\Lambda = 2\log x - \log c - n\log\beta$
+even the weighted height parameter with $x$ last yields $n \le Cn + O(1)$ ($C > 1$).
+\end{enumerate}
+\end{proposition}
+
+\section{Gaussian, Mixed-Unit, and Coupled Rational Norm Descent}\label{sec:norms}
+
+Let $K = \mathbb{Q}(\sqrt2, \sqrt5)$, $u = \alpha^2$, $\eta = \beta/u$, and $\xi = \beta u$.
+
+\subsection{Gaussian factorization and prime census below \texorpdfstring{$100$}{100}}
+
+In $\mathbb{Z}[i]$, the shifted Pell value factors coprimely as
+$P_n - 2i = R_{n-2}\overline{R_{n+2}}$ or $\overline{R_{n-2}} R_{n+2}$, where $R_s$ has norm $P_s$
+and $\chi_\pm(\pi) = ((1 \pm 2i)/\pi)_2$. Extracting primes dividing $N(R_s) = P_s$ to odd
+valuation with $\chi_- = -1$ or $\chi_+ = -1$ yields unconditional divisor exclusions
+(\texttt{verify\_unified\_structure.py}, \texttt{verify\_k3\_and\_norm\_closure.py}).
+
+\begin{theorem}[Gaussian Divisor Census Below $100$]\label{thm:gaussian-census}
+For every odd square index $n \ge 3$:
+\begin{enumerate}
+\item $q \nmid n-2$ for all $q \in \{17,31,37,43,47,61,71,73,79,83\}$
+(new witnesses $7741 \mid R_{79}$ and $1993 \mid R_{83}$).
+\item $q \nmid n+2$ for all $q \in \{19,31,37,47,71,79\}$ (new witness $157 \mid R_{79}$).
+\item $49, 121 \nmid n+2$, $55, 65, 77 \nmid n \pm 2$, $91 \nmid n-2$, and $125 \nmid n \pm 2$.
+\item On $n \equiv -1 \pmod{720720}$, $q \nmid (n-2)/3$ for all
+$q \in \{19,23,29,31,53,59,61,67,71,89,97\}$, certified by the new witnesses
+$81042255829535617 \mid R_{69}$, $317 \mid R_{159}$, $140764321 \mid R_{201}$,
+$9105749 \mid R_{213}$, $6858697 \mid R_{267}$, and $16047642557 \mid R_{291}$. Together with
+$\gcd((n-2)/3, 2\cdot 3\cdot 5\cdot 7\cdot 11\cdot 13)=1$ and~(1), only $q = 41$ survives Gaussian
+descent below $100$ on $(n-2)/3$ (with $N(R_{41}) = 1746860020068409$ and
+$N(R_{123})/N(R_{41}) = 5 \cdot 429846869 \cdot 11358537748338103332221$ splitting into $5$ and
+$\chi_+=\chi_-=+1$ primes, $R_{123}$-terminal). The direct recurrence-period certificate at
+$p = 8117$ in Proposition~\ref{prop:terminal-closure} excludes $41 \mid (n-2)/3$ on $r = -1$ as well,
+eliminating all $25$ primes below $100$ from dividing $(n-2)/3$ on the zero-anchor branch.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Mixed-unit bad primes, rational norm descent, and terminal vertices}
+
+For odd $s \ge 1$, put
+\[
+  M_s = \left| N_{K/\mathbb{Q}}(\eta^s - 1) \right| = 5F_{2s}^2 - 4Q_s^2.
+\]
+\begin{lemma}[Characterization of Mixed-Unit Bad Primes]\label{lem:bad-primes}
+Let $s \ge 1$ be odd, $\sigma \in \{\pm 1\}$, and let $\mathfrak{p}$ be a prime ideal of $\mathcal{O}_K$
+above $p > 5$ dividing $\eta^s - \sigma$ with $(5/p) = 1$. Then $(\sigma 2\sqrt2/\mathfrak{p})_2 = -1$
+if and only if $p \equiv 7, 9 \pmod{16}$.
+\end{lemma}
+
+\begin{proof}
+Since $\beta^s \equiv \sigma u^s = \sigma(\alpha^s)^2 \pmod{\mathfrak{p}}$ and $s$ is odd,
+$(\sigma\beta/\mathfrak{p})_2 = +1$. Because $\beta\sqrt2 = 2+\sqrt2$ generates the cyclic quartic
+field $\mathbb{Q}(\zeta_{16})^+$, $(2+\sqrt2/\mathfrak{p})_2 = -1$ holds precisely when
+$p \equiv 7,9 \pmod{16}$, while $(2/p) = 1$ for $p \equiv \pm 1 \pmod 8$. Multiplying yields
+$(\sigma 2\sqrt2/\mathfrak{p})_2 = (2/p)(\sigma\beta/\mathfrak{p})_2(2+\sqrt2/\mathfrak{p})_2 = -1$
+if and only if $p \equiv 7,9 \pmod{16}$.
+\end{proof}
+
+When $s \mid n$ and $\eta^n \equiv \sigma \pmod{\mathfrak{p}}$, eliminating $\beta^n \equiv \sigma\alpha^{2n}$
+from $a_n = L_n + P_n$ gives
+\[
+  a_n \equiv (\sigma 2\sqrt2) \left(\frac{L_n + \sigma\sqrt2}{2}\right)^2 \pmod{\mathfrak{p}}.
+\]
+If $p \equiv 7,9 \pmod{16}$ and $(5/p)=1$, squareness of $a_n$ forces $L_n \equiv -\sigma\sqrt2 \pmod{\mathfrak{p}}$,
+whence $L_n^2 = 5F_n^2 - 4 \equiv 2 \pmod p$ and $(3/p) = +1$, immediately ruling out every $p$ with $(3/p)=-1$
+(in particular repairing the note on $q=71, p=569$, where $\eta^{71} \equiv -1$ and $\xi^{71} \equiv 1$
+give $v_{569}(M_{71}) = 2$ even while $(3/569) = -1$ still excludes $71 \mid n$).
+Combining this with odd-valuation witnesses (\texttt{verify\_norm\_order.py}, \texttt{verify\_k3\_and\_norm\_closure.py})
+excludes all odd square divisors $q$ in Table~\ref{tab:rational-exclusions} and closes six further
+terminal configurations in the single-prime and $3q$-activation graphs.
+
+\begin{table}[ht]
+\centering
+\caption{Certified $M_s$ exclusions and terminal closures (\texttt{verify\_k3\_and\_norm\_closure.py})}
+\label{tab:rational-exclusions}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Result type & Parameter $s$ & Prime factorization / witness $p$ & Properties ($p \bmod 16$, symbols) \\
+\midrule
+Excl. ($q \mid n$) & $41$ & $40565401$ & $9 \bmod 16$, $v_p = 1$, $z_\pm^{(p-1)/41} \ne 1$ \\
+Excl. ($q \mid n$) & $43$ & $5849$ & $9 \bmod 16$, $v_p = 1$, $(3/p) = -1$ \\
+Excl. ($q \mid n$) & $47$ & $8894942646036168391$ & $7 \bmod 16$, $v_p = 1$, $(3/p) = -1$ \\
+Excl. ($q \mid n$) & $59$ & $5446362811806115544951$ & $7 \bmod 16$, $v_p = 1$, $z_\pm^{(p-1)/59} \ne 1$ \\
+Excl. ($q \mid n$) & $71$ & $35788637644754201$ & $9 \bmod 16$, $v_p = 1$, $(3/p) = -1$ \\
+Excl. ($q \mid n$) & $107$ & $36809$ & $9 \bmod 16$, $v_p = 1$, $(3/p) = -1$ \\
+Excl. ($q \mid n$) & $109$ & $3271$ & $7 \bmod 16$, $v_p = 1$, $(3/p) = -1$ \\
+Excl. ($\pm 3$) & $267 = 3\cdot 89$ & $1739239 \mid M_{267}/(124 M_{89})$ & $7 \bmod 16$, $v_p = 1$, $(3/p) = -1$ \\
+\midrule
+Terminal $M_q$ & $37$ & $8493573165810005346080098059361$ (prime) & $1 \bmod 16$, $(2+\sqrt2/p) = 1$ \\
+Terminal $M_q$ & $67$ & $102018574147131003777270479305391857792680979008613660561$ & $1 \bmod 16$, $(2+\sqrt2/p) = 1$ \\
+Terminal $M_q$ & $79$ & $12681871 \cdot 352282966748332827925666849 \cdot p_3$ & $15, 1, 15 \bmod 16$, $(2+\sqrt2/p)=1$ \\
+Terminal $3q$ & $57 = 3\cdot 19$ & $M_{57}/(124M_{19}) = 493278944545507948836443564641$ (prime) & $1 \bmod 16$, $(2+\sqrt2/p) = 1$ \\
+Terminal $3q$ & $69 = 3\cdot 23$ & $M_{69}/(124M_{23}) = 475365841 \cdot 4941232049658174824666105041$ & $1, 1 \bmod 16$, $(2+\sqrt2/p) = 1$ \\
+Terminal $3q$ & $111 = 3\cdot 37$ & $M_{111}/(124M_{37}) = p_4 \cdot p_5$ & $1, 1 \bmod 16$, $(2+\sqrt2/p) = 1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:rational-exclusions}, we abbreviate
+\begin{gather*}
+  p_3 = 245481150903424991844166599620959, \qquad
+  p_4 = 263660426399441809, \\
+  p_5 = 2223080538812729695055734633189664129503009.
+\end{gather*}
+All $67$ large primes verified in \texttt{verify\_k3\_and\_norm\_closure.py} carry recursive
+Lucas primality certificates down to $10^6$ (additionally $M_{237}/(124M_{79})$ is a single
+$130$-digit prime $\equiv 1 \pmod{16}$). Extending this search produces six additional
+$M_s$-witnesses with $p \equiv 7 \pmod{16}$, $v_p(M_s)=1$, and unique active order $s$:
+$s = 3\cdot 67 \to 297687031$ with $(3/p)=-1$ (independently confirming $67 \nmid n$ on $\pm 3$),
+$17^2 \to 6359$, $23^2 \to 2804759$, $37^2 \to 796759$, $67^2 \to 133188631$, and
+$79^2 \to 436871$. Prior exclusions at $29, 31, 53, 61, 73, 97, 6679$ complete the
+rational-norm census (\texttt{verify\_norm\_order.py}, \texttt{verify\_norm\_graph\_limits.py}),
+with $q=17$ excluded on $r = \pm 3$ via $51511 \mid M_{51}$.
+
+\subsection{Direct closure of all seven terminal cases, cyclotomic reciprocity, and primitive divisors}
+
+\begin{proposition}[Complete Closure of All Seven Terminal Cases]\label{prop:terminal-closure}
+For every nonnegative odd square index $n \equiv r \pmod{720720}$ with $r \in \{3, -3, -1\}$,
+$\gcd(n, 17\cdot 19\cdot 23\cdot 37\cdot 67\cdot 79) = 1$, and on $r = -1$, $41 \nmid (n-2)/3$.
+Specifically, computing the full recurrence period $h \mid \lcm(720720, q)$ of
+$(L_n, L_{n+1}, P_n, P_{n+1}) \bmod p$ and reducing the Chinese remainder class yields an explicit
+quadratic nonresidue $a_n \bmod p$ across all $19$ pairs $(p, a_n \bmod p)$ in Table~\ref{tab:terminal}
+(\texttt{verify\_k3\_and\_norm\_closure.py}).
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\caption{Direct recurrence-period witnesses $(p, a_n \bmod p)$ closing all seven terminal cases}
+\label{tab:terminal}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Condition & $r \equiv 3 \pmod{720720}$ & $r \equiv -3 \pmod{720720}$ & $r \equiv -1 \pmod{720720}$ \\
+\midrule
+$17 \mid n$ & $(4283,\, 2574)$ & $(4283,\, 4235)$ & $(4283,\, 1969)$ \\
+$19 \mid n$ & $(761,\, 73)$ & $(761,\, 585)$ & $(761,\, 60)$ \\
+$23 \mid n$ & $(827,\, 744)$ & $(599,\, 590)$ & $(599,\, 598)$ \\
+$37 \mid n$ & $(1627,\, 179)$ & $(73,\, 59)$ & $(73,\, 20)$ \\
+$67 \mid n$ & $(4289,\, 1133)$ & $(4289,\, 3156)$ & $(4289,\, 1691)$ \\
+$79 \mid n$ & $(2053,\, 549)$ & $(2053,\, 1561)$ & $(947,\, 673)$ \\
+$41 \mid (n-2)/3$ & --- & --- & $(8117,\, 7062)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Applying M\"obius inversion to the odd parts $A_s = M_s/2^{v_2(M_s)}$ and $R_s$ determines the
+exact Artin totals that survive cyclotomic decomposition (\texttt{coupled-norm-descent.md} $\S17$):
+for $A_d^* = \prod_{e\mid d} A_e^{\mu(d/e)}$, $A_3^* \equiv 31$, $A_{3^a}^* \equiv 17$ ($a \ge 2$),
+$A_{p^k}^* \equiv 17^{(1-(3/p))/2}$ ($p \ne 3$), $A_{3p^k}^* \equiv 17^{(1-(6/p))/2}$, and
+$A_d^* \equiv 1 \pmod{32}$ elsewhere, so all total Artin characters of $M_d^*$ into
+$\mathbb{Q}(\zeta_{16})^+$, $\mathbb{Q}(i)$, $\mathbb{Q}(\sqrt3)$, and $\mathbb{Q}(\sqrt2,\sqrt[4]2)$
+trivialize at composite $d \notin \{3^a, 3p^k\}$ (at $3p^k$ only conductor~$32$ survives). In
+$\mathbb{Z}[i]$, $(d_+/R_d^*)_4 = 1$ for $d \ne 3$; after deleting $(d_-)$, $(d_-/R_d^*)_4 = 1$
+away from prime-power, $3^a$, and $3p^k$ indices (where the quadratic $3p^k$ symbol is $+1$ on the
+$-1$ branch), and the Gaussian supplement $(2/z_0)_4 = i^{-\operatorname{Im}(z_0)/2}$ factors
+through $(\mathbb{Z}/16\mathbb{Z})^\times/\{\pm1\}$ via $5 \mapsto -i$, likewise trivializing on
+every $R_d^*$ with two distinct prime divisors. Over $\mathbb{Q}(\sqrt2)$, the ideal Artin
+symbols on $(1-\sqrt2 L_n)$ and $(\gamma_n)$ satisfy $(\sqrt2/\mathfrak{a}) = (-1)^{\mathbf{1}_{n<0} + \mathbf{1}_{n\equiv5\bmod6}}$
+and $1$, $(i/(1-\sqrt2 L_n)) = (-1)^{\mathbf{1}_{3\mid n}}$, $(i/(\gamma_n)) = 1$ precisely when
+$n = \pm1$ or $3 \mid n$, giving formal M\"obius product $(-1)^{\mathbf{1}_{d=3}+\mu(d)}$ for odd $d>1$.
+Finally, Bilu--Hanrot--Voutier~\cite{BHV01} yields a primitive Gaussian divisor of $R_d$ for $d>30$,
+and bounding the geometric tails in $M_e = \alpha^{4e}(1-\eta^{2e})(1-\xi^{-2e})$ gives
+$\log M_d^* > 4\varphi(d)\log\alpha - 45 > 4\log d$ for every odd $d \ge 10^4$, guaranteeing a
+primitive prime ideal of $M_d^*$.
+
+\section{Singular CM K3 Geometry and the Non-Abelian \texorpdfstring{$D_4$}{D4} Norm Obstruction}\label{sec:k3-d4}
+
+\subsection{Elliptic K3 fibration, rank-\texorpdfstring{$2$}{2} sections, and CM Frobenius trace identities}
+
+Setting $v = \beta^n$ turns the odd square cover into the elliptic fibration
+\[
+  E_v:\qquad Y^2 = X^3 + c\,v(v^2 + 1) X^2 - v^4 X, \qquad c = \frac{1}{2\sqrt2},
+\]
+with Weierstrass invariants $c_4 = 2v^2(v^4 + 26v^2 + 1)$ and $\Delta_{\mathrm{poly}} = 2v^{10}(v^4 + 34v^2 + 1)$.
+Because $v=0,\infty$ give $I_4^*$ fibers ($\ord(c_4)=2$, $\ord(\Delta)=10$) and the four roots of
+$v^4 + 34v^2 + 1 = 0$ give four $I_1$ fibers, the trivial lattice has rank $18$.
+
+\begin{theorem}[Singular CM K3 Lattices, Kummer Map, and All-Primes Frobenius Formulas]\label{thm:k3}\hfill
+\begin{enumerate}
+\item Scaling $(X,Y) = (v^2 u/\sqrt2, v^3 y/2^{3/4})$ puts $E_v$ over $\mathbb{Q}(v)$ as
+$\widetilde{E}_v:\, y^2 = u^3 + A u^2 - 2u$ ($A=(v+v^{-1})/2$, $B=(v-v^{-1})/2$), with integral
+model $x_0 = v^2 u$, $y_0 = v^3 y$ having $c_4 = 4v^2(v^4+26v^2+1)$ and $\Delta = 16v^{10}(v^4+34v^2+1)$.
+Setting $T_0 = (0,0)$, the sections $P = (1-A, B) \in \widetilde{E}_v(\mathbb{Q}(v))$ and
+$Q = (-1-A, iB) \in \widetilde{E}_v(\mathbb{Q}(i)(v))$ generate the entire Mordell--Weil group:
+\[
+  \mathrm{MW}(\overline{S}) = \mathbb{Z}P \oplus \mathbb{Z}Q \oplus \mathbb{Z}/2\mathbb{Z}\cdot T_0
+  \cong \mathbb{Z}^2 \oplus \mathbb{Z}/2\mathbb{Z},
+  \qquad
+  \text{height pairing matrix } 2I_2.
+\]
+The smooth compactification $\overline{S}$ has $\det\mathrm{NS}(\overline{S}) = -16$ (Smith
+invariants $1^{18}, 4, 4$), transcendental lattice $T(\overline{S}) \cong 4I_2 = [4,0,4]$ with
+Hodge endomorphism ring $\mathbb{Z}[i]$ (CM field $\mathbb{Q}(i)$), and complex analytic
+identification $\overline{S}_{\mathbb{C}} \cong \operatorname{Km}(E_0^2)$ ($E_0:\,y^2=x^3-x$),
+realized explicitly by the $T_0$-quotient $\eta^2 = \xi((\xi-A)^2+8)$ ($\xi = u + A - 2/u$) and
+the Kuwata--Shioda Kummer pencil~\cite{KS08} $W_2^2 = a(a^2-1)a_2(a_2^2-1)$.
+\item For \textbf{every} prime $p \ge 7$ with $p \equiv \pm 1 \pmod 8$ and $r_2 \in \mathbb{F}_p$
+chosen with $c = 1/(2r_2)$,
+\[
+  \sum_{v \in \mathbb{F}_p^\times}\bigl(\#E_v(\mathbb{F}_p) - (p+1)\bigr)
+  = \begin{cases}
+    0, & p \equiv 7, 15 \pmod{16}, \\
+    (2/p)_4 \cdot 4a^2, & p = a^2 + b^2 \equiv 1 \pmod 8,\ a\ \text{odd},
+  \end{cases}
+\]
+and $\sum_{v \in \mathbb{F}_p^\times} (v/p)(\#E_v(\mathbb{F}_p) - (p+1)) = (r_2/p)(2p+2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The order-four automorphism $\tau(v,u,y)=(-v,-u,iy)$ sends $P \mapsto -Q$, $Q \mapsto P$, and
+pulls back $\omega = \frac{dv}{v}\wedge\frac{du}{2y}$ to $i\omega$, making $T(\overline{S})$ a
+rank-$1$ $\mathbb{Z}[i]$-module with Gram form $dI_2$ ($d>0$ even) and $\operatorname{End}_{\mathrm{Hodge}}=\mathbb{Z}[i]$.
+At $v=2$, $P(2)\mapsto(-1,6)$ on $Y^2=X^3+5X^2-32X$ has $X([2](-1,6))=121/16\notin\mathbb{Z}$,
+giving infinite order by Nagell--Lutz, whence $\rho=20$ and $\langle P,Q\rangle=0$. Blowing up at
+$v=0,\infty$ places both $P,Q$ on the $D_8$ vector node $\Theta_1$ disjoint from $O$, yielding
+height $4-1-1=2$ via Shioda's formula~\cite{Shi90}; four simple zeros of $A^2+8$ limit torsion
+to $\langle T_0\rangle$. Since $16/m^2 = d^2$ leaves free index $m \in \{1,2\}$ and component
+groups restrict index~$2$ to $P+Q$, the dual $2$-isogeny preimages
+$\frac{i}{2v^2}(v^2-6iv-1)$ and $-\frac{i}{2}(v^2+6iv-1)$ of $P+Q$ have simple zeros, excluding
+$P+Q=2R$ and proving saturation. Adjoining $T_0 = O + 2F - \sum_{\nu=0,\infty}(C^{-1}e_8)\cdot\Theta^{(\nu)}$
+gives $\det\mathrm{NS} = -16$, $T(\overline{S}) = 4I_2$, and $\overline{S}_{\mathbb{C}}\cong\operatorname{Km}(E_0^2)$~\cite{SI77}.
+
+For the weighted trace, setting $s=(w-w^{-1})/r_2$ and $t=v+v^{-1}$ turns the fiber sum into
+$\chi(r_2)\sum_{s,t}\chi(s+t)(1+\chi(s^2+32))(\chi(t+2)+\chi(t-2)) = \chi(r_2)(2p+2)$ via
+$\sum_t\chi((s+t)(t\pm2))=-1+p\mathbf{1}_{s=\pm2}$. For the unweighted trace, $p\equiv7\pmod8$
+vanishes by $(s,t)\mapsto(-s,-t)$, while for $p\equiv1\pmod8$ the $T_0$-isogeny and Kuwata--Shioda
+rational maps $W^2=a(a^2-1)b(b-1)(b-\lambda)$ ($\lambda=(3+2r_2)^2\ne0,\pm1$) factor the sum over
+$h\in\mathbb{F}_p^\times$ (accounting for singular parameters $h=1,\lambda^{-1}$ and omitted points)
+into $H = a_p(E_0)^2 = 4a^2$ ($a$ odd by full $2$-torsion), multiplied by $\chi(r_2)=(2/p)_4$.
+\end{proof}
+
+\begin{proposition}[Kummer Twist Variation on the Exponential Orbit]\label{prop:twist-var}
+Over $F=\mathbb{Q}(2^{1/4},i,\sqrt5)$, every odd square index $a_n=x_n^2$ satisfies
+$(\xi-A)^2+8=10F_n^2$ for $\xi=r\,a_n$ and $B=Q_n$, lifting to $W_2^2=\delta_n a_2(a_2^2-1)$
+with $C_n=Q_n-3i$ and $\delta_n = 4\xi C_n(\xi^2-C_n^2)/(\xi-C_n)^4$.
+\begin{enumerate}
+\item At $n=-3$ ($Q_{-3}=-7,a_{-3}=1$) and $n=3$ ($Q_3=7,a_3=9$), $\tfrac12(\xi^2-C_n^2)$ equals
+$-19-21i$ (Gaussian norm $2\cdot401$) and $61+21i=(1+i)(41-20i)$ (norm $2\cdot2081$), separated
+by odd valuation above the unramified prime $2081$; $n=-1$ is the branch point $a=-1$, $W_2=0$.
+\item For every fixed finite prime set $S_0\supset\{2,3,5\}$ (plus ramified primes of any fixed
+finite extension of $F$), $N_{\mathbb{Q}(i)/\mathbb{Q}}(Q_n-3i)=2(P_n^2+4)$ transfers an
+odd-valuation prime outside $S_0$ to $\delta_n$ for all sufficiently large odd square indices
+($x_n\ne0$), since $P_n^2+4=dz^2$ gives integral points on the squarefree quartics
+$W^2=d(T^2+4)(2T^2-1)$ bounded effectively by~\cite[Thm.~2.2]{BEG13}.
+\end{enumerate}
+\end{proposition}
+
+\subsection{A non-abelian \texorpdfstring{$D_4$}{D4} norm obstruction in \texorpdfstring{$\mathbb{Z}[\sqrt2]$}{Z[sqrt(2)]}}
+
+Recall the $\mathbb{Z}[\sqrt2]$ factorization for odd $n$ (\texttt{verify\_unified\_structure.py}):
+\[
+  \beta^{-1}w_-^2 = \sqrt2 P_n - 1, \qquad
+  \beta w_+^2 = \sqrt2 P_n + 1, \qquad
+  w_+ w_- = (-1)^{(n-1)/2} Q_n.
+\]
+Subtracting gives $\beta w_+^2 - \beta^{-1}w_-^2 = 2$; since $Q_n$ is always odd,
+$\gcd(w_+, w_-) = 1$ in $\mathbb{Z}[\sqrt2]$. Multiplying by appropriate units yields an exact
+$D_4$-type norm identity:
+
+\begin{theorem}[Non-Abelian $D_4$ Norm Obstruction and Infinite-Progression Witnesses]\label{thm:d4}
+For every odd index $n$ with $a_n = x^2$,
+\[
+  (\beta w_+)^2 - \sqrt2\,(w_- x)^2 = -\beta\,\gamma_n,
+\]
+where $\gamma_n = (2P_n^2 + 2L_n P_n - 1) - (2P_n + L_n)\sqrt2
+= 2\,N_{K/\mathbb{Q}(\sqrt2)}\bigl(\alpha^n + P_n - 1/\sqrt2\bigr) \in \mathbb{Z}[\sqrt2]$.
+At every odd prime ideal $\mathfrak{p}$ of $\mathbb{Z}[\sqrt2]$ with $(\sqrt2/\mathfrak{p})_2 = -1$:
+\begin{enumerate}
+\item $v_{\mathfrak{p}}(\gamma_n) = 2\min\bigl(v_{\mathfrak{p}}(w_+), v_p(x)\bigr)$ is even, and
+$\mathfrak{p} \mid \gamma_n$ forces $p \mid Q_n$ and $p \mid x$;
+\item for every prime $p \equiv 5 \pmod 8$ and every prime $p \equiv 1 \pmod{16}$ with $(2/p)_4 = -1$,
+we have $p \nmid Q_n$ for all odd $n$, and hence $p \nmid N(\gamma_n)$ at every odd square index
+(likewise $5 \nmid N(\gamma_n)$ for all odd $n$).
+\end{enumerate}
+In particular, the primes $p = 16q + 1 \equiv 1 \pmod{16}$ with $(5/p) = 1$ and $(2/p)_4 = -1$—which
+are invisible to both $M_s$ and $T_n$ by Lemma~\ref{lem:bad-primes}—yield certified infinite-progression
+exclusions $n \equiv n_0 \pmod{16q}$ intersecting $n \equiv r \pmod{720720}$:
+\begin{align*}
+  (r, p, q, n_0, (N(\gamma_{n_0})/p)\bmod p) ={} & (3,\ 16245809,\ 1015363,\ 6835011,\ 10787451), \\
+  & (-3,\ 16016369,\ 1001023,\ 1255421,\ 4880179), \\
+  & (-1,\ 16067729,\ 1004233,\ 2629727,\ 10912313).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Because $(\sqrt2/\mathfrak{p})_2 = -1$, the diagonal form $A^2 - \sqrt2 B^2$ takes even
+$\mathfrak{p}$-adic valuation $2\min(v_{\mathfrak{p}}(A), v_{\mathfrak{p}}(B))$; coprimality
+of $w_+$ and $w_-$ implies that $v_{\mathfrak{p}}(\gamma_n) > 0$ requires $v_{\mathfrak{p}}(w_+) > 0$
+and $v_p(x) > 0$, forcing $p \mid Q_n$. For odd $n$, $2Q_n = \beta^n - \beta^{-n} \equiv 0 \pmod{\mathfrak{p}}$
+gives $\beta^{2n} \equiv 1 \pmod{\mathfrak{p}}$. At $p \equiv 5 \pmod 8$, $\beta^{p+1} = -1$ with
+$(p+1)/2$ odd forces $2 \mid \ord(\beta^2)$; at $p \equiv 1 \pmod{16}$ with $(2/p)_4 = -1$,
+$(2+\sqrt2/\mathfrak{p}) = +1$ and $(\sqrt2/\mathfrak{p}) = -1$ give $(\beta/\mathfrak{p}) = -1$,
+forcing $8 \mid \ord(\beta^2)$. In both cases $\beta^{2n} = (\beta^2)^n \equiv 1$ fails for odd $n$.
+For the three witnesses, $A^{p-1} \equiv B^{p-1} \equiv I \pmod p$, $n_0 \equiv r \pmod{16}$, and
+$v_p(N(\gamma_{n_0})) = 1$, excluding every intersection $n \equiv n_0 \pmod{16q}$ with $n \equiv r \pmod{720720}$.
+\end{proof}
+
+\begin{proposition}[Exact Active-Prime Overlap Across Norm Families]\label{prop:overlap}
+For an odd square index $a_n = x^2$ and rational prime $p > 5$, the four primary norm tests
+constrain $v_p(x)$ through
+\begin{align*}
+  \pi \mid R_{n\pm 2},\ \chi_\pm(\pi)=-1 &\implies v_p(P_{n\pm 2}) = 2\min(v_p(x), v_p(F_n)), \\
+  p \mid T_n,\ p \equiv 7,9 \pmod{16} &\implies v_p(T_n) = 2\min(v_p(x), v_p(Q_n)), \\
+  p \mid M_n,\ p \equiv 7,9 \pmod{16} &\implies v_p(M_n) = 2\min(v_p(x), v_p(L_n^2 - 2)), \\
+  \mathfrak{p} \mid \gamma_n,\ (\sqrt2/\mathfrak{p})_2 = -1 &\implies v_{\mathfrak{p}}(\gamma_n) = 2\min(v_{\mathfrak{p}}(w_+), v_p(x)).
+\end{align*}
+Moreover, the active $D_4$ primes are precisely
+$\{p \equiv 9 \pmod{16} : p \mid T_n\} \cup \{p \equiv 15 \pmod{16} : p \mid \gcd(T_n, a_n)\}$
+(matching $v_p(T_n)$ at $p \equiv 9 \pmod{16}$, where $w_-$ is a unit), while active zero-anchor
+real/Gaussian tangent primes satisfy $(L_n, P_n) \equiv (-1, 1) \pmod p$ ($L_n^2 \equiv 1$),
+disjoint for $p > 5$ from $R_{n\pm 2}$ ($-4$), $M_n$ ($2$), and $T_n / D_4$ ($1/2$).
+\end{proposition}
+
+\section{Shifted Dyadic Descent, Cubic Reciprocity, and Simultaneous Norm Systems}\label{sec:dyadic}
+
+\subsection{Dyadic layers on \texorpdfstring{$n \equiv -1 \pmod{720720}$}{n = -1 (mod 720720)} and Artin reciprocity}
+
+Along the zero-anchor branch, write $n+1 = 2^j m$ ($m$ odd, $j \ge 4$ even, $m \equiv 3 \pmod 8$).
+Factoring into dyadic Lucas and companion Pell layers excludes all depths $14 \le j \le 1000$
+(\texttt{verify\_shifted\_dyadic.py}, \texttt{dyadic-witnesses.tsv}) and all $500$ even depths
+$1002 \le j \le 2000$ (\texttt{verify\_zero\_even\_depths.py}, \texttt{dyadic-even-depths-2000.tsv},
+raising the zero-branch bound to $n \ge 2^{1{,}440{,}125}-1 > 10^{433520}$) via explicit Artin
+reciprocity characters on $C_j$ and quadratic reciprocity tests on $L_d, Q_d$ (for instance at
+$p = 3361$ and $6202561$ in layers $3$ and $4$, and $p = 167772161$ at depth $25$). Simultaneously,
+the union of both displaced-phase tests over primes $p > 5$ on $k = Dm$ removes a subset of upper
+relative density $< 0.35$. Two general obstructions characterize these local and fixed-Artin limits:
+
+\begin{theorem}[Sharp Finite-Panel and Fixed-Artin Obstructions]\label{thm:panel-artin}
+\begin{enumerate}
+\item \textbf{Finite prime panels.} Let $h_p$ be the common recurrence period modulo odd prime $p$.
+For any even $j \ge 14$, any finite odd prime panel $S$ with $v_2(h_p) \le j+1$ for all $p \in S$,
+any odd $D_0$, and any bound $B$, there are infinitely many integers $n = 2^j m - 1$ with
+$m \equiv 3 \pmod 8$, $720720 \mid n+1$, $D_0 \mid n+1$, $(n-2)/3 = q \equiv -1 \pmod 5$ prime,
+$v_R(n+1)=1$ for some prime $R>B$, and $a_n \in \mathbb{Q}_p^{\times 2}$ for all $p \in S \cup \{2\}$
+with a common root satisfying every locally tested norm identity on $S$. (Choose odd $H$ divisible
+by $(720720/16)D_0$ and odd parts of $h_p$, show differing scalar signs give $\pm2\in\mathbb{F}_p^{\times2}$
+while equal signs use $c_p = \delta(\sqrt5\log_p u - (\log_p v)/\sqrt2) \ne 0$ via Brumer~\cite{Bru67},
+and apply Dirichlet to $q = (A/3)t-1$; depth $j+1$ is sharp by $v_2(h_p)=j+2$ at all new witnesses.)
+\item \textbf{Fixed aggregate Artin symbols.} Over $J = \mathbb{Q}(\sqrt{-5})$, put
+$w_i = 2Q_{2^{i-1}} + F_{2^i}\sqrt{-5}$ ($N(w_i)=C_i$, $v_2(C_i-1)=i+2$ for $i \ge 3$). For any fixed
+finite abelian extension $E/J$ containing $J(i,\sqrt\alpha), J(\sqrt2), J(\zeta_5)$ and any $N \ge i+3$
+with large $i$, gluing on $B_4 = \mathbb{Q}(\zeta_8,\beta^{1/4})$ (Galois of degree~$16$, meeting
+$\mathbb{Q}(\zeta_{2^\infty})$ in $\mathbb{Q}(\zeta_8)$) and applying Kronecker--Weber and
+Chebotarev produces infinitely many degree-$1$ primes $p \equiv C_i \pmod{2^N}$ with
+$\operatorname{Frob}_{\mathfrak p}(E/J) = \operatorname{Art}_{E/J}((w_i))$, $\beta \in \mathbb{F}_p^{\times 4}$,
+$\chi_\alpha(p) = -1$, $v_2(p-1)=i+2$, and $v_2(\ord_p(\eta))=i+1$. Parallel constructions hold
+for $L_{2^j}$ ($p \equiv 2 \pmod 5$, $v_2(p+1)=j+1$) and, using $\mathbb{Q}(\zeta_{2^N}, \beta^{1/2^{j-1}})$
+over $\mathbb{Q}(\sqrt{-2})$ with $N \ge 2j+1$, for $Q_{2^j}$ ($v_2(\ord_p(\beta)) = j+2$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exclusion of \texorpdfstring{$n \equiv 9, 15, 21 \pmod{36}$}{n = 9, 15, 21 (mod 36)} and simultaneous compatible units}
+
+For odd $n \equiv 0 \pmod 3$, the companion norm $8(8P_n - L_n)(P_n + L_n) - 81$ and its triplication
+$8(8P_{3n} - L_{3n})(P_{3n} + L_{3n}) - 81$ (\texttt{verify\_unified\_structure.py}) lift to
+four number fields $L_A \supset \mathbb{Q}(\sqrt5)$, $L_B \supset \mathbb{Q}(\sqrt2)$,
+$F \supset K = \mathbb{Q}(\sqrt2,\sqrt5)$, and their compositum $E$, all certified to have
+class number~$1$ via PARI/GP \texttt{bnfcertify} in \texttt{verify\_shared\_ideal.gp}.
+Letting $\mathfrak{G} = (g) \subset \mathcal{O}_E$ generate the shared prime-power ideal above $(H_n)$,
+taking relative norms into $L_A, L_B, F$ excludes the residue classes
+$n \equiv 9, 15, 21 \pmod{36}$ unconditionally. Computing the fundamental unit systems in
+\texttt{verify\_simultaneous\_units.gp} further certifies that the compatible unit triples modulo
+simultaneous norms form a group isomorphic to $C_2 \times C_2$, forcing the negative sign in every
+dyadic anchor reduction inside $L_B$.
+
+\vspace{-0.4em}
+\section{Reproducible Certificates and Remaining Target}\label{sec:repro}
+
+Table~\ref{tab:repro} lists all stdlib Python and PARI/GP verification suites in \texttt{papers/A060405/}.
+
+{\setlength{\intextsep}{3pt}%
+\begin{table}[!ht]
+\centering
+\caption{Verification suite in \texttt{papers/A060405/} (all exiting $0$)}
+\label{tab:repro}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.70}
+\begin{tabular}{@{}>{\ttfamily\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+\toprule
+\normalfont\bfseries Command & Verified scope & Key certified output \\
+\midrule
+python3 verify\_sieve.py & $31$ moduli, prefix $[0,10^4]$ & Residues $\{3,360357,360363,-3,-2,-1\}\bmod M$ \\
+python3 verify\_anchor\_forcing.py & $q < 10^5$, $3$ rounds & Four anchors via $2081$; exclusion to $10^{322}$ \\
+python3 verify\_composite\_lifting.py & Composite periods $h_q$ & Exclusion through $10^{341}$; gap constants \\
+python3 verify\_extension.py & Five-round $-1 \bmod M$ closure & $832$ primes ($3230$-digit $D$); $2$-adic criteria \\
+python3 verify\_extended\_lifting.py -{}-zero-branch & Deep forcing $+$ descent & Bound $10^{1200}$ ($r=-1$: $77{,}371$ factors, $10^{433219}$) \\
+python3 verify\_local\_geometry.py & $p\le 13$ $+$ $6$-round split & Exact $5$-adic roots $0, \tau$ \\
+python3 verify\_quadratic\_geometry.py & Exponential polynomial & Gap principle ($\le 14$ per interval) \\
+python3 verify\_variable\_primes.py & $3696$ Frobenius tests & $112$ classes; variable-prime obstruction density \\
+python3 verify\_smooth\_support.py & $9587$ prefixes ($13\le N\le 10^5$) & $N$-smooth exclusions at $H_N$ \\
+python3 verify\_forced\_signatures.py & $\mathbb{F}_2$ matrix ($838$ chars) & Odd-valuation prime $q \ge 9857$ outside $D$ \\
+python3 verify\_zero\_branch\_descent.py & Deep $r = -1$ kernel & Squarefree prime $p > 1{,}050{,}000$ \\
+python3 verify\_norm\_order.py & $10$ mixed-unit rows & Exclusions $\{29,31,53,61,71,73,97,6679\}$ \\
+python3 verify\_norm\_graph\_limits.py & Exact $(p-1)$ certs & Single-prime terminal vertices $17,19,23$ \\
+python3 verify\_shifted\_dyadic.py & Dyadic Artin reciprocity & Depths $14 \le v_2(n+1) \le 1000$ excluded \\
+python3 verify\_zero\_even\_depths.py & $500$ even-depth TSV certs & Depths $1002 \le v_2(n+1) \le 2000$ ($n > 10^{433520}$) \\
+python3 verify\_unified\_structure.py & $N=6,7$~\cite{EF13}, splitting & $<2.9\times10^{28}$, $<8\times10^{23}$, dual/tangent witnesses \\
+python3 verify\_k3\_and\_norm\_closure.py & K3, Kummer, $19$ terms, recip & $\det\mathrm{NS}=-16$, $67$ primes, $41 \nmid (n-2)/3$, $14$ $M_s$ \\
+gp -q -f -s 128M verify\_shared\_ideal.gp & \texttt{bnfcertify} on $L_A, L_B, F, E$ & Class number $1$; $\{9,15,21\}\bmod 36$ excluded \\
+gp -q -f -s 256M verify\_simultaneous\_units.gp & Fundamental units & Compatible unit triples $\cong C_2 \times C_2$ \\
+\bottomrule
+\end{tabular}
+\end{table}}
+\vspace{-0.8em}
+\paragraph{Remaining Open Target.}
+Every square index $n \in \mathbb{Z}_{\ge 0} \setminus \{3\}$ satisfies
+$n \equiv 3, -3, -1 \pmod{720720}$, exceeds $10^{1200}$ ($10^{433520}$ for $r = -1$), avoids every
+excluded prime factor and dyadic depth, and obeys the $N=6, 7$ Subspace Theorem constraints.
+Unconditional classification reduces either to bounding $B \le 8.6 \times 10^{1196}$ (or $B_0$)
+effectively, or to an unbounded prime-forcing or norm-descent closure on $r \in \{3, -3, -1\}$.
+
+\vspace{-0.8em}
+\subsection*{References}
+\vspace{-0.55em}
+{\scriptsize
+\begingroup
+\renewcommand{\section}[2]{}
+\setlength{\columnsep}{11pt}
+\begin{multicols}{2}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{-0.8pt}
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{0pt}
+\bibitem{BB24}
+P.~Bajpai and M.~A.~Bennett,
+Effective $S$-unit equations beyond $3$ terms: Newman's conjecture,
+\emph{Acta Arith.} \textbf{214} (2024), 421--458 (arXiv:2308.05162).
+
+\bibitem{BEG13}
+A.~B\'erczes, J.-H.~Evertse, and K.~Gy\H{o}ry,
+Effective results for hyper- and superelliptic equations over number fields,
+\emph{Publ.\ Math.\ Debrecen} \textbf{82} (2013), 727--756 (arXiv:1301.7168).
+
+\bibitem{BHV01}
+Yu.~Bilu, G.~Hanrot, and P.~M.~Voutier,
+Existence of primitive divisors of Lucas and Lehmer numbers,
+\emph{J.\ Reine Angew.\ Math.} \textbf{539} (2001), 75--122.
+
+\bibitem{Bru67}
+A.~Brumer,
+On the units of algebraic number fields,
+\emph{Mathematika} \textbf{14} (1967), 121--124.
+
+\bibitem{BG96}
+Y.~Bugeaud and K.~Gy\H{o}ry,
+Bounds for the solutions of unit equations,
+\emph{Acta Arith.} \textbf{74} (1996), 67--80.
+
+\bibitem{BK19}
+Y.~Bugeaud and H.~Kaneko,
+On perfect powers in linear recurrence sequences of integers,
+\emph{Kyushu J.\ Math.} \textbf{73} (2019), 221--231.
+
+\bibitem{EF13}
+J.-H.~Evertse and R.~G.~Ferretti,
+A further improvement of the Quantitative Subspace Theorem,
+\emph{Ann.\ of Math.} \textbf{177} (2013), 513--590.
+
+\bibitem{KMN19}
+A.~Kulkarni, N.~M.~Mavraki, and K.~D.~Nguyen,
+Algebraic approximations to linear combinations of powers: an extension of results by Mahler and Corvaja--Zannier,
+\emph{Trans.\ Amer.\ Math.\ Soc.} \textbf{371} (2019), 3787--3804.
+
+\bibitem{KS08}
+M.~Kuwata and T.~Shioda,
+Elliptic parameters and defining equations for elliptic fibrations on a Kummer surface,
+in \emph{Algebraic Geometry in East Asia} (Hanoi, 2005), Adv.\ Stud.\ Pure Math.\ \textbf{50} (2008), 177--215.
+
+\bibitem{Lev08}
+A.~Levin,
+Variations on a theme of Runge: effective determination of integral points on certain varieties,
+\emph{J.\ Th\'eor.\ Nombres Bordeaux} \textbf{20} (2008), 385--417.
+
+\bibitem{Mat00}
+E.~M.~Matveev,
+An explicit lower bound for a homogeneous rational linear form in logarithms of algebraic numbers.~II,
+\emph{Izv.\ Math.} \textbf{64} (2000), 1217--1269.
+
+\bibitem{Oka91}
+M.~Oka,
+Symmetric plane curves with nodes and cusps,
+\emph{Nagoya Math.\ J.} \textbf{121} (1991), 77--94.
+
+\bibitem{Shi90}
+T.~Shioda,
+On the Mordell--Weil lattices,
+\emph{Comment.\ Math.\ Univ.\ St.\ Pauli} \textbf{39} (1990), 211--240.
+
+\bibitem{SI77}
+T.~Shioda and H.~Inose,
+On singular $K3$ surfaces,
+in \emph{Complex Analysis and Algebraic Geometry}, Iwanami Shoten, Tokyo, 1977, 119--136.
+\end{thebibliography}
+\end{multicols}
+\endgroup
+}
+
+\end{document}
